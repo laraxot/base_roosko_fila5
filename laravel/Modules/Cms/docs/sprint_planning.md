@@ -1,10 +1,18 @@
 ---
+<<<<<<< .merge_file_Qohhqs
 title: "sprint planning"
+=======
+title: "Sprint Planning"
+>>>>>>> .merge_file_J6pvgn
 type: note
 tags: [documentation]
 created: 2026-09-26
 updated: 2026-09-26
+<<<<<<< .merge_file_Qohhqs
 qmd: "sprint planning"
+=======
+qmd: "Sprint Planning"
+>>>>>>> .merge_file_J6pvgn
 issues: []
 discussions: []
 ---
@@ -17,12 +25,20 @@ discussions: []
 
 ---
 
+<<<<<<< .merge_file_Qohhqs
 title: "sprint planning"
+=======
+title: "SPRINT PLANNING"
+>>>>>>> .merge_file_J6pvgn
 type: note
 tags: [documentation]
 created: 2026-09-26
 updated: 2026-09-26
+<<<<<<< .merge_file_Qohhqs
 qmd: "sprint planning"
+=======
+qmd: "SPRINT PLANNING"
+>>>>>>> .merge_file_J6pvgn
 issues: []
 discussions: []
 ## Sprint Goal

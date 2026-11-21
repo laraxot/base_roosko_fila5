@@ -50,17 +50,30 @@ discussions: https://github.com/laraxot/module_gdpr_fila5/discussions
 ### Product
 | File | Scopo |
 |------|-------|
+<<<<<<< .merge_file_SbS6iO
 | [PRD.md](./PRD.md) | Product Requirements |
 | [PRODUCT_ROADMAP.md](./PRODUCT_ROADMAP.md) | Roadmap |
 | [PRODUCT_STRATEGY.md](./PRODUCT_STRATEGY.md) | Strategy |
 | [PRODUCT_LAUNCH_PLAN.md](./PRODUCT_LAUNCH_PLAN.md) | Launch Plan |
+=======
+| [PRD.md](./prd.md) | Product Requirements |
+| [product_roadmap.md](./PRODUCT_ROADMAP.md) | Roadmap |
+| [product_strategy.md](./PRODUCT_STRATEGY.md) | Strategy |
+| [product_launch_plan.md](./PRODUCT_LAUNCH_PLAN.md) | Launch Plan |
+>>>>>>> .merge_file_vnR8LU
 
 ### Development
 | File | Scopo |
 |------|-------|
+<<<<<<< .merge_file_SbS6iO
 | [GSD_WORKFLOW.md](./GSD_WORKFLOW.md) | GSD Workflow |
 | [SPRINT_PLANNING.md](./SPRINT_PLANNING.md) | Sprint Planning |
 | [USER_RESEARCH.md](./USER_RESEARCH.md) | User Research |
+=======
+| [gsd_workflow.md](./gsd_workflow.md) | GSD Workflow |
+| [sprint_planning.md](./SPRINT_PLANNING.md) | Sprint Planning |
+| [user_research.md](./USER_RESEARCH.md) | User Research |
+>>>>>>> .merge_file_vnR8LU
 
 ## 🔗 **Moduli Correlati**
 - [User](../../User/docs/README.md) - Soggetti dei consensi.

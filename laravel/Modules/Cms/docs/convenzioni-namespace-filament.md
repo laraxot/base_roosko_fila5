@@ -61,7 +61,11 @@ namespace Modules\User\App\Filament\Widgets;
   }
   ```
 
+<<<<<<< .merge_file_1qgIGE
 - Per le regole generali e best practice consulta la doc del modulo [Xot](../../xot/project_docs/readme.md).
+=======
+- Per le regole generali e best practice consulta la doc del modulo [Xot](../../xot/project_docs/README.md).
+>>>>>>> .merge_file_rKGZei
 
 ## Regole Tailwind CSS con Filament
 - **IMPORTANTE:** Con Filament 3.x, usare solo `tailwindcss@3.x` (NO 4.x). Riferimento: [Filament Docs](https://filamentphp.com/project_docs/3.x/notifications/installation#installing-tailwind-css).
@@ -74,7 +78,7 @@ namespace Modules\User\App\Filament\Widgets;
   # niente npm run copy: public_html/themes/<Tema> è un symlink a ../../laravel/Themes/<Tema>/public
   ```
 - Non usare mai `vendor:publish` per asset dei temi custom.
-- Vedi anche [README tema One](../../../../themes/one/readme.md)
+- Vedi anche [README tema One](../../../../themes/one/README.md)
 
 ## Preview custom in Filament
 - **Per anteprime custom nelle pagine Filament usare sempre `ViewEntry`** (mai `CustomEntry`).
@@ -97,7 +101,11 @@ Section::make('Anteprima')
 ## Collegamenti Bidirezionali
 
 ### Modulo Xot (Core)
+<<<<<<< .merge_file_1qgIGE
 - [README.md](../../xot/project_docs/readme.md) - Indice principale della documentazione
+=======
+- [README.md](../../xot/project_docs/README.md) - Indice principale della documentazione
+>>>>>>> .merge_file_rKGZei
 - [Struttura dei Moduli](../../xot/project_docs/module_structure.md) - Struttura standard dei moduli
 - [Case Sensitivity delle Directory](../../xot/project_docs/directory-case-sensitivity.md) - Regole per la case sensitivity
 - [Regole per i Namespace](../../xot/project_docs/namespace-rules.md) - Convenzioni per i namespace

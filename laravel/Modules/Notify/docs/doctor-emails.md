@@ -181,6 +181,11 @@ try {
 
 - [Documentazione Root](../../../../docs/README.md)
 - [Documentazione Modulo Notify](./README.md)
+<<<<<<< .merge_file_6VxdHs
 - [Documentazione Template Email](./EMAIL_TEMPLATES.md)
 - [Guida all'utilizzo di SpatieEmail](./SPATIE_EMAIL_USAGE_GUIDE.md)
+=======
+- [Documentazione Template Email](./email_templates.md)
+- [Guida all'utilizzo di SpatieEmail](./spatie_email_usage_guide.md)
+>>>>>>> .merge_file_oRDOJz
 - [Documentazione Filament Resources](./filament-resources.md)

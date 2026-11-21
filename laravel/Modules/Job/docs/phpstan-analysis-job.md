@@ -132,8 +132,13 @@ $result = $value['key']; // Now safe
 ## 📝 Documentation Status
 
 ### Current Documentation
+<<<<<<< .merge_file_OFmJMH
 - ✅ `phpstan-sessione-completa-2025-11.md` - Comprehensive session documentation
 - ✅ `phpstan-correzioni-2025-11.md` - Detailed corrections
+=======
+- ✅ `phpstan-sessione-completa-.md` - Comprehensive session documentation
+- ✅ `phpstan-correzioni-.md` - Detailed corrections
+>>>>>>> .merge_file_hWgY58
 - ✅ `phpstan-level-10-fixes.md` - Level 10 fixes
 - ✅ `phpstan-analysis-job.md` - Current status (this file)
 

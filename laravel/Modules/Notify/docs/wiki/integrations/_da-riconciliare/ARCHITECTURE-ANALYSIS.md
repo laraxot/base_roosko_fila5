@@ -1662,7 +1662,15 @@ Tasks:
 
 ### Recommended New Documentation
 ```
+<<<<<<< .merge_file_LL6SAi
 1. ARCHITECTURE.md
+=======
+<<<<<<< .merge_file_JPpW3I
+1. ARCHITECTURE.md
+=======
+1. architecture.md
+>>>>>>> .merge_file_Sq1grT
+>>>>>>> .merge_file_2KUk17
    - System architecture diagrams
    - Module dependency graph
    - Database schema diagrams

@@ -124,8 +124,13 @@ If you think a rule is wrong:
 - `architecture.md` — component organization and Filament patterns
 - `testing.md` — component testing strategies
 
+<<<<<<< .merge_file_WpY1gj
 - `ARCHITECTURE.md` — component organization and Filament patterns
 - `TESTING.md` — component testing strategies
+=======
+- `architecture.md` — component organization and Filament patterns
+- `testing.md` — component testing strategies
+>>>>>>> .merge_file_dCRmCc
 - `docs/filament-patterns.md` — Filament resource best practices
 - `docs/folio-volt-integration.md` — Folio+Volt workflow
 - `docs/theme-system.md` — multi-tenant theming

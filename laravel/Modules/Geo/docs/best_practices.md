@@ -1,10 +1,18 @@
 ---
+<<<<<<< .merge_file_lanUyT
 title: "best practices"
+=======
+title: "Best Practices"
+>>>>>>> .merge_file_mmqz89
 type: note
 tags: [documentation]
 created: 2026-09-26
 updated: 2026-09-26
+<<<<<<< .merge_file_lanUyT
 qmd: "best practices"
+=======
+qmd: "Best Practices"
+>>>>>>> .merge_file_mmqz89
 issues: []
 discussions: []
 ---
@@ -31,5 +39,9 @@ discussions: []
 
 ## Documentazione
 
+<<<<<<< .merge_file_lanUyT
 - Aggiorna sempre `docs/INDEX.md` quando aggiungi file.
+=======
+- Aggiorna sempre `docs/index.md` quando aggiungi file.
+>>>>>>> .merge_file_mmqz89
 - Riferisciti alle regole in `bashscripts/ai/.claude/rules/` per approfondimenti.

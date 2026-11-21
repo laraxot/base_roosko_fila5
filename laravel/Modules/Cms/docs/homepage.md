@@ -136,8 +136,13 @@ Per una documentazione più approfondita sull'architettura della homepage, consu
 
 ## Vedi Anche
 - [Modulo UI](../../UI/docs/README.md) - Componenti UI per la homepage
+<<<<<<< .merge_file_PtKtBo
 - [Modulo Theme](../theme/docs/readme.md) - Personalizzazione tema
 - [Modulo Lang](../../Lang/docs/readme.md) - Gestione traduzioni
+=======
+- [Modulo Theme](../theme/docs/README.md) - Personalizzazione tema
+- [Modulo Lang](../../Lang/docs/README.md) - Gestione traduzioni
+>>>>>>> .merge_file_8wRcQ0
 - [Gestione Contenuti](content-management.md) - Sistema di gestione contenuti
 - [Sezioni](sections.md) - Gestione delle sezioni
 - [Layout](struttura-layout-componenti-blade-<nome progetto>.md) - Struttura dei layout

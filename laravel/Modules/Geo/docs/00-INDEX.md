@@ -9,7 +9,11 @@ issues: []
 discussions: []
 ---
 
+<<<<<<< .merge_file_YPU0SS
 > **Superseded: vedi [INDEX.md](./INDEX.md).** Questo file resta per cronologia e non viene aggiornato.
+=======
+> **Superseded: vedi [index.md](./index.md).** Questo file resta per cronologia e non viene aggiornato.
+>>>>>>> .merge_file_cWQ3Bj
 
 # Geo Module — Documentation Index
 
@@ -94,7 +98,11 @@ discussions: []
 
 | Documento | Descrizione |
 |-----------|-------------|
+<<<<<<< .merge_file_YPU0SS
 | **[DAISYUI.md](./DAISYUI.md)** | DaisyUI nel modulo Geo: perché non è installato, pro/contro, metriche |
+=======
+| **[daisyui.md](./daisyui.md)** | DaisyUI nel modulo Geo: perché non è installato, pro/contro, metriche |
+>>>>>>> .merge_file_cWQ3Bj
 | **[Sixteen/docs/DAISYUI-APPLY.md](../Sixteen/docs/DAISYUI-APPLY.md)** | DaisyUI + `@apply` nel tema Sixteen: guida pratica, percentuali, opinione |
 
 ---

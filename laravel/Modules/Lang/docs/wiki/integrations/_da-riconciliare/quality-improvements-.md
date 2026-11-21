@@ -68,7 +68,15 @@ Migliorare la qualità del codice del modulo Lang utilizzando PHPStan livello 10
 ## Collegamenti
 
 - [Index Documentation](./index.md)
+<<<<<<< .merge_file_uXcY0K
 - [Best Practices](./BEST_PRACTICES.md)
+=======
+<<<<<<< .merge_file_YwDLfP
+- [Best Practices](./BEST_PRACTICES.md)
+=======
+- [Best Practices](./best_practices.md)
+>>>>>>> .merge_file_XbrbOt
+>>>>>>> .merge_file_2tMF70
 - [Troubleshooting](./TROUBLESHOOTING.md)
 
 *Ultimo aggiornamento: 2025-01-06*

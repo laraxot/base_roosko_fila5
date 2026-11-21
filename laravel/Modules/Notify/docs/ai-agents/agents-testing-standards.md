@@ -100,5 +100,9 @@ Prima di ogni commit:
 - [testing.md](./testing.md) - Più dettagliato
 - [pest-testing.md](./pest-testing.md) - Guida Pest
 - [AGENTS.md originale](../../AGENTS.md)
+<<<<<<< .merge_file_4fmnLu
 - [agents.md originale](../../agents.md)
+=======
+- [AGENTS.md originale](../../AGENTS.md)
+>>>>>>> .merge_file_Ehv2qm
 - [Index principale](./index.md)

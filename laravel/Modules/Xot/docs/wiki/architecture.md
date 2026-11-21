@@ -1,10 +1,18 @@
 ---
+<<<<<<< .merge_file_PcTJqj
 title: "architecture"
+=======
+title: "Architecture"
+>>>>>>> .merge_file_wizmnD
 type: note
 tags: [documentation]
 created: 2026-09-26
 updated: 2026-09-26
+<<<<<<< .merge_file_PcTJqj
 qmd: "architecture"
+=======
+qmd: "Architecture"
+>>>>>>> .merge_file_wizmnD
 issues: []
 discussions: []
 module: Xot

@@ -1,10 +1,18 @@
 ---
+<<<<<<< .merge_file_Wxglfy
 title: "architecture"
+=======
+title: "Architecture"
+>>>>>>> .merge_file_1EmJ8Y
 type: note
 tags: [documentation]
 created: 2026-09-26
 updated: 2026-09-26
+<<<<<<< .merge_file_Wxglfy
 qmd: "architecture"
+=======
+qmd: "Architecture"
+>>>>>>> .merge_file_1EmJ8Y
 issues: []
 discussions: []
 ---
@@ -17,12 +25,20 @@ discussions: []
 
 ---
 
+<<<<<<< .merge_file_Wxglfy
 title: "architecture"
+=======
+title: "ARCHITECTURE"
+>>>>>>> .merge_file_1EmJ8Y
 type: note
 tags: [documentation]
 created: 2026-09-26
 updated: 2026-09-26
+<<<<<<< .merge_file_Wxglfy
 qmd: "architecture"
+=======
+qmd: "ARCHITECTURE"
+>>>>>>> .merge_file_1EmJ8Y
 issues: []
 discussions: []
 ## 📐 System Architecture

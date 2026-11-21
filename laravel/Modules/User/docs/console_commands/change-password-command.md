@@ -14,7 +14,11 @@ related:
   - "./console-commands-philosophy.md"
   - "./console-commands-philosophy.md"
   - "./console-commands.md"
+<<<<<<< .merge_file_XJDwfT
   - "./readme.md"
+=======
+  - "./README.md"
+>>>>>>> .merge_file_HbOylR
 ---
 
 # ChangePasswordCommand

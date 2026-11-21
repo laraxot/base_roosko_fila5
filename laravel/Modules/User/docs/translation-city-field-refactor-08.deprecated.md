@@ -7,13 +7,31 @@ updated: 2026-07-14
 qmd: "translation-city-field-refactor-2025-08-08.deprecated deprecated"
 status: deprecated
 related:
+<<<<<<< .merge_file_jHhn8z
   - "./00-index-indice-documentazione-modulo-user.md"
+=======
+<<<<<<< .merge_file_6nUtns
+  - "./00-index-1.md"
+=======
+  - "./00-index-indice-documentazione-modulo-user.md"
+>>>>>>> .merge_file_UWGV4Z
+>>>>>>> .merge_file_gWxqkq
   - "./00-index.md"
   - "./2fa-guide.md"
   - "./2fa.md"
   - "./accessor-delegation-pattern.md"
+<<<<<<< .merge_file_jHhn8z
   - "./actions-path-convention.md"
   - "./actions-path-convention-convenzione-percorsi.md"
+=======
+<<<<<<< .merge_file_6nUtns
+  - "./actions-path-convention-1.md"
+  - "./actions-path-convention-2.md"
+=======
+  - "./actions-path-convention.md"
+  - "./actions-path-convention-convenzione-percorsi.md"
+>>>>>>> .merge_file_UWGV4Z
+>>>>>>> .merge_file_gWxqkq
   - "./actions-path-convention.md"
 ---
 

@@ -16,7 +16,11 @@ Documentation for `notify` module categorized as **product**.
 
 ## Files
 
+<<<<<<< .merge_file_0gleHy
 - [`INDEX.md`](./index.md)
+=======
+- [`index.md`](./index.md)
+>>>>>>> .merge_file_eyT1Hi
 - [`composer-strategy.md`](./composer-strategy.md)
 - [`inbound-keting-strategy.md`](./inbound-keting-strategy.md)
 - [`inbound-marketing-strategy.md`](./inbound-marketing-strategy.md)

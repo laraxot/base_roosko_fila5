@@ -14,8 +14,13 @@ discussions: []
 ## Collegamenti correlati
 
 - [README del modulo Notify](./README.md)
+<<<<<<< .merge_file_uLysuY
 - [Guida all'utilizzo di SpatieEmail](./SPATIE_EMAIL_USAGE_GUIDE.md)
 - [Documentazione Template Email](./EMAIL_TEMPLATES.md)
+=======
+- [Guida all'utilizzo di SpatieEmail](./spatie_email_usage_guide.md)
+- [Documentazione Template Email](./email_templates.md)
+>>>>>>> .merge_file_JmeA8z
 - [Documentazione Root](../../../../docs/collegamenti-documentazione.md)
 
 ## Panoramica

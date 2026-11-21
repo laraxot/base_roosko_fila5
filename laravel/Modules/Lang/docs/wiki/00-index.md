@@ -44,8 +44,13 @@ related:
 - 📁 **[Path canonico migrazioni](./wiki/concepts/migration-path-canonical.md)** — solo `database/migrations/`; mai `Migrations/` annidata.
 
 ## 🔗 **Moduli Correlati**
+<<<<<<< .merge_file_jrx5Qr
 - [Xot](../../xot/docs/readme.md) - Base framework e classi `XotBaseChartWidget`.
 - [UI](../../ui/docs/readme.md) - Componenti Blade e Filament che consumano le traduzioni.
+=======
+- [Xot](../../xot/docs/README.md) - Base framework e classi `XotBaseChartWidget`.
+- [UI](../../ui/docs/README.md) - Componenti Blade e Filament che consumano le traduzioni.
+>>>>>>> .merge_file_GPKXG3
 
 ---
 *Documentazione conforme agli standard Laraxot - DRY + KISS + SOLID*

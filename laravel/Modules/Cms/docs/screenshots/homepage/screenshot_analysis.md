@@ -1,10 +1,18 @@
 ---
+<<<<<<< .merge_file_E5uf8y
 title: "screenshot analysis"
+=======
+title: "Screenshot Analysis"
+>>>>>>> .merge_file_5ccrQE
 type: note
 tags: [documentation]
 created: 2026-09-26
 updated: 2026-09-26
+<<<<<<< .merge_file_E5uf8y
 qmd: "screenshot analysis"
+=======
+qmd: "Screenshot Analysis"
+>>>>>>> .merge_file_5ccrQE
 issues: []
 discussions: []
 ---
@@ -36,12 +44,20 @@ URL: https://italia.github.io/design-comuni-pagine-statiche/sito/homepage.html
 
 ---
 
+<<<<<<< .merge_file_E5uf8y
 title: "screenshot analysis"
+=======
+title: "SCREENSHOT ANALYSIS"
+>>>>>>> .merge_file_5ccrQE
 type: note
 tags: [documentation]
 created: 2026-09-26
 updated: 2026-09-26
+<<<<<<< .merge_file_E5uf8y
 qmd: "screenshot analysis"
+=======
+qmd: "SCREENSHOT ANALYSIS"
+>>>>>>> .merge_file_5ccrQE
 issues: []
 discussions: []
 ### 2. Hero Section

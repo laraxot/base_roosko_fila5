@@ -13,6 +13,10 @@ CI enforcement:
 - La pipeline GitHub Actions verifica PR e commit; se non trovata una issue, creerà una issue automaticamente e commenterà la PR richiedendo aggiornamento.
 
 Agents:
+<<<<<<< .merge_file_rQ9TgZ
 - Tutti gli agenti AI devono rispettare AGENTS_POLICY.md; le violazioni saranno bloccate dalla CI.
+=======
+- Tutti gli agenti AI devono rispettare agents_policy.md; le violazioni saranno bloccate dalla CI.
+>>>>>>> .merge_file_6A6oem
 
 If you are an integrator: run `git config core.hooksPath .githooks` once after cloning to enable local checks.

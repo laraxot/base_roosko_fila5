@@ -11,7 +11,11 @@ related:
   - "./architecture-rules.md"
   - "./auth-blade-structure.md"
   - "./component-registration.md"
+<<<<<<< .merge_file_nD02oA
   - "./readme.md"
+=======
+  - "./README.md"
+>>>>>>> .merge_file_K9khc2
   - "./structure.md"
   - "./testing-structure.md"
   - "./user-gdpr-decoupling.md"

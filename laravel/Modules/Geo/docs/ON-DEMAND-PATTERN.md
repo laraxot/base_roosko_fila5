@@ -59,11 +59,19 @@ qmd search "<topic>"
 ```
 ./laravel/Modules/Geo/docs/
 ├── wiki/                    # Knowledge base locale
+<<<<<<< .merge_file_i8yBhR
 │   ├── rules/INDEX.md      # Indice rules modulo-specifiche
 │   ├── skills/INDEX.md     # Indice skills modulo-specifiche
 │   ├── commands/INDEX.md   # Indici commands
 │   └── memories/INDEX.md   # Indice memories
 └── ON-DEMAND-PATTERN.md     # Questo file
+=======
+│   ├── rules/index.md      # Indice rules modulo-specifiche
+│   ├── skills/index.md     # Indice skills modulo-specifiche
+│   ├── commands/index.md   # Indici commands
+│   └── memories/index.md   # Indice memories
+└── on-demand-pattern.md     # Questo file
+>>>>>>> .merge_file_Qpb7Wf
 ```
 
 ## Quick Reference

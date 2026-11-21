@@ -1,6 +1,13 @@
 ---
 qmd: "xot architecture readme md"
+<<<<<<< .merge_file_ZIvmf2
+=======
+<<<<<<< .merge_file_I4sGDJ
+>>>>>>> .merge_file_I4gOHI
 title: "Xot - readme.md"
+=======
+title: "Xot - README.md"
+>>>>>>> .merge_file_JaoTls
 module: Xot
 bmad: true
 status: active

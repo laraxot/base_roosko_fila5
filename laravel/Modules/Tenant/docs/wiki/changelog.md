@@ -1,5 +1,9 @@
 ---
+<<<<<<< .merge_file_DAlNiJ
 title: "changelog.md"
+=======
+title: "CHANGELOG.md"
+>>>>>>> .merge_file_hmHs0o
 type: concept
 status: active
 module: "Tenant"

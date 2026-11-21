@@ -1,27 +1,40 @@
 ---
-title: "03 architecture zen"
+title: "03 Architecture Zen"
 type: note
 tags: [documentation]
 created: 2026-09-26
 updated: 2026-09-26
-qmd: "03 architecture zen"
+qmd: "03 Architecture Zen"
 issues: []
 discussions: []
 ---
 
 # 🏛️ Architecture Zen Philosophy
 
+<<<<<<< .merge_file_kzpe8O
 **Part of**: [00-INDEX.md](00-INDEX.md) — AI Agents Coordination  
 **Related**: [04-FILAMENT-PHILOSOPHY.md](04-FILAMENT-PHILOSOPHY.md) — Filament Widgets
 
 ---
 
 title: "03 architecture zen"
+=======
+**Part of**: [00-index.md](00-index.md) — AI Agents Coordination  
+**Related**: [04-filament-philosophy.md](04-filament-philosophy.md) — Filament Widgets
+
+---
+
+title: "03 ARCHITECTURE ZEN"
+>>>>>>> .merge_file_sSPn4g
 type: note
 tags: [documentation]
 created: 2026-09-26
 updated: 2026-09-26
+<<<<<<< .merge_file_kzpe8O
 qmd: "03 architecture zen"
+=======
+qmd: "03 ARCHITECTURE ZEN"
+>>>>>>> .merge_file_sSPn4g
 issues: []
 discussions: []
 ## 🔴 Fundamental Rules
@@ -61,7 +74,7 @@ laravel/docs/
 ✅ CORRECT
 docs/                          # Only CROSS-MODULE documents
   ├── ARCHITECTURE_ZEN.md
-  └── MULTI_AGENT_COORDINATION.md
+  └── multi_agent_coordination.md
 
 Modules/Predict/docs/          # Predict-specific docs
   ├── PHILOSOPHY.md
@@ -317,8 +330,8 @@ Before committing:
 
 ## 🔗 Related Documentation
 
-- **Filament Philosophy**: [04-FILAMENT-PHILOSOPHY.md](04-FILAMENT-PHILOSOPHY.md)
-- **Front Office Audit**: [05-FRONT-OFFICE-AUDIT.md](05-FRONT-OFFICE-AUDIT.md)
+- **Filament Philosophy**: [04-filament-philosophy.md](04-filament-philosophy.md)
+- **Front Office Audit**: [05-front-office-audit.md](05-front-office-audit.md)
 - **External**: https://github.com/nWidart/laravel-modules
 
 ---

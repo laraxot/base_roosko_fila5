@@ -243,10 +243,17 @@ Nessuna funzionalità critica mancante - il modulo Notify è ben implementato
 
 ## Collegamenti
 
+<<<<<<< .merge_file_RdVbyM
 - [Modulo App](../App/docs/readme.md)
 - [Modulo <nome progetto>](../<nome progetto>/docs/readme.md)
 - [Modulo Limesurvey](../limesurvey/docs/readme.md)
 - [Notify README](./readme.md)
+=======
+- [Modulo App](../App/docs/README.md)
+- [Modulo <nome progetto>](../<nome progetto>/docs/README.md)
+- [Modulo Limesurvey](../limesurvey/docs/README.md)
+- [Notify README](./README.md)
+>>>>>>> .merge_file_f7y3B5
 
 ---
 

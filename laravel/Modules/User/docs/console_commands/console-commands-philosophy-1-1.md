@@ -14,7 +14,11 @@ related:
   - "./console-commands-philosophy.md"
   - "./console-commands-philosophy.md"
   - "./console-commands.md"
+<<<<<<< .merge_file_Jp5DC7
   - "./readme.md"
+=======
+  - "./README.md"
+>>>>>>> .merge_file_xlU6ON
 ---
 
 # Filosofia dei Comandi Console - Modulo User

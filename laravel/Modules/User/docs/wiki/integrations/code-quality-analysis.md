@@ -313,7 +313,11 @@ public function getTableColumns(): array
 
 ## 📚 Related Documentation
 
+<<<<<<< .merge_file_DeutwK
 - [AUTHENTICATION_PERFORMANCE_OPTIMIZATION.md](./performance/AUTHENTICATION_PERFORMANCE_OPTIMIZATION.md)
+=======
+- [authentication_performance_optimization.md](./performance/authentication_performance_optimization.md)
+>>>>>>> .merge_file_xkhYH9
 - [optimization-analysis.md](./optimization-analysis.md)
 - [phpstan-compliance.md](./phpstan-compliance.md)
 

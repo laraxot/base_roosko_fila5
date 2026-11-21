@@ -1075,7 +1075,11 @@ See [CHANGELOG.md](./CHANGELOG.md) for full history.
 - Social login enhancements
 - Advanced audit reporting
 
+<<<<<<< .merge_file_JF8Hv6
 See [ROADMAP.md](./roadmap.md) for details.
+=======
+See [roadmap.md](./roadmap.md) for details.
+>>>>>>> .merge_file_FCYBC4
 
 ---
 
@@ -1088,8 +1092,13 @@ See [ROADMAP.md](./roadmap.md) for details.
 - [Tenant Module](../../Tenant/docs/README.md) - Enhanced tenancy
 
 ### Project Documentation
+<<<<<<< .merge_file_JF8Hv6
 - [CLAUDE.md](../../../CLAUDE.md) - Project architecture
 - [Security Guidelines](../../../../docs/security.md)
+=======
+- [CLAUDE.md](../../../claude.md) - Project architecture
+- [Security Guidelines](../../../../docs/SECURITY.md)
+>>>>>>> .merge_file_FCYBC4
 
 ### External Resources
 - [Laravel Authentication](https://laravel.com/docs/12.x/authentication)

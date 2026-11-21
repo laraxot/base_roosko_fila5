@@ -21,7 +21,11 @@ related:
 # Analisi dell'Errore nell'Implementazione del Logout
 
 ## Collegamenti correlati
+<<<<<<< .merge_file_AoIGcy
 - [Documentazione centrale](/docs/readme.md)
+=======
+- [Documentazione centrale](/docs/README.md)
+>>>>>>> .merge_file_Hg749V
 - [Collegamenti documentazione](/docs/collegamenti-documentazione.md)
 - [Implementazione Auth Pages](auth-pages-implementation.md)
 - [Implementazione Logout](logout-blade-implementation-2.md)

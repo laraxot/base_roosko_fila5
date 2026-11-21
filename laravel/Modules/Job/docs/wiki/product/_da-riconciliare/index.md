@@ -13,7 +13,11 @@ Documentation for `job` module categorized as **product**.
 
 ## Files
 
+<<<<<<< .merge_file_TrphnC
 - [`INDEX.md`](./index.md)
+=======
+- [`index.md`](./index.md)
+>>>>>>> .merge_file_euKrH1
 - [`configuration.md`](./configuration.md)
 
 ---

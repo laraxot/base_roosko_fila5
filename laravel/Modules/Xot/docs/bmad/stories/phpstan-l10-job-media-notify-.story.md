@@ -7,7 +7,15 @@ tags: [documentation]
 
 =======
 ---
+<<<<<<< .merge_file_p9HT7c
 title: "Xot - phpstan-l10-job-media-notify.story.md"
+=======
+<<<<<<< .merge_file_3Rfk6g
+title: "Xot - phpstan-l10-job-media-notify-20261006.story.md"
+=======
+title: "Xot - phpstan-l10-job-media-notify.story.md"
+>>>>>>> .merge_file_9cuUL8
+>>>>>>> .merge_file_CsLCaV
 module: Xot
 bmad: true
 status: active

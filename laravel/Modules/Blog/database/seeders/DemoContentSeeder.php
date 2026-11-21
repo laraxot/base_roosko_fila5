@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Modules\Blog\Database\Seeders;
 
 use Illuminate\Console\Command;
-use Illuminate\Database\Seeder;
 use Illuminate\Database\Eloquent\Factories\Sequence;
+use Illuminate\Database\Seeder;
 use Modules\Blog\Database\Seeders\Demo\DemoArticleCatalog;
 use Modules\Blog\Models\Article;
 use Modules\Blog\Models\DemoCommentator;

@@ -155,8 +155,13 @@ tags: [documentation]
 
 - [Xot Philosophy](../xot/docs/philosophy-complete.md)
 - [PSR-4 Autoloading Error Analysis](./psr4-autoloading-error-analysis.md)
+<<<<<<< .merge_file_d2HxUQ
 - [Development Guidelines](../../../../docs/development/readme.md)
 - [Git Workflow](../../../../docs/git-conflict-resolution/readme.md)
+=======
+- [Development Guidelines](../../../../docs/development/README.md)
+- [Git Workflow](../../../../docs/git-conflict-resolution/README.md)
+>>>>>>> .merge_file_1dfgZR
 
 ## ⚠️ Consequences of Skipping Steps
 

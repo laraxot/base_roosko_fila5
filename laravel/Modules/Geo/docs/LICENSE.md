@@ -1,10 +1,18 @@
 ---
+<<<<<<< .merge_file_hiHBji
 title: "LICENSE"
+=======
+title: "License"
+>>>>>>> .merge_file_hqgnZ1
 type: note
 tags: [documentation]
 created: 2026-09-26
 updated: 2026-09-26
+<<<<<<< .merge_file_hiHBji
 qmd: "LICENSE"
+=======
+qmd: "License"
+>>>>>>> .merge_file_hqgnZ1
 issues: []
 discussions: []
 ---

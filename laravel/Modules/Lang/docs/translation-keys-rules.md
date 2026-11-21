@@ -16,6 +16,7 @@ related:
 ## Collegamenti correlati
 - [Documentazione centrale](README.md)
 - [Collegamenti documentazione](./collegamenti-documentazione.md)
+<<<<<<< .merge_file_R8WhNw
 - [Implementazione Auth Pages](../../user/docs/auth_pages_implementation.md)
 - [Regole Traduzioni User](../../user/docs/translation_keys_rules.md)
 - [Documentazione Lang](README.md)
@@ -23,6 +24,15 @@ related:
 - [Collegamenti documentazione](./collegamenti-documentazione.md)
 - [Implementazione Auth Pages](../../user/docs/auth_pages_implementation.md)
 - [Regole Traduzioni User](../../user/docs/translation_keys_rules.md)
+=======
+- [Implementazione Auth Pages](../../User/docs/auth_pages_implementation.md)
+- [Regole Traduzioni User](../../User/docs/translation_keys_rules.md)
+- [Documentazione Lang](README.md)
+- [Documentazione centrale](./README.md)
+- [Collegamenti documentazione](./collegamenti-documentazione.md)
+- [Implementazione Auth Pages](../../User/docs/auth_pages_implementation.md)
+- [Regole Traduzioni User](../../User/docs/translation_keys_rules.md)
+>>>>>>> .merge_file_W3MdTN
 - [Documentazione Lang](README.md)
 - [Documentazione centrale](./README.md)
 - [Collegamenti documentazione](./collegamenti-documentazione.md)
@@ -252,8 +262,13 @@ Seguire queste regole per le chiavi di traduzione è fondamentale per garantire 
 ## Collegamenti correlati
 - [Documentazione centrale](README.md)
 - [Collegamenti documentazione](./collegamenti-documentazione.md)
+<<<<<<< .merge_file_R8WhNw
 - [Implementazione Auth Pages](../../user/docs/auth_pages_implementation.md)
 - [Regole Traduzioni User](../../user/docs/translation_keys_rules.md)
+=======
+- [Implementazione Auth Pages](../../User/docs/auth_pages_implementation.md)
+- [Regole Traduzioni User](../../User/docs/translation_keys_rules.md)
+>>>>>>> .merge_file_W3MdTN
 - [Documentazione Lang](README.md)
 - [Documentazione centrale](./README.md)
 - [Collegamenti documentazione](./collegamenti-documentazione.md)
@@ -474,8 +489,13 @@ Seguire queste regole per le chiavi di traduzione è fondamentale per garantire 
 ## Collegamenti correlati
 - [Documentazione centrale](README.md)
 - [Collegamenti documentazione](./collegamenti-documentazione.md)
+<<<<<<< .merge_file_R8WhNw
 - [Implementazione Auth Pages](../../user/docs/auth_pages_implementation.md)
 - [Regole Traduzioni User](../../user/docs/translation_keys_rules.md)
+=======
+- [Implementazione Auth Pages](../../User/docs/auth_pages_implementation.md)
+- [Regole Traduzioni User](../../User/docs/translation_keys_rules.md)
+>>>>>>> .merge_file_W3MdTN
 - [Documentazione Lang](README.md)
 - [Documentazione centrale](./README.md)
 - [Collegamenti documentazione](./collegamenti-documentazione.md)

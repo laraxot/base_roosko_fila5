@@ -34,7 +34,15 @@ Discussion [#82](https://github.com/laraxot/base_quaeris_fila5/discussions/82) /
 - Discussion #82/#83: Actions over Services architecture decision (canonical rule).
 - Issue #103: NotificationManager wrapper removal (yagni).
 - Issue #112: firstOrFail + domain exception (stdlib).
+<<<<<<< .merge_file_gAtwo2
 - Known doc-sprawl debt in this module (discussion #22) is out of scope here; `Modules/Notify/docs/` still has duplicate `README.md`/`index.md`/`INDEX.md`/`00-index.md` entrypoints pending consolidation.
+=======
+<<<<<<< .merge_file_ywrWrq
+- Known doc-sprawl debt in this module (discussion #22) is out of scope here; `Modules/Notify/docs/` still has duplicate `README.md`/`index.md`/`INDEX.md`/`00-index.md` entrypoints pending consolidation.
+=======
+- Known doc-sprawl debt in this module (discussion #22) is out of scope here; `Modules/Notify/docs/` still has duplicate `README.md`/`index.md`/`index.md`/`00-index.md` entrypoints pending consolidation.
+>>>>>>> .merge_file_gne6cs
+>>>>>>> .merge_file_Rarh6Z
 
 ## 2026-07-02 (second pass): collapsed single-driver Sms/Telegram/WhatsApp factories
 

@@ -8,10 +8,20 @@
   3. @vite JS del tema
 
   @livewireScripts non serve: config('livewire.inject_assets') = true.
+<<<<<<< .merge_file_fmnnZN
 --}}
 @livewire('notifications')
 
 @filamentScripts
+=======
+  Con :panel-assets="false" i punti 1 e 2 si saltano (siti pubblici senza componenti Filament).
+--}}
+@if ($panelAssets)
+    @livewire('notifications')
+
+    @filamentScripts
+@endif
+>>>>>>> .merge_file_tIBTik
 @vite(['resources/js/app.js'], 'themes/'.$pubTheme)
 
 @stack('scripts')

@@ -1,10 +1,18 @@
 ---
+<<<<<<< .merge_file_grCHcG
 title: "architecture"
+=======
+title: "Architecture"
+>>>>>>> .merge_file_MYhvkz
 type: note
 tags: [documentation]
 created: 2026-09-26
 updated: 2026-09-26
+<<<<<<< .merge_file_grCHcG
 qmd: "architecture"
+=======
+qmd: "Architecture"
+>>>>>>> .merge_file_MYhvkz
 issues: []
 discussions: []
 module: Tenant

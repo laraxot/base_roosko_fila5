@@ -2,10 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\Modules\Blog;
+namespace Modules\Blog\Tests\Feature;
 
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
-use Illuminate\Support\Facades\Blade;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Schema;
@@ -18,6 +17,8 @@ use Tests\TestCase;
  * Public Novità and Eventi listings: every published item is reachable through a length-aware pager,
  * featured items are excluded in the query (not after paging), and events list upcoming first.
  * Story: Modules/Blog/docs/stories/blog-events-listing-body-and-search.story.md.
+ *
+ * @see Modules/Blog/docs/test-location-rule.md#namespace-dei-test
  */
 final class ThemeArticleListingTest extends TestCase
 {
@@ -80,7 +81,9 @@ final class ThemeArticleListingTest extends TestCase
             $this->makeArticle('post', 'Pager post '.$index, Carbon::now()->subDays($index));
         }
 
-        $html = Blade::render("@include('pub_theme::components.blocks.blog.index')", ['data' => []]);
+        /** @var view-string $blogIndexView */
+        $blogIndexView = 'pub_theme::components.blocks.blog.index';
+        $html = view($blogIndexView, ['data' => []])->render();
 
         $this->assertStringContainsString('15 notizie trovate', $html);
         $this->assertStringContainsString('page=2', $html);
@@ -94,7 +97,9 @@ final class ThemeArticleListingTest extends TestCase
             $this->makeArticle('event', 'Pager event '.$index, Carbon::now()->subMonth(), Carbon::now()->addDays($index));
         }
 
-        $html = Blade::render("@include('pub_theme::components.blocks.events.index')", ['data' => []]);
+        /** @var view-string $eventsIndexView */
+        $eventsIndexView = 'pub_theme::components.blocks.events.index';
+        $html = view($eventsIndexView, ['data' => []])->render();
 
         $this->assertStringContainsString('class="pagination-wrapper', $html);
         $this->assertStringContainsString('page=2', $html);

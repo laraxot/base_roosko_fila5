@@ -63,5 +63,9 @@ discussions: []
 - [Indice AGENTS](./agents-split-index.md)
 - [website-checklist.md](./website-checklist.md) - Checklist completa
 - [AGENTS.md originale](../../AGENTS.md)
+<<<<<<< .merge_file_tuyXe2
 - [agents.md originale](../../agents.md)
+=======
+- [AGENTS.md originale](../../AGENTS.md)
+>>>>>>> .merge_file_5cZiJg
 - [Index principale](./index.md)

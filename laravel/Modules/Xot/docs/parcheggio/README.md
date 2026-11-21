@@ -1,4 +1,8 @@
 ---
+<<<<<<< .merge_file_gq6d4M
+=======
+qmd: "xot parcheggio readme md"
+>>>>>>> .merge_file_kvH1va
 title: "File parcheggiati — Xot"
 document_type: index
 category: documentation

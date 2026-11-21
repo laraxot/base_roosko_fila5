@@ -14,8 +14,13 @@ Consulta la documentazione delle traduzioni qui:
 - [Struttura delle Traduzioni](../../Lang/docs/structure.md)
 - [Gestione dei File di Lingua](../../Lang/docs/module_lang.md)
 
+<<<<<<< .merge_file_oB54HL
 - [Introduzione alle Traduzioni](../../lang/docs/introduction.md)
 - [Struttura delle Traduzioni](../../lang/docs/structure.md)
+=======
+- [Introduzione alle Traduzioni](../../Lang/docs/introduction.md)
+- [Struttura delle Traduzioni](../../Lang/docs/structure.md)
+>>>>>>> .merge_file_8imGKg
 - [Gestione dei File di Lingua](../../lang/docs/module_lang.md)
 
 Questo modulo utilizza le traduzioni centralizzate nella cartella [Lang](../../Lang/docs/).
@@ -25,8 +30,13 @@ Consulta la documentazione delle traduzioni qui:
 - [Struttura delle Traduzioni](../../Lang/docs/structure.md)
 - [Gestione dei File di Lingua](../../Lang/docs/module_lang.md)
 
+<<<<<<< .merge_file_oB54HL
 - [Introduzione alle Traduzioni](../../lang/docs/introduction.md)
 - [Struttura delle Traduzioni](../../lang/docs/structure.md)
+=======
+- [Introduzione alle Traduzioni](../../Lang/docs/introduction.md)
+- [Struttura delle Traduzioni](../../Lang/docs/structure.md)
+>>>>>>> .merge_file_8imGKg
 - [Gestione dei File di Lingua](../../lang/docs/module_lang.md)
 
 ## Collegamento Bidirezionale
@@ -35,7 +45,11 @@ Consulta la documentazione delle traduzioni qui:
 
 - [Torna a README](./README.md)
 
+<<<<<<< .merge_file_oB54HL
 - [Torna a README](./readme.md)
+=======
+- [Torna a README](./README.md)
+>>>>>>> .merge_file_8imGKg
 - [Vai a Struttura](./structure.md)
 
 - [Torna a README](./README.md)- [Vai a Struttura](./structure.md)

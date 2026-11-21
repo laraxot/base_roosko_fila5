@@ -11,7 +11,11 @@ related:
   - "./assign-module-command.md"
   - "./change-password-command.md"
   - "./console-commands.md"
+<<<<<<< .merge_file_cOjHvO
   - "./readme.md"
+=======
+  - "./README.md"
+>>>>>>> .merge_file_hCSMA9
 ---
 
 # Filosofia dei Comandi Console - Modulo User

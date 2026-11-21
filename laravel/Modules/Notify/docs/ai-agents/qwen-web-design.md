@@ -132,5 +132,9 @@ discussions: []
 
 - [Indice QWEN](./qwen-split-index.md)
 - [website-checklist.md](./website-checklist.md) - Checklist completa
+<<<<<<< .merge_file_DnJHs0
 - [QWEN.md originale](../../QWEN.md)
+=======
+- [qwen.md originale](../../qwen.md)
+>>>>>>> .merge_file_9J9D6w
 - [Index principale](./index.md)

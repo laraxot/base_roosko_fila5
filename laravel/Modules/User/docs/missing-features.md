@@ -175,9 +175,15 @@ Nessuna funzionalità critica mancante - il modulo User è ben implementato
 
 ## Collegamenti
 
+<<<<<<< .merge_file_7Cn8Tb
 - [Modulo ExternalProject](../<nome progetto>/docs/readme.md)
 - [Modulo Limesurvey](../limesurvey/docs/readme.md)
 - [User README](./readme.md)
+=======
+- [Modulo ExternalProject](../<nome progetto>/docs/README.md)
+- [Modulo Limesurvey](../limesurvey/docs/README.md)
+- [User README](./README.md)
+>>>>>>> .merge_file_fviixc
 
 ---
 

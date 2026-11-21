@@ -17,9 +17,15 @@ discussions: []
 - [Documentazione sezioni](/docs/sections.md)
 - [Sezioni CMS](/laravel/Modules/Cms/docs/sections.md)
 - [Sezioni Tema One](/laravel/Themes/One/docs/sections/HEADER_LANGUAGE_USER_DROPDOWN.md)
+<<<<<<< .merge_file_Cz1zyY
 - [Implementazione Logout](/laravel/Modules/User/docs/LOGOUT_BLADE_IMPLEMENTATION.md)
 - [Analisi Errore Logout](/laravel/Modules/User/docs/LOGOUT_BLADE_ERROR_ANALYSIS.md)
 - [Errore Eventi Logout](/laravel/Modules/User/docs/LOGOUT_EVENT_ERROR.md)
+=======
+- [Implementazione Logout](/laravel/Modules/User/docs/logout_blade_implementation.md)
+- [Analisi Errore Logout](/laravel/Modules/User/docs/logout_blade_error_analysis.md)
+- [Errore Eventi Logout](/laravel/Modules/User/docs/logout_event_error.md)
+>>>>>>> .merge_file_7z920n
 
 ## Panoramica
 
@@ -270,7 +276,11 @@ Per maggiori dettagli, consultare la [documentazione sui componenti SVG delle ba
 Il componente Dropdown Utente deve essere compatibile con il sistema di gestione della sessione di Laravel:
 
 1. Il link di logout deve inviare una richiesta GET al percorso `/logout`
+<<<<<<< .merge_file_Cz1zyY
 2. Il file `logout.blade.php` deve gestire correttamente gli eventi di logout come descritto in [LOGOUT_EVENT_ERROR.md](/laravel/Modules/User/docs/LOGOUT_EVENT_ERROR.md)
+=======
+2. Il file `logout.blade.php` deve gestire correttamente gli eventi di logout come descritto in [LOGOUT_EVENT_ERROR.md](/laravel/Modules/User/docs/logout_event_error.md)
+>>>>>>> .merge_file_7z920n
 
 ### Sicurezza
 

@@ -255,8 +255,13 @@ Nonostante i potenziali svantaggi, i benefici superano i costi di implementazion
 ## Collegamenti Correlati
 
 - [Documentazione Spatie Mail Templates](https://github.com/spatie/laravel-database-mail-templates)
+<<<<<<< .merge_file_gBLp3a
 - [Sistema di Template Email](./EMAIL_TEMPLATES.md)
 - [Email per i Dottori](./DOCTOR_EMAILS.md)
+=======
+- [Sistema di Template Email](./email_templates.md)
+- [Email per i Dottori](./doctor_emails.md)
+>>>>>>> .merge_file_hUwzu5
 - [Filament Resources](./filament-resources.md)
 
 ## Implementazione Migrazione

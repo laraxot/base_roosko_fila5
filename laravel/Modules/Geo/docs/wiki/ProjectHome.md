@@ -38,7 +38,11 @@ Welcome to the central knowledge base for the **PTVX** project. This wiki is aut
 
 ## Developer Guide
 
+<<<<<<< .merge_file_68Mkuc
 - [Agents index](agents/INDEX.md): Agent roles and coordination.
+=======
+- [Agents index](agents/index.md): Agent roles and coordination.
+>>>>>>> .merge_file_pmG2ol
 - [On-demand pattern](rules/on-demand-pattern.md): How to maintain this wiki.
 - [QMD search guide](how-to/qmd-search-guide.md): Searching and indexing documentation.
 - [Validation post-edit](rules/validation-post-edit-rule.md): PHPStan, PHPMD, PHPInsights, UI checks.

@@ -13,9 +13,15 @@ discussions: []
 
 ## Collegamenti correlati
 - [README modulo Cms](../README.md)
+<<<<<<< .merge_file_YZ5UPO
 - [Documentazione User](/laravel/Modules/User/docs/HEADER_LANGUAGE_SELECTOR_WITH_FLAGS.md)
 - [Documentazione Sezioni](./SECTIONS_STRUCTURE.md)
 - [Best Practices Chiavi di Traduzione](/laravel/Modules/Lang/docs/TRANSLATION_KEYS_BEST_PRACTICES.md)
+=======
+- [Documentazione User](/laravel/Modules/User/docs/header_language_selector_with_flags.md)
+- [Documentazione Sezioni](./SECTIONS_STRUCTURE.md)
+- [Best Practices Chiavi di Traduzione](/laravel/Modules/Lang/docs/translation_keys_best_practices.md)
+>>>>>>> .merge_file_X49Rhx
 - [Collegamenti Documentazione](/docs/collegamenti-documentazione.md)
 
 ## Panoramica

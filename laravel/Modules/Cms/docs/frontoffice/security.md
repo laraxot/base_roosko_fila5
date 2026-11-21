@@ -144,7 +144,14 @@ export function validateForm(data) {
    - Controllare i messaggi
    - Testare gli input
 
+<<<<<<< .merge_file_NBJ8SU
 ## Collegamenti tra versioni di security.md
 * [security.md](laravel/modules/gdpr/docs/packages/security.md)
 * [security.md](laravel/modules/cms/docs/frontoffice/security.md)
 * [security.md](laravel/themes/one/docs/security.md)
+=======
+## Collegamenti tra versioni di SECURITY.md
+* [SECURITY.md](laravel/modules/gdpr/docs/packages/SECURITY.md)
+* [SECURITY.md](laravel/modules/cms/docs/frontoffice/SECURITY.md)
+* [SECURITY.md](laravel/themes/one/docs/SECURITY.md)
+>>>>>>> .merge_file_eJwDlZ

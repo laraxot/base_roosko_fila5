@@ -306,7 +306,11 @@ find laravel/Modules -type d -name "Seeders"
 - [Laravel Seeders](https://laravel.com/docs/seeding)
 - [PSR-4 Autoloading](https://www.php-fig.org/psr/psr-4/)
 - [AGENTS.md - Database Naming](../../AGENTS.md)
+<<<<<<< .merge_file_SYkUnv
 - [agents.md - Database Naming](../../agents.md)
+=======
+- [AGENTS.md - Database Naming](../../AGENTS.md)
+>>>>>>> .merge_file_c6Kdrk
 
 ---
 

@@ -107,7 +107,11 @@ $mailTemplate->send($user->email, [
 
 - [Documentazione Maizzle](https://maizzle.com/docs/)
 - [Repository MailPace Templates](https://github.com/mailpace/templates)
+<<<<<<< .merge_file_cWPdpd
 - [Guida Spatie Email](../SPATIE_EMAIL_USAGE_GUIDE.md)
+=======
+- [Guida Spatie Email](../spatie_email_usage_guide.md)
+>>>>>>> .merge_file_ivOgiY
 - [Implementazione Slug Field](slug_field_implementation.md)
 - [Guida Spatie Email](../spatie_email_usage_guide.md)
 - [Implementazione Slug Field](./slug_field_implementation.md)

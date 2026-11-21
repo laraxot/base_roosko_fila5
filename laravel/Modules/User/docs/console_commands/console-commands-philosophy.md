@@ -14,7 +14,11 @@ related:
   - "./console-commands-philosophy.md"
   - "./console-commands-philosophy.md"
   - "./console-commands.md"
+<<<<<<< .merge_file_H4633M
   - "./readme.md"
+=======
+  - "./README.md"
+>>>>>>> .merge_file_XwGgat
 ---
 
 # Filosofia dei Comandi Console - Modulo User

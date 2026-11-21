@@ -231,7 +231,11 @@ $subject = Lang::get('user::email.password_reset_subject');
 ## 📚 **Riferimenti**
 
 ### **Documentazione Correlata**
+<<<<<<< .merge_file_AoEiZn
 - [README.md Modulo User](./readme.md)
+=======
+- [README.md Modulo User](./README.md)
+>>>>>>> .merge_file_EVPXVi
 - [Authentication Guide](./authentication.md)
 - [Best Practices](./best-practices.md)
 

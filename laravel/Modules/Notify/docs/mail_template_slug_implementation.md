@@ -14,8 +14,13 @@ discussions: []
 ## Collegamenti correlati
 
 - [README del modulo Notify](./README.md)
+<<<<<<< .merge_file_ME0LEV
 - [Guida all'utilizzo di SpatieEmail](./SPATIE_EMAIL_USAGE_GUIDE.md)
 - [Documentazione Template Email](./EMAIL_TEMPLATES.md)
+=======
+- [Guida all'utilizzo di SpatieEmail](./spatie_email_usage_guide.md)
+- [Documentazione Template Email](./email_templates.md)
+>>>>>>> .merge_file_UMwHaN
 - [Documentazione Root](../../../../docs/collegamenti-documentazione.md)
 
 ## Approccio Corretto per l'Implementazione

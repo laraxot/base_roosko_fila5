@@ -12,7 +12,11 @@ discussions: []
 # Indice della Documentazione - Blocchi CMS
 
 ## Collegamenti Correlati
+<<<<<<< .merge_file_o8sCnk
 - [Indice CMS](../INDEX.md)
+=======
+- [Indice CMS](../index.md)
+>>>>>>> .merge_file_r2s9pA
 - [README CMS](../README.md)
 - [Blocchi](../blocks.md)
 - [Componenti Blocchi Contenuto](../componenti-blocchi-contenuto.md)

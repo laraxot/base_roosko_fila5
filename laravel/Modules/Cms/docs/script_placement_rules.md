@@ -1,10 +1,18 @@
 ---
+<<<<<<< .merge_file_oBCN5k
 title: "script placement rules"
+=======
+title: "Script Placement Rules"
+>>>>>>> .merge_file_A2KxBo
 type: note
 tags: [documentation]
 created: 2026-09-26
 updated: 2026-09-26
+<<<<<<< .merge_file_oBCN5k
 qmd: "script placement rules"
+=======
+qmd: "Script Placement Rules"
+>>>>>>> .merge_file_A2KxBo
 issues: []
 discussions: []
 ---

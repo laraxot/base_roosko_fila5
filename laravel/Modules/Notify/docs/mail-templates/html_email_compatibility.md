@@ -140,7 +140,11 @@ I template nella directory `mail-layouts` seguono queste linee guida di compatib
 
 ## Riferimenti
 
+<<<<<<< .merge_file_xk3dmX
 - [Guida ai Layout Email](../MAIL_LAYOUTS_GUIDE.md)
+=======
+- [Guida ai Layout Email](../mail_layouts_guide.md)
+>>>>>>> .merge_file_Idij77
 - [Integrazione MailPace](mailpace_templates_integration.md)
 - [Guida ai Layout Email](../mail_layouts_guide.md)
 - [Integrazione MailPace](./mailpace_templates_integration.md)

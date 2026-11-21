@@ -265,7 +265,11 @@ laravel/Modules/Incentivi/
   - laravel.md
   - advanced.md
   - styling.md
+<<<<<<< .merge_file_kqoUCE
   - security.md
+=======
+  - SECURITY.md
+>>>>>>> .merge_file_C22RMi
 
 #### 📝 Altre Documentazioni:
 - **module-icons.md** - Icone del modulo

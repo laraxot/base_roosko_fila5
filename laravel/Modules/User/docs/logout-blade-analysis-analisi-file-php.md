@@ -21,7 +21,11 @@ related:
 # Analisi del File logout.blade.php
 
 ## Collegamenti correlati
+<<<<<<< .merge_file_ixDCV0
 - [README modulo User](./readme.md)
+=======
+- [README modulo User](./README.md)
+>>>>>>> .merge_file_MPXdOR
 - [Volt Folio Logout](./volt-folio-logout-2.md)
 - [Auth Pages Implementation](./auth-pages-implementation.md)
 - [Logout Blade Implementation](./logout-blade-implementation-2.md)

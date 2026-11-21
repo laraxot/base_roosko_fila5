@@ -624,7 +624,15 @@ IMPATTO: -70% manutenibilità, +60% confusione
 ##### C. **PHPStan Fixes (5+ file duplicati)**
 ```
 ❌ DUPLICAZIONI CRITICHE:
+<<<<<<< .merge_file_j5Xvlj
 ├── phpstan-fixes-historical-alias.md (4.4KB)
+=======
+<<<<<<< .merge_file_FOALSN
+├── phpstan-fixes-historical-1.md (4.4KB)
+=======
+├── phpstan-fixes-historical-alias.md (4.4KB)
+>>>>>>> .merge_file_RmaN6u
+>>>>>>> .merge_file_WIIdmL
 ├── phpstan_generic_types.md (3.1KB)
 ├── phpstan_level10_fixes.md (7.8KB)
 ├── phpstan_level9_fixes.md (1.1KB)
@@ -684,7 +692,7 @@ docs/
 │   │   ├── overview.md                     # Panoramica completa (CONSOLIDATO)
 │   │   ├── implementation.md               # Implementazione (CONSOLIDATO)
 │   │   ├── troubleshooting.md              # Risoluzione problemi (CONSOLIDATO)
-│   │   └── security.md                     # Sicurezza (CONSOLIDATO)
+│   │   └── SECURITY.md                     # Sicurezza (CONSOLIDATO)
 │   └── registration/                       # Registrazione
 │       ├── overview.md                     # Panoramica
 │       ├── widget.md                       # Widget Filament
@@ -730,7 +738,7 @@ docs/
 │   ├── fullcalendar/                        # FullCalendar
 │   │   ├── overview.md                     # Panoramica (CONSOLIDATO)
 │   │   ├── scheduler.md                     # Scheduler (CONSOLIDATO)
-│   │   ├── license.md                       # Licenza (CONSOLIDATO)
+│   │   ├── LICENSE.md                       # Licenza (CONSOLIDATO)
 │   │   └── troubleshooting.md               # Troubleshooting (CONSOLIDATO)
 │   ├── mcp/                                 # MCP Server
 │   │   ├── overview.md                     # Panoramica

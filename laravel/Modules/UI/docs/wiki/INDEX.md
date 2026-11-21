@@ -9,7 +9,11 @@ qmd: "ui module wiki index filament second brain"
 issues:
 discussions:
 related:
+<<<<<<< .merge_file_osfdDa
   - "./agents.md"
+=======
+  - "./AGENTS.md"
+>>>>>>> .merge_file_74tDAY
   - "./bmad-method.md"
   - "./context-compression.md"
   - "./log.md"

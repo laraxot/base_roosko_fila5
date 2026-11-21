@@ -1,8 +1,12 @@
 ---
-qmd: "index"
+qmd: "Index"
 issues: []
 discussions: []
+<<<<<<< .merge_file_7qYc00
 title: "concepts index — Tenant"
+=======
+title: "Index"
+>>>>>>> .merge_file_6AsX9k
 type: index
 tags: [concepts, Tenant]
 created: 2026-05-11

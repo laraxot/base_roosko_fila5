@@ -357,7 +357,11 @@ Factory per ogni modello per testing e fake data generation.
 | laravel.md | Integrazione Laravel |
 | advanced.md | Funzioni avanzate |
 | styling.md | Styling CSS |
+<<<<<<< .merge_file_de8jnj
 | security.md | Considerazioni security |
+=======
+| SECURITY.md | Considerazioni security |
+>>>>>>> .merge_file_0bLgmD
 
 ### Sottodirectory: models/
 | File | Descrizione |

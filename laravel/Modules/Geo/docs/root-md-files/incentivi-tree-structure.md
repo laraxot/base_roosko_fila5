@@ -226,7 +226,11 @@ laravel/Modules/Incentivi/
 │   │   ├── 📄 laravel.md
 │   │   ├── 📄 advanced.md
 │   │   ├── 📄 styling.md
+<<<<<<< .merge_file_aicQdx
 │   │   └── 📄 security.md
+=======
+│   │   └── 📄 SECURITY.md
+>>>>>>> .merge_file_d0Bwqg
 │   │
 │   └── 📁 models/
 │       └── 📄 domain-model.md

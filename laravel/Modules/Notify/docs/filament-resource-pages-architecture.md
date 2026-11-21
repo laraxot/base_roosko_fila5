@@ -126,8 +126,13 @@ find Modules -type f -name "*.php" -path "*/Filament/Resources/*/Pages/*" -exec 
 ## Riferimenti
 
 - [Filament Resources Documentation](https://filamentphp.com/docs/3.x/panels/resources/getting-started)
+<<<<<<< .merge_file_8uqb47
 - [ XotBase Architecture](./FILAMENT_XOT_ARCHITECTURE.md)
 - [<nome progetto> XotBase Architecture](./FILAMENT_XOT_ARCHITECTURE.md)
+=======
+- [ XotBase Architecture](./filament_xot_architecture.md)
+- [<nome progetto> XotBase Architecture](./filament_xot_architecture.md)
+>>>>>>> .merge_file_nbgDc7
 - [Pattern Architetturali in Laravel](https://laravel.com/docs/architecture)
 # Architettura delle Pagine di Risorse Filament
 
@@ -244,5 +249,9 @@ find Modules -type f -name "*.php" -path "*/Filament/Resources/*/Pages/*" -exec 
 ## Riferimenti
 
 - [Filament Resources Documentation](https://filamentphp.com/docs/3.x/panels/resources/getting-started)
+<<<<<<< .merge_file_8uqb47
 - [<main module> XotBase Architecture](./FILAMENT_XOT_ARCHITECTURE.md)
+=======
+- [<main module> XotBase Architecture](./filament_xot_architecture.md)
+>>>>>>> .merge_file_nbgDc7
 - [Pattern Architetturali in Laravel](https://laravel.com/docs/architecture)

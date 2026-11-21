@@ -197,7 +197,15 @@ Tutte le traduzioni seguono ora la struttura espansa completa:
 - [Documentazione Modulo User](./README.md)
 - [Filosofia Traduzioni Laraxot](../../xot/docs/translation-philosophy.md)
 - [Standard Traduzioni](../../xot/docs/translation-standards.md)
+<<<<<<< .merge_file_Dlbrwp
 - [Documentazione Modulo User](./readme.md)
+=======
+<<<<<<< .merge_file_wvayZ9
+- [Documentazione Modulo User](./readme.md)
+=======
+- [Documentazione Modulo User](./README.md)
+>>>>>>> .merge_file_HGqclZ
+>>>>>>> .merge_file_jHKKOS
 
 ## Note Tecniche
 

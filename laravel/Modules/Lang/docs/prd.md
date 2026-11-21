@@ -256,10 +256,19 @@ The Lang module provides a structured framework for managing lang operations wit
 | Module | Self-contained Laravel module following Laraxot conventions |
 
 ### Related Documents
+<<<<<<< .merge_file_MOipcH
 - [Architecture](ARCHITECTURE.md)
 ---
 - [Architecture](ARCHITECTURE.md)
 ---
 - [Architecture](ARCHITECTURE.md)
 - [Technical Specification](TECH_SPEC.md)
+=======
+- [Architecture](architecture.md)
+---
+- [Architecture](architecture.md)
+---
+- [Architecture](architecture.md)
+- [Technical Specification](tech_spec.md)
+>>>>>>> .merge_file_8tEgkt
 - [User Stories](epics/lang-epics-and-stories.md)

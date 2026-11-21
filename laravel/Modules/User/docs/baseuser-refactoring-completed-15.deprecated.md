@@ -7,13 +7,31 @@ updated: 2026-07-14
 qmd: "baseuser-refactoring-completed-2025-10-15.deprecated deprecated"
 status: deprecated
 related:
+<<<<<<< .merge_file_Hc4Mdw
   - "./00-index-indice-documentazione-modulo-user.md"
+=======
+<<<<<<< .merge_file_XUifD8
+  - "./00-index-1.md"
+=======
+  - "./00-index-indice-documentazione-modulo-user.md"
+>>>>>>> .merge_file_M3ALAS
+>>>>>>> .merge_file_IAPs5B
   - "./00-index.md"
   - "./2fa-guide.md"
   - "./2fa.md"
   - "./accessor-delegation-pattern.md"
+<<<<<<< .merge_file_Hc4Mdw
   - "./actions-path-convention.md"
   - "./actions-path-convention-convenzione-percorsi.md"
+=======
+<<<<<<< .merge_file_XUifD8
+  - "./actions-path-convention-1.md"
+  - "./actions-path-convention-2.md"
+=======
+  - "./actions-path-convention.md"
+  - "./actions-path-convention-convenzione-percorsi.md"
+>>>>>>> .merge_file_M3ALAS
+>>>>>>> .merge_file_IAPs5B
   - "./actions-path-convention.md"
 ---
 

@@ -175,5 +175,9 @@ namespace::context.collection.element.type
 
 - [Indice QWEN](./qwen-split-index.md)
 - [critical-rules.md](./critical-rules.md)
+<<<<<<< .merge_file_oKJYeg
 - [QWEN.md originale](../../QWEN.md)
+=======
+- [qwen.md originale](../../qwen.md)
+>>>>>>> .merge_file_o5fxj7
 - [Index principale](./index.md)

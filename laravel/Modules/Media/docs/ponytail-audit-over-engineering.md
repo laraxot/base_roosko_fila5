@@ -32,6 +32,10 @@ Rename `.bak` su `BaseController.php` dopo grep globale. Nessun impatto se nessu
 
 ## Collegamenti
 
-- [00-INDEX.md](./00-index.md)
+- [00-index.md](./00-index.md)
 ---
+<<<<<<< .merge_file_t1yd3j
 - [00-INDEX.md](./00-INDEX.md)
+=======
+- [00-index.md](./00-index.md)
+>>>>>>> .merge_file_WJkSZo

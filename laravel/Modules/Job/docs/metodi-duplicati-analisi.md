@@ -9,7 +9,15 @@ discussions: []
 module: Job
 topic: METODI_DUPLICATI_ANALISI
 tags: [metodi-duplicati, refactoring]
+<<<<<<< .merge_file_f71X4L
 canonical: ../../../Themes/One/docs/shared-components/METODI_DUPLICATI_ANALISI.md
+=======
+<<<<<<< .merge_file_gLra45
+canonical: ../../../Themes/One/docs/shared-components/METODI_DUPLICATI_ANALISI.md
+=======
+canonical: ../../../Themes/One/docs/shared-components/metodi_duplicati_analisi.md
+>>>>>>> .merge_file_ZW5dMP
+>>>>>>> .merge_file_2M2MJ8
 status: superseded
 superseded_by: metodi-duplicati-analisi-job.md
 ---

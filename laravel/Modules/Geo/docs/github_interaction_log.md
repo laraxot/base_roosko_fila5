@@ -1,10 +1,10 @@
 ---
-title: "github interaction log"
+title: "Github Interaction Log"
 type: note
 tags: [documentation]
 created: 2026-09-26
 updated: 2026-09-26
-qmd: "github interaction log"
+qmd: "Github Interaction Log"
 issues: []
 discussions: []
 ---
@@ -17,12 +17,20 @@ discussions: []
 
 ---
 
+<<<<<<< .merge_file_5IqRif
 title: "github interaction log"
+=======
+title: "GITHUB INTERACTION LOG"
+>>>>>>> .merge_file_sNLpmO
 type: note
 tags: [documentation]
 created: 2026-09-26
 updated: 2026-09-26
+<<<<<<< .merge_file_5IqRif
 qmd: "github interaction log"
+=======
+qmd: "GITHUB INTERACTION LOG"
+>>>>>>> .merge_file_sNLpmO
 issues: []
 discussions: []
 ## Issues Aggiornate

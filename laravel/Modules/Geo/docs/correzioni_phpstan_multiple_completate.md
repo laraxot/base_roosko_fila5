@@ -1,10 +1,10 @@
 ---
-title: "correzioni phpstan multiple completate"
+title: "Correzioni Phpstan Multiple Completate"
 type: note
 tags: [documentation]
 created: 2026-09-26
 updated: 2026-09-26
-qmd: "correzioni phpstan multiple completate"
+qmd: "Correzioni Phpstan Multiple Completate"
 issues: []
 discussions: []
 ---
@@ -154,12 +154,20 @@ array_merge(
 
 ---
 
+<<<<<<< .merge_file_8B6GPV
 title: "correzioni phpstan multiple completate"
+=======
+title: "CORREZIONI PHPSTAN MULTIPLE COMPLETATE"
+>>>>>>> .merge_file_kVRJUN
 type: note
 tags: [documentation]
 created: 2026-09-26
 updated: 2026-09-26
+<<<<<<< .merge_file_8B6GPV
 qmd: "correzioni phpstan multiple completate"
+=======
+qmd: "CORREZIONI PHPSTAN MULTIPLE COMPLETATE"
+>>>>>>> .merge_file_kVRJUN
 issues: []
 discussions: []
 ## ✅ SESSIONE BUG FIXING COMPLETATA

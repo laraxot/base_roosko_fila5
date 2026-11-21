@@ -38,12 +38,28 @@ Dei restanti 8 file: 6 a struttura piatta (un blocco per conflitto), 2
 ## Azione
 - 2 blocchi risolti automaticamente (un lato vuoto).
 - 6 blocchi divergenti risolti a mano, caso per caso: `00-index.md` → link
+<<<<<<< .merge_file_sFoFis
   verificato al file reale (`AGENTS.md` maiuscolo esiste in root, `agents.md`
+=======
+<<<<<<< .merge_file_Gh0WTn
+  verificato al file reale (`AGENTS.md` maiuscolo esiste in root, `agents.md`
+=======
+  verificato al file reale (`AGENTS.md` maiuscolo esiste in root, `AGENTS.md`
+>>>>>>> .merge_file_zoRX75
+>>>>>>> .merge_file_rLK58I
   no); `README.md` → tenuto il contenuto reale HEAD, scartato lo stub
   generico DEV; `docs-archive-policy.md` → fusa la versione DEV (piu'
   aggiornata) con la frase aggiuntiva di HEAD, corretti 2 link rotti verso
   `bashscripts/ai/wiki/` (verificati via `find`, puntavano a `docs/wiki/`
+<<<<<<< .merge_file_sFoFis
   inesistente); `wiki/INDEX.md` (2 blocchi) → tenuta denominazione generica
+=======
+<<<<<<< .merge_file_Gh0WTn
+  inesistente); `wiki/INDEX.md` (2 blocchi) → tenuta denominazione generica
+=======
+  inesistente); `wiki/index.md` (2 blocchi) → tenuta denominazione generica
+>>>>>>> .merge_file_zoRX75
+>>>>>>> .merge_file_rLK58I
   "laraxot" invece del nome di progetto ospite hardcoded "base_fixcity_fila5"
   (Lang e' condiviso fra piu' progetti, `git remote -v`: `laraxot` +
   `provtv`), corretto lo slug rotto "progetto corrente" (spazio letterale)
@@ -53,7 +69,15 @@ Dei restanti 8 file: 6 a struttura piatta (un blocco per conflitto), 2
   risolti a mano leggendo il contenuto reale, non con il parser piatto.
   `PRD.md`: "Laravel 12+ required" preferito a "13+" per coerenza con la
   tabella requisiti 6 righe sopra nello stesso file; "architecture.md"
+<<<<<<< .merge_file_sFoFis
   preferito a "ARCHITECTURE.md" perche' 2 delle 3 generazioni impilate lo
+=======
+<<<<<<< .merge_file_Gh0WTn
+  preferito a "ARCHITECTURE.md" perche' 2 delle 3 generazioni impilate lo
+=======
+  preferito a "architecture.md" perche' 2 delle 3 generazioni impilate lo
+>>>>>>> .merge_file_zoRX75
+>>>>>>> .merge_file_rLK58I
   sceglievano.
 
 `docs/README.md`, `docs/index.md`, `docs/purpose.md` verificati coerenti ed

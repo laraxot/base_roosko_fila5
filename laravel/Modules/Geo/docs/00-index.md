@@ -9,7 +9,11 @@ issues: []
 discussions: []
 ---
 
+<<<<<<< .merge_file_VoFkc5
 > **Superseded: vedi [INDEX.md](./INDEX.md).** Questo file resta per cronologia e non viene aggiornato.
+=======
+> **Superseded: vedi [index.md](./index.md).** Questo file resta per cronologia e non viene aggiornato.
+>>>>>>> .merge_file_ZmlH9N
 
 # 📚 **Indice Documentazione Modulo Geo**
 

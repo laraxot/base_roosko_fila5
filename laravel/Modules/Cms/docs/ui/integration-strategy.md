@@ -168,5 +168,9 @@ class TailkitAssetManager
 
 ## Collegamenti
 - [Tailkit Components](tailkit-components.md)
+<<<<<<< .merge_file_799k2I
 - [Theme System](../themes/readme.md)
+=======
+- [Theme System](../themes/README.md)
+>>>>>>> .merge_file_CU6iaU
 - [Performance Guidelines](../performance.md)

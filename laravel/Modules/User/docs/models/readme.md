@@ -634,7 +634,11 @@ La connection `user` gestisce queste tabelle principali:
 - [DRY-KISS Analysis](../../../xot/docs/models/dry-kiss-analysis.md) - Analisi duplicazioni
 - [XotBaseModel](../../../Xot/app/Models/XotBaseModel.php) - Base class livello 1
 - [BaseModel](../../app/Models/BaseModel.php) - Base class User module
+<<<<<<< .merge_file_N0a6Z5
 - [CLAUDE.md](../../../../CLAUDE.md) - Convenzioni progetto
+=======
+- [CLAUDE.md](../../../../claude.md) - Convenzioni progetto
+>>>>>>> .merge_file_QUnjr8
 
 ## Changelog
 

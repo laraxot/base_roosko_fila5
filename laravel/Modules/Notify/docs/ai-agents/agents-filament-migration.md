@@ -85,5 +85,9 @@ composer remove filament/upgrade --dev
 - [Indice AGENTS](./agents-split-index.md)
 - [filament-patterns.md](./filament-patterns.md) - Pattern Filament
 - [AGENTS.md originale](../../AGENTS.md)
+<<<<<<< .merge_file_3NGdhj
 - [agents.md originale](../../agents.md)
+=======
+- [AGENTS.md originale](../../AGENTS.md)
+>>>>>>> .merge_file_kN9MDu
 - [Index principale](./index.md)

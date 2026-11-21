@@ -1,10 +1,18 @@
 ---
+<<<<<<< .merge_file_mANGV3
 title: "analisi visiva"
+=======
+title: "Analisi Visiva"
+>>>>>>> .merge_file_GySsmE
 type: note
 tags: [documentation]
 created: 2026-09-26
 updated: 2026-09-26
+<<<<<<< .merge_file_mANGV3
 qmd: "analisi visiva"
+=======
+qmd: "Analisi Visiva"
+>>>>>>> .merge_file_GySsmE
 issues: []
 discussions: []
 ---
@@ -19,12 +27,20 @@ discussions: []
 
 ---
 
+<<<<<<< .merge_file_mANGV3
 title: "analisi visiva"
+=======
+title: "ANALISI VISIVA"
+>>>>>>> .merge_file_GySsmE
 type: note
 tags: [documentation]
 created: 2026-09-26
 updated: 2026-09-26
+<<<<<<< .merge_file_mANGV3
 qmd: "analisi visiva"
+=======
+qmd: "ANALISI VISIVA"
+>>>>>>> .merge_file_GySsmE
 issues: []
 discussions: []
 ## 1. Header Structure

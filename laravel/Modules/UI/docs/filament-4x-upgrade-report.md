@@ -93,7 +93,11 @@ class SimpleCalendarWidget extends \Filament\Widgets\Widget
 
 - [Guida Ufficiale Filament 4.x](https://filamentphp.com/docs/4.x/upgrade-guide)
 - [Pacchetto FullCalendar](https://github.com/saade/filament-fullcalendar)
+<<<<<<< .merge_file_FqISb5
 - [Documentazione Modulo UI](../readme.md)
+=======
+- [Documentazione Modulo UI](../README.md)
+>>>>>>> .merge_file_2Mbrgl
 
 ## 📋 Checklist Completata
 
@@ -207,7 +211,11 @@ class SimpleCalendarWidget extends \Filament\Widgets\Widget
 
 - [Guida Ufficiale Filament 4.x](https://filamentphp.com/docs/4.x/upgrade-guide)
 - [Pacchetto FullCalendar](https://github.com/saade/filament-fullcalendar)
+<<<<<<< .merge_file_FqISb5
 - [Documentazione Modulo UI](../readme.md)
+=======
+- [Documentazione Modulo UI](../README.md)
+>>>>>>> .merge_file_2Mbrgl
 
 ## 📋 Checklist Completata
 

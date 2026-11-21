@@ -1,10 +1,26 @@
 ---
+<<<<<<< .merge_file_uaKoZa
 title: "implementation status 2025 10 02"
+=======
+<<<<<<< .merge_file_EpQ2h8
+title: "implementation status 2025 10 02"
+=======
+title: "Implementation Status"
+>>>>>>> .merge_file_B0UaDy
+>>>>>>> .merge_file_hIpIp6
 type: note
 tags: [documentation]
 created: 2026-09-26
 updated: 2026-09-26
+<<<<<<< .merge_file_uaKoZa
 qmd: "implementation status 2025 10 02"
+=======
+<<<<<<< .merge_file_EpQ2h8
+qmd: "implementation status 2025 10 02"
+=======
+qmd: "Implementation Status"
+>>>>>>> .merge_file_B0UaDy
+>>>>>>> .merge_file_hIpIp6
 issues: []
 discussions: []
 ---

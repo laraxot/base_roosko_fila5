@@ -352,7 +352,11 @@ $this->mock(DomainResolver::class)
 
 ---
 
+<<<<<<< .merge_file_JMcw3u
 <!-- Merged from ARCHITECTURE.md, which collided with this file on case-insensitive filesystems. -->
+=======
+<!-- Merged from architecture.md, which collided with this file on case-insensitive filesystems. -->
+>>>>>>> .merge_file_S8r6v9
 
 ---
 title: "Architecture: Tenant Module"
@@ -600,9 +604,16 @@ Per-tenant configuration files override system defaults, enabling customization 
 
 ## Related Files
 
+<<<<<<< .merge_file_JMcw3u
 - [API Reference](./API.md)
 - [Setup Guide](./SETUP.md)
 - [Troubleshooting](troubleshooting.md)
 - [Best Practices](./BEST_PRACTICES.md)
+=======
+- [API Reference](./api.md)
+- [Setup Guide](./SETUP.md)
+- [Troubleshooting](troubleshooting.md)
+- [Best Practices](./best_practices.md)
+>>>>>>> .merge_file_S8r6v9
 - Module Tests: `tests/Feature/TenantBusinessLogicTest.php`, `tests/Unit/Actions/`
 ---

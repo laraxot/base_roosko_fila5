@@ -1,5 +1,9 @@
 ---
+<<<<<<< .merge_file_4218UU
 title: "readme.md"
+=======
+title: "README.md"
+>>>>>>> .merge_file_XL04dm
 type: concept
 status: active
 module: "Tenant"

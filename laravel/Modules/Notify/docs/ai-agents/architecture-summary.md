@@ -59,5 +59,10 @@ updated: 2026-09-26
 qmd: "architecture summary"
 issues: []
 discussions: []
+<<<<<<< .merge_file_EofT33
 [Return to Documentation Index](../../AGENTS.md)
 [Return to Documentation Index](../../agents.md)
+=======
+[Return to Documentation Index](../../AGENTS.md)
+[Return to Documentation Index](../../AGENTS.md)
+>>>>>>> .merge_file_dcAruV

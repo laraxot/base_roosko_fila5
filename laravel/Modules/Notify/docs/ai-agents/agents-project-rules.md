@@ -128,5 +128,9 @@ done
 - [Indice AGENTS](./agents-split-index.md)
 - [regole-critiche.md](./regole-critiche.md) - Regole critiche
 - [AGENTS.md originale](../../AGENTS.md)
+<<<<<<< .merge_file_LUQu2V
 - [agents.md originale](../../agents.md)
+=======
+- [AGENTS.md originale](../../AGENTS.md)
+>>>>>>> .merge_file_Jq9Q8e
 - [Index principale](./index.md)

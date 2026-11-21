@@ -8,7 +8,11 @@ qmd: "socialite-architecture socialite authentication architecture"
 issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
 discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
 related:
+<<<<<<< .merge_file_ds4EQh
   - "./agents.md"
+=======
+  - "./AGENTS.md"
+>>>>>>> .merge_file_fhHPz4
   - "./architecture.md"
   - "./auth-patterns.md"
   - "./bmad-method.md"

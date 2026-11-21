@@ -1,10 +1,9 @@
 <?php
 
+use function Laravel\Folio\{middleware, name};
+
 use Livewire\Volt\Component;
 use Modules\Cms\Http\Middleware\PageSlugMiddleware;
-
-use function Laravel\Folio\middleware;
-use function Laravel\Folio\name;
 
 name('home');
 middleware(PageSlugMiddleware::class);

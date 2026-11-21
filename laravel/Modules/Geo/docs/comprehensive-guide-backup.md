@@ -9,7 +9,11 @@ issues: []
 discussions: []
 module: theme
 topic: comprehensive-guide-backup
+<<<<<<< .merge_file_c4dcwm
 canonical: ../../../Themes/docs/shared-components/COMPREHENSIVE_GUIDE.md
+=======
+canonical: ../../../Themes/docs/shared-components/comprehensive_guide.md
+>>>>>>> .merge_file_vzsrhL
 ---
 
-See canonical documentation: ../../../Themes/docs/shared-components/COMPREHENSIVE_GUIDE.md
+See canonical documentation: ../../../Themes/docs/shared-components/comprehensive_guide.md

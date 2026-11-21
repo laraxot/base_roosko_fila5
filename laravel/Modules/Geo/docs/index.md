@@ -84,7 +84,11 @@ discussions: []
 - **[Teams](./teams.md)** - Gestione team
 
 ### Sicurezza Dati
+<<<<<<< .merge_file_9tKO3M
 - **[Security Best Practices](./security.md)** - Sicurezza applicazione
+=======
+- **[Security Best Practices](./SECURITY.md)** - Sicurezza applicazione
+>>>>>>> .merge_file_PjIekM
 - **[GDPR Compliance](./gdpr-compliance.md)** - Conformità GDPR
 - **[Audit Log](../../Activity/docs/README.md)** - Logging attività
 

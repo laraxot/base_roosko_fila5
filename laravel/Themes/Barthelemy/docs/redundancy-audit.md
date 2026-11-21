@@ -1,8 +1,4 @@
 ---
-updated: 2026-09-26
-qmd: "redundancy audit 2026 05 21"
-issues: []
-discussions: []
 title: "Barthelemy redundancy audit 2026-05-21"
 type: audit
 theme: Barthelemy
@@ -10,7 +6,6 @@ tags: [redundancy, duplicate-code, docs]
 created: 2026-05-21
 related:
   - https://github.com/laraxot/base_fixcity_fila5/issues/89
-status: draft
 ---
 
 # Barthelemy redundancy audit 2026-05-21

@@ -149,7 +149,11 @@ Tutte le traduzioni seguono la struttura espansa:
 
 - [Laraxot Translation Philosophy](../../xot/docs/translation-philosophy.md)
 - [Translation Standards](../../xot/docs/translation-standards.md)
+<<<<<<< .merge_file_b0tRdz
 - [UI Module Documentation](../readme.md)
+=======
+- [UI Module Documentation](../README.md)
+>>>>>>> .merge_file_D3vOW9
 
 *Intervento completato il: 2026-01-22*
 *Conforme alle regole DRY + KISS*

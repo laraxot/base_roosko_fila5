@@ -59,7 +59,11 @@ Se esegui `migrate --force` in produzione:
 ## Regole Correlate
 
 - [Forward-Only Philosophy](docs/claude/project-rules-summary.md)
+<<<<<<< .merge_file_qSWJ5o
 - [QWEN.md](QWEN.md) - Sezione 7: Database SACRO
+=======
+- [qwen.md](qwen.md) - Sezione 7: Database SACRO
+>>>>>>> .merge_file_pYsi8D
 - [AGENTS.md](AGENTS.md) - Regola Critica
 
 ---

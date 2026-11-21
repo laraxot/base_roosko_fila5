@@ -48,4 +48,8 @@ protected function getSomeValue(): float
 ---
 **Riferimenti**:
 - [Documento Canonico AI Agents](../../../../.agents/docs/accessor-auto-persistence.md)
+<<<<<<< .merge_file_DWzxy4
 - [00-INDEX.md](00-INDEX.md)
+=======
+- [00-index.md](00-index.md)
+>>>>>>> .merge_file_bNk19M

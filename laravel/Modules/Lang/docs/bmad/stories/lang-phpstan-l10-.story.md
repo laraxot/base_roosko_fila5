@@ -8,7 +8,15 @@ updated: 2026-10-06
 phase: quality-gates
 priority: P1
 related:
+<<<<<<< .merge_file_ze6gjS
   - cluster3-phpstan-swarm.story.md
+=======
+<<<<<<< .merge_file_cfGmRP
+  - cluster3-phpstan-swarm-20261006.story.md
+=======
+  - cluster3-phpstan-swarm.story.md
+>>>>>>> .merge_file_MgtXk5
+>>>>>>> .merge_file_FoOQY8
 ---
 
 # Lang — PHPStan Level 10 fixes (2026-10-06)

@@ -9,7 +9,11 @@ qmd: "user module wiki index auth socialite permissions filament forms"
 issues:
 discussions:
 related:
+<<<<<<< .merge_file_qRvgDd
   - "./agents.md"
+=======
+  - "./AGENTS.md"
+>>>>>>> .merge_file_eS9xxS
   - "./architecture.md"
   - "./auth-patterns.md"
   - "./bmad-method.md"

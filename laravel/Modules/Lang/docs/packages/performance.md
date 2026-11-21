@@ -107,9 +107,15 @@ Route::middleware([
 * [performance.md](../../../xot/docs/packages/performance.md)
 * [performance.md](../../../xot/docs/roadmap/architecture/performance.md)
 * [performance.md](../../../ui/docs/standards/performance.md)
+<<<<<<< .merge_file_Y1O22O
 * [performance.md](../../../lang/docs/packages/performance.md)
 * [performance.md](../../../job/docs/packages/performance.md)
 * [performance.md](../../../cms/docs/frontoffice/performance.md)
+=======
+* [performance.md](performance.md)
+* [performance.md](../../../Job/docs/packages/performance.md)
+* [performance.md](../../../Cms/docs/frontoffice/performance.md)
+>>>>>>> .merge_file_B7UAdF
 * [performance.md](../../../Xot/docs/features/performance.md)
 * [performance.md](../../../Xot/docs/packages/performance.md)
 * [performance.md](../../../Xot/docs/roadmap/architecture/performance.md)

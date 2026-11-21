@@ -74,7 +74,11 @@ public function execute(
 ## Collegamenti
 
 - [TransArrayAction.php](../../app/Actions/TransArrayAction.php)
+<<<<<<< .merge_file_4UghSk
 - [PHPStan Fixes](./phpstan-fixes.md)
+=======
+- [PHPStan Fixes](./PHPSTAN-FIXES.md)
+>>>>>>> .merge_file_HfVhys
 - [Translation Actions](./translation-actions.md)
 
 ## Note per il Futuro

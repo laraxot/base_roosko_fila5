@@ -1,6 +1,13 @@
 ---
 qmd: "xot wiki readme md"
+<<<<<<< .merge_file_Ls6KZw
+=======
+<<<<<<< .merge_file_QIP4J5
+>>>>>>> .merge_file_9DcegH
 title: "Xot - readme.md"
+=======
+title: "Xot - README.md"
+>>>>>>> .merge_file_TwPo4e
 module: Xot
 bmad: true
 status: active

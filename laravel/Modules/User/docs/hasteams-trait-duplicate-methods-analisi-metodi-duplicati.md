@@ -96,8 +96,13 @@ Nel trait `HasTeams` sono presenti diversi metodi con lo stesso nome ma implemen
 - [Modello User](./models/user.md)
 - [Best practices trait](./best-practices-traits.md)
 - [Refactor checklist](./refactor-checklist.md)
+<<<<<<< .merge_file_UOnoyP
 - [XotData helper](../../Xot/docs/standards/readme.md)
 - [Indice documentazione User](./INDEX.md)
+=======
+- [XotData helper](../../Xot/docs/standards/README.md)
+- [Indice documentazione User](./index.md)
+>>>>>>> .merge_file_VVkzip
 - [Modello User](./Models/User.md)
 - [Best practices trait](./best-practices-traits.md)
 - [Refactor checklist](./refactor-checklist.md)

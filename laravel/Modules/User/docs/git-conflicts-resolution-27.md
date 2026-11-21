@@ -11,7 +11,15 @@ Documentazione della risoluzione dei conflitti Git nel modulo User, inclusi i fi
 - [README User](/laravel/Modules/User/docs/README.md)
 - [Auth Components Best Practices](/laravel/Modules/User/docs/auth_components_best_practices.md)
 - [Filament Widgets Structure](/laravel/Modules/User/docs/widgets_structure.md)
+<<<<<<< .merge_file_pKO10A
 - [BaseUser Documentation](/laravel/Modules/User/docs/BaseUser.md)
+=======
+<<<<<<< .merge_file_ElGdyZ
+- [BaseUser Documentation](/laravel/Modules/User/docs/BaseUser.md)
+=======
+- [BaseUser Documentation](/laravel/Modules/User/docs/baseuser.md)
+>>>>>>> .merge_file_YnDb88
+>>>>>>> .merge_file_A4LiGn
 
 ## File Risolti
 

@@ -130,7 +130,11 @@ Ogni sezione può contenere diversi tipi di blocchi:
 
 ## Collegamenti
 - [Documentazione Blocchi](blocks/README.md)
+<<<<<<< .merge_file_98DcwE
 - [Documentazione UI](../../ui/project_docs/readme.md)
+=======
+- [Documentazione UI](../../ui/project_docs/README.md)
+>>>>>>> .merge_file_mxUgjF
 - [Documentazione Root](../../../../docs/project/README.md)
 - [Documentazione Root – Sezioni](../../../../../docs/project/sections.md)
 - [Panoramica Gestione Pagine (Root)](../../../../../docs/project/page-content-management.md)

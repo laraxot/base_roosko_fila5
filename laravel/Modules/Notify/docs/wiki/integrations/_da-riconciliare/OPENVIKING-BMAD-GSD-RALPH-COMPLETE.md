@@ -359,8 +359,18 @@ cat .ralph/iteration-log.md
 ls -la _bmad/
 ls -la .planning/
 
+<<<<<<< .merge_file_tNkTbM
 # Review agents.md
 cat agents.md
+=======
+<<<<<<< .merge_file_oRX5wn
+# Review agents.md
+cat agents.md
+=======
+# Review AGENTS.md
+cat AGENTS.md
+>>>>>>> .merge_file_iCH0M5
+>>>>>>> .merge_file_Ul9wGI
 ```
 
 ## Resources
@@ -370,7 +380,15 @@ cat agents.md
 - [BMAD-GSD-Ralph Integration](./bmad-gsd-ralph-integration.md)
 - [Unified Workflow](./unified-ai-workflow.md)
 - [BMAD Workflow](laravel/Modules/Xot/docs/bmad-workflow-guide.md)
+<<<<<<< .merge_file_tNkTbM
 - [agents.md](../agents.md)
+=======
+<<<<<<< .merge_file_oRX5wn
+- [agents.md](../agents.md)
+=======
+- [AGENTS.md](../AGENTS.md)
+>>>>>>> .merge_file_iCH0M5
+>>>>>>> .merge_file_Ul9wGI
 
 ### Scripts
 - OpenViking Init: `bashscripts/ai/openviking-init.sh`

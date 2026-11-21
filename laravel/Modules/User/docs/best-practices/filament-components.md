@@ -110,7 +110,11 @@ composer show filament/spatie-laravel-media-library-plugin
 - [TailwindCSS](https://tailwindcss.com/docs)
 
 ## Collegamenti tra versioni di filament-components.md
+<<<<<<< .merge_file_KwbIbu
 * [filament-components.md](../../../user/docs/best-practices/filament-components.md)
+=======
+* [filament-components.md](filament-components.md)
+>>>>>>> .merge_file_xrWWS1
 * [filament-components.md](../../../Cms/docs/best-practices/filament-components.md)
 * [filament-components.md](../../../Cms/docs/filament-components.md)
 * [filament-components.md](laravel/docs/rules/filament-components.md)

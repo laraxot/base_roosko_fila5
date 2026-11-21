@@ -170,4 +170,8 @@ I componenti HTML del modulo CMS seguono le best practices HTML5 e utilizzano ta
 ## Collegamenti
 - [Elementi Semantici](../html/semantic.md)
 - [Struttura Layout](../structure/layout.md)
+<<<<<<< .merge_file_yyIDII
 - [Accessibilità](../accessibility/readme.md)
+=======
+- [Accessibilità](../accessibility/README.md)
+>>>>>>> .merge_file_VsyyqS

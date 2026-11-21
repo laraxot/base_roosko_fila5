@@ -175,7 +175,15 @@ $media = $record->getFirstMedia($attachment);
 
 ## 🔗 Collegamenti
 
+<<<<<<< .merge_file_XFygnx
 - [Correzioni Job Dettagliate](phpstan-correzioni-2025-11.md)
+=======
+<<<<<<< .merge_file_wNdz92
+- [Correzioni Job Dettagliate](phpstan-correzioni-2025-11.md)
+=======
+- [Correzioni Job Dettagliate](phpstan-correzioni-.md)
+>>>>>>> .merge_file_Fxt4WN
+>>>>>>> .merge_file_DHws1m
 - [PHPStan Level 10 Fixes](phpstan-level10-fixes.md)
 - [Business Logic Overview](business-logic-overview.md)
 
