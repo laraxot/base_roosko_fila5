@@ -1,6 +1,6 @@
 {
     "name": "laraxot/base_roosko_fila5",
-    "description": "Roosko: gestione rifiuti in impianto di trattamento e cernita (Laraxot, Laravel 13, Filament 5)",
+    "description": "Roosko: gestionale Laraxot per impianti di trattamento e cernita rifiuti, da conferimento FIR a stoccaggio, lavorazione, uscita e RENTRI. Laravel 13, Filament 5.",
     "type": "laravel-module",
     "require": {
         "php": "^8.4",
@@ -39,5 +39,20 @@
         "sort-packages": true
     },
     "minimum-stability": "dev",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "homepage": "https://github.com/laraxot/base_roosko_fila5",
+    "keywords": [
+        "waste-management",
+        "recycling",
+        "rentri",
+        "fir",
+        "warehouse",
+        "rfid",
+        "qr-code",
+        "laravel",
+        "filament",
+        "filament-5",
+        "laraxot",
+        "modular-monolith"
+    ]
 }

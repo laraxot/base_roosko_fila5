@@ -111,3 +111,9 @@ Regole del progetto: logica di business solo in Spatie queueable actions (niente
 
 - Ogni modulo ha la sua guida in `laravel/Modules/{Modulo}/docs/README.md`: modelli, actions, flussi, punti di estensione e punti aperti.
 - Il manuale d'uso per gli utenti (operatori, accettazione, responsabile tecnico, amministratore) descrive i flussi con le schermate dei pannelli.
+
+## Confini
+Base componibile Roosko (impianti rifiuti): moduli Waste/Roosko/Rentri/Weighing/Labeling/Processing/Warehouse composti, confini nei singoli moduli.
+
+## Documentazione
+Manuali per tipo di utente in [`docs/manuals/`](docs/manuals/).
