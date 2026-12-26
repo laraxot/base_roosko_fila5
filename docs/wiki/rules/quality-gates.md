@@ -14,13 +14,20 @@ qmd: "quality gates phpstan zero livello max pest phpmd phpinsights ci github ac
 - **Niente scorciatoie:** niente `@phpstan-ignore`, niente baseline, niente `ignoreErrors` per nascondere errori, niente codice scritto solo per far tacere l'analisi. Davanti a un errore si va alla sorgente: a cosa serve quel codice, cosa doveva fare, perché. Si corregge la causa.
 - **Asserzioni tautologiche:** un'asserzione che PHPStan dimostra sempre vera (`count() >= 0`, `instanceof` su un case di enum) non verifica nulla. Si sostituisce con un controllo del comportamento, oppure, per i contratti di valore (valori degli enum), con un dataset Pest di coppie (case, valore).
 - **Pest:** la suite del modulo toccato resta verde. Un test non si indebolisce né si cancella per farlo passare.
-- **PHPMD e PHPInsights:** per regola di Marco ogni modifica passa anche da questi due strumenti, installati standalone nella cartella `tools/` del progetto e non tramite Composer. **Oggi nel base non ci sono**: vanno aggiunti (story 05, passo «strumenti di qualità»).
+- **PHPMD e PHPInsights:** per regola di Marco ogni modifica passa anche da questi due strumenti. Sono standalone in `laravel/tools/`, mai da Composer (#34):
+  - `tools/phpmd.sh <percorsi>` scarica PHPMD 3.0.0 (PHAR ufficiale, SHA-256 fissato nel wrapper) e usa `laravel/phpmd.ruleset.xml` e `laravel/phpmd.baseline.xml`. Exit: `0` pulito, `2` rilievi nuovi, `1` errore.
+  - `tools/phpinsights.sh <cartella> --min-quality=… --min-complexity=… --min-architecture=… --min-style=…` installa PHPInsights v2.15.1 da `tools/phpinsights/composer.lock` e usa `laravel/phpinsights.php`. Senza `--min-*` esce sempre 0.
+  - Un ruleset e una config soltanto. Ogni regola tolta o allentata ha il suo perché scritto nel file: contraddice Pint, PHPStan o l'architettura Laraxot, oppure è un falso positivo misurato.
+  - **Debito noto, non nascosto:** sui 7 moduli di dominio restano 117 rilievi PHPMD dopo le correzioni nei repo dei moduli (132 nel base finché non vengono riallineati; 84 voci di baseline): complessità, accoppiamento, `$_modello` delle policy. Sono elencati e motivati nel [rapporto](../../../laravel/Modules/Roosko/docs/audit/phpmd-phpinsights.md). La baseline serve a fermare i rilievi nuovi e può solo calare. Un rilievo corretto si toglie con `tools/phpmd.sh <7 app> --update-baseline` nello stesso commit; non si aggiungono voci a mano. Per PHPStan resta il divieto di baseline.
 - **`php -l`** su ogni file PHP cambiato o copiato.
 
 ## CI (`.github/workflows/`)
 
 - **Un solo workflow, `tests.yml`**, su push e PR verso `dev`: Pest dei 7 moduli di dominio, PHPStan su tutto `Modules`, bundle Vite (Geo, Roosko, TwentyOne), concorrenza su MariaDB, marcatori di conflitto, link dei bootstrap. È il gate canonico: un controllo nuovo (PHPMD, PHPInsights, Pint, copertura) si aggiunge qui come job bloccante, non in un secondo workflow.
 - Audit del 2026-12-26 ([#33](https://github.com/laraxot/base_roosko_fila5/issues/33)): tolti gli altri 23 workflow, ereditati da altri progetti. Non partivano mai su `dev` (`main`/`master`, percorsi senza `laravel/`, solo PR o release), duplicavano `tests.yml`, facevano commit automatici su `dev`, oppure fingevano di controllare: `comprehensive-quality.yml` chiudeva ogni passo con `|| true` ed era verde con 330 test falliti su 331. Tolte anche le configurazioni di release (release-please, semantic-release): niente release, niente PR.
+- Job `phpmd-phpinsights` (#34), senza `composer install` dell'app:
+  - PHPMD sulle 7 cartelle `app` di dominio: fallisce su un rilievo fuori baseline e su una baseline con voci già risolte;
+  - PHPInsights per modulo, con soglie uguali ai punteggi misurati il 2026-12-26. Quando un punteggio sale, si alza la soglia nel job.
 - Un passo con `|| true` o un `if [ -f tool ]` che salta in silenzio non è un controllo: un job o fallisce davvero o non c'è.
 - Prima di `composer install` i job creano `storage/framework/{cache,sessions,views}`. Il composer interno di composer-merge-plugin lancia `package:discover` anche con `--no-scripts`.
 

@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<phpmd-baseline>
+  <violation rule="PHPMD\Rule\CyclomaticComplexity" file="Modules/Labeling/app/Actions/EnsurePrinterAddressAllowedAction.php" method="execute"/>
+  <violation rule="PHPMD\Rule\Design\NPathComplexity" file="Modules/Labeling/app/Actions/EnsurePrinterAddressAllowedAction.php" method="execute"/>
+  <violation rule="PHPMD\Rule\CyclomaticComplexity" file="Modules/Labeling/app/Actions/ValidateLabelTemplateContentAction.php" method="execute"/>
+  <violation rule="PHPMD\Rule\Design\NPathComplexity" file="Modules/Labeling/app/Actions/ValidateLabelTemplateContentAction.php" method="execute"/>
+  <violation rule="PHPMD\Rule\CleanCode\BooleanArgumentFlag" file="Modules/Labeling/app/Datas/NormalizedScanData.php"/>
+  <violation rule="PHPMD\Rule\Naming\ShortMethodName" file="Modules/Labeling/app/Exceptions/LabelRenderException.php" method="qr"/>
+  <violation rule="PHPMD\Rule\UnusedFormalParameter" file="Modules/Labeling/app/Filament/Resources/LabelTemplateResource/Schemas/LabelTemplateForm.php"/>
+  <violation rule="PHPMD\Rule\UnusedFormalParameter" file="Modules/Labeling/app/Filament/Resources/PrinterResource/Schemas/PrinterForm.php"/>
+  <violation rule="PHPMD\Rule\UnusedFormalParameter" file="Modules/Labeling/app/Models/Policies/LabelPrintPolicy.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\BooleanArgumentFlag" file="Modules/Processing/app/Actions/CompleteProcessingOrderAction.php"/>
+  <violation rule="PHPMD\Rule\CyclomaticComplexity" file="Modules/Processing/app/Actions/Concerns/TracesLineage.php" method="trace"/>
+  <violation rule="PHPMD\Rule\Design\CountInLoopExpression" file="Modules/Processing/app/Actions/Concerns/TracesLineage.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\BooleanArgumentFlag" file="Modules/Processing/app/Filament/Actions/ProcessingOrderAction.php"/>
+  <violation rule="PHPMD\Rule\UnusedFormalParameter" file="Modules/Processing/app/Models/Policies/LineageLinkPolicy.php"/>
+  <violation rule="PHPMD\Rule\UnusedFormalParameter" file="Modules/Processing/app/Models/Policies/ProcessingInputPolicy.php"/>
+  <violation rule="PHPMD\Rule\UnusedFormalParameter" file="Modules/Processing/app/Models/Policies/ProcessingOutputPolicy.php"/>
+  <violation rule="PHPMD\Rule\CyclomaticComplexity" file="Modules/Rentri/app/Actions/LoadCredentialKeyPairAction.php" method="execute"/>
+  <violation rule="PHPMD\Rule\Design\NPathComplexity" file="Modules/Rentri/app/Actions/LoadCredentialKeyPairAction.php" method="execute"/>
+  <violation rule="PHPMD\Rule\CyclomaticComplexity" file="Modules/Rentri/app/Actions/PollRentriTransactionAction.php" method="execute"/>
+  <violation rule="PHPMD\Rule\Design\NPathComplexity" file="Modules/Rentri/app/Actions/PollRentriTransactionAction.php" method="execute"/>
+  <violation rule="PHPMD\Rule\Naming\ShortVariable" file="Modules/Rentri/app/Actions/SendRentriRequestAction.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\BooleanArgumentFlag" file="Modules/Rentri/app/Datas/RentriFirPayloadData.php"/>
+  <violation rule="PHPMD\Rule\UnusedFormalParameter" file="Modules/Rentri/app/Models/Policies/RentriTransmissionPolicy.php"/>
+  <violation rule="PHPMD\Rule\Design\CouplingBetweenObjects" file="Modules/Roosko/app/Actions/AcceptDeliveryAction.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\BooleanArgumentFlag" file="Modules/Roosko/app/Actions/CompleteTreatmentAction.php"/>
+  <violation rule="PHPMD\Rule\Design\CouplingBetweenObjects" file="Modules/Roosko/app/Actions/DispatchShipmentAction.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\BooleanArgumentFlag" file="Modules/Roosko/app/Actions/ReserveShipmentUnitAction.php"/>
+  <violation rule="PHPMD\Rule\CyclomaticComplexity" file="Modules/Roosko/app/Actions/RunProductionChecksAction.php" method="execute"/>
+  <violation rule="PHPMD\Rule\Design\NPathComplexity" file="Modules/Roosko/app/Actions/RunProductionChecksAction.php" method="execute"/>
+  <violation rule="PHPMD\Rule\Design\CouplingBetweenObjects" file="Modules/Roosko/app/Actions/StartTreatmentAction.php"/>
+  <violation rule="PHPMD\Rule\CyclomaticComplexity" file="Modules/Roosko/app/Datas/DeliveryAcceptanceData.php" method="fromFormState"/>
+  <violation rule="PHPMD\Rule\Naming\BooleanGetMethodName" file="Modules/Roosko/app/Filament/Customer/Widgets/CustomerLatestDeliveriesWidget.php" method="getTablePaginated"/>
+  <violation rule="PHPMD\Rule\Design\ExcessiveClassComplexity" file="Modules/Roosko/app/Filament/Pages/OperatorScanPage.php"/>
+  <violation rule="PHPMD\Rule\Design\CouplingBetweenObjects" file="Modules/Roosko/app/Filament/Pages/OperatorScanPage.php"/>
+  <violation rule="PHPMD\Rule\Design\NPathComplexity" file="Modules/Roosko/app/Guards/WasteAuthorizationPlacementGuard.php" method="deny"/>
+  <violation rule="PHPMD\Rule\UnusedFormalParameter" file="Modules/Roosko/app/Models/Policies/AreaWasteRulePolicy.php"/>
+  <violation rule="PHPMD\Rule\UnusedFormalParameter" file="Modules/Roosko/app/Models/Policies/DeliveryPolicy.php"/>
+  <violation rule="PHPMD\Rule\UnusedFormalParameter" file="Modules/Roosko/app/Models/Policies/ShipmentItemPolicy.php"/>
+  <violation rule="PHPMD\Rule\UnusedFormalParameter" file="Modules/Roosko/app/Models/Policies/ShipmentPolicy.php"/>
+  <violation rule="PHPMD\Rule\UnusedFormalParameter" file="Modules/Roosko/app/Models/Policies/WasteLotPolicy.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\BooleanArgumentFlag" file="Modules/Warehouse/app/Actions/GetAreaLoadKgAction.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\IfStatementAssignment" file="Modules/Warehouse/app/Actions/GetAreaLoadKgAction.php" method="execute"/>
+  <violation rule="PHPMD\Rule\CleanCode\BooleanArgumentFlag" file="Modules/Warehouse/app/Actions/GetLocationLoadKgAction.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\IfStatementAssignment" file="Modules/Warehouse/app/Actions/GetLocationLoadKgAction.php" method="execute"/>
+  <violation rule="PHPMD\Rule\CyclomaticComplexity" file="Modules/Warehouse/app/Actions/ParseMapGeometryAction.php" method="execute"/>
+  <violation rule="PHPMD\Rule\CleanCode\BooleanArgumentFlag" file="Modules/Warehouse/app/Actions/SumNetWeightKgAction.php"/>
+  <violation rule="PHPMD\Rule\UnusedFormalParameter" file="Modules/Warehouse/app/Filament/Resources/AreaResource/Schemas/AreaForm.php"/>
+  <violation rule="PHPMD\Rule\UnusedFormalParameter" file="Modules/Warehouse/app/Models/Policies/AreaPolicy.php"/>
+  <violation rule="PHPMD\Rule\UnusedFormalParameter" file="Modules/Warehouse/app/Models/Policies/LocationPolicy.php"/>
+  <violation rule="PHPMD\Rule\UnusedFormalParameter" file="Modules/Warehouse/app/Models/Policies/StockMovementPolicy.php"/>
+  <violation rule="PHPMD\Rule\UnusedFormalParameter" file="Modules/Warehouse/app/Models/Policies/StockUnitPolicy.php"/>
+  <violation rule="PHPMD\Rule\UnusedFormalParameter" file="Modules/Warehouse/app/Models/Policies/WarehousePolicy.php"/>
+  <violation rule="PHPMD\Rule\CyclomaticComplexity" file="Modules/Waste/app/Actions/CreateFirAction.php" method="execute"/>
+  <violation rule="PHPMD\Rule\Design\NPathComplexity" file="Modules/Waste/app/Actions/CreateFirAction.php" method="execute"/>
+  <violation rule="PHPMD\Rule\Naming\ShortVariable" file="Modules/Waste/app/Actions/FindAuthorizedWasteAction.php"/>
+  <violation rule="PHPMD\Rule\Naming\ShortVariable" file="Modules/Waste/app/Actions/GetAuthorizedOperationsAction.php"/>
+  <violation rule="PHPMD\Rule\CyclomaticComplexity" file="Modules/Waste/app/Actions/RecordFirAcceptanceAction.php" method="execute"/>
+  <violation rule="PHPMD\Rule\Design\NPathComplexity" file="Modules/Waste/app/Actions/RecordFirAcceptanceAction.php" method="execute"/>
+  <violation rule="PHPMD\Rule\UnusedFormalParameter" file="Modules/Waste/app/Datas/Casts/EnumListCast.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\BooleanArgumentFlag" file="Modules/Waste/app/Datas/FirData.php"/>
+  <violation rule="PHPMD\Rule\Naming\ShortVariable" file="Modules/Waste/app/Filament/Actions/RectifyEntryAction.php"/>
+  <violation rule="PHPMD\Rule\UnusedFormalParameter" file="Modules/Waste/app/Filament/Resources/EwcCodeResource/Schemas/EwcCodeForm.php"/>
+  <violation rule="PHPMD\Rule\UnusedFormalParameter" file="Modules/Waste/app/Filament/Resources/EwcCodeResource/Tables/EwcCodesTable.php"/>
+  <violation rule="PHPMD\Rule\Design\CouplingBetweenObjects" file="Modules/Waste/app/Filament/Resources/FirResource/Pages/ViewFir.php"/>
+  <violation rule="PHPMD\Rule\Naming\ShortVariable" file="Modules/Waste/app/Filament/Resources/FirResource/Schemas/FirForm.php"/>
+  <violation rule="PHPMD\Rule\UnusedFormalParameter" file="Modules/Waste/app/Filament/Resources/RegisterEntryResource.php"/>
+  <violation rule="PHPMD\Rule\UnusedFormalParameter" file="Modules/Waste/app/Filament/Resources/RegisterEntryResource/Tables/RegisterEntriesTable.php"/>
+  <violation rule="PHPMD\Rule\UnusedPrivateMethod" file="Modules/Waste/app/Models/Fir.php" method="assertPostDraftChangesAllowed"/>
+  <violation rule="PHPMD\Rule\CyclomaticComplexity" file="Modules/Waste/app/Models/Fir.php" method="assertPostDraftChangesAllowed"/>
+  <violation rule="PHPMD\Rule\Design\NPathComplexity" file="Modules/Waste/app/Models/Fir.php" method="assertPostDraftChangesAllowed"/>
+  <violation rule="PHPMD\Rule\Naming\ShortVariable" file="Modules/Waste/app/Models/PlantAuthorization.php"/>
+  <violation rule="PHPMD\Rule\UnusedFormalParameter" file="Modules/Waste/app/Models/Policies/FirPolicy.php"/>
+  <violation rule="PHPMD\Rule\UnusedFormalParameter" file="Modules/Waste/app/Models/Policies/RegisterEntryPolicy.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\ElseExpression" file="Modules/Weighing/app/Actions/CloseWeighingAction.php"/>
+  <violation rule="PHPMD\Rule\CyclomaticComplexity" file="Modules/Weighing/app/Actions/EnsureScaleAddressAllowedAction.php" method="execute"/>
+  <violation rule="PHPMD\Rule\Design\NPathComplexity" file="Modules/Weighing/app/Actions/EnsureScaleAddressAllowedAction.php" method="execute"/>
+  <violation rule="PHPMD\Rule\CleanCode\ElseExpression" file="Modules/Weighing/app/Actions/OpenWeighingAction.php"/>
+  <violation rule="PHPMD\Rule\CyclomaticComplexity" file="Modules/Weighing/app/Drivers/TcpAsciiScaleDriver.php" method="read"/>
+  <violation rule="PHPMD\Rule\Design\NPathComplexity" file="Modules/Weighing/app/Drivers/TcpAsciiScaleDriver.php" method="read"/>
+  <violation rule="PHPMD\Rule\Naming\ShortVariable" file="Modules/Weighing/app/Exceptions/ScaleReadingParseException.php"/>
+  <violation rule="PHPMD\Rule\UnusedFormalParameter" file="Modules/Weighing/app/Filament/Resources/ScaleResource/Schemas/ScaleForm.php"/>
+  <violation rule="PHPMD\Rule\CyclomaticComplexity" file="Modules/Weighing/app/Filament/Resources/WeighingResource/Pages/ListWeighings.php" method="normalizeActionData"/>
+  <violation rule="PHPMD\Rule\Design\NPathComplexity" file="Modules/Weighing/app/Filament/Resources/WeighingResource/Pages/ListWeighings.php" method="normalizeActionData"/>
+  <violation rule="PHPMD\Rule\UnusedFormalParameter" file="Modules/Weighing/app/Models/Policies/WeighingPolicy.php"/>
+</phpmd-baseline>

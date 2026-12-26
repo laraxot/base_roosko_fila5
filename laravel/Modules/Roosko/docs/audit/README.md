@@ -15,6 +15,7 @@ qmd: "audit roosko stato completamento gap roadmap area cliente cantieri tenancy
 
 Indice: [final-report.md](final-report.md) (stato verificato, rischi, decisioni) · [findings.md](findings.md) (rilievi con evidenze) · [backlog.md](backlog.md) (gap P0–P3
 con criteri di accettazione) · [roadmap.md](roadmap.md) (fasi e percorso critico).
+Strumenti di qualita': [phpmd-phpinsights.md](phpmd-phpinsights.md) (misura PHPMD e PHPInsights sui 7 moduli di dominio, soglie della CI, 2026-12-26).
 
 Modalita': **audit e pianificazione**. Nessuna modifica al codice applicativo in questa esecuzione.
 Le uniche modifiche di codice citate (User `2aefb572`, Xot `f90357c6`) sono state fatte *prima*

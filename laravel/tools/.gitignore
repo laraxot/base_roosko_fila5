@@ -1,0 +1,7 @@
+# Strumenti di qualita' standalone: si versionano wrapper e manifest, non i binari scaricati.
+# phpmd.sh scarica phpmd.phar (versione e SHA-256 fissati nel wrapper).
+/phpmd.phar
+/.phpmd.*
+# phpinsights.sh installa PHPInsights da phpinsights/composer.lock: il lock si versiona, vendor no.
+/phpinsights/vendor/
+!/phpinsights/composer.lock

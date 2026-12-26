@@ -1,0 +1,16 @@
+{
+    "name": "laraxot/roosko-tools-phpinsights",
+    "description": "PHPInsights standalone, fuori dal composer.json dell'app (regola: strumenti di qualita' in laravel/tools/). Si installa con ../phpinsights.sh.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "nunomaduro/phpinsights": "2.15.1"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        },
+        "sort-packages": true
+    }
+}

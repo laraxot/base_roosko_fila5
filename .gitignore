@@ -447,3 +447,7 @@ laravel/.phpstan-swarm*
 
 # file temporanei lasciati da merge interrotti
 .merge_file_*
+
+# laravel/tools: PHPMD e PHPInsights standalone (wrapper e manifest versionati, binari e vendor esclusi
+# da laravel/tools/.gitignore). La regola generica "tools" sopra la escluderebbe (#34).
+!laravel/tools/

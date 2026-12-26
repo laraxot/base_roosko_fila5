@@ -5,62 +5,117 @@
     xsi:schemaLocation="http://pmd.sf.net/ruleset/1.0.0 http://pmd.sf.net/ruleset_xml_schema.xsd"
     xsi:noNamespaceSchemaLocation="http://pmd.sf.net/ruleset_xml_schema.xsd">
   <description>
-    Laraxot standard PHPMD ruleset (SSoT).
-    Canon: docs/wiki/concepts/phpmd-laraxot-conventions.md
-    Copy: Modules/&lt;Module&gt;/phpmd.ruleset.xml (keep in sync).
+    Ruleset PHPMD unico del progetto, per PHPMD 3 standalone (tools/phpmd.sh lo usa di default).
+    Tutte e sei le categorie restano attive; si cambiano solo le soglie e le eccezioni scritte qui,
+    ognuna con il suo perche'. Nomi delle proprieta' di PHPMD 3: le soglie si chiamano "maximum"
+    (in PHPMD 2 "reportLevel", "minimum", "maxmethods"). Rapporto: Modules/Roosko/docs/audit/phpmd-phpinsights.md
   </description>
+
+  <!-- I service provider sono configurazione del framework (registrazioni, binding), non logica di dominio. -->
   <exclude-pattern>*/Providers/*</exclude-pattern>
+
   <rule ref="rulesets/cleancode.xml">
+    <!-- Facade, factory statiche di Eloquent/Filament (Model::query(), TextColumn::make()) sono l'API del framework. -->
     <exclude name="StaticAccess"/>
+    <exclude name="MissingImport"/>
+  </rule>
+  <!-- Stile Laraxot: le classi globali di PHP si scrivono con lo slash iniziale (#[\Override], \RuntimeException)
+       invece di importarle. La regola resta per le classi con namespace. -->
+  <rule ref="rulesets/cleancode.xml/MissingImport">
+    <properties>
+      <property name="ignore-global" value="true"/>
+    </properties>
+  </rule>
+
+  <rule ref="rulesets/codesize.xml">
+    <exclude name="CyclomaticComplexity"/>
+    <exclude name="NPathComplexity"/>
+    <exclude name="ExcessiveMethodLength"/>
+    <exclude name="ExcessiveParameterList"/>
+    <exclude name="TooManyMethods"/>
+    <!-- La superficie pubblica la impone il framework: una policy ha un metodo pubblico per abilita',
+         un modello Eloquent uno per relazione e scope, una pagina Livewire uno per azione chiamata dalla vista,
+         un'eccezione uno per costruttore con nome. Il limite sul totale dei metodi (TooManyMethods) resta. -->
+    <exclude name="TooManyPublicMethods"/>
   </rule>
   <rule ref="rulesets/codesize.xml/CyclomaticComplexity">
-      <properties>
-          <property name="reportLevel" value="13"/>
-      </properties>
+    <properties>
+      <property name="maximum" value="12"/>
+    </properties>
   </rule>
   <rule ref="rulesets/codesize.xml/NPathComplexity">
-      <properties>
-          <property name="minimum" value="800"/>
-      </properties>
+    <properties>
+      <property name="maximum" value="799"/>
+    </properties>
   </rule>
   <rule ref="rulesets/codesize.xml/ExcessiveMethodLength">
-      <properties>
-          <property name="minimum" value="150"/>
-      </properties>
+    <properties>
+      <property name="maximum" value="149"/>
+    </properties>
   </rule>
-  <rule ref="rulesets/codesize.xml/ExcessiveClassLength"/>
-  <rule ref="rulesets/codesize.xml/ExcessiveParameterList"/>
-  <rule ref="rulesets/codesize.xml/ExcessivePublicCount"/>
-  <rule ref="rulesets/codesize.xml/TooManyFields"/>
+  <!-- I DTO spatie/laravel-data dichiarano i campi come parametri promossi del costruttore: la lista dei
+       parametri e' lo schema del dato (un FIR ha 20+ campi per legge). Un servizio con troppe dipendenze
+       nel costruttore lo segnala comunque CouplingBetweenObjects. -->
+  <rule ref="rulesets/codesize.xml/ExcessiveParameterList">
+    <properties>
+      <property name="exceptions" value="__construct"/>
+    </properties>
+  </rule>
   <rule ref="rulesets/codesize.xml/TooManyMethods">
-      <properties>
-          <property name="maxmethods" value="30"/>
-      </properties>
+    <properties>
+      <property name="maximum" value="30"/>
+    </properties>
   </rule>
-  <rule ref="rulesets/codesize.xml/ExcessiveClassComplexity"/>
-  <rule ref="rulesets/controversial.xml"/>
+
+  <rule ref="rulesets/controversial.xml">
+    <exclude name="CamelCaseParameterName"/>
+    <exclude name="CamelCaseVariableName"/>
+  </rule>
+  <!-- Convenzione Laraxot: "$_nome" e' un parametro richiesto dal contratto del chiamante (Gate, policy,
+       before($user, $_ability)) e volutamente non usato. -->
+  <rule ref="rulesets/controversial.xml/CamelCaseParameterName">
+    <properties>
+      <property name="allow-underscore" value="true"/>
+    </properties>
+  </rule>
+  <rule ref="rulesets/controversial.xml/CamelCaseVariableName">
+    <properties>
+      <property name="allow-underscore" value="true"/>
+    </properties>
+  </rule>
+
   <rule ref="rulesets/design.xml">
-      <exclude name="CouplingBetweenObjects"/>
+    <exclude name="CouplingBetweenObjects"/>
   </rule>
+  <!-- 20, come voleva il ruleset precedente: li' la proprieta' si chiamava "minimum", nome che PHPMD non ha
+       mai letto per questa regola, e valeva il default 13. Le azioni di dominio orchestrano modelli, DTO,
+       enum ed eccezioni di piu' moduli. -->
   <rule ref="rulesets/design.xml/CouplingBetweenObjects">
-      <properties>
-          <property name="minimum" value="20"/>
-      </properties>
+    <properties>
+      <property name="maximum" value="20"/>
+    </properties>
   </rule>
+
   <rule ref="rulesets/naming.xml">
-      <exclude name="ShortVariable"/>
-      <exclude name="CamelCasePropertyName"/>
+    <exclude name="ShortVariable"/>
+    <exclude name="LongVariable"/>
+    <exclude name="CamelCasePropertyName"/>
   </rule>
-  <rule ref="rulesets/naming.xml/ShortVariable"
-        since="0.2"
-        message="Avoid variables with short names like {0}. Configured minimum length is {1}."
-        class="PHPMD\Rule\Naming\ShortVariable"
-        externalInfoUrl="http://phpmd.org/rules/naming.html#shortvariable">
-      <priority>3</priority>
-      <properties>
-          <property name="minimum" description="Minimum length for a variable, property or parameter name" value="3"/>
-          <property name="exceptions" value="id,q,w,i,j,v,e,f,fp"/>
-      </properties>
+  <!-- Nomi corti ammessi: indici e coordinate (i, j, x, y), identificativi (id), stati di una transizione
+       (to), istanti (at) e unita' di misura del dominio (kg, mm). -->
+  <rule ref="rulesets/naming.xml/ShortVariable">
+    <properties>
+      <property name="minimum" value="3"/>
+      <property name="exceptions" value="id,i,j,x,y,to,at,kg,mm"/>
+    </properties>
   </rule>
+  <!-- I campi dei DTO e dei payload RENTRI seguono i nomi dei documenti di legge (transporterBusinessName,
+       intermediaryFiscalCode): 25 caratteri invece di 20. -->
+  <rule ref="rulesets/naming.xml/LongVariable">
+    <properties>
+      <property name="maximum" value="25"/>
+    </properties>
+  </rule>
+
   <rule ref="rulesets/unusedcode.xml"/>
 </ruleset>

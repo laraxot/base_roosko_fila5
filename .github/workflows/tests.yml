@@ -173,6 +173,76 @@ jobs:
           # A zero dal 26/12 (#29): ogni nuova segnalazione rompe la CI e si corregge alla sorgente.
           php vendor/bin/phpstan analyse Modules --memory-limit=8G --no-progress
 
+  phpmd-phpinsights:
+    name: PHPMD e PHPInsights sui moduli di dominio
+    # Strumenti standalone in laravel/tools/ (non da Composer, #34): non serve il vendor dell'app.
+    # PHPMD: ruleset del progetto e baseline del debito noto (phpmd.baseline.xml). Fallisce su ogni rilievo
+    # nuovo e su una baseline con voci gia' risolte: la baseline puo' solo calare.
+    # PHPInsights: soglie per modulo uguali ai punteggi misurati il 26/12; un punteggio puo' solo salire.
+    # Regola e motivazione: docs/wiki/rules/quality-gates.md; misure: Modules/Roosko/docs/audit/phpmd-phpinsights.md
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: laravel
+    env:
+      DOMAIN_APPS: Modules/Roosko/app Modules/Waste/app Modules/Rentri/app Modules/Warehouse/app Modules/Processing/app Modules/Weighing/app Modules/Labeling/app
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, iconv, tokenizer
+          coverage: none
+          tools: composer
+
+      - name: Cache degli strumenti
+        uses: actions/cache@v6
+        with:
+          path: |
+            laravel/tools/phpmd.phar
+            laravel/tools/phpinsights/vendor
+          key: quality-tools-${{ hashFiles('laravel/tools/phpmd.sh', 'laravel/tools/phpinsights/composer.lock') }}
+
+      - name: PHPMD (ruleset e baseline del progetto)
+        # Exit di PHPMD 3: 2 = rilievi nuovi, 1 = errore di esecuzione. Entrambi rompono il job.
+        run: tools/phpmd.sh $DOMAIN_APPS --format=github
+
+      - name: La baseline di PHPMD non ha voci gia' risolte
+        # --update-baseline toglie le voci che non si presentano piu'. Se toglie qualcosa, il rilievo e' stato
+        # corretto e la baseline va aggiornata nello stesso commit (l'ordine delle righe non conta).
+        run: |
+          sort phpmd.baseline.xml > /tmp/baseline-before
+          tools/phpmd.sh $DOMAIN_APPS --update-baseline > /dev/null
+          sort phpmd.baseline.xml > /tmp/baseline-after
+          if ! diff /tmp/baseline-before /tmp/baseline-after; then
+            echo "::error::Rilievi PHPMD risolti ma ancora in baseline: da laravel/ lanciare tools/phpmd.sh $DOMAIN_APPS --update-baseline e committare phpmd.baseline.xml"
+            exit 1
+          fi
+
+      - name: PHPInsights (soglie per modulo)
+        run: |
+          status=0
+          # modulo quality complexity architecture style
+          while read -r module quality complexity architecture style; do
+            echo "::group::PHPInsights $module"
+            tools/phpinsights.sh "Modules/$module/app" --summary \
+              --min-quality="$quality" --min-complexity="$complexity" \
+              --min-architecture="$architecture" --min-style="$style" || { status=1; echo "::error::PHPInsights $module sotto le soglie ($quality/$complexity/$architecture/$style)"; }
+            echo "::endgroup::"
+          done <<'THRESHOLDS'
+          Roosko     93.4 89.0 92.8 96.1
+          Waste      94.5 92.2 92.8 94.8
+          Rentri     92.3 84.5 92.8 94.8
+          Warehouse  92.3 92.3 92.8 94.8
+          Processing 94.5 94.6 92.8 97.4
+          Weighing   92.3 87.2 92.8 94.8
+          Labeling   93.4 89.3 92.8 94.8
+          THRESHOLDS
+          exit $status
+
   assets:
     name: Bundle Vite versionati
     # Gli asset compilati stanno nella cartella public/ dei moduli (servita da public_html/assets/<modulo>
