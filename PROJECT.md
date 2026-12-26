@@ -12,9 +12,11 @@ Domain modules: Roosko (product), Warehouse, Processing, Weighing, Labeling (gen
 
 - Tenant `config/local/roosko` and `config/localhost` with the Roosko module set ✅
 - Domain modules synced from their repositories ✅
-- Install vendor and run PHPStan level 10 and Pest on the seven domain modules — pending
-- Verify the RENTRI integration on the demo environment (`https://demoapi.rentri.gov.it`) with a demo credential — pending
+- PHPStan at zero on all active modules (app and tests) and Pest green on the seven domain modules, both enforced in CI ✅
+- Project second brain in [`docs/wiki/`](docs/wiki/index.md) ✅
+- Verify the RENTRI integration on the demo environment (`https://demoapi.rentri.gov.it`) with a demo credential — pending (needs a demo credential)
 - User manual screenshots from the running application — pending
+- PHPMD and PHPInsights as standalone tools in `laravel/tools/` — pending
 
 ## Open Items
 
@@ -30,3 +32,4 @@ Domain modules: Roosko (product), Warehouse, Processing, Weighing, Labeling (gen
 - No `->label()`: every label comes from `lang/{it,en}`.
 - Cross-module foreign keys are indexed columns without constraints; each module has its own connection.
 - PHPStan level 10, Pest, DRY and KISS.
+- Full rules and decisions: [`docs/wiki/`](docs/wiki/index.md).

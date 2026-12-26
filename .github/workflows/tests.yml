@@ -32,6 +32,25 @@ jobs:
             exit 1
           fi
 
+      - name: Link dei bootstrap degli agenti e della wiki
+        # I bootstrap (CLAUDE.md, AGENTS.md...) avevano 16 link a file inesistenti (#32): ogni link relativo
+        # deve portare a un file del repo. I percorsi bashscripts/ sono di un altro repo e si saltano.
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          files = list(pathlib.Path('.').glob('*.md')) + list(pathlib.Path('docs/wiki').rglob('*.md'))
+          broken = []
+          for f in files:
+              for target in re.findall(r'\]\(([^)\s]+)\)', f.read_text(encoding='utf-8')):
+                  path = target.split('#', 1)[0]
+                  if not path or re.match(r'^[a-z]+:', path) or path.startswith('bashscripts/'):
+                      continue
+                  if not (f.parent / path).exists():
+                      broken.append(f'{f}: {target}')
+          print('\n'.join(broken) or f'{len(files)} file, nessun link rotto')
+          sys.exit(1 if broken else 0)
+          PY
+
   pest:
     name: Pest ${{ matrix.module }}
     runs-on: ubuntu-latest
