@@ -4,7 +4,7 @@ type: contract
 action: "Modules\\Lang\\Actions\\GetAllTranslationAction"
 module: Lang
 status: accepted
-updated: 2026-11-26
+updated: 2026-12-26
 qmd: "GetAllTranslationAction elenco file traduzione moduli locale sessione TranslationFileRowLoader LANG-ALLTRANS"
 ---
 
@@ -46,7 +46,8 @@ Test: `cd laravel && vendor/bin/pest --group=LANG-ALLTRANS-INV-1`.
 
 ## Limiti noti
 
-- Il group è sul test `tests/Unit/LangHundredPercentCoverageTest.php:159`, che dipende dall'albero reale dei moduli (vedi il limite di
-  `get-all-module-translation-action`). I test in `tests/Unit/Actions/GetAllTranslationActionTest.php` asseriscono `count >= 0` e non
-  provano nulla: non hanno group.
+- Il group è sul test `tests/Unit/LangHundredPercentCoverageTest.php:159` (glob simulato) e sui test di
+  `tests/Unit/Actions/GetAllTranslationActionTest.php`, che usano l'albero reale dei moduli: formato `modulo::file`, percorsi
+  della locale corrente, override di sessione solo `it`/`en`, lista vuota per una locale senza file. Prima asserivano
+  `count >= 0` (sempre vero, segnalato da PHPStan `staticMethod.alreadyNarrowedType`) e non provavano nulla.
 - Il docblock `@see Modules/Lang/docs/translation-files.md` rimanda a un documento fuori da `docs/contracts/`: nessun conflitto, solo contesto.

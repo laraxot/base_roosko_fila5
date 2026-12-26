@@ -34,7 +34,6 @@ test('the optional Asset model has a consistent set of persistence artifacts', f
     Assert::assertTrue(is_subclass_of($class, BaseModel::class));
 
     $asset = new $class;
-    Assert::assertInstanceOf(BaseModel::class, $asset);
     Assert::assertSame('assets', $asset->getTable());
     foreach (['name', 'type', 'path', 'theme_id', 'is_minified', 'is_compressed', 'order', 'should_bundle'] as $field) {
         Assert::assertContains($field, $asset->getFillable());

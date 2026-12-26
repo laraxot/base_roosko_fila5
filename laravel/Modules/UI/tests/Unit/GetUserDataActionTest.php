@@ -37,8 +37,8 @@ function uiAuthUser(array $roles = [], array $permissions = [], array $attribute
     // il modello utente vero del progetto (UserContract), in memoria: l'azione accetta solo quello
     $class = XotData::make()->getUserClass();
     $user = new $class;
+    // UserContract estende Authenticatable: basta verificare il contratto del progetto.
     Assert::assertInstanceOf(UserContract::class, $user);
-    Assert::assertInstanceOf(Authenticatable::class, $user);
     $user->forceFill(array_merge([
         'id' => '5814cab3-0000-4000-8000-000000000042',
         'name' => 'Mario Rossi',

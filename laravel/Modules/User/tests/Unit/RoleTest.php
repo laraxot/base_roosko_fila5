@@ -42,11 +42,15 @@ test('role can be created', function (): void {
     Assert::assertSame('web', $role->guard_name);
 });
 
-test('default role ids are exposed by DefaultRoleId enum', function (): void {
-    Assert::assertSame(1, DefaultRoleId::Administrator->value);
-    Assert::assertSame(2, DefaultRoleId::Owner->value);
-    Assert::assertSame(3, DefaultRoleId::User->value);
-});
+// Id storici della tabella roles: contratto verificato in andata e ritorno.
+test('default role ids are exposed by DefaultRoleId enum', function (DefaultRoleId $case, int $id): void {
+    Assert::assertSame($id, $case->value);
+    Assert::assertSame($case, DefaultRoleId::from($id));
+})->with([
+    'Administrator' => [DefaultRoleId::Administrator, 1],
+    'Owner' => [DefaultRoleId::Owner, 2],
+    'User' => [DefaultRoleId::User, 3],
+]);
 
 test('role has correct table configuration', function (): void {
     $table = createTestRole()->getTable();

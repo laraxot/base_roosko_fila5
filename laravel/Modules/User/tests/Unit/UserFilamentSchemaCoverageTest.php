@@ -52,7 +52,8 @@ describe('User enum and provider coverage', function (): void {
     test('enums expose cases and labels', function (): void {
         [$appRoot, $ns] = userFilamentContext();
         $seen = 0;
-        foreach (glob($appRoot.'/Enums/**/*.php') as $file) {
+        // `**` in glob() non e' ricorsivo: serve sia Enums/*.php sia un livello di sottocartelle.
+        foreach (glob($appRoot.'/Enums/{,*/}*.php', GLOB_BRACE) as $file) {
             if (! is_string($file)) {
                 throw new \UnexpectedValueException('Safe\\glob deve restituire percorsi stringa');
             }
@@ -68,7 +69,7 @@ describe('User enum and provider coverage', function (): void {
             }
             $seen++;
         }
-        Assert::assertGreaterThanOrEqual(0, $seen);
+        Assert::assertGreaterThan(0, $seen, 'User deve scoprire almeno un enum');
     });
 
     test('service providers declare module name', function (): void {

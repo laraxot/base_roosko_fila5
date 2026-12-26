@@ -52,12 +52,6 @@ it('each case has unique value', function (): void {
     Assert::assertCount(count($values), $uniqueValues, 'All enum cases should have unique values');
 });
 
-it('cases returns all enum instances', function (): void {
-    $cases = SmsDriverEnum::cases();
-    Assert::assertCount(7, $cases);
-    Assert::assertSame('smsfactor', $cases[0]->value);
-});
-
 it('all cases expose non empty description', function (): void {
     foreach (SmsDriverEnum::cases() as $case) {
         Assert::assertNotEmpty($case->getDescription());

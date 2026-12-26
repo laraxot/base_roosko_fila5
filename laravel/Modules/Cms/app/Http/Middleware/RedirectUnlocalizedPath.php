@@ -33,7 +33,10 @@ class RedirectUnlocalizedPath
         }
 
         $response = $next($request);
-        \assert($response instanceof Response);
+        // Controllo vero, non assert(): con zend.assertions=-1 (produzione) un assert non verrebbe nemmeno eseguito.
+        if (! $response instanceof Response) {
+            throw new \UnexpectedValueException('Il middleware successivo non ha restituito una Response.');
+        }
 
         return $response;
     }

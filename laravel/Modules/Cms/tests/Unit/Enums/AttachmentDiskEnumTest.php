@@ -19,11 +19,15 @@ test('AttachmentDiskEnum has all cases', function () {
     Assert::assertCount(3, $cases);
 });
 
-test('AttachmentDiskEnum cases have correct values', function () {
-    Assert::assertSame('public_html', AttachmentDiskEnum::public_html->value);
-    Assert::assertSame('videos', AttachmentDiskEnum::videos->value);
-    Assert::assertSame('local', AttachmentDiskEnum::local->value);
-});
+// I valori sono persistiti (colonna disk degli allegati): contratto stabile, verificato in andata e ritorno.
+test('AttachmentDiskEnum cases keep their persisted backing value', function (AttachmentDiskEnum $case, string $value) {
+    Assert::assertSame($value, $case->value);
+    Assert::assertSame($case, AttachmentDiskEnum::from($value));
+})->with([
+    'public_html' => [AttachmentDiskEnum::public_html, 'public_html'],
+    'videos' => [AttachmentDiskEnum::videos, 'videos'],
+    'local' => [AttachmentDiskEnum::local, 'local'],
+]);
 
 test('AttachmentDiskEnum getLabel returns a translated label for every case', function () {
     foreach (AttachmentDiskEnum::cases() as $enum) {

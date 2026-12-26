@@ -25,11 +25,14 @@ describe('Translation Model', function () {
         Assert::assertContains('item', $fillable);
     });
 
-    test('status enum keeps the translation-manager values', function () {
-        Assert::assertSame(0, TranslationStatusEnum::SAVED->value);
-        Assert::assertSame(1, TranslationStatusEnum::CHANGED->value);
-        Assert::assertSame(TranslationStatusEnum::CHANGED, TranslationStatusEnum::from(1));
-    });
+    // Valori della colonna status di translation-manager: contratto verificato in andata e ritorno.
+    test('status enum keeps the translation-manager values', function (TranslationStatusEnum $case, int $value) {
+        Assert::assertSame($value, $case->value);
+        Assert::assertSame($case, TranslationStatusEnum::from($value));
+    })->with([
+        'SAVED' => [TranslationStatusEnum::SAVED, 0],
+        'CHANGED' => [TranslationStatusEnum::CHANGED, 1],
+    ]);
 
     test('scopeOfTranslatedGroup filters by group', function () {
         $result = Translation::ofTranslatedGroup('test');

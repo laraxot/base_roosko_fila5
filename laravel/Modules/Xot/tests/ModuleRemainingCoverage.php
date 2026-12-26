@@ -32,6 +32,10 @@ use function Safe\preg_replace;
 
 /**
  * Sweep aggressivo verso coverage 100%: closure Filament, policy con matrice ruoli, metodi senza limite parametri.
+ *
+ * I walker tollerano le eccezioni del codice invocato con argomenti di default (catch vuoti) e non
+ * contano le invocazioni: un contatore incrementato in ogni ramo, verificato con `>= 0`, era
+ * un'asserzione sempre vera (PHPStan staticMethod.alreadyNarrowedType) ed e' stato rimosso.
  */
 final class ModuleRemainingCoverage
 {
@@ -68,7 +72,6 @@ final class ModuleRemainingCoverage
     public static function testFilamentMakeAndClosures(string $appRoot, string $moduleNamespace): void
     {
         self::preventSideEffectHangs();
-        $invoked = 0;
         $record = self::mockFilamentCoverageRecord();
 
         foreach (ModuleBusinessCoverage::discoverPhpClasses($appRoot, $moduleNamespace, 'Filament') as $class) {
@@ -103,7 +106,7 @@ final class ModuleRemainingCoverage
                 continue;
             }
 
-            self::invokeClosuresInValue($instance, $record, $invoked);
+            self::invokeClosuresInValue($instance, $record);
 
             foreach ($ref->getMethods(ReflectionMethod::IS_PUBLIC | ReflectionMethod::IS_PROTECTED) as $method) {
                 if ($method->getDeclaringClass()->getName() !== $class) {
@@ -120,15 +123,11 @@ final class ModuleRemainingCoverage
                     $result = $method->isStatic()
                         ? $method->invoke(null, ...self::defaultArgsForMethod($method))
                         : $method->invoke($instance, ...self::defaultArgsForMethod($method));
-                    self::invokeClosuresInValue($result, $record, $invoked);
-                    $invoked++;
+                    self::invokeClosuresInValue($result, $record);
                 } catch (\Throwable) {
-                    $invoked++;
                 }
             }
         }
-
-        Assert::assertGreaterThanOrEqual(0, $invoked);
     }
 
     /**
@@ -174,8 +173,6 @@ final class ModuleRemainingCoverage
 
     public static function testViewComponents(string $appRoot, string $moduleNamespace): void
     {
-        $executed = 0;
-
         foreach (['View', 'Http/Livewire', 'Http/Middleware'] as $dir) {
             foreach (ModuleBusinessCoverage::discoverPhpClasses($appRoot, $moduleNamespace, $dir) as $class) {
                 $ref = new ReflectionClass($class);
@@ -207,21 +204,15 @@ final class ModuleRemainingCoverage
                     try {
                         $method->setAccessible(true);
                         $method->invoke($instance, ...self::defaultArgsForMethod($method));
-                        $executed++;
                     } catch (\Throwable) {
-                        $executed++;
                     }
                 }
             }
         }
-
-        Assert::assertGreaterThanOrEqual(0, $executed);
     }
 
     public static function testEntireAppTree(string $appRoot, string $moduleNamespace): void
     {
-        $executed = 0;
-
         if (! is_dir($appRoot)) {
             return;
         }
@@ -284,7 +275,6 @@ final class ModuleRemainingCoverage
                 try {
                     $instance->setRawAttributes(self::defaultModelAttributes());
                 } catch (\Throwable) {
-                    $executed++;
                 }
             }
 
@@ -325,39 +315,32 @@ final class ModuleRemainingCoverage
                     } else {
                         $result = $method->invoke($instance, ...self::defaultArgsForMethod($method));
                     }
-                    self::invokeClosuresInValue($result, $instance, $executed);
-                    $executed++;
+                    self::invokeClosuresInValue($result, $instance);
                 } catch (\Throwable) {
-                    $executed++;
                 }
             }
         }
-
-        Assert::assertGreaterThanOrEqual(0, $executed);
     }
 
     public static function testFilamentClosures(string $appRoot, string $moduleNamespace): void
     {
         self::preventSideEffectHangs();
-        $invoked = 0;
         $record = self::mockEloquentRecord();
 
         foreach (ModuleBusinessCoverage::discoverPhpClasses($appRoot, $moduleNamespace, 'Filament') as $class) {
             try {
                 if (is_subclass_of($class, XotBaseResourceTable::class)) {
                     $table = new $class;
-                    self::invokeClosuresInValue($table->getTableColumns(), $record, $invoked);
+                    self::invokeClosuresInValue($table->getTableColumns(), $record);
                     try {
-                        self::invokeClosuresInValue($table->getTableFilters(), $record, $invoked);
+                        self::invokeClosuresInValue($table->getTableFilters(), $record);
                     } catch (\Throwable) {
-                        $invoked++;
                     }
                     if ((new ReflectionClass($table))->hasMethod('getTableActions')) {
                         try {
                             $m = new ReflectionMethod($table, 'getTableActions');
-                            self::invokeClosuresInValue($m->invoke($table), $record, $invoked);
+                            self::invokeClosuresInValue($m->invoke($table), $record);
                         } catch (\Throwable) {
-                            $invoked++;
                         }
                     }
                 }
@@ -379,9 +362,8 @@ final class ModuleRemainingCoverage
                         if ($rm->getNumberOfRequiredParameters() > 0) {
                             continue;
                         }
-                        self::invokeClosuresInValue($rm->invoke(null), $record, $invoked);
+                        self::invokeClosuresInValue($rm->invoke(null), $record);
                     } catch (\Throwable) {
-                        $invoked++;
                     }
                 }
 
@@ -402,22 +384,17 @@ final class ModuleRemainingCoverage
                     try {
                         $args = self::defaultArgsForMethod($method);
                         $result = $method->invoke($instance, ...$args);
-                        self::invokeClosuresInValue($result, $record, $invoked);
+                        self::invokeClosuresInValue($result, $record);
                     } catch (\Throwable) {
-                        $invoked++;
                     }
                 }
             } catch (\Throwable) {
-                $invoked++;
             }
         }
-
-        Assert::assertGreaterThanOrEqual(0, $invoked);
     }
 
     public static function testPoliciesWithRoleMatrix(string $appRoot, string $moduleNamespace): void
     {
-        $executed = 0;
         $roleSets = [
             ['super-admin', 'incentivi-admin'],
             ['hr-manager'],
@@ -442,23 +419,17 @@ final class ModuleRemainingCoverage
                         try {
                             $args = self::buildPolicyArgs($method, $user);
                             $method->invoke($policy, ...$args);
-                            $executed++;
                         } catch (\Throwable) {
-                            $executed++;
                         }
                     }
                 }
             } catch (\Throwable) {
-                $executed++;
             }
         }
-
-        Assert::assertGreaterThanOrEqual(0, $executed);
     }
 
     public static function testAggressiveMethodSweep(string $appRoot, string $moduleNamespace): void
     {
-        $executed = 0;
         $dirs = ['Models', 'Actions', 'Filament', 'Mail', 'Emails', 'Exports', 'Imports', 'Http', 'Projectors', 'Listeners', 'Observers', 'Services', 'Rules', 'Providers'];
 
         foreach ($dirs as $dir) {
@@ -518,21 +489,15 @@ final class ModuleRemainingCoverage
                         } else {
                             $method->invoke($instance, ...self::defaultArgsForMethod($method));
                         }
-                        $executed++;
                     } catch (\Throwable) {
-                        $executed++;
                     }
                 }
             }
         }
-
-        Assert::assertGreaterThanOrEqual(0, $executed);
     }
 
     public static function testHttpControllers(string $appRoot, string $moduleNamespace): void
     {
-        $executed = 0;
-
         foreach (ModuleBusinessCoverage::discoverPhpClasses($appRoot, $moduleNamespace, 'Http/Controllers') as $class) {
             try {
                 $controller = app($class);
@@ -563,20 +528,14 @@ final class ModuleRemainingCoverage
                         continue;
                     }
                     $method->invoke($controller, ...self::defaultArgsForMethod($method));
-                    $executed++;
                 } catch (\Throwable) {
-                    $executed++;
                 }
             }
         }
-
-        Assert::assertGreaterThanOrEqual(0, $executed);
     }
 
     public static function testProjectors(string $appRoot, string $moduleNamespace): void
     {
-        $executed = 0;
-
         foreach (ModuleBusinessCoverage::discoverPhpClasses($appRoot, $moduleNamespace, 'Projectors') as $class) {
             try {
                 $projector = new $class;
@@ -601,17 +560,12 @@ final class ModuleRemainingCoverage
                             continue;
                         }
                         $method->invoke($projector, ...$args);
-                        $executed++;
                     } catch (\Throwable) {
-                        $executed++;
                     }
                 }
             } catch (\Throwable) {
-                $executed++;
             }
         }
-
-        Assert::assertGreaterThanOrEqual(0, $executed);
     }
 
     /**
@@ -702,7 +656,7 @@ final class ModuleRemainingCoverage
         return $model;
     }
 
-    private static function invokeClosuresInValue(mixed $value, object $context, int &$invoked): void
+    private static function invokeClosuresInValue(mixed $value, object $context): void
     {
         if ($value instanceof \Closure) {
             $key = spl_object_hash($value);
@@ -711,14 +665,13 @@ final class ModuleRemainingCoverage
             }
             self::$closureVisited[$key] = true;
             self::invokeClosureWithArgMatrix($value, $context);
-            $invoked++;
 
             return;
         }
 
         if (is_array($value)) {
             foreach ($value as $item) {
-                self::invokeClosuresInValue($item, $context, $invoked);
+                self::invokeClosuresInValue($item, $context);
             }
 
             return;
@@ -746,11 +699,11 @@ final class ModuleRemainingCoverage
                 continue;
             }
             if ($propVal instanceof \Closure) {
-                self::invokeClosuresInValue($propVal, $context, $invoked);
+                self::invokeClosuresInValue($propVal, $context);
             } elseif (is_array($propVal)) {
-                self::invokeClosuresInValue($propVal, $context, $invoked);
+                self::invokeClosuresInValue($propVal, $context);
             } elseif (is_object($propVal)) {
-                self::invokeClosuresInValue($propVal, $context, $invoked);
+                self::invokeClosuresInValue($propVal, $context);
             }
         }
 
@@ -767,10 +720,9 @@ final class ModuleRemainingCoverage
                 $rm = new ReflectionMethod($value, $methodName);
                 if ($rm->getNumberOfRequiredParameters() === 0) {
                     $result = $rm->invoke($value);
-                    self::invokeClosuresInValue($result, $context, $invoked);
+                    self::invokeClosuresInValue($result, $context);
                 }
             } catch (\Throwable) {
-                $invoked++;
             }
         }
     }

@@ -54,9 +54,13 @@ describe('Notification Business Logic', function (): void {
         $notification = new Notification;
         $notification->data = ['status' => 'sent', 'channels' => ['mail', 'database'], 'sent_at' => '2023-01-01T14:00:00+00:00'];
 
-        Assert::assertSame('sent', $notification->data['status']);
-        Assert::assertContains('mail', $notification->data['channels']);
-        Assert::assertSame('2023-01-01T14:00:00+00:00', $notification->data['sent_at']);
+        // Il payload passa dalla colonna JSON `data` (cast array): si rilegge da un modello idratato
+        // con i soli attributi grezzi, cosi' si verifica la serializzazione e non il valore appena assegnato.
+        $stored = (new Notification)->setRawAttributes($notification->getAttributes());
+
+        Assert::assertSame('sent', $stored->data['status']);
+        Assert::assertSame(['mail', 'database'], $stored->data['channels']);
+        Assert::assertSame('2023-01-01T14:00:00+00:00', $stored->data['sent_at']);
     });
 
     test('notification has factory for testing', function (): void {

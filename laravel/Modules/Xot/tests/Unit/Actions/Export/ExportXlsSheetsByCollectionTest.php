@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
-use Maatwebsite\Excel\Concerns\WithMultipleSheets;
 use Modules\Xot\Actions\Export\ExportXlsSheetsByCollection;
 use Modules\Xot\Exports\SheetsExport;
 use Modules\Xot\Exports\TitledCollectionExport;
@@ -75,8 +74,8 @@ it('builds a loadable multi-sheet export with one titled sheet per group', funct
 
     $export = $action->build($sheets);
 
+    // Che SheetsExport sia un WithMultipleSheets e' verificato in Unit/Exports/SheetsExportMaatwebsiteCompatibilityTest.
     Assert::assertInstanceOf(SheetsExport::class, $export);
-    Assert::assertInstanceOf(WithMultipleSheets::class, $export);
     Assert::assertCount(2, $export->sheets());
     Assert::assertContainsOnlyInstancesOf(TitledCollectionExport::class, $export->sheets());
 });

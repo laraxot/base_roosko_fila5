@@ -12,10 +12,14 @@ use PHPUnit\Framework\Assert;
 
 uses(TestCase::class);
 
-it('has enum values', function (): void {
-    Assert::assertSame('list', TableLayoutEnum::LIST->value);
-    Assert::assertSame('grid', TableLayoutEnum::GRID->value);
-});
+// Valori di backing (chiavi di getOptions() e stato del layout): contratto verificato in andata e ritorno.
+it('has enum values', function (TableLayoutEnum $case, string $value): void {
+    Assert::assertSame($value, $case->value);
+    Assert::assertSame($case, TableLayoutEnum::from($value));
+})->with([
+    'LIST' => [TableLayoutEnum::LIST, 'list'],
+    'GRID' => [TableLayoutEnum::GRID, 'grid'],
+]);
 
 it('resolves localized layout icon names from the enum value translation group', function (): void {
     app()->setLocale('it');

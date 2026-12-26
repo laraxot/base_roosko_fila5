@@ -458,16 +458,15 @@ abstract class XotBaseTestCase extends BaseTestCase
      */
     protected function resolvePestTestFile(): ?string
     {
-        $class = static::class;
+        $reflection = new \ReflectionClass($this);
 
-        if (property_exists($class, '__filename')) {
-            $filename = $class::$__filename;
-            if (is_string($filename) && $filename !== '') {
-                return $filename;
-            }
+        // Pest genera la classe del file con la proprieta' statica `$__filename`; un TestCase classico non ce l'ha.
+        $filename = $reflection->getStaticPropertyValue('__filename', null);
+        if (is_string($filename) && $filename !== '') {
+            return $filename;
         }
 
-        $file = (new \ReflectionClass($this))->getFileName();
+        $file = $reflection->getFileName();
 
         return $file !== false ? $file : null;
     }

@@ -8,6 +8,7 @@ use FilesystemIterator;
 use Illuminate\Database\Eloquent\Model;
 use Mockery;
 use Mockery\MockInterface;
+use Nwidart\Modules\Facades\Module;
 use Modules\User\Models\Role;
 use Modules\User\Tests\TestCase;
 use Modules\Xot\Contracts\UserContract;
@@ -22,7 +23,6 @@ use function in_array;
 use function is_string;
 use function Safe\class_parents;
 use function Safe\file_get_contents;
-use function Safe\glob;
 use function Safe\preg_match;
 use function Safe\realpath;
 
@@ -98,14 +98,22 @@ function failClosedGuardFiles(array $roots, string $suffix): array
     return $files;
 }
 
-/** @return list<string> radici `app/<$sub>` di ogni modulo */
+/**
+ * Radici `app/<$sub>` di ogni modulo ABILITATO.
+ *
+ * Un modulo presente su disco ma spento in modules_statuses.json (es. AI in un progetto che non lo usa)
+ * non e' caricato dall'autoload ne' registrato nel pannello: le sue classi non esistono a runtime e
+ * Filament non ne espone le risorse, quindi non c'e' niente da guardare.
+ *
+ * @return list<string>
+ */
 function failClosedGuardRoots(string $sub): array
 {
     $roots = [];
-    foreach (glob(__DIR__.'/../../../../*', GLOB_ONLYDIR) as $moduleDir) {
-        Assert::assertIsString($moduleDir);
-        $roots[] = $moduleDir.'/app/'.$sub;
+    foreach (Module::allEnabled() as $module) {
+        $roots[] = $module->getPath().'/app/'.$sub;
     }
+    sort($roots);
 
     return $roots;
 }
@@ -298,7 +306,13 @@ test('ogni risorsa Filament ha una policy: senza, Filament consente tutto a chi 
     Assert::assertSame([], $missing, "risorse senza policy (Filament consente tutto all'operatore del pannello):\n".implode("\n", $missing));
 });
 
-test('le policy nuove negano il CRUD all operatore e lasciano passare admin del modulo e super-admin', function (): void {
+// Policy di piu' moduli: i dati sono stringhe, non classi importate, perche' un modulo opzionale
+// (es. AI) puo' non essere installato nel progetto. In quel caso il caso e' saltato, in modo visibile.
+test('le policy nuove negano il CRUD all operatore e lasciano passare admin del modulo e super-admin', function (string $policyClass, string $adminRole, string $modelClass): void {
+    if (! class_exists($policyClass) || ! class_exists($modelClass)) {
+        $this->markTestSkipped($policyClass.': modulo non installato in questo progetto');
+    }
+
     $actor = static function (string ...$roles): UserContract {
         /** @var MockInterface&UserContract $user */
         $user = Mockery::mock(UserContract::class);
@@ -309,38 +323,27 @@ test('le policy nuove negano il CRUD all operatore e lasciano passare admin del 
         return $user;
     };
 
-    // policy => [ruolo admin del modulo, modello]
-    $policies = [
-        'Modules\\AI\\Models\\Policies\\AiActionProposalPolicy' => ['ai::admin', 'Modules\\AI\\Models\\AiActionProposal'],
-        'Modules\\AI\\Models\\Policies\\AiKnowledgeEntryPolicy' => ['ai::admin', 'Modules\\AI\\Models\\AiKnowledgeEntry'],
-        'Modules\\AI\\Models\\Policies\\AiProspectPolicy' => ['ai::admin', 'Modules\\AI\\Models\\AiProspect'],
-        'Modules\\Cms\\Models\\Policies\\AttachmentPolicy' => ['cms::admin', 'Modules\\Cms\\Models\\Attachment'],
-        'Modules\\Notify\\Models\\Policies\\NotificationLogPolicy' => ['notify::admin', 'Modules\\Notify\\Models\\NotificationLog'],
-        'Modules\\User\\Models\\Policies\\SsoProviderPolicy' => ['user::admin', 'Modules\\User\\Models\\SsoProvider'],
-    ];
+    $record = new $modelClass;
+    $operator = $actor(str_replace('::admin', '::operator', $adminRole));
 
-    $checked = 0;
-    foreach ($policies as $policyClass => [$adminRole, $modelClass]) {
-        // I moduli non installati in questo progetto non hanno niente da verificare.
-        if (! class_exists($policyClass) || ! class_exists($modelClass)) {
-            continue;
-        }
-        $checked++;
-        $record = new $modelClass;
-        $operator = $actor(str_replace('::admin', '::operator', $adminRole));
-
-        Assert::assertNull(failClosedGuardAbility($policyClass, 'before', $operator, 'viewAny'), $policyClass.' before operatore');
-        foreach (['viewAny', 'create', 'deleteAny', 'xlsExport'] as $ability) {
-            Assert::assertFalse(failClosedGuardAbility($policyClass, $ability, $operator), $policyClass.' '.$ability);
-        }
-        foreach (['view', 'update', 'delete', 'restore', 'forceDelete'] as $ability) {
-            Assert::assertFalse(failClosedGuardAbility($policyClass, $ability, $operator, $record), $policyClass.' '.$ability);
-        }
-
-        Assert::assertTrue(failClosedGuardAbility($policyClass, 'before', $actor($adminRole), 'update'), $policyClass.' admin modulo');
-        Assert::assertTrue(failClosedGuardAbility($policyClass, 'before', $actor('super-admin'), 'update'), $policyClass.' super-admin');
-        // L'admin di un altro modulo non passa: il bypass e' del proprio.
-        Assert::assertNull(failClosedGuardAbility($policyClass, 'before', $actor('quaeris::admin'), 'update'), $policyClass.' admin altrui');
+    Assert::assertNull(failClosedGuardAbility($policyClass, 'before', $operator, 'viewAny'), $policyClass.' before operatore');
+    foreach (['viewAny', 'create', 'deleteAny', 'xlsExport'] as $ability) {
+        Assert::assertFalse(failClosedGuardAbility($policyClass, $ability, $operator), $policyClass.' '.$ability);
     }
-    Assert::assertGreaterThan(0, $checked);
-});
+    foreach (['view', 'update', 'delete', 'restore', 'forceDelete'] as $ability) {
+        Assert::assertFalse(failClosedGuardAbility($policyClass, $ability, $operator, $record), $policyClass.' '.$ability);
+    }
+
+    Assert::assertTrue(failClosedGuardAbility($policyClass, 'before', $actor($adminRole), 'update'), $policyClass.' admin modulo');
+    Assert::assertTrue(failClosedGuardAbility($policyClass, 'before', $actor('super-admin'), 'update'), $policyClass.' super-admin');
+    // L'admin di un altro modulo non passa: il bypass e' del proprio.
+    Assert::assertNull(failClosedGuardAbility($policyClass, 'before', $actor('quaeris::admin'), 'update'), $policyClass.' admin altrui');
+})->with([
+    // policy => [policy, ruolo admin del modulo, modello]
+    'AI AiActionProposal' => ['Modules\\AI\\Models\\Policies\\AiActionProposalPolicy', 'ai::admin', 'Modules\\AI\\Models\\AiActionProposal'],
+    'AI AiKnowledgeEntry' => ['Modules\\AI\\Models\\Policies\\AiKnowledgeEntryPolicy', 'ai::admin', 'Modules\\AI\\Models\\AiKnowledgeEntry'],
+    'AI AiProspect' => ['Modules\\AI\\Models\\Policies\\AiProspectPolicy', 'ai::admin', 'Modules\\AI\\Models\\AiProspect'],
+    'Cms Attachment' => ['Modules\\Cms\\Models\\Policies\\AttachmentPolicy', 'cms::admin', 'Modules\\Cms\\Models\\Attachment'],
+    'Notify NotificationLog' => ['Modules\\Notify\\Models\\Policies\\NotificationLogPolicy', 'notify::admin', 'Modules\\Notify\\Models\\NotificationLog'],
+    'User SsoProvider' => ['Modules\\User\\Models\\Policies\\SsoProviderPolicy', 'user::admin', 'Modules\\User\\Models\\SsoProvider'],
+]);

@@ -12,12 +12,19 @@ uses(TestCase::class);
 
 test('user type enum has correct cases', function (): void {
     Assert::assertCount(5, UserType::cases());
-    Assert::assertSame('master_admin', UserType::MasterAdmin->value);
-    Assert::assertSame('backoffice_user', UserType::BoUser->value);
-    Assert::assertSame('customer_user', UserType::CustomerUser->value);
-    Assert::assertSame('system', UserType::System->value);
-    Assert::assertSame('technician', UserType::Technician->value);
 });
+
+// Valori persistiti nella colonna `type` degli utenti: contratto verificato in andata e ritorno.
+test('user type enum keeps the backing value of each case', function (UserType $case, string $value): void {
+    Assert::assertSame($value, $case->value);
+    Assert::assertSame($case, UserType::from($value));
+})->with([
+    'MasterAdmin' => [UserType::MasterAdmin, 'master_admin'],
+    'BoUser' => [UserType::BoUser, 'backoffice_user'],
+    'CustomerUser' => [UserType::CustomerUser, 'customer_user'],
+    'System' => [UserType::System, 'system'],
+    'Technician' => [UserType::Technician, 'technician'],
+]);
 
 test('user type enum implements required interfaces', function (): void {
     $reflection = new ReflectionClass(UserType::class);
@@ -57,11 +64,6 @@ test('user type enum getDefaultGuard method returns correct guards', function ()
     Assert::assertSame('web', UserType::CustomerUser->getDefaultGuard());
     Assert::assertSame('web', UserType::System->getDefaultGuard());
     Assert::assertSame('api', UserType::Technician->getDefaultGuard());
-});
-
-test('user type enum can be compared', function (): void {
-    Assert::assertSame('master_admin', UserType::MasterAdmin->value);
-    Assert::assertSame('backoffice_user', UserType::BoUser->value);
 });
 
 test('user type enum can be used in match statements', function (): void {

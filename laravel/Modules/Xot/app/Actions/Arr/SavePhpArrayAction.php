@@ -31,10 +31,20 @@ class SavePhpArrayAction
     {
         SaveArrayAction::assertNotWritingVersionedConfigDuringTests($filename);
 
-        $exported = $this->exportArray($data, 0);
-        $content = "<?php\n\ndeclare(strict_types=1);\n\nreturn ".$exported.";\n";
+        $content = "<?php\n\ndeclare(strict_types=1);\n\nreturn ".$this->render($data).";\n";
 
         return (bool) file_put_contents($filename, $content);
+    }
+
+    /**
+     * L'array come codice PHP (una chiave per riga, indentato), senza scrivere file: per chi compone un file di
+     * configurazione con un'intestazione propria (es. Fixcity PlanCityTenantAction, comando city:ente-config).
+     *
+     * @param  array<array-key, mixed>  $data
+     */
+    public function render(array $data): string
+    {
+        return $this->exportArray($data, 0);
     }
 
     /**

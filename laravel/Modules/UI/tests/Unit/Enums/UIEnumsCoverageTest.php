@@ -14,12 +14,16 @@ uses(TestCase::class);
 
 // --- CornerPositionEnum ---
 
-it('CornerPositionEnum has correct values', function (): void {
-    Assert::assertSame('top-left', CornerPositionEnum::TOP_LEFT->value);
-    Assert::assertSame('top-right', CornerPositionEnum::TOP_RIGHT->value);
-    Assert::assertSame('bottom-left', CornerPositionEnum::BOTTOM_LEFT->value);
-    Assert::assertSame('bottom-right', CornerPositionEnum::BOTTOM_RIGHT->value);
-});
+// Valori di backing persistiti: contratto verificato in andata e ritorno (value e from()).
+it('CornerPositionEnum keeps the backing value of each case', function (CornerPositionEnum $case, string $value): void {
+    Assert::assertSame($value, $case->value);
+    Assert::assertSame($case, CornerPositionEnum::from($value));
+})->with([
+    'TOP_LEFT' => [CornerPositionEnum::TOP_LEFT, 'top-left'],
+    'TOP_RIGHT' => [CornerPositionEnum::TOP_RIGHT, 'top-right'],
+    'BOTTOM_LEFT' => [CornerPositionEnum::BOTTOM_LEFT, 'bottom-left'],
+    'BOTTOM_RIGHT' => [CornerPositionEnum::BOTTOM_RIGHT, 'bottom-right'],
+]);
 
 it('CornerPositionEnum getColor returns non-empty strings via EnumTrait', function (): void {
     foreach (CornerPositionEnum::cases() as $case) {
@@ -40,11 +44,6 @@ it('CornerPositionEnum getCssClass returns correct CSS classes', function (): vo
     Assert::assertSame('bottom-0 right-0', CornerPositionEnum::BOTTOM_RIGHT->getCssClass());
 });
 
-it('CornerPositionEnum can be created from value', function (): void {
-    Assert::assertSame(CornerPositionEnum::TOP_LEFT, CornerPositionEnum::from('top-left'));
-    Assert::assertSame(CornerPositionEnum::BOTTOM_RIGHT, CornerPositionEnum::from('bottom-right'));
-});
-
 it('CornerPositionEnum getLabel returns a string', function (): void {
     foreach (CornerPositionEnum::cases() as $case) {
         Assert::assertNotEmpty($case->getLabel());
@@ -53,17 +52,20 @@ it('CornerPositionEnum getLabel returns a string', function (): void {
 
 // --- FieldTypeEnum ---
 
-it('FieldTypeEnum has correct values', function (): void {
-    Assert::assertSame('text', FieldTypeEnum::TEXT->value);
-    Assert::assertSame('email', FieldTypeEnum::EMAIL->value);
-    Assert::assertSame('textarea', FieldTypeEnum::TEXTAREA->value);
-    Assert::assertSame('select', FieldTypeEnum::SELECT->value);
-    Assert::assertSame('radio', FieldTypeEnum::RADIO->value);
-    Assert::assertSame('checkbox', FieldTypeEnum::CHECKBOX->value);
-    Assert::assertSame('date', FieldTypeEnum::DATE->value);
-    Assert::assertSame('time', FieldTypeEnum::TIME->value);
-    Assert::assertSame('datetime', FieldTypeEnum::DATETIME->value);
-});
+it('FieldTypeEnum keeps the backing value of each case', function (FieldTypeEnum $case, string $value): void {
+    Assert::assertSame($value, $case->value);
+    Assert::assertSame($case, FieldTypeEnum::from($value));
+})->with([
+    'TEXT' => [FieldTypeEnum::TEXT, 'text'],
+    'EMAIL' => [FieldTypeEnum::EMAIL, 'email'],
+    'TEXTAREA' => [FieldTypeEnum::TEXTAREA, 'textarea'],
+    'SELECT' => [FieldTypeEnum::SELECT, 'select'],
+    'RADIO' => [FieldTypeEnum::RADIO, 'radio'],
+    'CHECKBOX' => [FieldTypeEnum::CHECKBOX, 'checkbox'],
+    'DATE' => [FieldTypeEnum::DATE, 'date'],
+    'TIME' => [FieldTypeEnum::TIME, 'time'],
+    'DATETIME' => [FieldTypeEnum::DATETIME, 'datetime'],
+]);
 
 it('FieldTypeEnum implements HasLabel, HasColor, HasIcon', function (): void {
     Assert::assertNotEmpty(FieldTypeEnum::TEXT->getLabel());
@@ -95,17 +97,15 @@ it('FieldTypeEnum getDescription returns a string', function (): void {
     }
 });
 
-it('FieldTypeEnum can be created from value', function (): void {
-    Assert::assertSame(FieldTypeEnum::TEXT, FieldTypeEnum::from('text'));
-    Assert::assertSame(FieldTypeEnum::EMAIL, FieldTypeEnum::from('email'));
-});
-
 // --- TableLayout ---
 
-it('TableLayout has correct values', function (): void {
-    Assert::assertSame('list', TableLayout::LIST->value);
-    Assert::assertSame('grid', TableLayout::GRID->value);
-});
+it('TableLayout keeps the backing value of each case', function (TableLayout $case, string $value): void {
+    Assert::assertSame($value, $case->value);
+    Assert::assertSame($case, TableLayout::from($value));
+})->with([
+    'LIST' => [TableLayout::LIST, 'list'],
+    'GRID' => [TableLayout::GRID, 'grid'],
+]);
 
 it('TableLayout getLabel returns non-empty strings via EnumTrait', function (): void {
     Assert::assertNotEmpty(TableLayout::LIST->getLabel());
@@ -125,9 +125,4 @@ it('TableLayout getIcon returns resolved heroicon names', function (): void {
 it('TableLayout toggle switches between layouts', function (): void {
     Assert::assertSame(TableLayout::GRID, TableLayout::LIST->toggle());
     Assert::assertSame(TableLayout::LIST, TableLayout::GRID->toggle());
-});
-
-it('TableLayout can be created from value', function (): void {
-    Assert::assertSame(TableLayout::LIST, TableLayout::from('list'));
-    Assert::assertSame(TableLayout::GRID, TableLayout::from('grid'));
 });

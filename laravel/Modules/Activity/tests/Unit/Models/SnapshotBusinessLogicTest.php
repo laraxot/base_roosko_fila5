@@ -9,13 +9,13 @@ use Modules\Activity\Tests\TestCase;
 use Modules\Xot\Models\Traits\HasXotFactory;
 use PHPUnit\Framework\Assert;
 use ReflectionClass;
-use Spatie\EventSourcing\Snapshots\EloquentSnapshot as SpatieSnapshot;
 
 uses(TestCase::class);
 
 /*
  * Configurazione dichiarata del modello Snapshot (event sourcing Spatie).
- * La connessione effettiva in testing e' coperta da tests/Unit/SnapshotModelTest.
+ * La connessione effettiva in testing e' coperta da tests/Unit/SnapshotModelTest;
+ * l'ereditarieta' da EloquentSnapshot di Spatie e' coperta da tests/Unit/Models/SnapshotTest.
  */
 describe('Snapshot Business Logic', function (): void {
     test('snapshot declares the activity connection outside testing', function (): void {
@@ -42,10 +42,6 @@ describe('Snapshot Business Logic', function (): void {
             ->toContain('@property string $aggregate_uuid')
             ->toContain('@property int $aggregate_version')
             ->toContain('$state');
-    });
-
-    test('snapshot extends the spatie eloquent snapshot', function (): void {
-        Assert::assertInstanceOf(SpatieSnapshot::class, new Snapshot);
     });
 
     test('snapshot uses the xot factory trait', function (): void {

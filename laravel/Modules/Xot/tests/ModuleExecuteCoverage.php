@@ -28,6 +28,10 @@ use function Safe\preg_replace;
 
 /**
  * Sweep esecutivo per floor coverage 50%: Filament, policy, action, enum, model methods.
+ *
+ * I walker tollerano le eccezioni del codice invocato con argomenti di default (catch vuoti) e non
+ * contano le invocazioni: un contatore incrementato in ogni ramo, verificato con `>= 0`, era
+ * un'asserzione sempre vera (PHPStan staticMethod.alreadyNarrowedType) ed e' stato rimosso.
  */
 final class ModuleExecuteCoverage
 {
@@ -80,8 +84,6 @@ final class ModuleExecuteCoverage
 
     public static function testInvokeNonPublicMethods(string $appRoot, string $moduleNamespace, string $relativeDir): void
     {
-        $executed = 0;
-
         foreach (ModuleBusinessCoverage::discoverPhpClasses($appRoot, $moduleNamespace, $relativeDir) as $class) {
             if (str_contains($class, '\\Policies\\')) {
                 continue;
@@ -130,20 +132,14 @@ final class ModuleExecuteCoverage
                     } else {
                         $method->invoke($instance, ...self::defaultArgsForMethod($method));
                     }
-                    $executed++;
                 } catch (\Throwable) {
-                    $executed++;
                 }
             }
         }
-
-        Assert::assertGreaterThanOrEqual(0, $executed);
     }
 
     public static function testFilamentLegacySchemas(string $appRoot, string $moduleNamespace): void
     {
-        $executed = 0;
-
         foreach (FilamentSchemaCoverage::discover($appRoot, $moduleNamespace, 'Resource') as $class) {
             if (! method_exists($class, 'getFormSchemaOld')) {
                 continue;
@@ -151,17 +147,13 @@ final class ModuleExecuteCoverage
 
             try {
                 $schema = $class::getFormSchemaOld();
-                $executed++;
                 Assert::assertNotEmpty($schema);
                 if (method_exists($class, 'getPages')) {
                     Assert::assertNotEmpty($class::getPages());
                 }
             } catch (\Throwable) {
-                $executed++;
             }
         }
-
-        Assert::assertGreaterThanOrEqual(0, $executed);
     }
 
     public static function testFilamentPublicMethods(string $appRoot, string $moduleNamespace): void
@@ -282,7 +274,6 @@ final class ModuleExecuteCoverage
 
     public static function testFilamentActionsMake(string $appRoot, string $moduleNamespace): void
     {
-        $executed = 0;
         $skip = [
             'ExportPdfAction',
             'ExportXlsAction',
@@ -311,13 +302,9 @@ final class ModuleExecuteCoverage
             try {
                 $name = $class::getDefaultName();
                 $class::make($name);
-                $executed++;
             } catch (\Throwable) {
-                $executed++;
             }
         }
-
-        Assert::assertGreaterThanOrEqual(0, $executed);
     }
 
     public static function testXotBaseMigrationHelpers(): void
@@ -356,7 +343,6 @@ final class ModuleExecuteCoverage
 
     public static function testAllMiddleware(string $appRoot, string $moduleNamespace): void
     {
-        $executed = 0;
         config(['cache.default' => 'array']);
 
         foreach (ModuleBusinessCoverage::discoverPhpClasses($appRoot, $moduleNamespace, 'Http/Middleware') as $class) {
@@ -375,20 +361,15 @@ final class ModuleExecuteCoverage
                     Assert::fail("{$class}::handle() deve restituire una response HTTP");
                 }
                 Assert::assertSame(200, $response->getStatusCode());
-                $executed++;
             } catch (\Throwable) {
-                $executed++;
             }
         }
 
         // Un modulo può non avere middleware: 0 è un risultato valido, non un fallimento.
-        Assert::assertGreaterThanOrEqual(0, $executed);
     }
 
     public static function testAllConsoleCommands(string $appRoot, string $moduleNamespace): void
     {
-        $executed = 0;
-
         foreach (ModuleBusinessCoverage::discoverPhpClasses($appRoot, $moduleNamespace, 'Console/Commands') as $class) {
             if (! is_subclass_of($class, Command::class)) {
                 continue;
@@ -399,7 +380,6 @@ final class ModuleExecuteCoverage
             if (is_string($sourceFile) && is_file($sourceFile)) {
                 $source = file_get_contents($sourceFile);
                 if (preg_match('/^\s*dddx\s*\(/m', $source) === 1) {
-                    $executed++;
 
                     continue;
                 }
@@ -412,7 +392,6 @@ final class ModuleExecuteCoverage
 
                 if (str_contains($class, 'OptimizeFilamentMemory')) {
                     // Covered by dedicated unit test with File facade mock (avoid full Modules scan).
-                    $executed++;
 
                     continue;
                 }
@@ -423,18 +402,13 @@ final class ModuleExecuteCoverage
                         $handle->invoke($command);
                     }
                 }
-                $executed++;
             } catch (\Throwable) {
-                $executed++;
             }
         }
-
-        Assert::assertGreaterThanOrEqual(0, $executed);
     }
 
     public static function testActionsStaticMethods(string $appRoot, string $moduleNamespace): void
     {
-        $executed = 0;
         foreach (ModuleBusinessCoverage::discoverPhpClasses($appRoot, $moduleNamespace, 'Actions') as $class) {
             $ref = new ReflectionClass($class);
             $sourceFile = $ref->getFileName();
@@ -456,20 +430,14 @@ final class ModuleExecuteCoverage
 
                 try {
                     $method->invoke(null, ...self::defaultArgsForMethod($method));
-                    $executed++;
                 } catch (\Throwable) {
-                    $executed++;
                 }
             }
         }
-
-        Assert::assertGreaterThanOrEqual(0, $executed);
     }
 
     public static function testAllEnums(string $appRoot, string $moduleNamespace): void
     {
-        $executed = 0;
-
         foreach (glob($appRoot.'/Enums/**/*.php') as $file) {
             if (! is_string($file)) {
                 continue;
@@ -481,7 +449,6 @@ final class ModuleExecuteCoverage
                 continue;
             }
 
-            $executed++;
             Assert::assertNotEmpty($class::cases());
 
             foreach ($class::cases() as $case) {
@@ -523,7 +490,6 @@ final class ModuleExecuteCoverage
                 continue;
             }
 
-            $executed++;
             Assert::assertNotEmpty($class::cases());
 
             foreach ($class::cases() as $case) {
@@ -547,14 +513,10 @@ final class ModuleExecuteCoverage
                 }
             }
         }
-
-        Assert::assertGreaterThanOrEqual(0, $executed);
     }
 
     public static function testInvokePublicMethodsOnModels(string $appRoot, string $moduleNamespace): void
     {
-        $executed = 0;
-
         foreach (ModuleBusinessCoverage::discoverPhpClasses($appRoot, $moduleNamespace, 'Models') as $class) {
             if (str_contains($class, '\\Policies\\')) {
                 continue;
@@ -568,9 +530,7 @@ final class ModuleExecuteCoverage
             if ($ref->isAbstract()) {
                 try {
                     $class::query();
-                    $executed++;
                 } catch (\Throwable) {
-                    $executed++;
                 }
 
                 continue;
@@ -579,7 +539,6 @@ final class ModuleExecuteCoverage
             try {
                 $model = new $class;
                 $model->setRawAttributes(self::defaultModelAttributes());
-                $executed++;
 
                 foreach ($ref->getMethods(ReflectionMethod::IS_PUBLIC) as $method) {
                     if ($method->isStatic()) {
@@ -647,11 +606,8 @@ final class ModuleExecuteCoverage
                 } catch (\Throwable) {
                 }
             } catch (\Throwable) {
-                $executed++;
             }
         }
-
-        Assert::assertGreaterThanOrEqual(0, $executed);
     }
 
     /**
@@ -659,8 +615,6 @@ final class ModuleExecuteCoverage
      */
     public static function testInvokePublicMethodsOnPlainModels(string $appRoot, string $moduleNamespace): void
     {
-        $executed = 0;
-
         foreach (ModuleBusinessCoverage::discoverPhpClasses($appRoot, $moduleNamespace, 'Models') as $class) {
             if (str_contains($class, '\\Policies\\') || is_subclass_of($class, Model::class)) {
                 continue;
@@ -681,7 +635,6 @@ final class ModuleExecuteCoverage
                 continue;
             }
 
-            $executed++;
 
             foreach (['toArray', 'toArrayClean', 'toJson', 'toJsonClean', 'fromArray'] as $method) {
                 if (! method_exists($instance, $method)) {
@@ -724,14 +677,10 @@ final class ModuleExecuteCoverage
                 }
             }
         }
-
-        Assert::assertGreaterThanOrEqual(0, $executed);
     }
 
     public static function testInvokePublicMethodsInDirectory(string $appRoot, string $moduleNamespace, string $relativeDir): void
     {
-        $executed = 0;
-
         foreach (ModuleBusinessCoverage::discoverPhpClasses($appRoot, $moduleNamespace, $relativeDir) as $class) {
             $ref = new ReflectionClass($class);
             $sourceFile = $ref->getFileName();
@@ -764,20 +713,14 @@ final class ModuleExecuteCoverage
 
                 try {
                     $method->invoke($instance, ...self::defaultArgsForMethod($method));
-                    $executed++;
                 } catch (\Throwable) {
-                    $executed++;
                 }
             }
         }
-
-        Assert::assertGreaterThanOrEqual(0, $executed);
     }
 
     public static function testTransformers(string $appRoot, string $moduleNamespace): void
     {
-        $executed = 0;
-
         foreach (ModuleBusinessCoverage::discoverPhpClasses($appRoot, $moduleNamespace, 'Transformers') as $class) {
             try {
                 $instance = self::instantiate($class);
@@ -795,23 +738,16 @@ final class ModuleExecuteCoverage
                         if ($ref->getNumberOfRequiredParameters() === 0) {
                             $ref->invoke($instance);
                         }
-                        $executed++;
                     } catch (\Throwable) {
-                        $executed++;
                     }
                 }
             } catch (\Throwable) {
-                $executed++;
             }
         }
-
-        Assert::assertGreaterThanOrEqual(0, $executed);
     }
 
     public static function testFilamentComponents(string $appRoot, string $moduleNamespace): void
     {
-        $executed = 0;
-
         foreach (ModuleBusinessCoverage::discoverPhpClasses($appRoot, $moduleNamespace, 'Filament') as $class) {
             try {
                 $ref = new ReflectionClass($class);
@@ -821,7 +757,6 @@ final class ModuleExecuteCoverage
 
                 if (str_ends_with($class, 'Resource') && method_exists($class, 'getModel')) {
                     $class::getModel();
-                    $executed++;
                     foreach (['getFormSchema', 'getFormSchemaOld', 'getInfolistSchema', 'getPages', 'getRelations', 'getNavigationBadge', 'getModuleName', 'getFormColumns', 'extendTableCallback', 'extendFormCallback', 'getAttachmentsSchema'] as $staticMethod) {
                         if (! method_exists($class, $staticMethod)) {
                             continue;
@@ -838,36 +773,27 @@ final class ModuleExecuteCoverage
 
                 if (str_contains($class, '\\Schemas\\') && method_exists($class, 'getFormSchema')) {
                     $class::getFormSchema();
-                    $executed++;
                 }
 
                 if (str_contains($class, '\\Tables\\') && is_subclass_of($class, XotBaseResourceTable::class)) {
                     $table = new $class;
                     $table->getTableColumns();
                     $table->getTableFilters();
-                    $executed++;
                 }
 
                 if (str_contains($class, '\\RelationManagers\\')) {
                     try {
                         $ref->newInstanceWithoutConstructor();
-                        $executed++;
                     } catch (\Throwable) {
-                        $executed++;
                     }
                 }
             } catch (\Throwable) {
-                $executed++;
             }
         }
-
-        Assert::assertGreaterThanOrEqual(0, $executed);
     }
 
     public static function testModelArrayAndCasts(string $appRoot, string $moduleNamespace): void
     {
-        $executed = 0;
-
         foreach (ModuleBusinessCoverage::discoverPhpClasses($appRoot, $moduleNamespace, 'Models') as $class) {
             if (str_contains($class, '\\Policies\\') || ! is_subclass_of($class, Model::class)) {
                 continue;
@@ -887,14 +813,11 @@ final class ModuleExecuteCoverage
                 $model->getCasts();
                 $model->getTable();
                 $model->getKeyName();
-                $executed++;
             } catch (\Throwable) {
-                $executed++;
             }
         }
 
         // Moduli DTO-only (es. Pdnd ANPR) possono avere zero Model Eloquent.
-        Assert::assertGreaterThanOrEqual(0, $executed);
     }
 
     /**

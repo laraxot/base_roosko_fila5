@@ -12,6 +12,8 @@ use Modules\User\Enums\GuestAccessPurposeEnum;
 use Modules\User\Models\GuestAccessLink;
 use Modules\Xot\Tests\TestCase;
 
+use function Safe\class_implements;
+
 /** Migrato da dade1987/gestionale_commesse (iTER7) con permesso dell'autore, adattato ai confini Laraxot. */
 final class CompanyRoleEnumTest extends TestCase
 {
@@ -40,13 +42,22 @@ final class CompanyRoleEnumTest extends TestCase
         self::assertTrue($open->isUsable());
     }
 
+    /**
+     * Contratti Filament dichiarati dall'enum: senza, select e badge non mostrano etichetta, colore e icona.
+     *
+     * @param  class-string  $enumClass
+     */
+    private static function assertImplementsFilamentContracts(string $enumClass): void
+    {
+        $interfaces = class_implements($enumClass);
+        self::assertArrayHasKey(HasLabel::class, $interfaces);
+        self::assertArrayHasKey(HasColor::class, $interfaces);
+        self::assertArrayHasKey(HasIcon::class, $interfaces);
+    }
+
     public function test_enum_contract_and_translations(): void
     {
-        foreach (CompanyRoleEnum::cases() as $case) {
-            self::assertInstanceOf(HasLabel::class, $case);
-            self::assertInstanceOf(HasColor::class, $case);
-            self::assertInstanceOf(HasIcon::class, $case);
-        }
+        self::assertImplementsFilamentContracts(CompanyRoleEnum::class);
         foreach (['it', 'en', 'es'] as $locale) {
             $translations = require __DIR__.'/../../lang/'.$locale.'/company_role_enum.php';
             foreach (CompanyRoleEnum::cases() as $case) {
@@ -59,11 +70,7 @@ final class CompanyRoleEnumTest extends TestCase
 
     public function test_guest_purpose_enum_contract_and_translations(): void
     {
-        foreach (GuestAccessPurposeEnum::cases() as $case) {
-            self::assertInstanceOf(HasLabel::class, $case);
-            self::assertInstanceOf(HasColor::class, $case);
-            self::assertInstanceOf(HasIcon::class, $case);
-        }
+        self::assertImplementsFilamentContracts(GuestAccessPurposeEnum::class);
         foreach (['it', 'en', 'es'] as $locale) {
             $translations = require __DIR__.'/../../lang/'.$locale.'/guest_access_purpose_enum.php';
             foreach (GuestAccessPurposeEnum::cases() as $case) {

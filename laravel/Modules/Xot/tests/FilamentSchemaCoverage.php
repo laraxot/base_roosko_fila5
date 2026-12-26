@@ -18,6 +18,10 @@ use SplFileInfo;
 
 /**
  * Helper condiviso per coverage Filament: discovery + assert su schema keyed.
+ *
+ * I walker tollerano le eccezioni del codice invocato con argomenti di default (catch vuoti) e non
+ * contano le invocazioni: un contatore incrementato in ogni ramo, verificato con `>= 0`, era
+ * un'asserzione sempre vera (PHPStan staticMethod.alreadyNarrowedType) ed e' stato rimosso.
  */
 final class FilamentSchemaCoverage
 {
@@ -92,8 +96,6 @@ final class FilamentSchemaCoverage
 
     public static function testAllForms(string $appRoot, string $moduleNamespace): void
     {
-        $executed = 0;
-
         foreach (self::discover($appRoot, $moduleNamespace, 'Form') as $class) {
             if (! is_subclass_of($class, XotBaseResourceForm::class)) {
                 continue;
@@ -105,7 +107,6 @@ final class FilamentSchemaCoverage
 
             try {
                 $schema = (new $class)->getFormSchema();
-                $executed++;
                 if ($schema === []) {
                     continue;
                 }
@@ -113,17 +114,12 @@ final class FilamentSchemaCoverage
                 self::assertKeyedSchema($schema, $class);
                 Assert::assertContainsOnlyInstancesOf(SchemaComponent::class, $schema);
             } catch (\Throwable) {
-                $executed++;
             }
         }
-
-        Assert::assertGreaterThanOrEqual(0, $executed);
     }
 
     public static function testAllTables(string $appRoot, string $moduleNamespace): void
     {
-        $executed = 0;
-
         foreach (self::discover($appRoot, $moduleNamespace, 'Table') as $class) {
             if (! is_subclass_of($class, XotBaseResourceTable::class)) {
                 continue;
@@ -132,7 +128,6 @@ final class FilamentSchemaCoverage
             try {
                 $tabella = new $class;
                 $colonne = $tabella->getTableColumns();
-                $executed++;
 
                 if ($colonne !== []) {
                     self::assertKeyedSchema($colonne, $class);
@@ -148,17 +143,12 @@ final class FilamentSchemaCoverage
                     Assert::assertNotEmpty($actions);
                 }
             } catch (\Throwable) {
-                $executed++;
             }
         }
-
-        Assert::assertGreaterThanOrEqual(0, $executed);
     }
 
     public static function testAllInfolists(string $appRoot, string $moduleNamespace): void
     {
-        $executed = 0;
-
         foreach (self::discover($appRoot, $moduleNamespace, 'Infolist') as $class) {
             if (! method_exists($class, 'getInfolistSchema')) {
                 continue;
@@ -166,7 +156,6 @@ final class FilamentSchemaCoverage
 
             try {
                 $schema = $class::getInfolistSchema();
-                $executed++;
                 if ($schema === []) {
                     continue;
                 }
@@ -177,17 +166,12 @@ final class FilamentSchemaCoverage
                 self::assertKeyedSchema($schema, $class);
                 Assert::assertContainsOnlyInstancesOf(Entry::class, $schema);
             } catch (\Throwable) {
-                $executed++;
             }
         }
-
-        Assert::assertGreaterThanOrEqual(0, $executed);
     }
 
     public static function testAllResources(string $appRoot, string $moduleNamespace): void
     {
-        $executed = 0;
-
         foreach (self::discover($appRoot, $moduleNamespace, 'Resource') as $class) {
             if (! str_ends_with($class, 'Resource')) {
                 continue;
@@ -199,7 +183,6 @@ final class FilamentSchemaCoverage
 
             try {
                 $model = $class::getModel();
-                $executed++;
                 Assert::assertIsString($model);
                 Assert::assertNotSame('', $model);
                 Assert::assertTrue(class_exists($model));
@@ -210,11 +193,8 @@ final class FilamentSchemaCoverage
                     Assert::assertNotEmpty($pages);
                 }
             } catch (\Throwable) {
-                $executed++;
             }
         }
-
-        Assert::assertGreaterThanOrEqual(0, $executed);
     }
 
     /**

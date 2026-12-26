@@ -24,20 +24,20 @@ test('il multi-foglio vale come Export su entrambe le versioni', function (): vo
 
     expect(class_implements(SheetsExport::class))->toHaveKey(WithMultipleSheets::class);
 
-    // Qui si asserisce `instanceof` e non la presenza della chiave `Export::class` fra le
+    // Qui si asserisce l'implementazione via Reflection e non la presenza della chiave `Export::class` fra le
     // interfacce. Con la 3.x quella chiave NON c'e', e il test lo pretendeva: `class_implements`
     // riporta il nome canonico dell'interfaccia implementata, cioe'
     // `ExcelExportPolyfillContract`, non l'alias `Maatwebsite\Excel\Concerns\Export` che punta
     // a esso. L'asserzione era quindi vera solo sulla 4.x, e su questo progetto — che installa
     // la 3.1.70 — era rossa da quando e' stata scritta.
     //
-    // `instanceof` e' invece vero su entrambe le versioni, ed e' la proprieta' che conta: e'
-    // cosi' che la libreria riconosce un export.
-    // `Assert::assertInstanceOf` e non `expect()->toBeInstanceOf()`: con il bootstrap che
-    // ricrea l'alias, PHPStan sa staticamente che `SheetsExport implements Export` e giudica
-    // l'aspettativa di Pest ridondante. A runtime non lo e': e' esattamente cio' che distingue
-    // la 3.x dalla 4.x, e il secondo test qui sotto lo verifica in un processo separato.
-    Assert::assertInstanceOf(Export::class, $export);
+    // `instanceof` (e `ReflectionClass::implementsInterface()`, che risolve l'alias) e' invece vero
+    // su entrambe le versioni, ed e' la proprieta' che conta: e' cosi' che la libreria riconosce
+    // un export. Si usa la Reflection e non `assertInstanceOf()`: con il bootstrap che ricrea
+    // l'alias, PHPStan sa staticamente che `SheetsExport implements Export` e giudica l'asserzione
+    // sempre vera. A runtime non lo e': e' esattamente cio' che distingue la 3.x dalla 4.x, e il
+    // secondo test qui sotto lo verifica in un processo separato.
+    Assert::assertTrue((new ReflectionClass($export))->implementsInterface(Export::class));
 })->group('XOT-SHEETS-EXPORT-COMPAT-INV-1');
 
 test('with maatwebsite/excel 3.x, where Concerns\Export is missing, the class still loads', function (): void {

@@ -15,6 +15,10 @@ use function Safe\preg_match;
 
 /**
  * Coverage business: policies, models, actions — esecuzione reale, non class_exists.
+ *
+ * I walker tollerano le eccezioni del codice invocato con argomenti di default (catch vuoti) e non
+ * contano le invocazioni: un contatore incrementato in ogni ramo, verificato con `>= 0`, era
+ * un'asserzione sempre vera (PHPStan staticMethod.alreadyNarrowedType) ed e' stato rimosso.
  */
 final class ModuleBusinessCoverage
 {
@@ -87,7 +91,6 @@ final class ModuleBusinessCoverage
 
     public static function testAllPolicies(string $appRoot, string $moduleNamespace): void
     {
-        $executed = 0;
         $user = self::mockUser();
         $record = Mockery::mock(Model::class);
         $record->shouldIgnoreMissing();
@@ -95,7 +98,6 @@ final class ModuleBusinessCoverage
         foreach (self::discoverPhpClasses($appRoot, $moduleNamespace, 'Models/Policies') as $class) {
             try {
                 $policy = new $class;
-                $executed++;
 
                 $ref = new ReflectionClass($policy);
 
@@ -130,11 +132,8 @@ final class ModuleBusinessCoverage
                     }
                 }
             } catch (\Throwable) {
-                $executed++;
             }
         }
-
-        Assert::assertGreaterThanOrEqual(0, $executed);
     }
 
     public static function testAllModels(string $appRoot, string $moduleNamespace): void
@@ -174,8 +173,6 @@ final class ModuleBusinessCoverage
 
     public static function testAllActions(string $appRoot, string $moduleNamespace): void
     {
-        $executed = 0;
-
         foreach (self::discoverPhpClasses($appRoot, $moduleNamespace, 'Actions') as $class) {
             try {
                 $ref = new ReflectionClass($class);
@@ -196,30 +193,20 @@ final class ModuleBusinessCoverage
                     continue;
                 }
 
-                $executed++;
             } catch (\Throwable) {
-                $executed++;
             }
         }
-
-        Assert::assertGreaterThanOrEqual(0, $executed);
     }
 
     public static function testAllDatas(string $appRoot, string $moduleNamespace): void
     {
-        $executed = 0;
-
         foreach (self::discoverPhpClasses($appRoot, $moduleNamespace, 'Datas') as $class) {
             try {
-                $executed++;
                 if (method_exists($class, 'from')) {
                     Assert::assertTrue((new ReflectionClass($class))->hasMethod('from'));
                 }
             } catch (\Throwable) {
-                $executed++;
             }
         }
-
-        Assert::assertGreaterThanOrEqual(0, $executed);
     }
 }

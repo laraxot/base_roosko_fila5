@@ -16,13 +16,7 @@ test('UserType enum has all cases', function (): void {
     Assert::assertNotEmpty($cases);
 });
 
-test('UserType enum cases have correct values', function (): void {
-    Assert::assertSame('master_admin', UserType::MasterAdmin->value);
-    Assert::assertSame('backoffice_user', UserType::BoUser->value);
-    Assert::assertSame('customer_user', UserType::CustomerUser->value);
-    Assert::assertSame('system', UserType::System->value);
-    Assert::assertSame('technician', UserType::Technician->value);
-});
+// I valori di backing di UserType sono verificati in tests/Unit/UserTypeTest.php (dataset case/valore).
 
 test('UserType getDefaultGuard method works', function (): void {
     Assert::assertSame('web', UserType::MasterAdmin->getDefaultGuard());
@@ -53,10 +47,13 @@ test('UserType getIcon method returns translated values', function (): void {
     Assert::assertSame((string) trans('user::user_type.values.backoffice_user.icon'), UserType::BoUser->getIcon());
 });
 
-test('SystemRole enum can be instantiated', function (): void {
-    // SystemRole::SuperAdmin vale '%' (jolly), non il nome di un ruolo Spatie.
-    Assert::assertSame('%', SystemRole::SuperAdmin->value);
-});
+// SystemRole::SuperAdmin vale '%' (jolly), non il nome di un ruolo Spatie: verificato in andata e ritorno.
+test('SystemRole enum can be instantiated', function (SystemRole $case, string $value): void {
+    Assert::assertSame($value, $case->value);
+    Assert::assertSame($case, SystemRole::from($value));
+})->with([
+    'SuperAdmin' => [SystemRole::SuperAdmin, '%'],
+]);
 
 test('SocialProviderEnum can be instantiated', function (): void {
     Assert::assertCount(2, SocialProviderEnum::cases());

@@ -15,15 +15,22 @@ use PHPUnit\Framework\Assert;
 use function Safe\class_implements;
 
 uses(TestCase::class);
-it('has correct cases', function (): void {
+it('has six cases', function (): void {
     Assert::assertCount(6, ContactTypeEnum::cases());
-    Assert::assertSame('phone', ContactTypeEnum::PHONE->value);
-    Assert::assertSame('mobile', ContactTypeEnum::MOBILE->value);
-    Assert::assertSame('email', ContactTypeEnum::EMAIL->value);
-    Assert::assertSame('pec', ContactTypeEnum::PEC->value);
-    Assert::assertSame('whatsapp', ContactTypeEnum::WHATSAPP->value);
-    Assert::assertSame('fax', ContactTypeEnum::FAX->value);
 });
+
+// I valori sono persistiti e usati come nomi dei campi del form: contratto verificato in andata e ritorno.
+it('keeps the backing value of each case', function (ContactTypeEnum $case, string $value): void {
+    Assert::assertSame($value, $case->value);
+    Assert::assertSame($case, ContactTypeEnum::from($value));
+})->with([
+    'PHONE' => [ContactTypeEnum::PHONE, 'phone'],
+    'MOBILE' => [ContactTypeEnum::MOBILE, 'mobile'],
+    'EMAIL' => [ContactTypeEnum::EMAIL, 'email'],
+    'PEC' => [ContactTypeEnum::PEC, 'pec'],
+    'WHATSAPP' => [ContactTypeEnum::WHATSAPP, 'whatsapp'],
+    'FAX' => [ContactTypeEnum::FAX, 'fax'],
+]);
 
 it('implements filament contracts', function (): void {
     $interfaces = class_implements(ContactTypeEnum::class) ?: [];

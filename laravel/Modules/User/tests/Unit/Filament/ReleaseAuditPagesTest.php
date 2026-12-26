@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use Filament\Resources\Resource;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Modules\User\Filament\Clusters\Passport\Resources\OauthClientResource;
 use Modules\User\Filament\Resources\ClientResource;
 use Modules\User\Filament\Resources\ProfileResource;
@@ -31,7 +30,7 @@ it('gives ProfileResource pages that belong to ProfileResource, not to the abstr
 it('declares the tenant and user relations used by the tenant-user form', function (): void {
     $row = new TenantUser;
 
-    Assert::assertInstanceOf(BelongsTo::class, $row->tenant());
+    // tenant() dichiara BelongsTo come tipo di ritorno: si verificano modello collegato e chiave.
     Assert::assertSame(XotData::make()->getTenantClass(), $row->tenant()->getRelated()::class);
     Assert::assertSame('tenant_id', $row->tenant()->getForeignKeyName());
     Assert::assertSame(XotData::make()->getUserClass(), $row->user()->getRelated()::class);

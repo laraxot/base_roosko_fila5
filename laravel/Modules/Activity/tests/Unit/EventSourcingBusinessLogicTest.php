@@ -315,7 +315,6 @@ describe('Event Sourcing Business Logic', function () {
 
             // Business Logic: Batch processing should handle reasonable loads
             Assert::assertCount($batchSize, $events);
-            Assert::assertLessThanOrEqual(1000, $batchSize); // Reasonable batch limit
         });
 
         it('ensures event stream partitioning logic', function () {

@@ -19,13 +19,20 @@ describe('Status', function () {
         Assert::assertTrue($reflection->isEnum());
     });
 
-    it('has correct cases', function () {
+    it('has exactly four cases', function () {
         Assert::assertCount(4, Status::cases());
-        Assert::assertSame('active', Status::Active->value);
-        Assert::assertSame('inactive', Status::Inactive->value);
-        Assert::assertSame('trashed', Status::Trashed->value);
-        Assert::assertSame('1', Status::One->value);
     });
+
+    // Valori di backing persistiti: contratto verificato in andata e ritorno.
+    it('keeps the backing value of each case', function (Status $case, string $value) {
+        Assert::assertSame($value, $case->value);
+        Assert::assertSame($case, Status::from($value));
+    })->with([
+        'Active' => [Status::Active, 'active'],
+        'Inactive' => [Status::Inactive, 'inactive'],
+        'Trashed' => [Status::Trashed, 'trashed'],
+        'One' => [Status::One, '1'],
+    ]);
 
     it('implements Filament interfaces', function () {
         $interfaces = (new \ReflectionClass(Status::class))->getInterfaceNames();

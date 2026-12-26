@@ -9,13 +9,15 @@ use Modules\Notify\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 
 uses(TestCase::class);
-it('has correct cases', function (): void {
-    Assert::assertCount(3, NotificationTypeEnum::cases());
-
-    Assert::assertSame('email', NotificationTypeEnum::EMAIL->value);
-    Assert::assertSame('sms', NotificationTypeEnum::SMS->value);
-    Assert::assertSame('push', NotificationTypeEnum::PUSH->value);
-});
+// Valori di backing persistiti: contratto verificato in andata e ritorno.
+it('keeps the backing value of each case', function (NotificationTypeEnum $case, string $value): void {
+    Assert::assertSame($value, $case->value);
+    Assert::assertSame($case, NotificationTypeEnum::from($value));
+})->with([
+    'EMAIL' => [NotificationTypeEnum::EMAIL, 'email'],
+    'SMS' => [NotificationTypeEnum::SMS, 'sms'],
+    'PUSH' => [NotificationTypeEnum::PUSH, 'push'],
+]);
 
 it('label returns localized string', function (): void {
     Assert::assertNotEmpty(NotificationTypeEnum::EMAIL->getLabel());

@@ -22,6 +22,10 @@ use function Safe\preg_match;
 
 /**
  * Esecuzione profonda: chiama execute(), eventi, datas::from(), provider register().
+ *
+ * I walker tollerano le eccezioni del codice invocato con argomenti di default (catch vuoti) e non
+ * contano le invocazioni: un contatore incrementato in ogni ramo, verificato con `>= 0`, era
+ * un'asserzione sempre vera (PHPStan staticMethod.alreadyNarrowedType) ed e' stato rimosso.
  */
 final class ModuleDeepCoverage
 {
@@ -158,8 +162,6 @@ final class ModuleDeepCoverage
 
     public static function testInstantiateAllEvents(string $appRoot, string $moduleNamespace): void
     {
-        $executed = 0;
-
         foreach (ModuleBusinessCoverage::discoverPhpClasses($appRoot, $moduleNamespace, 'Events') as $class) {
             try {
                 $ref = new ReflectionClass($class);
@@ -167,19 +169,13 @@ final class ModuleDeepCoverage
                 if ($ctor === null || $ctor->getNumberOfRequiredParameters() === 0) {
                     new $class;
                 }
-                $executed++;
             } catch (\Throwable) {
-                $executed++;
             }
         }
-
-        Assert::assertGreaterThanOrEqual(0, $executed);
     }
 
     public static function testFromAllDatas(string $appRoot, string $moduleNamespace): void
     {
-        $executed = 0;
-
         foreach (ModuleBusinessCoverage::discoverPhpClasses($appRoot, $moduleNamespace, 'Datas') as $class) {
             if (! method_exists($class, 'from')) {
                 continue;
@@ -187,7 +183,6 @@ final class ModuleDeepCoverage
 
             try {
                 $class::from([]);
-                $executed++;
             } catch (\Throwable) {
                 try {
                     $ref = new ReflectionClass($class);
@@ -196,14 +191,10 @@ final class ModuleDeepCoverage
                         $args = self::defaultArgsForMethod($ctor);
                         $ref->newInstanceArgs($args);
                     }
-                    $executed++;
                 } catch (\Throwable) {
-                    $executed++;
                 }
             }
         }
-
-        Assert::assertGreaterThanOrEqual(0, $executed);
     }
 
     public static function testRegisterAllProviders(string $appRoot, string $moduleNamespace): void
@@ -240,8 +231,6 @@ final class ModuleDeepCoverage
 
     public static function testInstantiateFilamentColumns(string $appRoot, string $moduleNamespace): void
     {
-        $executed = 0;
-
         foreach (ModuleBusinessCoverage::discoverPhpClasses($appRoot, $moduleNamespace, 'Filament') as $class) {
             if (! str_contains($class, '\\Columns\\') && ! str_contains($class, '\\Widgets\\')) {
                 continue;
@@ -253,17 +242,12 @@ final class ModuleDeepCoverage
                     continue;
                 }
                 $ref->newInstanceWithoutConstructor();
-                $executed++;
             } catch (\Throwable) {
                 try {
                     new $class;
-                    $executed++;
                 } catch (\Throwable) {
-                    $executed++;
                 }
             }
         }
-
-        Assert::assertGreaterThanOrEqual(0, $executed);
     }
 }
