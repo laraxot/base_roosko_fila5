@@ -92,7 +92,7 @@ class StoreSignatureForSubjectAction
             'document_hash' => $documentHash,
             'ip_address' => $ipAddress,
             'user_agent' => $userAgent,
-            'status' => SignatureStatusEnum::Captured,
+            'status' => SignatureStatusEnum::Signed,
             'payload' => $payload !== [] ? $payload : null,
         ]);
     }

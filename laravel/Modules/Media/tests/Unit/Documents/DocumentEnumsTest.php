@@ -15,7 +15,7 @@ test('document kind codes cover photo sketch document signature', function (): v
         ['photo', 'sketch', 'document', 'signature', 'receipt', 'report', 'other'],
         array_column(DocumentKindEnum::cases(), 'value'),
     );
-    Assert::assertSame(['captured', 'revoked'], array_column(SignatureStatusEnum::cases(), 'value'));
+    Assert::assertSame(['pending', 'signed', 'declined', 'expired', 'revoked'], array_column(SignatureStatusEnum::cases(), 'value'));
     Assert::assertSame(
         ['synced', 'pending_sync', 'sync_failed'],
         array_column(DocumentSyncStatusEnum::cases(), 'value'),
@@ -27,7 +27,7 @@ test('document enum labels come from translations, never fix keys', function ():
     Assert::assertSame('Foto', DocumentKindEnum::Photo->getLabel());
     Assert::assertSame('Schizzo', DocumentKindEnum::Sketch->getLabel());
     Assert::assertSame('Da sincronizzare', DocumentSyncStatusEnum::PendingSync->getLabel());
-    Assert::assertSame('Firmato', SignatureStatusEnum::Captured->getLabel());
+    Assert::assertSame('Firmato', SignatureStatusEnum::Signed->getLabel());
 
     app()->setLocale('en');
     Assert::assertSame('Sketch', DocumentKindEnum::Sketch->getLabel());

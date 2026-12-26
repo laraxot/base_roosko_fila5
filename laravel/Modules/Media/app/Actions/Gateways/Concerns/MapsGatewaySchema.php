@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Schema;
 
+use function Safe\preg_match;
+
 /**
  * Mapping schema-aware fail-closed per gli adapter gateway Fabrino.
  *
@@ -22,12 +24,12 @@ use Illuminate\Support\Facades\Schema;
  */
 trait MapsGatewaySchema
 {
-    /** @param list<string> $candidates */
+    /**
+     * @param  class-string<Model>  $modelClass
+     * @param  list<string>  $candidates
+     */
     protected function column(string $modelClass, array $candidates): ?string
     {
-        if (! class_exists($modelClass)) {
-            return null;
-        }
         $table = (new $modelClass)->getTable();
         foreach ($candidates as $candidate) {
             if (Schema::hasColumn($table, $candidate)) {
@@ -38,7 +40,7 @@ trait MapsGatewaySchema
         return null;
     }
 
-    /** @param list<string> $candidates */
+    /** @param class-string<Model> $modelClass */
     protected function tenantColumn(string $modelClass): ?string
     {
         return $this->column($modelClass, ['team_id', 'tenant_id', 'company_id']);
@@ -49,6 +51,7 @@ trait MapsGatewaySchema
      * (mai rispondere con dati di un'altra ditta).
      *
      * @param  Builder<Model>  $query
+     * @param  class-string<Model>  $modelClass
      */
     protected function scopeTenant(Builder $query, string $modelClass, int $teamId): bool
     {
@@ -144,16 +147,7 @@ trait MapsGatewaySchema
      */
     protected function roleAllowed(array $payload, array $allowed): bool
     {
-        $role = $payload['role'] ?? null;
-        if (! is_string($role)) {
-            return false;
-        }
-        $canonical = match ($role) {
-            'owner', 'titolare', 'admin', 'super_admin' => 'owner',
-            'team_lead', 'capo_squadra', 'capo' => 'team_lead',
-            'worker', 'operaio', 'tecnico' => 'worker',
-            default => null,
-        };
+        $canonical = $this->canonicalRole($payload['role'] ?? null);
 
         return $canonical !== null && in_array($canonical, $allowed, true);
     }

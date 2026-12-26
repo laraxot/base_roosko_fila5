@@ -19,7 +19,7 @@ final class GetDocumentSignatureStatusGatewayAction
 {
     use MapsGatewaySchema;
 
-    /** @var list<class-string<Model>> */
+    /** @var list<string> nomi da verificare con is_subclass_of prima dell'uso */
     private const MODEL_CANDIDATES = [
         'Modules\\Media\\Models\\DocumentSignature',
         'Modules\\Media\\Models\\Signature',
@@ -61,7 +61,8 @@ final class GetDocumentSignatureStatusGatewayAction
             return [];
         }
         $raw = $signature->getAttribute($statusColumn);
-        $status = SignatureStatusEnum::tryFrom($raw instanceof \BackedEnum ? (string) $raw->value : (string) $raw);
+        $value = $raw instanceof \BackedEnum ? $raw->value : $raw;
+        $status = is_string($value) ? SignatureStatusEnum::tryFrom($value) : null;
         if ($status === null) {
             return [];
         }

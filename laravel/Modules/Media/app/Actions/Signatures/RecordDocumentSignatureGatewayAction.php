@@ -9,6 +9,8 @@ use Illuminate\Support\Facades\DB;
 use Modules\Media\Actions\Gateways\Concerns\MapsGatewaySchema;
 use Modules\Media\Enums\SignatureStatusEnum;
 
+use function Safe\preg_match;
+
 /**
  * Firma leggera da collegamento cliente (AF-8.10): registra nome,
  * data/ora e hash SHA-256 del documento approvato.
@@ -28,7 +30,7 @@ final class RecordDocumentSignatureGatewayAction
 {
     use MapsGatewaySchema;
 
-    /** @var list<class-string<Model>> candidati da censire, non esistenza dichiarata */
+    /** @var list<string> candidati da censire, non esistenza dichiarata: verificati con is_subclass_of */
     private const MODEL_CANDIDATES = [
         'Modules\\Media\\Models\\DocumentSignature',
         'Modules\\Media\\Models\\Signature',
@@ -70,8 +72,8 @@ final class RecordDocumentSignatureGatewayAction
         return DB::transaction(function () use ($modelClass, $teamId, $documentId, $signerName, $hash, $key, $tenantColumn, $documentColumn, $nameColumn, $hashColumn, $statusColumn, $keyColumn, $signedAtColumn): bool {
             $existing = $modelClass::query()->where($keyColumn, $key)->lockForUpdate()->first();
             if ($existing instanceof Model) {
-                return (string) $existing->getAttribute($hashColumn) === $hash
-                    && (string) $existing->getAttribute($documentColumn) === $documentId
+                return $existing->getAttribute($hashColumn) === $hash
+                    && $existing->getAttribute($documentColumn) === $documentId
                     && $this->tenantMatches($existing, $teamId);
             }
             $signature = new $modelClass;
