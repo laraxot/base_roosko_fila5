@@ -43,6 +43,14 @@ CI: `.github/workflows/tests.yml` contiene questi job:
 
 È l'unico workflow: gli altri sono stati tolti con #33 (vedi [quality-gates](../rules/quality-gates.md)).
 
+## App in esecuzione per verifiche e schermate
+
+- `.env` di sviluppo: `DB_CONNECTION=sqlite`, `DB_DATABASE=roosko_demo`, `SESSION_DRIVER=file`; file `database/roosko_demo.sqlite` e `database/roosko_user.sqlite` (connessione `user`).
+- `php artisan migrate`, poi i seeder `*DatabaseSeeder` dei moduli di dominio (Waste, Warehouse, Labeling, Weighing, Processing, Rentri, Roosko), poi `php artisan xot:module-link && php artisan xot:theme-link && php artisan filament:assets`.
+- Utente di prova: ruoli `<modulo>::admin` (accesso ai pannelli) più un ruolo operativo (es. `roosko.technical_manager`). I ruoli dei pannelli non portano permessi: i permessi stanno nei ruoli operativi. La verifica in due passaggi è obbligatoria: il segreto TOTP dell'utente di prova si imposta con `saveAppAuthenticationSecret()` e resta fuori dal repo.
+- Server: `php artisan serve --host=127.0.0.1 --port=8000`, con Chrome che risolve `roosko.local` su `127.0.0.1:8000` (`--host-resolver-rules`).
+- Schermate dei manuali: `bashscripts/tools/docs/manual-screenshots.mjs`, che supporta login e TOTP.
+
 ## Riallineare un modulo nel base
 
 Si parte dal repo del modulo. Procedura e motivi nella [regola sull'architettura modulare](../rules/modular-architecture.md#riallineare-il-base).

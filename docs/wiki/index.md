@@ -30,6 +30,7 @@ Modello operativo (capture → organize → distill → express): `bashscripts/a
 | [Controlli di qualità](rules/quality-gates.md) | PHPStan a zero, Pest, PHPMD e PHPInsights, CI |
 | [Asset pubblici](rules/public-assets-symlinks.md) | `public_html` document root, symlink di temi e moduli |
 | [Story BMAD e coordinamento](rules/bmad-stories-and-coordination.md) | dove stanno story e decisioni, come si coordinano gli agenti |
+| [UI/UX](rules/ui-ux.md) | tre lenti di valutazione, modalità per superficie, tabelle, numeri, telefono, verifica su app vera |
 | [Nomi dei file Markdown](rules/markdown-filenames.md) | niente date nei nomi, kebab-case |
 
 ## Memorie (lezioni con evidenza)

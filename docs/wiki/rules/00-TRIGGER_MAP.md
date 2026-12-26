@@ -17,6 +17,7 @@ Quando riconosci il lavoro, carica **solo** le fonti della riga corrispondente. 
 | modificare un modulo o il tema, riallineare il base | [architettura modulare](modular-architecture.md), il `docs/` del modulo |
 | correggere PHPStan, scrivere o sistemare test | [controlli di qualità](quality-gates.md), [source-first](../memories/source-first-before-fix.md), [guardia del database di test](../memories/test-database-guard.md) |
 | toccare policy, permessi, ruoli | [abilità non dichiarate](../memories/filament-undeclared-abilities-allowed.md), [architettura modulare](modular-architecture.md#regole-di-codice) |
+| progettare o cambiare un'interfaccia (pannelli, dashboard, tabelle, pagina pubblica) | [UI/UX](ui-ux.md), audit `laravel/Modules/Roosko/docs/audit/ui-ux.md` |
 | toccare JS/CSS, Vite, `public_html` | [asset pubblici](public-assets-symlinks.md) |
 | CI rossa, `composer install` o lock | [controlli di qualità](quality-gates.md#ci-githubworkflows), [lock e CI](../memories/composer-lock-and-ci.md) |
 | file del modulo che non arrivano nel base | [gitignore del base](../memories/base-gitignore-hid-module-files.md) |

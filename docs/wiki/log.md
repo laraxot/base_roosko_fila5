@@ -10,6 +10,7 @@ qmd: "log registro modifiche wiki roosko"
 
 Una riga per ogni cambiamento di regola o di struttura, con la issue di riferimento. Le voci più recenti vanno in alto.
 
+- 2026-12-26: regola [UI/UX](rules/ui-ux.md) e riga nella trigger map, dopo il primo audit UI/UX (#35).
 - 2026-12-26: PHPMD e PHPInsights standalone in `laravel/tools/` e job `phpmd-phpinsights` in `tests.yml` (#34). Un solo ruleset PHPMD portato a PHPMD 3 (prima tre copie, soglie con nomi di PHPMD 2), config PHPInsights senza gli insight in conflitto con Pint e PHPStan, baseline PHPMD che può solo calare, soglie PHPInsights per modulo. Regola in [quality-gates](rules/quality-gates.md).
 - 2026-12-26: memoria `module-sync-is-integration` (lavoro di Media e Geo arrivato con il riallineamento, fermato dalla CI). Resolver dei conflitti ritirato dalla flotta (laraxot/bashscripts_fila5#62).
 - 2026-12-26: CI ridotta a `tests.yml` (#33). Tolti 23 workflow ereditati (mai eseguiti su `dev`, duplicati, finti controlli con `|| true`, commit automatici, `stale` che marcava le decisioni aperte) e le configurazioni di release. Regola in [quality-gates](rules/quality-gates.md#ci-githubworkflows).
