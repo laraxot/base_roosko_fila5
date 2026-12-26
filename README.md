@@ -68,8 +68,8 @@ Xot (basi Laraxot), User, Geo, Lang, Media, UI, Tenant, Job, Activity, Notify, G
 2. Installa le dipendenze:
    ```bash
    cd laravel
-   composer install   # installa anche wikimedia/composer-merge-plugin
-   composer update    # al primo giro: aggiunge le dipendenze dei moduli attivi (merge-plugin)
+   composer install   # versioni esatte da composer.lock, comprese le dipendenze dei moduli (merge-plugin)
+   # dopo aver cambiato il composer.json dell'app o di un modulo: composer update <pacchetto> e commit di composer.lock
    cp .env.example .env
    php artisan key:generate
    ```

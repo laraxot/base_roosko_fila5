@@ -4,6 +4,8 @@
 *.swp
 *.swo
 *.lock
+# lock dell'app versionato: CI e produzione installano le stesse versioni provate (#15)
+!laravel/composer.lock
 *.log
 *.tmp
 *.old
@@ -121,7 +123,6 @@ uploads
 /error_docs
 /logs
 docker
-*.lock
 .git-rewrite
 uploads
 laravel/stubs/

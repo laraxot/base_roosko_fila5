@@ -113,6 +113,7 @@
         "laravel/boost": "^2.10",
         "laravel/pint": "^1.32",
         "pestphp/pest": "^5.3",
+        "pestphp/pest-plugin-phpstan": "^5.3",
         "phpmd/phpmd": "^3.0",
         "phpstan/phpstan": "^2.3",
         "phpstan/phpstan-deprecation-rules": "^2.0",
