@@ -1,13 +1,15 @@
 <?php
 
+declare(strict_types=1);
+
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Password;
-use Illuminate\Auth\Events\PasswordReset;
-use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use Modules\Gdpr\Actions\Account\DeleteAccountAction;
+use Modules\User\Models\BaseUser;
 use function Laravel\Folio\{middleware, name};
 use Illuminate\Validation\Rule;
 use Livewire\Volt\Component;
-use Livewire\Attributes\Validate;
 use Livewire\Attributes\Locked;
 
 name('profile.edit');
@@ -15,13 +17,14 @@ middleware(['auth', 'verified']);
 
 new class extends Component {
     #[Locked]
-    public ?Modules\Fixcity\Models\User $user = null;
+    public ?BaseUser $user = null;
 
-    public string $name = '';
+    public string $first_name = '';
+
+    public string $last_name = '';
     public string $email = '';
     public string $current_password = '';
 
-    #[Validate('required|confirmed|min:6')]
     public string $new_password = '';
     public string $new_password_confirmation = '';
     public string $delete_confirm_password = '';
@@ -29,100 +32,86 @@ new class extends Component {
     public function mount(): void
     {
         $user = auth()->user();
-        if (!$user instanceof \Modules\Fixcity\Models\User) {
-            throw new \RuntimeException('Authenticated user is not a Fixcity User');
+        if (!$user instanceof BaseUser) {
+            throw new \RuntimeException('Authenticated user is not a BaseUser');
         }
 
         $this->user = $user;
-        $this->name = $user->name;
+        // Nome e cognome come nella registrazione (prima il campo "name", vuoto per chi si registra dal sito).
+        $first = (string) ($user->first_name ?? '');
+        $last = (string) ($user->last_name ?? '');
+        if ($first === '' && $last === '' && is_string($user->name) && $user->name !== '') {
+            [$first, $last] = array_pad(explode(' ', trim($user->name), 2), 2, '');
+        }
+        $this->first_name = $first;
+        $this->last_name = $last;
         $this->email = $user->email;
     }
 
     public function updateProfile(): void
     {
-        $validated = $this->validate([
-            'name' => 'required|string|min:3',
-            'email' => 'required|min:3|email|max:255|unique:users,email,' . $this->user->id . ',id',
+        abort_unless($this->user && $this->user->is(auth()->user()), 403);
+        // Unicità dell'email sul database degli utenti (connessione del modello): prima "unique:users"
+        // cercava la tabella nel database principale, dove non esiste, e il salvataggio andava in errore.
+        $this->validate([
+            'first_name' => 'required|string|min:2|max:100',
+            'last_name' => 'required|string|min:2|max:100',
+            'email' => ['required', 'email', 'max:255', Rule::unique($this->user::class, 'email')->ignore($this->user->getKey())],
         ]);
 
-        // if the user hasn't changed their name or email and we also want to make, don't update and show error
-        if (!$this->user) {
+        if ($this->user->first_name === $this->first_name && $this->user->last_name === $this->last_name && $this->user->email === $this->email) {
+            $this->dispatch('toast', message: __('Nothing to update.'), data: ['position' => 'top-right', 'type' => 'info']);
             return;
         }
 
-        if ($this->user->name === $this->name && $this->user->email === $this->email) {
-            $this->dispatch('toast', message: 'Nothing to update.', data: ['position' => 'top-right', 'type' => 'info']);
-            return;
-        }
+        app(\Modules\Predict\Actions\Profile\UpdatePlayerDetailsAction::class)
+            ->execute($this->user, $this->first_name, $this->last_name, $this->email);
 
-        if ($this->user) {
-            $this->user->fill(['email' => $this->email, 'name' => $this->name])->save();
-        }
-
-        $this->dispatch('toast', message: 'Successfully updated profile.', data: ['position' => 'top-right', 'type' => 'success']);
+        $this->dispatch('toast', message: __('Successfully updated profile.'), data: ['position' => 'top-right', 'type' => 'success']);
     }
 
     public function updatePassword(): void
     {
-        $validated = $this->validate();
-
-        if (!$this->user || !Hash::check($this->current_password, $this->user->password)) {
-            $this->dispatch('toast', message: 'Current Password Incorrect', data: ['position' => 'top-right', 'type' => 'danger']);
-            return;
+        try {
+            $this->validate([
+                'current_password' => ['required', 'current_password'],
+                'new_password' => ['required', 'confirmed', 'min:8'],
+            ]);
+            $user = auth()->user();
+            abort_unless($user instanceof BaseUser, 403);
+            $user->forceFill(['password' => Hash::make($this->new_password), 'remember_token' => Str::random(60)])->save();
+            $this->dispatch('toast', message: __('Successfully updated password.'), data: ['position' => 'top-right', 'type' => 'success']);
+        } finally {
+            $this->reset(['current_password', 'new_password', 'new_password_confirmation']);
         }
-
-        $this->dispatch('toast', message: 'Successfully updated password.', data: ['position' => 'top-right', 'type' => 'success']);
-        if ($this->user) {
-            $this->user->fill(['password' => Hash::make($this->new_password), 'remember_token' => Str::random(60)])->save();
-        }
-
-        $this->reset(['current_password', 'new_password', 'new_password_confirmation']);
     }
 
     public function destroy(): \Illuminate\Http\RedirectResponse
     {
-        if (!$this->user || !Hash::check($this->delete_confirm_password, $this->user->password)) {
-            $this->dispatch('toast', message: 'The Password you entered is incorrect', data: ['position' => 'top-right', 'type' => 'danger']);
-            $this->reset(['delete_confirm_password']);
-            return redirect()->back();
-        }
-
         $user = auth()->user();
-        if (!$user) {
-            return redirect('/');
+        abort_unless($user instanceof BaseUser, 403);
+        Gate::authorize('deleteOwnAccount', $user);
+        try {
+            $this->validate(['delete_confirm_password' => ['required', 'current_password']]);
+        } finally {
+            $this->reset(['delete_confirm_password']);
         }
+        app(DeleteAccountAction::class)->execute($user);
 
-        Auth::logout();
-
-        if ($user instanceof \Modules\Fixcity\Models\User) {
-            $user->delete();
-        }
-
-        request()
-            ->session()
-            ->invalidate();
-        request()
-            ->session()
-            ->regenerateToken();
-
-        return redirect('/');
+        return redirect('/'.app()->getLocale());
     }
 };
-
 ?>
 
 
-<x-layouts.app>
-
-    <x-slot name="header">
-        <h2 class="text-lg font-semibold leading-tight text-gray-800 dark:text-gray-200">
-            {{ __('pub_theme::profile_page.page.title.title') }}
-        </h2>
-    </x-slot>
+<x-layouts.app :title="__('pub_theme::headernav.my_data')">
+    <div class="mx-auto w-full max-w-3xl px-4 pt-8 sm:px-6">
+        <h1 class="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">{{ __('pub_theme::headernav.my_data') }}</h1>
+    </div>
 
     @volt('profile.edit')
-        <div class="pb-5">
-            <div class="mx-auto space-y-6">
+        <div class="pb-24 md:pb-10">
+            <div class="mx-auto mt-6 max-w-3xl space-y-6 px-4 sm:px-6">
 
                 {{-- Update Profile Section --}}
                 <section
@@ -135,7 +124,10 @@ new class extends Component {
                                 {{ __('pub_theme::profile_page.information.description.description') }}</p>
                         </header>
                         <form wire:submit="updateProfile" class="mt-6 space-y-6">
-                            <x-ui.input :label="__('pub_theme::auth_pages.fields.name.label')" type="text" id="name" name="name" wire:model="name" />
+                            <div class="grid gap-4 sm:grid-cols-2">
+                                <x-ui.input :label="__('pub_theme::auth.profile.first_name')" type="text" id="first_name" name="first_name" wire:model="first_name" autocomplete="given-name" />
+                                <x-ui.input :label="__('pub_theme::auth.profile.last_name')" type="text" id="last_name" name="last_name" wire:model="last_name" autocomplete="family-name" />
+                            </div>
                             <x-ui.input :label="__('pub_theme::auth_pages.fields.email_address.label')" type="email" id="email" name="email"
                                 wire:model="email" />
                             <div class="flex items-start">
@@ -176,6 +168,9 @@ new class extends Component {
                     </div>
                 </section>
                 {{-- End Update Password Section --}}
+
+                {{-- Assistente AI: token per il server MCP (Modules/Predict/docs/mcp-server.md) --}}
+                @livewire('predict.ai-assistant-access')
 
                 <div
                     class="p-4 bg-white shadow sm:p-8 dark:bg-gray-800 sm:rounded-lg dark:bg-gray-900/50 dark:border dark:border-gray-200/10">

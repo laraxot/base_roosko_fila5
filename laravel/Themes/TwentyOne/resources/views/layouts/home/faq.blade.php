@@ -1,4 +1,4 @@
-<section class="rounded-lg py-10 px-14 bg-white grid grid-cols-1 lg:grid-cols-[40%,60%]">
+<section class="rounded-lg py-10 px-4 sm:px-14 bg-white grid grid-cols-1 lg:grid-cols-[40%,60%]">
     <div>
         <h2 class="text-2xl text-neutral-5 mb-2 leading-10 font-semibold">
             {{ __('pub_theme::home_sections.faq.heading.title') }}

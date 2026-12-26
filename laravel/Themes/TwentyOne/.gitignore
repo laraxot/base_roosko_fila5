@@ -92,3 +92,21 @@ phpinsights.php
 .php-cs-fixer.dist.php
 *.lock
 .windsurf/
+
+# screenshot di comparazione visiva (artefatti locali)
+docs/project/visual-comparison/
+docs/visual-comparison/
+docs/archive/
+docs/**/archive/
+docs/archived/
+docs/**/archived/
+_docs/
+.claude-audit/
+audit-coverage
+Main_files
+
+docs/screenshots/
+
+# Indice vettoriale locale (non versionare)
+ruvector.db
+docs/Main_files/

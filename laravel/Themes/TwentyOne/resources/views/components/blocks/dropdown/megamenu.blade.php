@@ -4,7 +4,8 @@ use Illuminate\Support\Facades\Cache;
 use Livewire\Volt\Component;
 
 new class extends Component {
-    public $model;
+    #[\Livewire\Attributes\Locked]
+    public string $model;
 
     public function with(): array
     {
@@ -16,7 +17,7 @@ new class extends Component {
     }
 }
 ?>
-<div>
+<div class="hidden md:block">
     @volt()
     <div>
         <button class="flex items-center space-x-1 text-sm font-semibold text-gray-600 hover:text-blue-600" data-dropdown-toggle="dropdown-markets">
@@ -29,7 +30,7 @@ new class extends Component {
                 @foreach($items as $item)
                 <li class="flex flex-col w-[220px] p-3 space-y-4 transition-colors rounded justify-content-between hover:ring-1 hover:ring-gray-100">
                     <a href="
-                        {{ route('category.view', ['lang'=>$lang,'slug' => $item->slug ]) }}
+                        {{ route('category.view', ['slug' => $item->slug]) }}
                         ">
                         <div class="flex items-center space-x-2">
                             <span class="grid text-blue-600 bg-blue-100 rounded place-items-center size-8">
@@ -50,7 +51,7 @@ new class extends Component {
                         @foreach($item->children as $child)
                         <li>
                             <a class="block p-1 -ms-1 hover:text-blue-600" href="
-                                    {{ route('category.view', ['lang'=>$lang,'slug' => $child->slug ]) }}
+                                    {{ route('category.view', ['slug' => $child->slug]) }}
                                     ">
                                 {{ $child->title }}
                             </a>

@@ -13,6 +13,15 @@
         $activity = app(\Modules\Predict\Actions\Predict\GetMarketActivityAction::class)->execute($predict);
         $related = app(\Modules\Predict\Actions\Predict\GetRelatedMarketsAction::class)->execute($predict);
     @endphp
+    @auth
+        @livewire('predict.my-positions', ['predictId' => (int) $predict->id], key('positions-'.$predict->id))
+    @endauth
+
+    {{-- "Segui" serve solo finché il risultato non c'è: dopo è già nella campanella --}}
+    @if (in_array(app(\Modules\Predict\Actions\Predict\GetMarketStateAction::class)->execute($predict), [\Modules\Predict\Actions\Predict\GetMarketStateAction::OPEN, \Modules\Predict\Actions\Predict\GetMarketStateAction::CLOSED], true))
+        @livewire('predict.watch-button', ['predictId' => (int) $predict->id], key('watch-'.$predict->id))
+    @endif
+
     {{-- Regole di risoluzione (come Kalshi): da dove viene il risultato e quando si annulla. --}}
     <section class="mt-6 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800" aria-labelledby="rules-{{ $predict->id }}">
         <h2 id="rules-{{ $predict->id }}" class="mb-3 text-lg font-semibold text-gray-900 dark:text-white">{{ __('predict::rules.title') }}</h2>
@@ -67,6 +76,8 @@
             @endforelse
         </section>
     </div>
+
+    <x-predict::share-market :predict="$predict" />
 
     @livewire('predict.market-discussion', ['predictId' => (int) $predict->id], key('discussion-'.$predict->id))
 

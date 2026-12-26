@@ -6,7 +6,8 @@
     sono tre consensi separati, il marketing e' facoltativo e parte non spuntato. Testi: gdpr::register.* (it/en/de/es).
 --}}
 @php
-    $privacyUrl = url(app()->getLocale().'/privacy-policy');
+    // pagina CMS 'privacy' (privacy.json); prima '/privacy-policy' dava 404 dal modulo di registrazione
+    $privacyUrl = url(app()->getLocale().'/privacy');
     $termsUrl = url(app()->getLocale().'/terms');
     $fields = [
         ['name' => 'first_name', 'type' => 'text', 'autocomplete' => 'given-name', 'hint' => false],

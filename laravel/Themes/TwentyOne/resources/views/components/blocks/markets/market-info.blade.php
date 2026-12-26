@@ -56,7 +56,7 @@
             @endphp
             
             @foreach($relatedMarkets as $related)
-            <a href="{{ route('market.detail', ['slug' => $related['id']]) }}" class="block p-3 bg-gray-50 dark:bg-slate-700 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-600 transition-colors">
+            <a href="{{ url(app()->getLocale().'/predicts/'.rawurlencode((string) ($related['slug'] ?? $related['id']))) }}" class="block p-3 bg-gray-50 dark:bg-slate-700 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-600 transition-colors">
                 <div class="text-sm font-medium text-gray-900 dark:text-white">{{ $related['title'] }}</div>
                 <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
                     {{ number_format($related['yes_price'] * 100, 0) }}¢ {{ __('pub_theme::market_common.terms.yes_upper.label') }} • {{ number_format($related['no_price'] * 100, 0) }}¢ {{ __('pub_theme::market_common.terms.no_upper.label') }}

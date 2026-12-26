@@ -57,8 +57,8 @@
                     {{-- Volume Info --}}
                     @if($show_volume)
                     <div class="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400 mb-4">
-                        <span>{{ __('pub_theme::blocks_markets.card.volume_amount.label', ['amount' => '€25.2K']) }}</span>
-                        <span>{{ trans_choice('pub_theme::market_common.stats.traders_count.label', 1234, ['count' => '1,234']) }}</span>
+                        <span>Volume (crediti virtuali): 25.2K</span>
+                        <span>1,234 traders</span>
                     </div>
                     @endif
 
@@ -103,8 +103,8 @@
 
                     @if($show_volume)
                     <div class="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400 mb-4">
-                        <span>{{ __('pub_theme::blocks_markets.card.volume_amount.label', ['amount' => '€45.8K']) }}</span>
-                        <span>{{ trans_choice('pub_theme::market_common.stats.traders_count.label', 2156, ['count' => '2,156']) }}</span>
+                        <span>Volume (crediti virtuali): 45.8K</span>
+                        <span>2,156 traders</span>
                     </div>
                     @endif
 
@@ -148,8 +148,8 @@
 
                     @if($show_volume)
                     <div class="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400 mb-4">
-                        <span>{{ __('pub_theme::blocks_markets.card.volume_amount.label', ['amount' => '€89.3K']) }}</span>
-                        <span>{{ trans_choice('pub_theme::market_common.stats.traders_count.label', 3789, ['count' => '3,789']) }}</span>
+                        <span>Volume (crediti virtuali): 89.3K</span>
+                        <span>3,789 traders</span>
                     </div>
                     @endif
 
@@ -193,8 +193,8 @@
 
                     @if($show_volume)
                     <div class="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400 mb-4">
-                        <span>{{ __('pub_theme::blocks_markets.card.volume_amount.label', ['amount' => '€67.1K']) }}</span>
-                        <span>{{ trans_choice('pub_theme::market_common.stats.traders_count.label', 1890, ['count' => '1,890']) }}</span>
+                        <span>Volume (crediti virtuali): 67.1K</span>
+                        <span>1,890 traders</span>
                     </div>
                     @endif
 
@@ -238,8 +238,8 @@
 
                     @if($show_volume)
                     <div class="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400 mb-4">
-                        <span>{{ __('pub_theme::blocks_markets.card.volume_amount.label', ['amount' => '€34.7K']) }}</span>
-                        <span>{{ trans_choice('pub_theme::market_common.stats.traders_count.label', 967, ['count' => '967']) }}</span>
+                        <span>Volume (crediti virtuali): 34.7K</span>
+                        <span>967 traders</span>
                     </div>
                     @endif
 
@@ -283,8 +283,8 @@
 
                     @if($show_volume)
                     <div class="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400 mb-4">
-                        <span>{{ __('pub_theme::blocks_markets.card.volume_amount.label', ['amount' => '€19.4K']) }}</span>
-                        <span>{{ trans_choice('pub_theme::market_common.stats.traders_count.label', 743, ['count' => '743']) }}</span>
+                        <span>Volume (crediti virtuali): 19.4K</span>
+                        <span>743 traders</span>
                     </div>
                     @endif
 

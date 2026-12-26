@@ -33,7 +33,7 @@
             
             {{-- Subheadline —}}
             <p class="mt-6 max-w-3xl mx-auto text-lg md:text-2xl text-slate-300 leading-relaxed">
-                {{ __('pub_theme::home_page.hero.intro.description') }} 
+                {{ __('pub_theme::home_page.hero.intro.description') }}
                 <span class="text-emerald-400 font-semibold">{{ __('pub_theme::home_page.hero.highlight.description') }}</span>
             </p>
             
@@ -53,9 +53,9 @@
                 </div>
                 <div class="text-center" data-kinetic-counter="{{ $stats['volume'] ?? 0 }}" data-kinetic-duration="2000">
                     <div class="text-3xl md:text-4xl font-bold text-purple-400">
-                        <span class="counter-value" data-prefix="€" data-suffix="K">0</span>
+                        <span class="counter-value" data-prefix="" data-suffix="K">0</span>
                     </div>
-                    <div class="text-sm md:text-base text-slate-400 mt-1">{{ __('pub_theme::home_page.stats.trading_volume.label') }}</div>
+                    <div class="text-sm md:text-base text-slate-400 mt-1">Crediti virtuali movimentati</div>
                 </div>
             </div>
             
@@ -277,7 +277,7 @@
                 {{ __('pub_theme::home_page.final_cta.title.title') }}
             </h2>
             <p class="text-xl text-slate-300 max-w-2xl mx-auto mb-8">
-                {{ __('pub_theme::home_page.final_cta.intro.description') }} 
+                {{ __('pub_theme::home_page.final_cta.intro.description') }}
                 <span class="text-emerald-400 font-semibold">{{ __('pub_theme::home_page.final_cta.highlight.description') }}</span>
             </p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center">

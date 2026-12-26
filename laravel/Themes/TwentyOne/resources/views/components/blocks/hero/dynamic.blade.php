@@ -10,7 +10,7 @@
 @php
     // Convert to collection and ensure we have max 3 trending markets
     $trending_markets = collect($trending_markets)->take(3);
-    
+
     // Get market data from PredictService
     $market_data = app('Modules\\Predict\\Services\\PredictService')
         ->getMarketsData($trending_markets->all());

@@ -138,8 +138,8 @@ $colorMap = [
                     {{-- Volume Info --}}
                     @if($show_volume)
                     <div class="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400 mb-4">
-                        <span>{{ __('pub_theme::blocks_markets.card.volume_amount.label', ['amount' => '€'.number_format($market['volume'] / 1000, 1).'K']) }}</span>
-                        <span>{{ trans_choice('pub_theme::market_common.stats.traders_count.label', $market['traders'], ['count' => number_format($market['traders'])]) }}</span>
+                        <span>Volume (crediti virtuali): {{ number_format($market['volume'] / 1000, 1) }}K</span>
+                        <span>{{ number_format($market['traders']) }} traders</span>
                     </div>
                     @endif
 

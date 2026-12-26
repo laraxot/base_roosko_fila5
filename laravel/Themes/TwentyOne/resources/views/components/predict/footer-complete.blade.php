@@ -76,10 +76,11 @@
                 </p>
                 <form action="{{ $newsletterAction }}" method="POST" class="space-y-2">
                     @csrf
-                    <input type="email" 
+                    <label class="sr-only" for="newsletter-email-footer">Email address</label>
+                    <input id="newsletter-email-footer" type="email" autocomplete="email"
                            name="email" 
-                           placeholder="{{ __('pub_theme::predict_footer.newsletter.email.placeholder') }}" 
-                           class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+                           placeholder="Enter your email" 
+                           class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
                            required>
                     <button type="submit" 
                             class="w-full px-4 py-3 bg-gradient-to-r from-indigo-500 to-violet-500 hover:from-indigo-600 hover:to-violet-600 text-white font-bold rounded-lg transition-all duration-200 text-sm">
@@ -100,13 +101,13 @@
             </div>
             
             {{-- Disclaimer --}}
-            <div class="text-slate-500 text-xs mb-2">
-                <p>© 2026 Predict. {{ __('pub_theme::blocks_footer.social.rights_reserved.message') }}</p>
+            <div class="text-slate-300 text-xs mb-2">
+                <p>© 2026 Predict. All rights reserved.</p>
                 <p class="mt-2">
                     <strong>{{ __('pub_theme::predict_footer.disclaimer.heading.label') }}</strong> {{ __('pub_theme::predict_footer.disclaimer.credits.description') }}
                 </p>
                 <p class="mt-2">
-                    {{ __('pub_theme::predict_footer.disclaimer.risk.description') }}
+                    Credits cannot be bought, sold, or converted into money. This is not gambling or financial advice.
                 </p>
             </div>
         </div>

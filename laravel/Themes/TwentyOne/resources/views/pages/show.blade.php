@@ -8,7 +8,7 @@
 		</h1>
 		{{-- <div class="flex items-center gap-2.5">
 			<p class="text-base font-roboto text-neutral-5">
-				Our ranking consider the profit and loss only
+				Our ranking considers virtual-credit scores only
 			</p>
 			<div class="flex items-center gap-2.5">
 				<div

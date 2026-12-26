@@ -1,9 +1,6 @@
-{{-- Blocco CMS "Scommetti": PlaceBetWidget per il mercato della pagina (predictId arriva dai dati pagina). --}}
-@php
-    $predictId = $data['predictId'] ?? $predictId ?? null;
-@endphp
-@if(is_numeric($predictId))
+@php($marketId = filter_var($predictId ?? $data['predictId'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]))
+@if ($marketId !== false)
     <div class="mt-6">
-        @livewire(\Modules\Predict\Filament\Widgets\PlaceBetWidget::class, ['predictId' => (int) $predictId], key('place-bet-'.$predictId))
+        @livewire(\Modules\Predict\Filament\Widgets\PlaceBetWidget::class, ['predictId' => $marketId], key('place-bet-'.$marketId))
     </div>
 @endif

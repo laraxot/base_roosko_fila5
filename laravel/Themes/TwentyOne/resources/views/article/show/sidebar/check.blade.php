@@ -103,9 +103,7 @@
             </div>
         </div>
         <div class="flex w-full items-center justify-center py-3 mb-3">
-            <a href="/m/cash-in" class="text-blue-1 font-semibold"
-                >{{ __('pub_theme::article_show.sidebar.add_real_money.label') }}</a
-                >
+            <span class="text-sm font-semibold text-gray-600 dark:text-gray-300">Virtual credits only — no real-world value</span>
         </div>
         <div class="px-4 mb-3">
             <div
