@@ -41,7 +41,7 @@ CI: `.github/workflows/tests.yml` contiene questi job:
 - concorrenza su MariaDB;
 - marcatori di conflitto.
 
-`comprehensive-quality.yml` contiene i quality gate e la copertura.
+È l'unico workflow: gli altri sono stati tolti con #33 (vedi [quality-gates](../rules/quality-gates.md)).
 
 ## Riallineare un modulo nel base
 

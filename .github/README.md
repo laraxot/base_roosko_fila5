@@ -28,9 +28,8 @@ related:
 | `pull_request_template.md` | Template PR (default) | ✅ [docs.github.com](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository) |
 | `ISSUE_TEMPLATE/` | Form per nuove issue (9 file) | ✅ [docs.github.com](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-an-issue-template-for-your-repository) |
 | `DISCUSSION_TEMPLATE/` | Form per nuove discussion (1 file) | ✅ [docs.github.com](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-discussion-templates-for-your-repository) |
-| `workflows/` | GitHub Actions CI/CD + module-release.yml | ✅ [docs.github.com](https://docs.github.com/en/actions/using-workflows) |
+| `workflows/` | Solo `tests.yml`, il gate di qualità (audit #33) | ✅ [docs.github.com](https://docs.github.com/en/actions/using-workflows) |
 | `dependabot.yml` | Config Dependabot | ✅ [docs.github.com](https://docs.github.com/en/code-security/dependabot) |
-| `release-drafter-config.yml` | Config release-drafter | ✅ [release-drafter](https://github.com/release-drafter/release-drafter) |
 | `copilot-instructions.md` | GitHub Copilot agent | ✅ [docs.github.com](https://docs.github.com/en/copilot) |
 | `prompts/` | Symlink → `bashscripts/ai/.agents/prompts` (design/UI skill trees) | ✅ junction — vedi [agent-config-junctions-ssot.md](../docs/wiki/concepts/agent-config-junctions-ssot.md) |
 
@@ -51,7 +50,7 @@ Nota audit 2026-06-05: `get-shit-done/bin/gsd-tools.cjs` e `get-shit-done/bin/li
 | `DISCUSSION_CONTENT/` (30 file, 128K) | ❌ ELIMINATO | **Non GitHub-recognized** (GitHub usa `DISCUSSION_TEMPLATE/`). Nomi italiani (R12 violation). Duplicava contenuto di `DISCUSSION_TEMPLATE/`. |
 | `ISSUES/` (3 file, 24K) | `docs/stories/EPIC-DESIGN-COMUNI-REPLICATION.md`, `docs/stories/STORY-SIXTEEN-CRITICAL-CORRECTION-2026-04.md`, `docs/chat/sync-multi-agent-test.md` | **Non GitHub-recognized**. SSoT stories = `docs/stories/`, chat = `docs/chat/`. |
 | `DISCUSSIONS/` (4 file, 40K) | `docs/wiki/decisions/adr-001-tailwind-apply.md`, `docs/wiki/decisions/adr-002-tailwind-apply-design-comuni.md`, `docs/architecture/design-comuni-architecture-2026-04.md`, `docs/chat/sync-test-001-cli-success.md` | **Non GitHub-recognized**. ADRs in `docs/wiki/decisions/`, arch in `docs/architecture/`, chat in `docs/chat/`. |
-| `templates/module-release.yml` | `.github/workflows/module-release.yml` | **Non GitHub-recognized**. Workflow GitHub Actions va in `workflows/`. |
+| `templates/module-release.yml` | `.github/workflows/module-release.yml`, poi eliminato (#33) | **Non GitHub-recognized**. Il workflow non aveva chiamanti ed è stato tolto con l'audit dei workflow. |
 | `contributing.md` (lowercase) | ❌ ELIMINATO | Duplicato di `CONTRIBUTING.md` (case-sensitive Linux, ma GitHub canonical = uppercase). |
 | `security.md` (lowercase) | ❌ ELIMINATO | Duplicato di `SECURITY.md`. |
 | `funding.yml` (lowercase) | ❌ ELIMINATO | Duplicato di `FUNDING.yml`. |
@@ -60,7 +59,7 @@ Nota audit 2026-06-05: `get-shit-done/bin/gsd-tools.cjs` e `get-shit-done/bin/li
 | `DESIGN_COMUNI_CONVERSION.md` (5.8K) | `docs/architecture/design-comuni-pages-conversion-2026-04.md` | Planning doc, va in SSoT architettura. |
 | `context-mode/` | ELIMINATO | Cache/sessioni runtime MCP: non e GitHub-native e non va versionata sotto `.github/`. |
 
-## Risultato finale (12 path, 0 ridondanza)
+## Risultato finale (11 path, 0 ridondanza)
 
 ```
 .github/
@@ -70,9 +69,8 @@ Nota audit 2026-06-05: `get-shit-done/bin/gsd-tools.cjs` e `get-shit-done/bin/li
 ├── pull_request_template.md     (GitHub-recognized)
 ├── ISSUE_TEMPLATE/              (GitHub-recognized, 9 form)
 ├── DISCUSSION_TEMPLATE/         (GitHub-recognized, 1 form)
-├── workflows/                   (GitHub Actions + module-release.yml)
+├── workflows/                   (solo tests.yml, audit #33)
 ├── dependabot.yml               (Dependabot config)
-├── release-drafter-config.yml   (release-drafter)
 ├── copilot-instructions.md      (Copilot agent)
 ├── prompts/                     (symlink → bashscripts/ai/.agents/prompts)
 ├── agents/                      (opencode integration, 11 file gsd-*)
