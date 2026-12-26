@@ -310,9 +310,8 @@ laravel/Modules/Geo/test-results/
 .windsurf/
 .claude/
 /docs/wiki/skills/
-/docs/wiki/rules/
 docs/project/visual-comparison/
-laravel/docs/project/visual-comparison/docs/wiki/rules/
+laravel/docs/project/visual-comparison/
 .bmad-output
 .bmad
 .claude*
