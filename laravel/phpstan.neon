@@ -3,6 +3,8 @@ includes:
     # Larastan is loaded by phpstan/extension-installer.
     # - ./vendor/nesbot/carbon/extension.neon
     - ./vendor/phpstan/phpstan/conf/bleedingEdge.neon
+    # solo i moduli attivi in modules_statuses.json
+    - ./phpstan-inactive-modules.php
     # - ./vendor/thecodingmachine/phpstan-safe-rule/phpstan-safe-rule.neon
     # Pest extension is loaded by phpstan/extension-installer.
 

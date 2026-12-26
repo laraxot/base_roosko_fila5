@@ -16,6 +16,22 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  conflict-markers:
+    name: Nessun marcatore di conflitto
+    # Un merge con conflitti non risolti committato rompe la sintassi di file che i job Pest e PHPStan non
+    # toccano (moduli condivisi, viste, traduzioni): e' successo con 449077ba (#30). Controllo veloce su tutto laravel/.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Cerca <<<<<<< e >>>>>>> nei file di codice
+        run: |
+          if git grep -n -I -E '^(<<<<<<<|>>>>>>>)( |$)' -- 'laravel/*.php' 'laravel/*.json' 'laravel/*.js' 'laravel/*.css' 'laravel/*.yml' 'laravel/*.yaml' 'laravel/*.neon' ':!laravel/vendor'; then
+            echo "::error::Marcatori di conflitto non risolti: risolvere analizzando entrambe le versioni, poi commit"
+            exit 1
+          fi
+
   pest:
     name: Pest ${{ matrix.module }}
     runs-on: ubuntu-latest
@@ -45,12 +61,11 @@ jobs:
           restore-keys: composer-files-
 
       - name: Install dependencies
-        # composer.lock non e' versionato: la risoluzione avviene qui. Il primo passaggio installa
-        # wikimedia/composer-merge-plugin, il secondo risolve anche i composer.json dei moduli.
+        # composer.lock e' versionato (#15): si installano esattamente le versioni provate, comprese le
+        # dipendenze dei moduli unite da wikimedia/composer-merge-plugin.
         run: |
           mkdir -p bootstrap/cache storage/framework/{cache,sessions,views} storage/logs
           composer install --no-interaction --no-progress --prefer-dist --no-scripts
-          composer update --no-interaction --no-progress --prefer-dist --no-scripts
 
       - name: Environment
         run: |
@@ -75,6 +90,9 @@ jobs:
           APP_URL=http://roosko.local
           DB_CONNECTION=sqlite
           DB_DATABASE=:memory:
+          # TestDatabaseGuard (Xot) rifiuta ogni connessione sqlite su un file senza "test" nel nome:
+          # senza questa riga user_sqlite ricade su database/roosko_user.sqlite, il database vero.
+          DB_DATABASE_USER=test_user
           CACHE_STORE=array
           SESSION_DRIVER=array
           QUEUE_CONNECTION=sync
@@ -124,7 +142,6 @@ jobs:
         run: |
           mkdir -p bootstrap/cache
           composer install --no-interaction --no-progress --prefer-dist --no-scripts
-          composer update --no-interaction --no-progress --prefer-dist --no-scripts
 
       - name: PHPStan (config unica laravel/phpstan.neon)
         # Larastan avvia l'app: servono .env con chiave e le cartelle di storage.
@@ -196,7 +213,6 @@ jobs:
         run: |
           mkdir -p bootstrap/cache
           composer install --no-interaction --no-progress --prefer-dist --no-scripts
-          composer update --no-interaction --no-progress --prefer-dist --no-scripts
 
       - name: Setup Node
         uses: actions/setup-node@v5
@@ -257,11 +273,10 @@ jobs:
         run: |
           mkdir -p bootstrap/cache storage/framework/{cache,sessions,views} storage/logs
           composer install --no-interaction --no-progress --prefer-dist --no-scripts
-          composer update --no-interaction --no-progress --prefer-dist --no-scripts
 
       - name: Environment
         run: |
-          printf 'APP_NAME=Roosko\nAPP_ENV=testing\nAPP_KEY=\nAPP_DEBUG=true\nAPP_URL=http://roosko.local\nDB_CONNECTION=sqlite\nDB_DATABASE=:memory:\nCACHE_STORE=array\nSESSION_DRIVER=array\nQUEUE_CONNECTION=sync\nMAIL_MAILER=array\nLOG_CHANNEL=single\n' > .env
+          printf 'APP_NAME=Roosko\nAPP_ENV=testing\nAPP_KEY=\nAPP_DEBUG=true\nAPP_URL=http://roosko.local\nDB_CONNECTION=sqlite\nDB_DATABASE=:memory:\nDB_DATABASE_USER=test_user\nCACHE_STORE=array\nSESSION_DRIVER=array\nQUEUE_CONNECTION=sync\nMAIL_MAILER=array\nLOG_CHANNEL=single\n' > .env
           cp .env .env.testing
           php artisan key:generate --force
           php artisan key:generate --force --env=testing

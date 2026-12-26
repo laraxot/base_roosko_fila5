@@ -67,7 +67,7 @@ $res = [
         'user_sqlite' => [
             'driver' => 'sqlite',
             'url' => env('DATABASE_URL'),
-            'database' => database_path($userDatabase.'.sqlite'),
+            'database' => $sqlitePath((string) $userDatabase),
             'prefix' => '',
             'foreign_key_constraints' => env('DB_FOREIGN_KEYS', true),
         ],
