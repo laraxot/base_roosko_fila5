@@ -10,5 +10,6 @@ qmd: "log registro modifiche wiki roosko"
 
 Una riga per ogni cambiamento di regola o di struttura, con la issue di riferimento. Le voci più recenti vanno in alto.
 
+- 2026-12-26: memoria `module-sync-is-integration` (lavoro di Media e Geo arrivato con il riallineamento, fermato dalla CI). Resolver dei conflitti ritirato dalla flotta (laraxot/bashscripts_fila5#62).
 - 2026-12-26: CI ridotta a `tests.yml` (#33). Tolti 23 workflow ereditati (mai eseguiti su `dev`, duplicati, finti controlli con `|| true`, commit automatici, `stale` che marcava le decisioni aperte) e le configurazioni di release. Regola in [quality-gates](rules/quality-gates.md#ci-githubworkflows).
 - 2026-12-26: wiki creata (#32). I bootstrap degli agenti (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `QWEN.md`, `MEMORY.md`) descrivevano FixCity e rimandavano a file inesistenti: ora rimandano a questa wiki. Tolti dalla radice i report di altri progetti.

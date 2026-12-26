@@ -18,3 +18,4 @@ Ogni memoria è una lezione con evidenza: cosa è successo, perché, cosa fare. 
 | [base-gitignore-hid-module-files](base-gitignore-hid-module-files.md) | una riga del `.gitignore` del base nascondeva i test di Tenant: verde in locale, rosso in CI |
 | [composer-lock-and-ci](composer-lock-and-ci.md) | senza lock la CI installava un'altra Filament e il bundle del tema non coincideva |
 | [test-database-guard](test-database-guard.md) | `TestDatabaseGuard` di Xot rifiuta i database senza «test» nel nome: `DB_DATABASE_USER=test_user` |
+| [module-sync-is-integration](module-sync-is-integration.md) | riallineare porta anche il lavoro degli altri: verifica tutto il perimetro, correggi alla sorgente |
