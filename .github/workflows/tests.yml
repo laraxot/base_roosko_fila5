@@ -115,9 +115,9 @@ jobs:
         run: php vendor/bin/pest Modules/${{ matrix.module }}/tests
 
   phpstan:
-    name: PHPStan moduli di dominio
+    name: PHPStan su tutti i moduli attivi (app e test)
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     defaults:
       run:
         working-directory: laravel
@@ -150,9 +150,9 @@ jobs:
         run: |
           printf 'APP_NAME=Roosko\nAPP_ENV=local\nAPP_KEY=\nAPP_URL=http://roosko.local\nDB_CONNECTION=sqlite\n' > .env
           php artisan key:generate --force
-          php vendor/bin/phpstan analyse --memory-limit=2G --no-progress \
-            Modules/Roosko/app Modules/Warehouse/app Modules/Processing/app Modules/Weighing/app \
-            Modules/Labeling/app Modules/Waste/app Modules/Rentri/app
+          # Modules intero, come il comando di riferimento: phpstan-inactive-modules.php esclude i moduli spenti.
+          # A zero dal 26/12 (#29): ogni nuova segnalazione rompe la CI e si corregge alla sorgente.
+          php vendor/bin/phpstan analyse Modules --memory-limit=8G --no-progress
 
   assets:
     name: Bundle Vite versionati
