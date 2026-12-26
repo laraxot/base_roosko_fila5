@@ -287,7 +287,6 @@ docs.old/
 # Second brain — no-docs-archive-rule: albero parallelo vietato (NON confondere con docs/wiki/_archive/)
 **/docs/archive/
 
-laravel/Modules/Tenant/tests/
 .swarm/
 *.db
 
