@@ -41,7 +41,8 @@ jobs:
       - name: Install dependencies
         working-directory: laravel
         run: |
-          mkdir -p bootstrap/cache
+          # il composer interno di composer-merge-plugin lancia package:discover anche con --no-scripts: servono le cartelle di storage
+          mkdir -p bootstrap/cache storage/framework/{cache,sessions,views} storage/logs
           chmod -R 777 bootstrap/cache
           composer install --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
 
@@ -134,7 +135,8 @@ jobs:
       - name: Install dependencies
         working-directory: laravel
         run: |
-          mkdir -p bootstrap/cache
+          # il composer interno di composer-merge-plugin lancia package:discover anche con --no-scripts: servono le cartelle di storage
+          mkdir -p bootstrap/cache storage/framework/{cache,sessions,views} storage/logs
           chmod -R 777 bootstrap/cache
           composer install --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
 
