@@ -452,3 +452,6 @@ bun.lockb
 
 # Grafo di graphify: output generato e rigenerabile (graphify update .), mai versionato (ADR Xot 0058)
 docs/graphify/
+
+# Script usati dai workflow in .github/workflows (es. guard-commit-issue.sh per commit-issue-check.yml): vanno versionati
+!/.github/scripts/

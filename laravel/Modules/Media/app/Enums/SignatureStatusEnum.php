@@ -10,19 +10,35 @@ use Filament\Support\Contracts\HasLabel;
 use Modules\Xot\Traits\EnumTrait;
 
 /**
- * Stato di una firma leggera su telefono/dispositivo.
- * Firma grafometrica semplice, dichiarata per quello che è:
- * non è FEA/QES e non va venduta come firma vincolante.
- * Label/color/icon/description nelle traduzioni
- * signature_status_enum.php (it/en/es), mai hardcoded.
- *
- * Migrato da dade1987/gestionale_commesse (iTER7) con permesso
- * dell'autore, adattato ai confini Laraxot.
+ * Firma leggera documenti in Media (AF-8.10): nome, data/ora e
+ * hash del documento firmato. NON e FEA/FEQ e non promette valore
+ * legale: quello lo decide un provider qualificato, fuori lotto.
+ * Modello firma NON censito nel modulo: gateway fail-closed.
+ * Prototipo Laraxot: contratti Filament + EnumTrait, presentazione
+ * solo in lang/{it,en}/signature_status_enum.php.
  */
 enum SignatureStatusEnum: string implements HasColor, HasIcon, HasLabel
 {
     use EnumTrait;
 
-    case Captured = 'captured';
+    case Pending = 'pending';
+    case Signed = 'signed';
+    case Declined = 'declined';
+    case Expired = 'expired';
     case Revoked = 'revoked';
+
+    /** @return list<self> */
+    public function allowedNext(): array
+    {
+        return match ($this) {
+            self::Pending => [self::Signed, self::Declined, self::Expired, self::Revoked],
+            self::Signed => [self::Revoked],
+            self::Declined, self::Expired, self::Revoked => [],
+        };
+    }
+
+    public function canTransitionTo(self $next): bool
+    {
+        return $next === $this || in_array($next, $this->allowedNext(), true);
+    }
 }

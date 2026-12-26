@@ -17,36 +17,13 @@ These are documented here for reference and future restoration if those modules 
 
 ## Disabled Components
 
-### 1. InteractiveMap.php (Livewire Component)
+### 1. InteractiveMap.php (Livewire Component) — rimosso
 
-**Location**: `app/Livewire/Components/Map/InteractiveMap.php.old`  
-**Status**: ❌ Disabled (renamed to .old)  
-**Reason**: Depends on `Modules\Geo\Services` which is not installed
+**Stato**: ❌ Rimosso. Il file parcheggiato `app/Livewire/Components/Map/InteractiveMap.php.old` è stato cancellato.
+**Perché**: importava classi `Modules\Geo\Actions\{Map,Geocoding}\*` mai implementate e violava la regola "UI non importa Geo" (la direzione corretta è Geo → UI). Nessun codice lo usava. Vedi [geo-dependency-violation-interactive-map.md](geo-dependency-violation-interactive-map.md).
+**Resta**: la vista `resources/views/livewire/components/map/interactive-map.blade.php`, controllata dal test Geo `MapStaysBelowModalsTest`.
 
-#### Dependencies
-```php
-use Modules\Geo\Services\GeocodingService;
-use Modules\Geo\Services\MapService;
-```
-
-#### Functionality
-- Interactive map display with markers
-- Geocoding (address search to coordinates)
-- Map filters and statistics
-- Data export (JSON, CSV, GeoJSON, KML)
-
-#### Geo Module Services Required
-- `MapService::getMarkers()` — Fetch markers for map display
-- `MapService::getMapStats()` — Get map statistics
-- `MapService::exportData()` — Export map data
-- `GeocodingService::geocodeAddress()` — Convert address to coordinates
-- `GeocodingService::getSuggestions()` — Autocomplete address suggestions
-
-#### Restoration Steps
-If `Modules/Geo` is installed:
-1. Rename `InteractiveMap.php.old` → `InteractiveMap.php`
-2. Verify Geo module exports the required services
-3. Test geocoding and export functionality
+Se serve una mappa interattiva, va scritta in `Modules/Geo` (che può dipendere da UI), recuperando dalla storia git il vecchio file se utile.
 
 ### 2. Cms Action Dependency
 

@@ -1,28 +1,13 @@
 <?php
 
 declare(strict_types=1);
-/*
- * Chiavi lette da Modules\Xot\Traits\EnumTrait tramite TransTrait::transClass():
- * la chiave e' `<modulo>::<snake(NomeClasse)>.values.<valore>.<attributo>`.
- * Il suffisso `Enum` NON viene rimosso dal nome del file: vedi
- * TransTrait::getKeyTransClass(). Senza queste voci getLabel()/getColor()/getIcon()
- * restituiscono la stringa 'fix:<chiave>', che finisce a video.
- * Migrato da dade1987/gestionale_commesse (iTER7) con permesso dell'autore.
- */
 
 return [
     'values' => [
-        'captured' => [
-            'label' => 'Captured',
-            'color' => 'success',
-            'icon' => 'heroicon-o-pencil-square',
-            'description' => 'Signature captured',
-        ],
-        'revoked' => [
-            'label' => 'Revoked',
-            'color' => 'danger',
-            'icon' => 'heroicon-o-x-circle',
-            'description' => 'Signature revoked',
-        ],
+        'pending' => ['label' => 'Awaiting signature', 'color' => 'warning', 'icon' => 'heroicon-o-pencil-square', 'description' => 'Document sent, signature not yet received.'],
+        'signed' => ['label' => 'Signed', 'color' => 'success', 'icon' => 'heroicon-o-check-badge', 'description' => 'Name, date and hash recorded. Light signature, not qualified.'],
+        'declined' => ['label' => 'Signature declined', 'color' => 'danger', 'icon' => 'heroicon-o-x-circle', 'description' => 'Customer declined to sign.'],
+        'expired' => ['label' => 'Link expired', 'color' => 'gray', 'icon' => 'heroicon-o-clock', 'description' => 'Signing window ended: resend the link.'],
+        'revoked' => ['label' => 'Revoked', 'color' => 'danger', 'icon' => 'heroicon-o-no-symbol', 'description' => 'Signature revoked by the company with a reason.'],
     ],
 ];

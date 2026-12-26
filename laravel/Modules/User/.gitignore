@@ -190,3 +190,6 @@ pnpm-lock.yaml
 bun.lockb
 docs/graphify/
 !.env.example
+
+# Script usati dai workflow in .github/workflows (es. guard-commit-issue.sh per commit-issue-check.yml): vanno versionati
+!/.github/scripts/

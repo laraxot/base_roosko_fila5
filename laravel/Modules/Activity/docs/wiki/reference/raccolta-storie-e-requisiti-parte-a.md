@@ -3104,9 +3104,9 @@ La cronologia non va modificata per correggere una visualizzazione.
 
 ## Evidenza visuale reale
 
-![Schermata reale documentata del modulo Activity](../../screenshots/event-detail-page.png)
+![Eventi archiviati nel pannello Activity](../../manuals/assets/activity-admin-stored-events.webp)
 
-Schermata reale presente nella documentazione del modulo.
+Eventi archiviati nel pannello Activity (le altre schermate sono in `docs/manuals/assets/`).
 
 ### `mcp-configuration.md` — MCP Server Configuration - Activity Module
 

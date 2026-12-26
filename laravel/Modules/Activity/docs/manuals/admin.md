@@ -64,7 +64,6 @@ Screenshot reali già presenti in repo (catturati dall'app, vedi
 - `docs/manuals/assets/activity-admin-snapshots-create.webp`
 - `docs/manuals/assets/activity-admin-stored-events.webp`
 - `docs/manuals/assets/activity-admin-stored-events-create.webp`
-- `docs/screenshots/event-detail-page.png`
 
 ### Screenshot da catturare
 

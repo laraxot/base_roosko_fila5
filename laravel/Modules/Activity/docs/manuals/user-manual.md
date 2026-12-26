@@ -25,6 +25,6 @@ La cronologia non va modificata per correggere una visualizzazione. L'elenco di 
 
 ## Evidenza visuale
 
-![Pagina di dettaglio di un evento, dalla documentazione del modulo Activity](../screenshots/event-detail-page.png)
+![Elenco degli eventi archiviati nel pannello Activity](assets/activity-admin-stored-events.webp)
 
-Pagina di dettaglio di un evento, dalla documentazione del modulo Activity.
+Elenco degli eventi archiviati (`/activity/admin/stored-events`, voce *Eventi Archiviati*), qui ancora vuoto. Le altre schermate del pannello sono nel [manuale admin](admin.md).
