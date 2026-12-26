@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Actions\Cast;
 
+/**
+ * Converte un valore in `?string`: la stringa vuota diventa null.
+ */
 final class SafeNullableStringCastAction
 {
     public function execute(mixed $value): ?string

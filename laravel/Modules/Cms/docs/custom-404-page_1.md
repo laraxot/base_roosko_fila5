@@ -47,8 +47,8 @@ Depending on where your site is hosted, you may need to configure your server to
 ### Versione Incoming
 
 ---
-* [custom-404-page.md](laravel/Modules/Gdpr/docs/custom-404-page.md)
-* [custom-404-page.md](laravel/Modules/Xot/docs/custom-404-page.md)
-* [custom-404-page.md](laravel/Modules/UI/docs/custom-404-page.md)
-* [custom-404-page.md](laravel/Modules/Tenant/docs/it/custom-404-page.md)
-* [custom-404-page.md](laravel/Modules/Cms/docs/custom-404-page.md)
+* [custom-404-page.md](wiki/reference/raccolta-funzionalita-parte-b.md#custom-404-page-1ac71ebd26)
+* [custom-404-page.md](wiki/reference/raccolta-funzionalita-parte-b.md#custom-404-page-1ac71ebd26)
+* [custom-404-page.md](wiki/reference/raccolta-funzionalita-parte-b.md#custom-404-page-1ac71ebd26)
+* [custom-404-page.md](wiki/reference/raccolta-funzionalita-parte-b.md#custom-404-page-1ac71ebd26)
+* [custom-404-page.md](wiki/reference/raccolta-funzionalita-parte-b.md#custom-404-page-1ac71ebd26)

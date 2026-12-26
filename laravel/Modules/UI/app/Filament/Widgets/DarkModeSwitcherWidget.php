@@ -16,9 +16,6 @@ final class DarkModeSwitcherWidget extends XotBaseSchemaWidget
 
     public bool $darkMode = false;
 
-    /** @var view-string */
-    protected string $view;
-
     public function __construct()
     {
         /** @var view-string $view */

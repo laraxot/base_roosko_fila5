@@ -6,6 +6,9 @@ namespace Modules\Xot\Actions;
 
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Contenitore di due helper statici su array e intervalli, più un `execute()` vuoto.
+ */
 class ArrayAction
 {
     use QueueableAction;
@@ -57,5 +60,7 @@ class ArrayAction
         return $outputDiff;
     }
 
-    public function execute(): void {}
+    public function execute(): void
+    {
+    }
 }

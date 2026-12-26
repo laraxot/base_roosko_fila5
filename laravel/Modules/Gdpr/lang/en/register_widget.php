@@ -24,12 +24,24 @@ return [
     'fields' => [
         'first_name' => [
             'tooltip' => '',
+            'label' => 'First name',
+            'placeholder' => '',
+            'helper_text' => '',
+            'description' => '',
         ],
         'last_name' => [
             'tooltip' => '',
+            'label' => 'Last name',
+            'placeholder' => '',
+            'helper_text' => '',
+            'description' => '',
         ],
         'email' => [
             'tooltip' => '',
+            'label' => 'Email',
+            'placeholder' => '',
+            'helper_text' => '',
+            'description' => '',
         ],
         'password' => [
             'tooltip' => '',
@@ -57,6 +69,14 @@ return [
         ],
         'third_party_consent' => [
             'tooltip' => '',
+            'helper_text' => 'third_party_consent',
+            'description' => '',
+            'label' => 'third_party_consent',
+            'placeholder' => 'third_party_consent',
+        ],
+        'already_registered' => [
+            'label' => '',
+            'tooltip' => '',
         ],
     ],
     'navigation' => [
@@ -68,4 +88,16 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'actions' => [
+        'hidePassword' => [
+            'tooltip' => 'Hide password',
+            'icon' => 'hidePassword',
+            'label' => 'Hide password',
+        ],
+        'showPassword' => [
+            'tooltip' => 'Show password',
+            'icon' => 'showPassword',
+            'label' => 'Show password',
+        ],
+    ],
 ];

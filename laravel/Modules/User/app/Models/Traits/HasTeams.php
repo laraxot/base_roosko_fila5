@@ -10,10 +10,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Support\Collection;
-use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use Modules\User\Contracts\TeamContract;
 use Modules\User\Models\Role;
 use Modules\User\Models\TeamUser;
+use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use Modules\Xot\Contracts\UserContract as XotUserContract;
 use Modules\Xot\Datas\XotData;
 use Spatie\Permission\Models\Permission;
@@ -33,6 +33,8 @@ use Spatie\Permission\Models\Permission;
  */
 trait HasTeams
 {
+    use HasTeamsMembershipAdministration;
+
     /**
      * Add a user to the team.
      */
@@ -512,104 +514,6 @@ trait HasTeams
         $relation = $this->belongsToManyX($teamClass);
 
         return $relation;
-    }
-
-    /**
-     * Get all of the teams that the user owns.
-     */
-    public function inviteToTeam(XotUserContract $user, TeamContract $team): bool
-    {
-        if ($this->ownsTeam($team)) {
-            $team->members()->attach($user->id, ['role' => 'member']);
-
-            return true;
-        }
-
-        return false;
-    }
-
-    /**
-     * Remove a user from the team.
-     */
-    public function removeFromTeam(XotUserContract $user, TeamContract $team): bool
-    {
-        if ($this->ownsTeam($team)) {
-            $team->members()->detach($user->id);
-
-            return true;
-        }
-
-        return false;
-    }
-
-    /**
-     * Check if the user is an owner or a member.
-     */
-    public function isOwnerOrMember(TeamContract $team): bool
-    {
-        return $this->ownsTeam($team) || $this->belongsToTeam($team);
-    }
-
-    /**
-     * Promote a member to team admin.
-     */
-    public function promoteToAdmin(XotUserContract $user, TeamContract $team): bool
-    {
-        if ($this->ownsTeam($team)) {
-            $team->members()->updateExistingPivot($user->id, ['role' => 'admin']);
-
-            return true;
-        }
-
-        return false;
-    }
-
-    /**
-     * Demote a member from team admin.
-     */
-    public function demoteFromAdmin(XotUserContract $user, TeamContract $team): bool
-    {
-        if ($this->ownsTeam($team)) {
-            $team->members()->updateExistingPivot($user->id, ['role' => 'member']);
-
-            return true;
-        }
-
-        return false;
-    }
-
-    /**
-     * Get all admins of the team.
-     *
-     * @return Collection<int, Model>
-     */
-    public function getTeamAdmins(TeamContract $team): Collection
-    {
-        /** @var Collection<int, Model> $admins */
-        $admins = $team->members()->wherePivot('role', 'admin')->get();
-
-        return $admins;
-    }
-
-    /**
-     * Get all members of the team.
-     *
-     * @return Collection<int, Model>
-     */
-    public function getTeamMembers(TeamContract $team): Collection
-    {
-        /** @var Collection<int, Model> $members */
-        $members = $team->members()->wherePivot('role', 'member')->get();
-
-        return $members;
-    }
-
-    /**
-     * Determine if the user owns the given team.
-     */
-    public function checkTeamOwnership(TeamContract $team): bool
-    {
-        return $this->ownsTeam($team);
     }
 
     /**

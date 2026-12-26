@@ -4,12 +4,6 @@ declare(strict_types=1);
 
 return [
     'actions' => [
-        'profile' => [
-            'icon' => 'profile',
-        ],
-        'logout' => [
-            'icon' => 'logout',
-        ],
         'cancel' => [
             'icon' => 'cancel',
         ],
@@ -42,4 +36,10 @@ return [
     ],
     'label' => 'View User',
     'plural_label' => 'View User (Plurale)',
+    'sections' => [
+        'empty' => [
+            'heading' => '',
+            'label' => '',
+        ],
+    ],
 ];

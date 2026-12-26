@@ -34,7 +34,8 @@ class FirebaseAndroidNotification extends Notification implements MobilePushNoti
      */
     public function __construct(
         public FirebaseNotificationData $data,
-    ) {}
+    ) {
+    }
 
     /**
      * Get the notification's delivery channels.

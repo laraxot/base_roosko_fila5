@@ -14,9 +14,9 @@ namespace Modules\Xot\Datas\Concerns;
  * La Data che usa il trait chiama `static::prepareAnni($properties)` dal proprio
  * `prepareForPipeline()`.
  *
- * @phpstan-ignore trait.unused
+ * @phpstan-ignore trait.unused (API del modulo Xot: configurazione anni per filtri/select. Nessun consumer Data in questo repo, riusato in altri progetti Laraxot. Si rimuove solo se il concern viene ritirato.)
  */
-trait HasYearsConfig // @phpstan-ignore trait.unused
+trait HasYearsConfig
 {
     /**
      * @var list<int>

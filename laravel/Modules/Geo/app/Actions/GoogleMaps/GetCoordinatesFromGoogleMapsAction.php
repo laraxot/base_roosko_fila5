@@ -57,13 +57,13 @@ class GetCoordinatesFromGoogleMapsAction
     /**
      * Valida i dati di input.
      *
-     * @throws \RuntimeException         Se la chiave API non è configurata
+     * @throws \RuntimeException Se la chiave API non è configurata
      * @throws \InvalidArgumentException Se i dati non sono validi
      */
     private function validateInput(string $address): void
     {
-        $apiKey = config('services.google.maps_api_key');
-        if (! \is_string($apiKey) || '' === $apiKey) {
+        $apiKey = config('geo.config.api_keys.google_maps');
+        if (! \is_string($apiKey) || $apiKey === '') {
             throw new \RuntimeException('Google Maps API key not configured');
         }
         Assert::notEmpty($address, 'Address cannot be empty');
@@ -80,7 +80,7 @@ class GetCoordinatesFromGoogleMapsAction
         $response = $this->client->get(self::API_URL, [
             'query' => [
                 'address' => $address,
-                'key' => config('services.google.maps_api_key'),
+                'key' => config('geo.config.api_keys.google_maps'),
             ],
         ]);
 

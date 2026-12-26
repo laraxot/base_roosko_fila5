@@ -20,8 +20,10 @@ describe('SendOtpByUserAction', function () {
     it('generates and sends an OTP to the user', function () {
         Notification::fake();
 
+        $credentialExpiry = Carbon::now()->addDays(60)->startOfSecond();
         $user = UserFactory::new()->createOne([
             'email' => 'otp-'.uniqid('', true).'@example.com',
+            'password_expires_at' => $credentialExpiry,
         ]);
 
         $passwordData = PasswordData::from([
@@ -49,7 +51,10 @@ describe('SendOtpByUserAction', function () {
         $user->refresh();
         Assert::assertSame($hashedOtp, $user->password);
         Assert::assertTrue($user->is_otp);
-        Assert::assertSame($now->addMinutes(10)->toDateTimeString(), $user->password_expires_at?->toDateTimeString());
+        Assert::assertSame($now->copy()->addMinutes(10)->toDateTimeString(), $user->otp_expires_at?->format('Y-m-d H:i:s'));
+        // La scadenza dell'OTP non tocca quella della credenziale: scriverla li' chiudeva
+        // fuori l'utente dopo 5 minuti (module_quaeris_fila5#119).
+        Assert::assertSame($credentialExpiry->toDateTimeString(), $user->password_expires_at?->format('Y-m-d H:i:s'));
 
         Notification::assertSentOnDemand(
             Otp::class,
@@ -64,5 +69,5 @@ describe('SendOtpByUserAction', function () {
         );
 
         Carbon::setTestNow();
-    });
+    })->group('USER-OTP-SEND-INV-1', 'USER-OTP-SEND-INV-2');
 });

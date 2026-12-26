@@ -8,6 +8,7 @@ use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Tables\Columns\TextColumn;
 use Illuminate\Database\Eloquent\Builder;
+use Modules\User\Actions\Activity\ScopeAuthenticationLogsToViewerAction;
 use Modules\User\Models\AuthenticationLog;
 use Modules\Xot\Filament\Widgets\XotBaseTableWidget;
 
@@ -80,7 +81,8 @@ final class RecentLoginsWidget extends XotBaseTableWidget
      */
     protected function getTableQuery(): Builder
     {
-        return AuthenticationLog::query()
+        return app(ScopeAuthenticationLogsToViewerAction::class)
+            ->execute()
             ->where('login_successful', true)
             ->orderBy('login_at', 'desc')
             ->limit(10);

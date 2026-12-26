@@ -80,6 +80,7 @@ use Modules\Xot\Tests\ModuleExecuteCoverage;
 use Modules\Xot\Tests\TestCase;
 use Modules\Xot\Traits\HasCsrfToken;
 use PHPUnit\Framework\Assert;
+use Symfony\Component\Console\Application as ConsoleApplication;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\NullOutput;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -156,16 +157,19 @@ describe('Xot execute coverage floor 50', function (): void {
         Assert::assertStringContainsString('themes/One/logo.svg', $xot->getPubThemePublicAsset('logo.svg'));
         Assert::assertStringContainsString('Themes/One/resources/mail-layouts/layout.blade.php', $xot->getMailHtmlLayoutPath('layout.blade.php'));
 
-        $logoPath = public_path('tests/xot/logo.png');
+        // public_path() e' la document root (public_html): il file di prova si toglie a fine test
+        $logo = 'tests/xot-'.bin2hex(random_bytes(12)).'/logo.png';
+        $logoPath = public_path($logo);
         File::ensureDirectoryExists(dirname($logoPath));
         File::put($logoPath, 'png-data');
+        $this->beforeApplicationDestroyed(static fn () => File::deleteDirectory(dirname($logoPath)));
 
         $meta = new MetatagData;
         $meta->title = 'Titolo';
         $meta->sitename = 'Sito';
         $meta->description = 'Descrizione';
-        $meta->logo_header = 'tests/xot/logo.png';
-        $meta->logo_header_dark = 'tests/xot/logo.png';
+        $meta->logo_header = $logo;
+        $meta->logo_header_dark = $logo;
         $meta->logo_height = '3em';
         $meta->favicon = 'favicon.ico';
         $meta->facebook_href = 'https://facebook.test';
@@ -231,6 +235,8 @@ describe('Xot execute coverage floor 50', function (): void {
     test('OptimizeFilamentMemoryCommand analizza senza applicare modifiche', function (): void {
         $command = app(OptimizeFilamentMemoryCommand::class);
         $command->setLaravel(app());
+        // `--verbose` e' globale: il comando la riceve dall'applicazione, come sotto Artisan.
+        $command->setApplication(new ConsoleApplication);
 
         $ref = new \ReflectionClass($command);
         $tmp = sys_get_temp_dir().'/xot-opt-'.uniqid('', true);
@@ -433,10 +439,9 @@ describe('Xot execute coverage floor 50', function (): void {
             // Una Resource senza cartella RelationManagers ha correttamente relazioni vuote.
             Assert::assertIsArray($resource::getRelations());
 
-            try {
-                Assert::assertNotEmpty($resource::getInfolistSchema());
-            } catch (\Throwable) {
-            }
+            $schema = (new $resource)->getInfolistSchema();
+            $expectedKeys = $resource === LogResource::class ? ['name', 'file-content'] : [];
+            Assert::assertSame($expectedKeys, array_keys($schema));
             try {
                 $resource::getNavigationBadge();
             } catch (\Throwable) {
@@ -582,13 +587,13 @@ describe('Xot execute coverage floor 50', function (): void {
     });
 
     test('XotBasePage e widget base metodi pubblici', function (): void {
+        // Niente EnvPage/EnvWidget/ArtisanCommandsManager: i loro metodi pubblici scrivono il .env vero e lanciano
+        // composer dump-autoload. Invocati qui da un test (con un super-admin rimasto collegato da un test precedente)
+        // hanno riscritto il .env e rigenerato l'autoload senza i moduli. Hanno test propri, con Process e file finti.
         foreach ([
-            EnvPage::class,
             HealthPage::class,
             MainDashboard::class,
-            ArtisanCommandsManager::class,
             Clock::class,
-            EnvWidget::class,
             TestWidget::class,
             ModulesOverviewWidget::class,
             HealthOverviewWidget::class,

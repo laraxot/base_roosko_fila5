@@ -4,4 +4,53 @@ declare(strict_types=1);
 
 namespace Modules\User\Models\Policies;
 
-class DevicePolicy extends UserBasePolicy {}
+use Modules\User\Models\Device;
+use Modules\Xot\Contracts\UserContract;
+
+/**
+ * Device: nessuna abilita' concessa fuori da super-admin e `user::admin`
+ * (passano da `XotBasePolicy::before()`), laraxot/module_quaeris_fila5#104.
+ *
+ * Era una policy vuota: `viewAny` ereditata negava, ma i metodi CRUD
+ * mancanti Filament li considera consentiti, quindi la pagina diretta
+ * della risorsa non aveva nessuna guardia esplicita. I deny sono scritti
+ * uno per uno, come in `TeamPermissionPolicy`: chi domani deve concedere
+ * un'abilita' la dichiara qui, con la sua regola.
+ */
+class DevicePolicy extends UserBasePolicy
+{
+    public function viewAny(UserContract $_user): bool
+    {
+        return false;
+    }
+
+    public function view(UserContract $_user, Device $_device): bool
+    {
+        return false;
+    }
+
+    public function create(UserContract $_user): bool
+    {
+        return false;
+    }
+
+    public function update(UserContract $_user, Device $_device): bool
+    {
+        return false;
+    }
+
+    public function delete(UserContract $_user, Device $_device): bool
+    {
+        return false;
+    }
+
+    public function restore(UserContract $_user, Device $_device): bool
+    {
+        return false;
+    }
+
+    public function forceDelete(UserContract $_user, Device $_device): bool
+    {
+        return false;
+    }
+}

@@ -7,6 +7,7 @@ updated: 2026-09-26
 qmd: "x page data bag only"
 issues: []
 discussions: []
+status: draft
 ---
 
 # `<x-page>` — solo `side`, `slug`, `data`
@@ -49,13 +50,13 @@ $this->data = [
 |-----------|---------|
 | KISS | Un contratto per tutte le route |
 | DRY | Nessuna modifica a `Page` per `containerN` |
-| Zen | Shell agnostica; significato nei blocchi / `ResolvePageAction` |
+| Zen | Shell agnostica; significato nei blocchi / `GetPageAction` |
 
 ## collegamenti
 
 - ADR progetto: [cms-x-page-opaque-data-bag.md](../../../../../../docs/wiki/decisions/cms-x-page-opaque-data-bag.md)
-- [page-context-data-bag.md](../../components/page-context-data-bag.md)
+- [page-context-data-bag.md](../reference/raccolta-interfaccia.md#page-context-data-bag-558ab07085)
 - [page-component-data-contract.md](../../components/page-component-data-contract.md)
-- [folio_routing_system.md](../../folio_routing_system.md)
+- [folio_routing_system.md](../reference/raccolta-funzionalita-parte-b.md#folio-routing-system-035c977a4c)
 - STORY-136 · [#243](https://github.com/laraxot/base_fixcity_fila5/issues/243)
 - Rule: `.cursor/rules/cms-x-page-data-bag-only.mdc`

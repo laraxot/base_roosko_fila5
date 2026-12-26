@@ -7,7 +7,7 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
-updated: 2026-08-24
+updated: 2026-11-23
 status: draft
 ---
 
@@ -30,7 +30,7 @@ Consolidated from **8** individual files.
 
 ## class-inheritance-best-practices-1
 
-*Consolidated from: `class-inheritance-best-practices.md`*
+*Consolidated from: `class-inheritance-best-practices-2.md`*
 
 
 Questo documento definisce le best practices per l'ereditarietà delle classi nel sistema <nome progetto>, con particolare attenzione alle classi che estendono `XotBasePage`.
@@ -116,7 +116,7 @@ Seguire queste best practices garantisce un codice più pulito, manutenibile e m
 
 ## class-inheritance-best-practices-2
 
-*Consolidated from: `class-inheritance-best-practices.md`*
+*Consolidated from: `class-inheritance-best-practices-2.md`*
 
 title: "Best Practices per l'Ereditarietà delle Classi"
 type: concept
@@ -131,7 +131,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -226,7 +226,7 @@ Seguire queste best practices garantisce un codice più pulito, manutenibile e m
 
 ## class-inheritance-best-practices
 
-*Consolidated from: `class-inheritance-best-practices.md`*
+*Consolidated from: `class-inheritance-best-practices-2.md`*
 
 
 Questo documento definisce le best practices per l'ereditarietà delle classi nel sistema , con particolare attenzione alle classi che estendono `XotBasePage`.
@@ -313,7 +313,7 @@ Seguire queste best practices garantisce un codice più pulito, manutenibile e m
 
 ## class-inheritance-principles-1
 
-*Consolidated from: `class-inheritance-principles.md`*
+*Consolidated from: `class-inheritance-principles-2.md`*
 
 # Principi di Ereditarietà nelle Classi <nome progetto>
 
@@ -405,7 +405,7 @@ grep -r --include="*.php" "extends XotBasePage implements HasForms" Modules/
 
 ## class-inheritance-principles-2
 
-*Consolidated from: `class-inheritance-principles.md`*
+*Consolidated from: `class-inheritance-principles-2.md`*
 
 title: "Principi di Ereditarietà nelle Classi <nome progetto>"
 type: concept
@@ -420,7 +420,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -523,7 +523,7 @@ grep -r --include="*.php" "extends XotBasePage implements HasForms" /var/www/htm
 
 ## class-inheritance-principles
 
-*Consolidated from: `class-inheritance-principles.md`*
+*Consolidated from: `class-inheritance-principles-2.md`*
 
 # Principi di Ereditarietà nelle Classi <nome progetto>
 
@@ -692,7 +692,7 @@ grep -r --include="*.php" "extends XotBasePage implements HasForms" Modules/
 
 ## class_inheritance_best_practices
 
-*Consolidated from: `class_inheritance_best_practices.md`*
+*Consolidated from: `class-inheritance-best-practices-2.md`*
 
 
 Questo documento definisce le best practices per l'ereditarietà delle classi nel sistema <nome progetto>, con particolare attenzione alle classi che estendono `XotBasePage`.
@@ -776,7 +776,7 @@ Seguire queste best practices garantisce un codice più pulito, manutenibile e m
 
 ## class_inheritance_principles
 
-*Consolidated from: `class_inheritance_principles.md`*
+*Consolidated from: `class-inheritance-principles-2.md`*
 
 # Principi di Ereditarietà nelle Classi <nome progetto>
 

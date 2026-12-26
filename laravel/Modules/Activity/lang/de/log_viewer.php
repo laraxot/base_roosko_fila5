@@ -7,6 +7,7 @@ return [
         'icon' => 'heroicon-o-document-text',
         'group' => 'Überwachung',
         'label' => 'Log',
+        'sort' => 64,
     ],
     'title' => 'Systemlog',
     'tree' => [
@@ -40,6 +41,7 @@ return [
         'file_info' => ':size, zuletzt geändert am :date',
         'partial_read' => 'Nur die letzten :read von :size wurden gelesen. Suche und Filter gelten für diesen Teil: Verwenden Sie „Datei herunterladen“, um die vollständige Datei zu erhalten, oder erweitern Sie „Zu lesender Teil“.',
         'entry_omitted' => '... :count Zeichen in der Mitte ausgelassen: Verwenden Sie „Datei herunterladen“ für den vollständigen Text ...',
-        'sensitive' => 'Achtung: Logs können personenbezogene Daten (E-Mails, Telefonnummern) und andere vertrauliche Informationen enthalten.',
+        'sensitive' => 'Achtung: Maskierung deaktiviert, Logs können personenbezogene Daten (E-Mails, Telefonnummern) und andere vertrauliche Informationen enthalten.',
+        'masked' => 'Personenbezogene Daten und Geheimnisse (E-Mails, Telefonnummern, Token) werden auf dieser Seite und im Download maskiert. Die Maskierung basiert auf Mustern: Behandeln Sie Logs trotzdem als vertraulich.',
     ],
 ];

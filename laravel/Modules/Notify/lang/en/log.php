@@ -56,7 +56,20 @@ return [
         'group' => 'Missing Group',
         'icon' => 'heroicon-o-puzzle-piece',
         'sort' => 100,
+        'name' => 'Log',
+        'plural' => 'Log',
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'actions' => [
+        'create' => [
+            'label' => 'Create log',
+        ],
+        'edit' => [
+            'label' => 'Edit log',
+        ],
+        'delete' => [
+            'label' => 'Delete log',
+        ],
+    ],
 ];

@@ -303,6 +303,20 @@ trait HasXotTable
     }
 
     /**
+     * Restituisce questo oggetto come `object` generico.
+     *
+     * I check di duck-typing del trait (getResource/getRelationship/getModel/
+     * tableSearch) dipendono dall'host reale a runtime: pagine ListRecords,
+     * RelationManager, XotBaseResourceTable, widget. Senza questo confine di
+     * tipo PHPStan valuta `method_exists($this, ...)` su ogni classe concreta
+     * che usa il trait e segnala i check come sempre veri o sempre falsi.
+     */
+    private function xotTableHostAsObject(): object
+    {
+        return $this;
+    }
+
+    /**
      * Get table filters.
      *
      * CRITICO: Deve essere public perché viene chiamato da Filament/Livewire dall'esterno.
@@ -344,8 +358,12 @@ trait HasXotTable
         // giustificazione trovata per la versione ristretta (nessuna story
         // la documenta); il controllo ampio e' quello verificato corretto
         // per il resto di questa sessione.
-        if (method_exists($this, 'getResource')) {
-            $resourceClass = $this->getResource();
+        // L'host del trait e' ignoto a compile-time (pagine, RelationManager,
+        // XotBaseResourceTable, widget): il check gira sull'oggetto generico
+        // perche' PHPStan non possa provarne l'esito su ogni classe concreta.
+        $tableHost = $this->xotTableHostAsObject();
+        if (method_exists($tableHost, 'getResource')) {
+            $resourceClass = $tableHost->getResource();
             Assert::string($resourceClass);
             $resource = app($resourceClass);
         }
@@ -384,8 +402,9 @@ trait HasXotTable
 
         // Check if class has the getRelationship method
         // Note: In some contexts (ListRecords), getRelationship() may not exist
-        if ($this->shouldShowDetachAction() && method_exists($this, 'getRelationship')) {
-            $relationship = $this->getRelationship();
+        $tableHost = $this->xotTableHostAsObject();
+        if ($this->shouldShowDetachAction() && method_exists($tableHost, 'getRelationship')) {
+            $relationship = $tableHost->getRelationship();
 
             if ($relationship instanceof BelongsToMany) {
                 $actions['detach'] = DetachAction::make()
@@ -491,8 +510,9 @@ trait HasXotTable
         // Su pagine "related records" / relation manager, getModel() risale al
         // model della Resource proprietaria (es. SurveyPdf), non al model della
         // relazione mostrata in tabella (es. Contact): va usato getRelationship().
-        if (method_exists($this, 'getRelationship')) {
-            $relationship = $this->getRelationship();
+        $tableHost = $this->xotTableHostAsObject();
+        if (method_exists($tableHost, 'getRelationship')) {
+            $relationship = $tableHost->getRelationship();
             Assert::isInstanceOfAny($relationship, [Relation::class, Builder::class]);
             $related = $relationship instanceof Builder ? $relationship->getModel() : $relationship->getRelated();
             if ($related instanceof Model) {
@@ -503,8 +523,8 @@ trait HasXotTable
             }
         }
 
-        if (method_exists($this, 'getModel')) {
-            $model = $this->getModel();
+        if (method_exists($tableHost, 'getModel')) {
+            $model = $tableHost->getModel();
             Assert::string($model);
             if (! is_a($model, Model::class, true)) {
                 throw new RuntimeException('Invalid model class '.$model);
@@ -523,11 +543,12 @@ trait HasXotTable
      */
     public function getTableSearch(): ?string
     {
-        if (! property_exists($this, 'tableSearch')) {
+        $tableHost = $this->xotTableHostAsObject();
+        if (! property_exists($tableHost, 'tableSearch')) {
             return null;
         }
 
-        $tableSearch = $this->tableSearch;
+        $tableSearch = $tableHost->tableSearch;
 
         if (! filled($tableSearch)) {
             return null;
@@ -611,8 +632,11 @@ trait HasXotTable
         $resourceClass = null;
         if ($this instanceof ListRecords) {
             $resourceClass = $this->getResource();
-        } elseif (method_exists($this, 'getResource') && (new ReflectionMethod($this, 'getResource'))->isStatic()) {
-            $resourceClass = $this->getResource();
+        } else {
+            $tableHost = $this->xotTableHostAsObject();
+            if (method_exists($tableHost, 'getResource') && (new ReflectionMethod($tableHost, 'getResource'))->isStatic()) {
+                $resourceClass = $tableHost->getResource();
+            }
         }
 
         return is_string($resourceClass) && is_a($resourceClass, Resource::class, true) ? $resourceClass : null;
@@ -620,12 +644,12 @@ trait HasXotTable
 
     protected function shouldShowAttachAction(): bool
     {
-        return method_exists($this, 'getRelationship');
+        return method_exists($this->xotTableHostAsObject(), 'getRelationship');
     }
 
     protected function shouldShowDetachAction(): bool
     {
-        return method_exists($this, 'getRelationship');
+        return method_exists($this->xotTableHostAsObject(), 'getRelationship');
     }
 
     protected function shouldShowReplicateAction(): bool
@@ -716,7 +740,9 @@ trait HasXotTable
             Assert::isInstanceOf($model, Model::class);
 
             return $model->getTable().'.id';
-        } catch (\Exception $e) {
+        } catch (\Throwable) {
+            // modello non ricavabile (es. relation manager senza record proprietario): nessun ordinamento di default,
+            // non un errore. Prima catturava solo \Exception e un \Error di PHP rompeva la configurazione della tabella.
             return null;
         }
     }
@@ -802,7 +828,15 @@ trait HasXotTable
      */
     protected function hasColumn(string $column): bool
     {
-        $modelClass = $this->getModelClass();
+        try {
+            $modelClass = $this->getModelClass();
+        } catch (RuntimeException) {
+            // Widget tabella senza model dichiarato (es. ContactWidget Quaeris,
+            // che interroga via getTableQuery()): nessuna colonna nota, quindi
+            // niente riordino. Prima l'eccezione saliva da applyReorderable()
+            // e la pagina rispondeva 500 a ogni caricamento Livewire.
+            return false;
+        }
         $model = app($modelClass);
         Assert::isInstanceOf($model, Model::class);
 

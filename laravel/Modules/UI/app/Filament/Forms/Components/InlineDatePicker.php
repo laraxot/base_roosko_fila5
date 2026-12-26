@@ -36,11 +36,6 @@ class InlineDatePicker extends XotBaseDatePicker
     protected array|\Closure|null $enabledDates = null;
 
     /**
-     * Vista Blade per il rendering.
-     */
-    protected string $view = 'ui::filament.forms.components.inline-date-picker';
-
-    /**
      * Setup iniziale del componente.
      */
     protected function setUp(): void
@@ -51,7 +46,7 @@ class InlineDatePicker extends XotBaseDatePicker
         $this->currentViewMonth = now()->format('Y-m');
 
         $this->afterStateHydrated(static function (self $component, mixed $state): void {
-            if (null !== $state && \is_string($state) && '' !== $state) {
+            if ($state !== null && \is_string($state) && $state !== '') {
                 try {
                     $date = Carbon::parse($state);
                     $component->currentViewMonth = $date->format('Y-m');
@@ -62,7 +57,7 @@ class InlineDatePicker extends XotBaseDatePicker
         });
 
         $this->dehydrateStateUsing(static function (self $_component, mixed $state): ?string {
-            if (null !== $state && \is_string($state) && '' !== $state) {
+            if ($state !== null && \is_string($state) && $state !== '') {
                 try {
                     return Carbon::parse($state)->format('Y-m-d');
                 } catch (\Exception $e) {
@@ -149,7 +144,7 @@ class InlineDatePicker extends XotBaseDatePicker
 
         /** @var Collection<int, non-falsy-string> $result */
         $result = collect($dates)->map(static function (mixed $date): string {
-            if (! \is_string($date) || '' === $date) {
+            if (! \is_string($date) || $date === '') {
                 return '';
             }
             try {
@@ -157,7 +152,7 @@ class InlineDatePicker extends XotBaseDatePicker
             } catch (\Exception $e) {
                 return '';
             }
-        })->filter(static fn (string $v): bool => '' !== $v)->values(); // Remove empty strings and reindex
+        })->filter(static fn (string $v): bool => $v !== '')->values(); // Remove empty strings and reindex
 
         /** @var Collection<int, string> $resultTyped */
         $resultTyped = $result;
@@ -199,7 +194,7 @@ class InlineDatePicker extends XotBaseDatePicker
         while ($currentDay->lte($lastDay)) {
             $week = collect();
 
-            for ($i = 0; $i < 7; ++$i) {
+            for ($i = 0; $i < 7; $i++) {
                 $isCurrentMonth = $currentDay->month === $targetMonth->month;
                 $isToday = $currentDay->isToday();
 
@@ -277,7 +272,7 @@ class InlineDatePicker extends XotBaseDatePicker
         $weekdays = [];
         $monday = Carbon::now()->startOfWeek(Carbon::MONDAY);
 
-        for ($i = 0; $i < 7; ++$i) {
+        for ($i = 0; $i < 7; $i++) {
             $dayCarbon = $monday->copy()->addDays($i)->locale(App::getLocale());
             if (! $dayCarbon instanceof Carbon) {
                 throw new RuntimeException('Expected Carbon instance');

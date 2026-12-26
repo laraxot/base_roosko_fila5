@@ -1,17 +1,13 @@
 ---
-qmd: "Index"
+qmd: "INDEX"
 issues: []
 discussions: []
-<<<<<<< .merge_file_dNsU6U
-title: "lang — product"
-=======
-title: "Index"
->>>>>>> .merge_file_cHByAs
+title: "Lang — Product"
 module: lang
 type: product
 tags: [product, modules, lang]
 created: 2026-08-24
-updated: 2026-08-24
+updated: 2026-12-24
 ---
 
 # lang — product
@@ -20,12 +16,8 @@ Documentation for `lang` module categorized as **product**.
 
 ## Files
 
-<<<<<<< .merge_file_dNsU6U
-- [`INDEX.md`](./index.md)
-=======
 - [`index.md`](./index.md)
->>>>>>> .merge_file_cHByAs
-- [`product-strategy.md`](./product-strategy.md)
+- [`product-strategy.md`](../../../product-strategy.md)
 - [`strategy.md`](./strategy.md)
 
 ---

@@ -70,7 +70,7 @@ public function getLabel(): string
 
 ### 2. Documentazione Root
 - **`docs/enum-translation-pattern.md`** - Guida completa per enum translation pattern
-- **`docs/indice_documentazione.md`** - Aggiornato con nuovo collegamento
+- **`docs/indice-documentazione.md`** - Aggiornato con nuovo collegamento
 
 ### 3. Documentazione Modulo UI
 - **`laravel/Modules/UI/docs/table-layout-enum-complete-guide.md`** - Aggiornato con best practices
@@ -223,9 +223,9 @@ return [
 
 ## Collegamenti
 
-- [Enum Translation Pattern](enum-translation-pattern.md)
+- [Enum Translation Pattern](../../reference/raccolta-architettura.md#enum-translation-pattern-8ff930a277)
 - [TableLayoutEnum Guide](../laravel/Modules/UI/docs/table-layout-enum-complete-guide.md)
-- [Translation Management](translation-management.md)
+- [Translation Management](../../reference/raccolta-funzionalita-parte-e.md#translation-management-e8c2607011)
 
 ## Ultimo Aggiornamento
 2025-01-27 - Implementazione completa regola critica enum translation pattern 

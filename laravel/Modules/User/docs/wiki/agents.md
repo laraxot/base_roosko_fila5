@@ -1,16 +1,10 @@
 ---
-module: theme
-topic: AGENTS
-canonical: ../../../../Themes/docs/shared-components/AGENTS-Modules.md
-related:
-  - "./architecture.md"
-  - "./auth-patterns.md"
-  - "./bmad-method.md"
-  - "./context-compression.md"
-  - "./index.md"
-  - "./log.md"
-  - "./overview.md"
-  - "./socialite-architecture.md"
+title: "Agenti: wiki User"
+type: reference
+created: 2026-12-16
+updated: 2026-12-16
 ---
 
-See canonical documentation: ../../../../Themes/docs/shared-components/AGENTS-Modules.md
+# AGENTS.md — wiki User
+
+Fonte canonica: [istruzioni per le wiki di moduli e temi](../../../Xot/docs/wiki/AGENTS.md). Indice di questa wiki: [index.md](index.md).

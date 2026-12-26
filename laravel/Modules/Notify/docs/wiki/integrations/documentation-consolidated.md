@@ -7,7 +7,7 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
-updated: 2026-08-24
+updated: 2026-11-23
 status: draft
 ---
 
@@ -751,18 +751,18 @@ Xot (Core) ◄──────────────────────
 
 | I Need... | Start Here | Then Go To | Then Go To |
 |-----------|-----------|-----------|-----------|
-| Quick start | [Copilot Inst.](../../.github/copilot-instructions.md) | [Architecture](architecture-diagrams.md) | Your task |
+| Quick start | [Copilot Inst.](../../../.github/copilot-instructions.md) | [Architecture](architecture-diagrams.md) | Your task |
 | Quick start | [Copilot Inst.](../../../.github/copilot-instructions.md) | [Architecture](architecture-diagrams.md) | Your task |
 | Module overview | [Module Index](module-docs-index.md) | `Modules/{Name}/docs/00-index-1.md` | Details |
-| Theme overview | [Theme Index](THEMES_documentation-index.md) | `Themes/{Name}/docs/00-index-1.md` | Details |
-| Create content | [Cms Docs](../laravel/Modules/Cms/docs/) | [Block Catalog](../laravel/Themes/Sixteen/docs/COMPONENT_CATALOG.md) | Examples |
+| Theme overview | [Theme Index](themes_documentation-index.md) | `Themes/{Name}/docs/00-index-1.md` | Details |
+| Create content | [Cms Docs](../laravel/Modules/Cms/docs/) | [Block Catalog](../laravel/Themes/Sixteen/docs/component_catalog.md) | Examples |
 | Add component | [Component Guide](../laravel/Themes/Sixteen/docs/guides/adding-components.md) | [Layout Hierarchy](../laravel/Themes/Sixteen/docs/layout-hierarchy.md) | Code |
 | Authentication | [User Docs](../laravel/Modules/User/docs/) | [Auth Guide](../laravel/Modules/User/docs/guides/) | Examples |
 | Handle files | [Media Docs](../laravel/Modules/Media/docs/) | [File Upload](../laravel/Modules/Media/docs/guides/) | Examples |
 | Send notifications | [Notify Docs](../laravel/Modules/Notify/docs/) | [Channels](../laravel/Modules/Notify/docs/guides/) | Examples |
 | Track changes | [Activity Docs](../laravel/Modules/Activity/docs/) | [Audit Trail](../laravel/Modules/Activity/docs/guides/) | Examples |
-| Code standards | [CLAUDE.md](../laravel/CLAUDE.md) | [Copilot Inst.](../../.github/copilot-instructions.md) | Review |
-| Code standards | [CLAUDE.md](../laravel/CLAUDE.md) | [Copilot Inst.](../../../.github/copilot-instructions.md) | Review |
+| Code standards | [CLAUDE.md](../laravel/claude.md) | [Copilot Inst.](../../../.github/copilot-instructions.md) | Review |
+| Code standards | [CLAUDE.md](../laravel/claude.md) | [Copilot Inst.](../../../.github/copilot-instructions.md) | Review |
 | Architecture | [Architecture](architecture-diagrams.md) | [Design Comuni](../laravel/Themes/Sixteen/docs/design-comuni/) | Deep dive |
 
 ---
@@ -925,10 +925,10 @@ laravel/Themes/
 
 - **System Architecture** → [architecture-diagrams.md](architecture-diagrams.md)
 - **Module Development** → [module-docs-index.md](module-docs-index.md)
-- **Theme Development** → [THEMES_documentation-index.md](THEMES_documentation-index.md)
-- **Code Quality** → [CODE_QUALITY_STANDARDS.md](CODE_QUALITY_STANDARDS.md)
-- **Framework Rules** → [laravel/CLAUDE.md](../laravel/CLAUDE.md)
-- **Copilot Usage** → [.github/copilot-instructions.md](../../.github/copilot-instructions.md)
+- **Theme Development** → [THEMES_documentation-index.md](themes_documentation-index.md)
+- **Code Quality** → [CODE_QUALITY_STANDARDS.md](code_quality_standards.md)
+- **Framework Rules** → [laravel/CLAUDE.md](../laravel/claude.md)
+- **Copilot Usage** → [.github/copilot-instructions.md](../../../.github/copilot-instructions.md)
 - **Copilot Usage** → [.github/copilot-instructions.md](../../../.github/copilot-instructions.md)
 - **Design Comuni** → Search for `DESIGN_COMUNI_` files
 
@@ -1030,10 +1030,10 @@ Connected Via:
 
 ### For Developers
 
-1. Start: [Copilot Instructions](../../.github/copilot-instructions.md)
+1. Start: [Copilot Instructions](../../../.github/copilot-instructions.md)
 1. Start: [Copilot Instructions](../../../.github/copilot-instructions.md)
 2. Understand: [Architecture Diagrams](architecture-diagrams.md)
-3. Explore: [Module Index](module-docs-index.md) or [Theme Index](THEMES_documentation-index.md)
+3. Explore: [Module Index](module-docs-index.md) or [Theme Index](themes_documentation-index.md)
 4. Deep Dive: Relevant module/theme 00-index.md
 5. Implement: Using guides and examples
 6. Validate: Against CLAUDE.md standards
@@ -1043,12 +1043,12 @@ Connected Via:
 1. Start: [Architecture Diagrams](architecture-diagrams.md)
 2. Understand: [Module Relationships](module-docs-index.md#cross-module-communication)
 3. Design: Using module/theme structure
-4. Review: [Code Quality Standards](CODE_QUALITY_STANDARDS.md)
+4. Review: [Code Quality Standards](code_quality_standards.md)
 5. Validate: Against framework rules in CLAUDE.md
 
 ### For New Project Members
 
-1. Read: [Copilot Instructions](../../.github/copilot-instructions.md)
+1. Read: [Copilot Instructions](../../../.github/copilot-instructions.md)
 1. Read: [Copilot Instructions](../../../.github/copilot-instructions.md)
 2. Watch: Architecture diagrams in this file
 3. Explore: Master indexes for your area
@@ -1543,7 +1543,7 @@ jobs:
 - [AGENTS.md](../../../AGENTS.md) - Agent guidelines
 - [AGENTS.md](../../agents.md) - Agent guidelines
 - [.windsurfrules](../../../.windsurfrules) - IDE rules
-- [documentation-index.md](../../../docs/documentation-index.md) - Master index
+- [documentation-index.md](../reference/raccolta-funzionalita.md#documentation-index-aa7192c054) - Master index
 
 ---
 
@@ -1699,7 +1699,7 @@ grep -r "Ultimo aggiornamento" docs/ --include="*.md"
 - [ ] `project_docs/roadmaps/roadmap-documentation.md` (this doc)
 
 **Archive** (move to `docs/archive/roadmaps/`):
-- [ ] `master-roadmap-historic.md`
+- [ ] `master-roadmap-2025.md`
 - [ ] `project-roadmap.md`
 - [ ] `project-roadmap.md`
 - [ ] `roadmap.md`
@@ -2210,14 +2210,14 @@ Successfully implemented a comprehensive documentation governance framework and 
    - Quality metrics and KPIs
    - Maintenance workflows
 
-2. **[MASTER_documentation-index.md](docs/MASTER_documentation-index.md)**
+2. **[MASTER_documentation-index.md](docs/master_documentation-index.md)**
    - Central navigation hub
    - Links to all module docs
    - Links to all theme docs
    - Categorized by topic
 
-3. **[documentation-analysis-and-improvement-plan.md](docs/documentation-analysis-and-improvement-plan.md)**
-3. **[documentation-analysis-and-improvement-plan.md](../../documentation-analysis-and-improvement-plan.md)**
+3. **[documentation-analysis-and-improvement-plan.md](_da-riconciliare/documentation-analysis-and-improvement-plan.md)**
+3. **[documentation-analysis-and-improvement-plan.md](_da-riconciliare/documentation-analysis-and-improvement-plan.md)**
    - Detailed analysis of current state
    - Identified issues across 3,646 files
    - Implementation plan with timelines
@@ -2225,7 +2225,7 @@ Successfully implemented a comprehensive documentation governance framework and 
 
 ### Skills
 
-4. **[laravel/.github/skills/documentation-management/SKILL.md](laravel/.github/skills/documentation-management/SKILL.md)**
+4. **[laravel/.github/skills/documentation-management/SKILL.md](laravel/.github/skills/documentation-management/skill.md)**
    - Documentation management skill
    - When to apply
    - Quality checks
@@ -2453,11 +2453,23 @@ grep -r "Last Updated" laravel/Modules/*/docs/ --include="*.md" | wc -l
 
 ### Documentation
 - [Governance Framework](docs/documentation-governance.md)
+- [Master Index](docs/master_documentation-index.md)
+- [Improvement Plan](_da-riconciliare/documentation-analysis-and-improvement-plan.md)
+- [Governance Framework](../../documentation-governance.md)
+- [Master Index](docs/master_documentation-index.md)
+- [Improvement Plan](_da-riconciliare/documentation-analysis-and-improvement-plan.md)
+
+### Rules
+- [AGENTS.md](agents.md) - Full standards
+- [.windsurfrules](.windsurfrules) - IDE rules
+
+### Skills
+- [Documentation Management](laravel/.github/skills/documentation-management/skill.md)
 - [Master Index](docs/MASTER_documentation-index.md)
-- [Improvement Plan](docs/documentation-analysis-and-improvement-plan.md)
+- [Improvement Plan](_da-riconciliare/documentation-analysis-and-improvement-plan.md)
 - [Governance Framework](../../documentation-governance.md)
 - [Master Index](docs/MASTER_documentation-index.md)
-- [Improvement Plan](../../documentation-analysis-and-improvement-plan.md)
+- [Improvement Plan](_da-riconciliare/documentation-analysis-and-improvement-plan.md)
 
 ### Rules
 - [AGENTS.md](AGENTS.md) - Full standards
@@ -2558,7 +2570,7 @@ related:
   - "./action-plan-immediate.md"
 ---
 
-> Questo file è stato rinominato in [documentation-improvement-summary.md](documentation-improvement-summary.md). Non aggiungere date nel filename; usare `created/updated` nel front matter.
+> Questo file è stato rinominato in [documentation-improvement-summary.md](../../documentation-improvement-summary.md). Non aggiungere date nel filename; usare `created/updated` nel front matter.
 > Questo file è stato rinominato in [documentation-improvement-summary.md](../../documentation-improvement-summary.md). Non aggiungere date nel filename; usare `created/updated` nel front matter.
 
 ---
@@ -2613,21 +2625,14 @@ related:
 
 ### Documentazione Principale
 - [README Principale](./README.md) - Panoramica progetto completa
-- [Analisi Super Mucca](./super-mucca-docs-analysis.md) - Report qualità documentazione
+- [Analisi Super Mucca](_da-riconciliare/super-mucca-docs-analysis.md) - Report qualità documentazione
 - [Architecture](./architecture-analysis.md) - Analisi architetturale
-<<<<<<< .merge_file_sRMWcL
-=======
-<<<<<<< .merge_file_2bFLZP
-- [Roadmap](./master-roadmap-historic.md) - Piano sviluppo 2025
-=======
->>>>>>> .merge_file_cGHTYc
-- [Roadmap](../../master-roadmap-2025.md) - Piano sviluppo 2025
-- [Roadmap](../../master-roadmap-2025.md) - Piano sviluppo 2025
->>>>>>> .merge_file_jMVz5D
+- [Roadmap](../reference/raccolta-storie-e-requisiti.md#master-roadmap-2025-24d762238f) - Piano sviluppo 2025
+- [Roadmap](../reference/raccolta-storie-e-requisiti.md#master-roadmap-2025-24d762238f) - Piano sviluppo 2025
 
 ### Guide Rapide
 - [Quick Start](./quick-start.md) - Guida avvio rapido
-- [Contributing](./CONTRIBUTING.md) - Come contribuire
+- [Contributing](./contributing.md) - Come contribuire
 - [Troubleshooting](./troubleshooting/README.md) - Risoluzione problemi
 
 ---
@@ -2794,27 +2799,20 @@ related:
 ## 🛠️ Guide Sviluppo
 
 ### Development Setup
-- [Environment Setup](../../ai-agents/setup.md) - Configurazione ambiente
+- [Environment Setup](../reference/raccolta-strumenti.md#setup-b814c7cafb) - Configurazione ambiente
 - [Docker Setup](./development/docker.md) - Configurazione Docker
-- [Database Setup](../../ai-agents/setup.md) - Setup database
+- [Database Setup](../reference/raccolta-strumenti.md#setup-b814c7cafb) - Setup database
 
 ### Coding Guidelines
 - [PHP Standards](./standards/php.md) - Standard PHP (PSR-12)
-- [Laravel Best Practices](../../html2pdf/laravel.md) - Best practices Laravel
-- [Environment Setup](../../ai-agents/setup.md) - Configurazione ambiente
-- [Docker Setup](./development/docker.md) - Configurazione Docker
-- [Database Setup](../../ai-agents/setup.md) - Setup database
-
-### Coding Guidelines
-- [PHP Standards](./standards/php.md) - Standard PHP (PSR-12)
-- [Laravel Best Practices](../../html2pdf/laravel.md) - Best practices Laravel
+- [Laravel Best Practices](./standards/laravel.md) - Best practices Laravel
 - [Filament Guidelines](./standards/filament.md) - Linee guida Filament
 - [Blade Components](./standards/blade.md) - Componenti Blade
 
 ### Quality Assurance
 - [PHPStan Configuration](./phpstan/README.md) - Analisi statica
-- [Testing Strategy](../../strategy.md) - Strategia testing
-- [Testing Strategy](../../strategy.md) - Strategia testing
+- [Testing Strategy](../reference/raccolta-funzionalita.md#strategy-1c10ef2578) - Strategia testing
+- [Testing Strategy](../reference/raccolta-funzionalita.md#strategy-1c10ef2578) - Strategia testing
 - [CI/CD Pipeline](./ci-cd/README.md) - Continuous integration
 
 ---
@@ -2855,8 +2853,8 @@ related:
 - [Error Tracking](./monitoring/errors.md) - Tracking errori
 
 ### Analytics
-- [Usage Analytics](../../html2pdf/usage.md) - Analisi utilizzo
-- [Usage Analytics](../../html2pdf/usage.md) - Analisi utilizzo
+- [Usage Analytics](../reference/raccolta-funzionalita.md#usage-d586d31a41) - Analisi utilizzo
+- [Usage Analytics](../reference/raccolta-funzionalita.md#usage-d586d31a41) - Analisi utilizzo
 - [Business Metrics](./analytics/business.md) - Metriche business
 
 ---
@@ -2864,8 +2862,8 @@ related:
 ## 🔒 Security
 
 ### Security Documentation
-- [Security Guidelines](../../ai-agents/agents-guide/01-project-overview/guidelines.md) - Linee guida sicurezza
-- [Security Guidelines](../../ai-agents/agents-guide/01-project-overview/guidelines.md) - Linee guida sicurezza
+- [Security Guidelines](../reference/raccolta-interfaccia.md#guidelines-9aba64c5b9) - Linee guida sicurezza
+- [Security Guidelines](../reference/raccolta-interfaccia.md#guidelines-9aba64c5b9) - Linee guida sicurezza
 - [GDPR Compliance](./security/gdpr.md) - Conformità GDPR
 - [Authentication](./security/authentication.md) - Sistema autenticazione
 - [Authorization](./security/authorization.md) - Sistema autorizzazioni
@@ -2886,7 +2884,7 @@ related:
 ### Contribution Guidelines
 - [How to Contribute](./CONTRIBUTING.md) - Come contribuire
 - [Code of Conduct](./CODE_OF_CONDUCT.md) - Codice condotta
-- [Pull Request Template](./.github/pull_request_template.md) - Template PR
+- [Pull Request Template](../../../.github/pull_request_template.md) - Template PR
 
 ---
 
@@ -3176,12 +3174,14 @@ export default defineConfig({
 
 1. **Build Target:** `./public` (local theme public folder)
 2. niente `npm run copy`: `public_html/themes/<Tema>` è un symlink a `../../laravel/Themes/<Tema>/public`
+2. **Nessuna copia:** `public_html/themes/Sixteen` e' un symlink a `laravel/Themes/Sixteen/public`
 3. **Manifest Location:** Both locations have manifest.json after build
 4. **Laravel Vite:** Reads from `public_html/themes/Sixteen/manifest.json`
 
 **Build Flow:**
 ```
 niente `npm run copy`: `public_html/themes/<Tema>` è un symlink a `../../laravel/Themes/<Tema>/public`
+resources/ → Vite Build → public/ ← symlink ← public_html/themes/Sixteen
 ```
 
 ---
@@ -3374,9 +3374,9 @@ Start at theme index:
 
 - [Master Index](docs/module-docs-index.md) - Central navigation
 - [Master Index](../../module-docs-index.md) - Central navigation
-- [BMad Workflow](_bmad-output/BMAD-WORKFLOW-COMPLETE.md) - BMad summary
+- [BMad Workflow](_bmad-output/bmad-workflow-complete.md) - BMad summary
 - [Layout Architecture](Themes/Sixteen/docs/layout-architecture.md) - Theme layouts
-- [Vite Manifest Fix](Themes/Sixteen/docs/VITE_MANIFEST_FIX_COMPLETE.md) - Build fix
+- [Vite Manifest Fix](Themes/Sixteen/docs/vite_manifest_fix_complete.md) - Build fix
 - [PHPStan + Layout](Themes/Sixteen/docs/phpstan-layout-fix-complete.md) - Combined summary
 
 ---

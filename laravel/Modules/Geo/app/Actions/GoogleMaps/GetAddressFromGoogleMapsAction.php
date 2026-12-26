@@ -18,6 +18,10 @@ use Spatie\QueueableAction\QueueableAction;
 
 /**
  * Gestisce le richieste e l'elaborazione delle risposte dell'API di geocodifica di Google Maps.
+ *
+ * @see docs/contracts/get-address-from-google-maps-action.md
+ *
+ * @contract docs/contracts/get-address-from-google-maps-action.md
  */
 final class GetAddressFromGoogleMapsAction
 {
@@ -41,7 +45,7 @@ final class GetAddressFromGoogleMapsAction
 
     private function getApiKey(): string
     {
-        $apiKey = config('services.google.maps_api_key');
+        $apiKey = config('geo.config.api_keys.google_maps');
 
         if (empty($apiKey) || ! is_string($apiKey)) {
             throw GoogleMapsApiException::missingApiKey();

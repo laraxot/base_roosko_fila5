@@ -23,8 +23,7 @@ return new class extends XotBaseMigration
     {
         if (
             $this->tableExists()
-            && $this->hasColumn('id')
-            && in_array($this->getColumnType('id'), ['integer', 'bigint'], true)
+            && $this->isIntegerColumn('id')
         ) {
             $connection = $this->model->getConnectionName() ?? 'user';
 

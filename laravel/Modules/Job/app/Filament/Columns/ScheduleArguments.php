@@ -11,8 +11,6 @@ use Webmozart\Assert\Assert;
 
 class ScheduleArguments extends XotBaseTextColumn
 {
-    protected string $view = 'job::filament.columns.schedule-arguments';
-
     protected bool $withValue = true;
 
     /**

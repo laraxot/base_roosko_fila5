@@ -8,7 +8,7 @@ use Illuminate\Support\Str;
 use Modules\Tenant\Actions\Config\GetTenantConfigArrayAction;
 use Spatie\QueueableAction\QueueableAction;
 
-use function Safe\preg_replace;
+use function Safe\preg_match;
 
 /**
  * Titolo del documento: «Pagina — Brand», con un solo separatore e il brand una sola volta.
@@ -35,7 +35,8 @@ final class ComposeDocumentTitleAction
             return $brand;
         }
 
-        if ($brand === '' || mb_stripos($title, $brand) !== false) {
+        // il brand va cercato come parola intera: «Predict» non e' gia' presente in «Prediction market»
+        if ($brand === '' || preg_match('/(?<![\p{L}\p{N}])'.preg_quote($brand, '/').'(?![\p{L}\p{N}])/iu', $title) === 1) {
             return $title;
         }
 

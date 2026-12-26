@@ -13,15 +13,9 @@ discussions:
 related:
   - ../README.md
   - ../wiki/index.md
-<<<<<<< .merge_file_lv045e
-  - ../notifications/readme.md
-  - ../integrations/readme.md
-  - ../templates/readme.md
-=======
   - ../notifications/README.md
   - ../integrations/README.md
   - ../templates/README.md
->>>>>>> .merge_file_05md96
 ---
 # 📁 Project Documentation Index
 
@@ -42,32 +36,32 @@ This directory contains project-wide configuration and setup documentation for t
 
 | File | Description | Category |
 |------|-------------|----------|
-| [`configuration.md`](configuration.md) | General project configuration | Setup |
-| [`kilo-configuration.md`](kilo-configuration.md) | KILO tool configuration | Tools |
-| [`kilo-configuration.md`](kilo-configuration.md) | KILO configuration complete | Tools |
+| [`configuration.md`](../wiki/reference/raccolta-strumenti.md#configuration-f42403b296) | General project configuration | Setup |
+| [`kilo-configuration.md`](../wiki/reference/raccolta-strumenti.md#kilo-configuration-f974f9636c) | KILO tool configuration | Tools |
+| [`kilo-configuration.md`](../wiki/reference/raccolta-strumenti.md#kilo-configuration-f974f9636c) | KILO configuration complete | Tools |
 
 ### Development
 
 | File | Description | Category |
 |------|-------------|----------|
 | [`AGENTS.md`](AGENTS.md) | AI agents configuration | AI |
-| [`AI_AGENT_LESSONS_LEARNED.md`](AI_AGENT_LESSONS_LEARNED.md) | AI agent learnings | AI |
-| [`AI_SKILLS_AND_PLUGINS_COMPLETE.md`](AI_SKILLS_AND_PLUGINS_COMPLETE.md) | AI skills setup | AI |
-| [`COMMIT_MESSAGE.md`](COMMIT_MESSAGE.md) | Commit message guidelines | Git |
-| [`VITE_FIX_AND_EXECUTION_PLAN.md`](VITE_FIX_AND_EXECUTION_PLAN.md) | Vite build fixes | Build |
+| [`AI_AGENT_LESSONS_LEARNED.md`](../wiki/reference/raccolta-strumenti.md#ai-agent-lessons-learned-b46c854589) | AI agent learnings | AI |
+| [`AI_SKILLS_AND_PLUGINS_COMPLETE.md`](../wiki/reference/raccolta-funzionalita.md#ai-skills-and-plugins-complete-9bc294a09e) | AI skills setup | AI |
+| [`COMMIT_MESSAGE.md`](../wiki/reference/raccolta-funzionalita.md#commit-message-8dffe6465d) | Commit message guidelines | Git |
+| [`VITE_FIX_AND_EXECUTION_PLAN.md`](../wiki/reference/raccolta-interfaccia.md#vite-fix-and-execution-plan-36dbb5f33d) | Vite build fixes | Build |
 
 ### Infrastructure
 
 | File | Description | Category |
 |------|-------------|----------|
-| [`vhost-configuration.md`](vhost-configuration.md) | **Apache vhost for laraxot.local** | 🌐 **VHost** |
+| [`vhost-configuration.md`](../wiki/reference/raccolta-strumenti.md#vhost-configuration-b9f01f8225) | **Apache vhost for laraxot.local** | 🌐 **VHost** |
 
 ### Planning
 
 | File | Description | Category |
 |------|-------------|----------|
-| [`2-1-1-PLAN.md`](2-1-1-plan.md) | Sprint planning | Planning |
-| [`2-1-CONTEXT.md`](2-1-context.md) | Project context | Planning |
+| [`2-1-1-PLAN.md`](../wiki/reference/raccolta-funzionalita.md#2-1-1-plan-329ae1a49a) | Sprint planning | Planning |
+| [`2-1-CONTEXT.md`](../wiki/reference/raccolta-funzionalita.md#2-1-context-bffb7f4435) | Project context | Planning |
 | [`PROJECT.md`](project.md) | Project overview | Planning |
 | [`REQUIREMENTS.md`](requirements.md) | Requirements | Planning |
 | [`roadmap.md`](roadmap.md) | Project roadmap | Planning |
@@ -85,7 +79,7 @@ This directory contains project-wide configuration and setup documentation for t
 
 | File | Description | Category |
 |------|-------------|----------|
-| [`NOTEBOOKLM_SETUP_COMPLETE.md`](NOTEBOOKLM_SETUP_COMPLETE.md) | NotebookLM setup | AI |
+| [`NOTEBOOKLM_SETUP_COMPLETE.md`](../wiki/reference/raccolta-strumenti.md#notebooklm-setup-complete-eb1434e5ab) | NotebookLM setup | AI |
 | [`notebooklm-integration.md`](notebooklm-integration.md) | NotebookLM integration | AI |
 
 ---
@@ -116,7 +110,7 @@ echo "127.0.0.1 laraxot.local" | sudo tee -a /etc/hosts
 
 ### Full Documentation
 
-- [Complete VHost Guide](vhost-configuration.md) - Detailed setup and troubleshooting
+- [Complete VHost Guide](../wiki/reference/raccolta-strumenti.md#vhost-configuration-b9f01f8225) - Detailed setup and troubleshooting
 - [Modules VHost Docs](../../Modules/docs/vhost-configuration.md) - Module-specific
 - [Themes VHost Docs](../../Themes/docs/vhost-configuration.md) - Theme-specific
 
@@ -143,30 +137,30 @@ echo "127.0.0.1 laraxot.local" | sudo tee -a /etc/hosts
 ### By Topic
 
 **Infrastructure:**
-- [`vhost-configuration.md`](vhost-configuration.md) - Apache vhost setup
+- [`vhost-configuration.md`](../wiki/reference/raccolta-strumenti.md#vhost-configuration-b9f01f8225) - Apache vhost setup
 
 **AI & Agents:**
 - [`AGENTS.md`](AGENTS.md)
-- [`AI_AGENT_LESSONS_LEARNED.md`](AI_AGENT_LESSONS_LEARNED.md)
-- [`AI_SKILLS_AND_PLUGINS_COMPLETE.md`](AI_SKILLS_AND_PLUGINS_COMPLETE.md)
-- [`NOTEBOOKLM_SETUP_COMPLETE.md`](NOTEBOOKLM_SETUP_COMPLETE.md)
+- [`AI_AGENT_LESSONS_LEARNED.md`](../wiki/reference/raccolta-strumenti.md#ai-agent-lessons-learned-b46c854589)
+- [`AI_SKILLS_AND_PLUGINS_COMPLETE.md`](../wiki/reference/raccolta-funzionalita.md#ai-skills-and-plugins-complete-9bc294a09e)
+- [`NOTEBOOKLM_SETUP_COMPLETE.md`](../wiki/reference/raccolta-strumenti.md#notebooklm-setup-complete-eb1434e5ab)
 - [`notebooklm-integration.md`](notebooklm-integration.md)
 
 **Configuration:**
-- [`configuration.md`](configuration.md)
-- [`kilo-configuration.md`](kilo-configuration.md)
+- [`configuration.md`](../wiki/reference/raccolta-strumenti.md#configuration-f42403b296)
+- [`kilo-configuration.md`](../wiki/reference/raccolta-strumenti.md#kilo-configuration-f974f9636c)
 
 **Planning:**
 - [`PROJECT.md`](project.md)
 - [`REQUIREMENTS.md`](requirements.md)
 - [`roadmap.md`](roadmap.md)
 - [`STATE.md`](state.md)
-- [`2-1-1-PLAN.md`](2-1-1-plan.md)
-- [`2-1-CONTEXT.md`](2-1-context.md)
+- [`2-1-1-PLAN.md`](../wiki/reference/raccolta-funzionalita.md#2-1-1-plan-329ae1a49a)
+- [`2-1-CONTEXT.md`](../wiki/reference/raccolta-funzionalita.md#2-1-context-bffb7f4435)
 
 **Development:**
-- [`COMMIT_MESSAGE.md`](COMMIT_MESSAGE.md)
-- [`VITE_FIX_AND_EXECUTION_PLAN.md`](VITE_FIX_AND_EXECUTION_PLAN.md)
+- [`COMMIT_MESSAGE.md`](../wiki/reference/raccolta-funzionalita.md#commit-message-8dffe6465d)
+- [`VITE_FIX_AND_EXECUTION_PLAN.md`](../wiki/reference/raccolta-interfaccia.md#vite-fix-and-execution-plan-36dbb5f33d)
 
 **Philosophy:**
 - [`philosophy.md`](philosophy.md)

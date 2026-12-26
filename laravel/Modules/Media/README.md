@@ -7,7 +7,7 @@ module: Media
 status: active
 tags: [media, files, images, video, storage]
 created: 2026-09-14
-updated: 2026-10-07
+updated: 2026-11-26
 qmd: "media files images video ffmpeg storage cdn module documentation"
 issues:
   - "https://github.com/laraxot/module_media_fila5/issues/57"
@@ -95,11 +95,7 @@ La mappa tecnica e' in [docs/README.md](./docs/README.md); l'indice completo in 
 
 - [Story BMAD del modulo](./docs/stories/)
 - [Architettura](./docs/architecture.md) · [Pattern](./docs/patterns.md) · [Troubleshooting](./docs/troubleshooting.md)
-<<<<<<< .merge_file_nTIQdV
-- [FFmpeg](./docs/ffmpeg-usage.md) · [Performance](./docs/PERFORMANCE-OPTIMIZATION.md) · [Migrazioni](./docs/MIGRATIONS.md) · [Testing](./docs/testing-guidelines.md)
-=======
 - [FFmpeg](./docs/ffmpeg-usage.md) · [Performance](./docs/performance-optimization.md) · [Migrazioni](./docs/migrations.md) · [Testing](./docs/testing-guidelines.md)
->>>>>>> .merge_file_SBpvXH
 - [Regole del progetto](../../../docs/wiki/)
 - [README del progetto](../../README.md)
 

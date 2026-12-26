@@ -7,5 +7,8 @@ return [
         'role_id' => [
             'label' => 'Ruolo',
         ],
+        'x' => [
+            'label' => 'x',
+        ],
     ],
 ];

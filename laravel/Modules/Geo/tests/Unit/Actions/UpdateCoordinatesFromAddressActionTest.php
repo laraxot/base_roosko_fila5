@@ -21,7 +21,7 @@ function makeGeocodeTargetModel(?string $fullAddress): Model
 {
     /** @var Model&MockInterface $model */
     $model = Mockery::mock(Model::class);
-    geo_mockery_expect($model->shouldReceive('getAttribute'))
+    UnitTestCase::expectation($model->shouldReceive('getAttribute'))
         ->with('full_address')
         ->andReturn($fullAddress);
 
@@ -38,12 +38,12 @@ it('fails with a readable error when the model has no address', function () {
 
     expect($action->execute(makeGeocodeTargetModel(null)))->toBeFalse()
         ->and($action->getErrors())->not->toBeEmpty();
-});
+})->group('GEO-COORDS-INV-2');
 
 it('propagates geocoding provider errors instead of swallowing them', function () {
     $geocoding = Mockery::mock(GetAddressDataFromFullAddressAction::class);
-    geo_mockery_expect($geocoding->shouldReceive('execute'))->once()->andReturn(null);
-    geo_mockery_expect($geocoding->shouldReceive('getErrors'))
+    UnitTestCase::expectation($geocoding->shouldReceive('execute'))->once()->andReturn(null);
+    UnitTestCase::expectation($geocoding->shouldReceive('getErrors'))
         ->andReturn(collect(['Google Maps API key non configurata', 'Nominatim timeout']));
 
     $this->app->instance(GetAddressDataFromFullAddressAction::class, $geocoding);
@@ -56,18 +56,18 @@ it('propagates geocoding provider errors instead of swallowing them', function (
             'Google Maps API key non configurata',
             'Nominatim timeout',
         ]);
-});
+})->group('GEO-COORDS-INV-3');
 
 it('updates latitude and longitude when geocoding succeeds', function () {
     $geocoding = Mockery::mock(GetAddressDataFromFullAddressAction::class);
-    geo_mockery_expect($geocoding->shouldReceive('execute'))->once()->andReturn(
+    UnitTestCase::expectation($geocoding->shouldReceive('execute'))->once()->andReturn(
         new AddressData(latitude: 45.4642, longitude: 9.19, city: 'Milano'),
     );
 
     $this->app->instance(GetAddressDataFromFullAddressAction::class, $geocoding);
 
     $model = makeGeocodeTargetModel('Via Roma 1, 20100 Milano');
-    geo_mockery_expect($model->shouldReceive('update'))
+    UnitTestCase::expectation($model->shouldReceive('update'))
         ->once()
         ->with(['latitude' => 45.4642, 'longitude' => 9.19])
         ->andReturnTrue();
@@ -76,4 +76,4 @@ it('updates latitude and longitude when geocoding succeeds', function () {
 
     expect($action->execute($model))->toBeTrue()
         ->and($action->getErrors())->toBeEmpty();
-});
+})->group('GEO-COORDS-INV-1');

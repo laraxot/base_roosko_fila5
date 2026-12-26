@@ -48,6 +48,15 @@ return [
         'cancel' => [
             'label' => 'Cancel',
         ],
+        'resetPassword' => [
+            'label' => 'resetPassword',
+        ],
+        'showPassword' => [
+            'label' => 'showPassword',
+        ],
+        'hidePassword' => [
+            'label' => 'hidePassword',
+        ],
     ],
     'reset_password' => 'Reset Password',
     'password_reset' => 'Password Reset',
@@ -71,16 +80,19 @@ return [
     'exceptions' => [
         'column_not_found' => 'Either the column ":column_name" or the password column ":password_column_name" was not found in the ":table_name" table. Please publish migrations and run them, if the error still persists, publish the config file and update the table_name, column_name, and password_column_name values.',
     ],
+    // Navigazione pannello (module_quaeris_fila5#15): valori veri, non il
+    // segnaposto inglese con gruppo «General» che il censimento del
+    // pannello intero risolveva anche per questa pagina nascosta.
     'navigation' => [
-        'name' => 'Password Expired',
-        'plural' => 'Password Expired',
+        'name' => 'Password scaduta',
+        'plural' => 'Password scaduta',
         'group' => [
-            'name' => 'General',
-            'description' => 'General Settings',
+            'name' => 'Account',
+            'description' => 'Account',
         ],
-        'label' => 'Password Expired',
-        'sort' => 1,
-        'icon' => 'heroicon-o-collection',
+        'label' => 'Password scaduta',
+        'sort' => 99,
+        'icon' => 'heroicon-o-key',
     ],
     'label' => 'Password Expired',
     'plural_label' => 'Password Expired (Plurale)',

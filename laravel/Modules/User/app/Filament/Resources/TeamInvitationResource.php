@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Modules\User\Filament\Resources\TeamInvitationResource\Pages\EditTeamInvitations;
 use Modules\User\Filament\Resources\TeamInvitationResource\Pages\ListTeamInvitations;
 use Modules\User\Models\TeamInvitation;
+use Modules\Xot\Actions\User\ScopeRecordsToViewerAction;
 use Modules\Xot\Filament\Resources\XotBaseResource;
 
 /**
@@ -38,6 +39,6 @@ class TeamInvitationResource extends XotBaseResource
     #[\Override]
     public static function getEloquentQuery(): Builder
     {
-        return parent::getEloquentQuery()->with(['team']);
+        return app(ScopeRecordsToViewerAction::class)->execute(parent::getEloquentQuery(), userIdColumns: ['user_id'])->with(['team']);
     }
 }

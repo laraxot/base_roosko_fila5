@@ -1,8 +1,20 @@
 {
     "name": "Job",
     "alias": "job",
-    "description": "",
-    "keywords": [],
+    "description": "Modulo Job Laraxot: monitor code Laravel, job falliti e batch, import/export, scheduler di task su database con storico, pannello Filament 5.",
+    "keywords": [
+        "queues",
+        "background-jobs",
+        "scheduler",
+        "failed-jobs",
+        "async",
+        "import-export",
+        "laravel",
+        "laravel-module",
+        "filament-5",
+        "laraxot",
+        "php"
+    ],
     "active": 1,
     "priority": 20,
     "order": 20,

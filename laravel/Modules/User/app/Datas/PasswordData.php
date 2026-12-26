@@ -21,8 +21,6 @@ class PasswordData extends Data
 {
     use PasswordValidationRules;
 
-    private static ?self $instance = null;
-
     public function __construct(
         public int $otp_expiration_minutes = 5,
         public int $otp_length = 6,
@@ -36,19 +34,37 @@ class PasswordData extends Data
         public int $compromisedThreshold = 0,
         public ?string $failMessage = null,
         private ?string $field_name = null,
-    ) {}
+    ) {
+        // Pavimento di policy (#76, tredicesimo giro): la config tenant
+        // puo' alzare i requisiti, non abbassarli sotto quelli dichiarati
+        // (minimo 8, OTP almeno 6 cifre e al massimo 30 minuti, scadenza
+        // password positiva). Una config legacy debole non indebolisce
+        // in silenzio password e OTP di tutto il gestore.
+        // Quindicesimo giro DY (#76): tetti anche in alto, una config
+        // con min=1000/otp_length=1000 e' una policy impossibile che
+        // chiude fuori ogni utente (il campo password ha maxLength 255).
+        $this->min = min(64, max(8, $this->min));
+        $this->otp_length = min(10, max(6, $this->otp_length));
+        $this->otp_expiration_minutes = min(30, max(1, $this->otp_expiration_minutes));
+        // Tetti nelle direzioni che indeboliscono (#76, quattordicesimo
+        // giro CM): scadenza a dieci anni e soglia compromesse a un
+        // milione spengono in silenzio scadenza e controllo HIBP.
+        $this->expires_in = min(180, max(1, $this->expires_in));
+        $this->compromisedThreshold = min(10, max(0, $this->compromisedThreshold));
+    }
 
     /**
      * Crea un'istanza della classe PasswordData.
      */
     public static function make(): self
     {
-        if (! self::$instance) {
-            $data = app(GetTenantConfigArrayAction::class)->execute('password');
-            self::$instance = self::from($data);
-        }
+        // Nessun singleton (#76, tredicesimo giro): la config e' per
+        // tenant e `setFieldName()` muta l'istanza; condividerla fra
+        // chiamanti (e fra richieste in worker longevi) faceva ereditare
+        // policy e campo password di un altro contesto.
+        $data = app(GetTenantConfigArrayAction::class)->execute('password');
 
-        return self::$instance;
+        return self::from($data);
     }
 
     /**
@@ -91,33 +107,35 @@ class PasswordData extends Data
     }
 
     /**
-     * Get the helper text.
+     * Regole della password in una frase, nella lingua corrente (`user::password-data.requirements`).
+     * Con `mixedCase` la richiesta di "una lettera" e' gia' detta e non si ripete.
      */
     public function getHelperText(): string
     {
-        $msg = 'The password must be at least '.$this->min.' characters long';
+        $characters = array_keys(array_filter([
+            'mixed_case' => $this->mixedCase,
+            'letters' => $this->letters && ! $this->mixedCase,
+            'numbers' => $this->numbers,
+            'symbols' => $this->symbols,
+        ]));
 
-        if ($this->mixedCase) {
-            $msg .= ', contain at least one uppercase and one lowercase letter';
+        $text = (string) __('user::password-data.requirements.min', ['min' => $this->min]);
+
+        if ($characters !== []) {
+            $list = array_map(
+                static fn (string $key): string => (string) __('user::password-data.requirements.'.$key),
+                $characters,
+            );
+            $text .= (string) __('user::password-data.requirements.with', ['list' => implode(', ', $list)]);
         }
 
-        if ($this->letters) {
-            $msg .= ', contain at least one letter';
-        }
-
-        if ($this->numbers) {
-            $msg .= ', contain at least one number';
-        }
-
-        if ($this->symbols) {
-            $msg .= ', contain at least one special character';
-        }
+        $text .= '.';
 
         if ($this->uncompromised) {
-            $msg .= ', not have been compromised in previous data breaches';
+            $text .= ' '.__('user::password-data.requirements.uncompromised');
         }
 
-        return $msg;
+        return $text;
     }
 
     /**
@@ -125,6 +143,18 @@ class PasswordData extends Data
      */
     public function setFieldName(string $field_name): self
     {
+        // Campo vuoto/spazi (#76, quattordicesimo giro CM): la conferma
+        // si legherebbe a un campo fantasma e non confronterebbe niente.
+        $field_name = trim($field_name);
+        if ($field_name === '') {
+            throw new \InvalidArgumentException('Il nome del campo password non può essere vuoto');
+        }
+        // Quindicesimo giro DY (#76): se il campo si chiama come la
+        // conferma, `same` confronta il campo con se stesso e la
+        // conferma non conferma niente.
+        if ($field_name === 'password_confirmation') {
+            throw new \InvalidArgumentException('Il campo password non può chiamarsi password_confirmation');
+        }
         $this->field_name = $field_name;
 
         return $this;
@@ -135,9 +165,20 @@ class PasswordData extends Data
      */
     public function getPasswordFormComponent(string $field_name): FormsTextInput
     {
-        return FormsTextInput::make($field_name)
+        // La regola sta sul componente, non solo nell'helper text: prima la aggiungeva a mano
+        // solo EditProfile, e le azioni di cambio password che usano questo componente
+        // accettavano qualunque password, policy dichiarata compresa (#76).
+        if (trim($field_name) === '') {
+            throw new \InvalidArgumentException('Il nome del campo password non può essere vuoto');
+        }
+
+        return FormsTextInput::make(trim($field_name))
             ->password()
             ->required()
+            // Tetto di lunghezza come nello schema (#76, quattordicesimo
+            // giro CM): senza, una password enorme arriva all'hashing.
+            ->maxLength(255)
+            ->rule($this->getPasswordRule())
             ->validationMessages($this->getValidationMessages())
             ->helperText($this->getHelperText());
     }
@@ -154,6 +195,7 @@ class PasswordData extends Data
         return FormsTextInput::make('password_confirmation')
             ->password()
             ->required()
+            ->maxLength(255)
             ->same($this->field_name)
             ->validationMessages($this->getValidationMessages());
     }
@@ -165,7 +207,9 @@ class PasswordData extends Data
      */
     public function getPasswordFormComponents(string $field_name): array
     {
-        if (empty($field_name)) {
+        // Quindicesimo giro DY (#76): `empty('0')` e' true in PHP, ma
+        // '0' e' un nome di campo valido come negli altri metodi.
+        if (trim($field_name) === '') {
             throw new \InvalidArgumentException('Il nome del campo password non può essere vuoto');
         }
 
@@ -186,12 +230,16 @@ class PasswordData extends Data
             'password' => FormsTextInput::make('password')
                 ->password()
                 ->required()
-                ->minLength(8)
+                ->rule($this->getPasswordRule())
+                ->minLength($this->min)
                 ->maxLength(255),
             'password_confirmation' => FormsTextInput::make('password_confirmation')
                 ->password()
                 ->required()
-                ->minLength(8)
+                // Senza same (#76, quattordicesimo giro CM) la conferma
+                // accettava una password diversa da quella dichiarata.
+                ->same('password')
+                ->minLength($this->min)
                 ->maxLength(255),
         ];
     }

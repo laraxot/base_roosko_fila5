@@ -1,40 +1,26 @@
 ---
 title: "File parcheggiati — UI"
-slug: parcheggio
-module: UI
-document_type: index
-category: documentation
 type: index
+module: UI
 status: active
-language: it-IT
-created: 2026-11-18
-updated: 2026-11-18
-tags: [parcheggio, debito-tecnico]
-description: "File con estensione finta spostati fuori da app/ in UI, con il motivo per ciascuna famiglia."
+created: 2026-12-18
+updated: 2026-12-18
 ---
 
-# File parcheggiati — UI
+# File parcheggiati
 
-File spostati qui da `app/` il 2026-11-18. In `app/` sta solo codice che gira.
+File con estensione finta (`.no`, `.disabled`, `.disabled2`, `.fila3`) tenuti qui al posto di `app/`,
+conservando il percorso d'origine sotto `app/`. In `app/` sta solo codice che gira; il guard
+(`.github/workflows/guard.yml`, passo «Nessun file di backup sotto Modules/*/app») rifiuta le
+estensioni finte.
 
-Un'estensione finta — `.boh`, `.up`, `.test`, `.disabled`, `.to_migra` — non
-tiene un file fuori dal codice: lo rende invisibile a chi cerca e vivo per chi
-lo trova. Il percorso dentro `parcheggio/` e' quello d'origine, quindi si sa
-sempre da dove veniva.
-
-| File (percorso d'origine sotto `app/`) | Byte |
+| File | Cos'e' |
 |---|---|
-| `app/Actions/Panel/ApplyCalendarToPanelAction.php.disabled` | 1538 |
-| `app/Filament/Widgets/UserCalendarWidget.php.disabled` | 5973 |
+| `app/Http/Kernel.php.no` | Classe `Modules\UI\Http\Kernel` con estensione `.no`: non caricata. |
+| `app/Filament/Widgets/UserCalendarWidget.php` in tre versioni (`.fila3`, `.disabled`, `.disabled2`) | Widget calendario basato su `FullCalendarWidget`: nessuna delle versioni e' caricata. |
+| `app/Actions/Panel/ApplyCalendarToPanelAction.php.disabled` | Action che applica il plugin FullCalendar a un pannello Filament, con estensione `.disabled`: non caricata. |
 
-
-## Prima di riprenderne uno
-
-Questi file **non sono stati esaminati riga per riga**: sono stati spostati,
-non giudicati. Prima di copiarne uno nel codice vivo, confrontalo con quello
-che c'e' adesso: in uno di questi, a ottobre, c'erano 135 righe di lavoro non
-fuso che per poco non sono state cancellate. Quando il lavoro e' finito,
-cancella il file parcheggiato.
-
-Tracciato in
-[module_quaeris_fila5#61](https://github.com/laraxot/module_quaeris_fila5/issues/61).
+I due `.disabled` sono arrivati dalla sincronizzazione del 2026-12-16 (commit `9d3cc58658`) e spostati qui
+il 2026-12-18 (corsia A, story 1810, voce 1206): nessuno sa dire se vadano ripresi o buttati, e cancellarli
+renderebbe la domanda irrecuperabile. Chi li riconosce li riporta in `app/` come codice vero oppure li
+cancella scrivendolo qui.

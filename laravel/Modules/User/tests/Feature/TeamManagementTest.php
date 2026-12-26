@@ -10,8 +10,8 @@ use Modules\User\Database\Factories\TeamPermissionFactory;
 use Modules\User\Models\Team;
 use Modules\User\Models\TeamInvitation;
 use Modules\User\Models\TeamUser;
-use Modules\User\Models\User;
 use Modules\User\Tests\TestCase;
+use Modules\Xot\Contracts\UserContract;
 use PHPUnit\Framework\Assert;
 
 uses(TestCase::class);
@@ -42,7 +42,7 @@ test('team belongs to an owner', function (): void {
     ['owner' => $owner, 'team' => $team] = teamMgmtBootstrap();
     $teamOwner = $team->owner;
 
-    Assert::assertInstanceOf(User::class, $teamOwner);
+    Assert::assertInstanceOf(UserContract::class, $teamOwner);
     Assert::assertSame($owner->id, $teamOwner->id);
 });
 

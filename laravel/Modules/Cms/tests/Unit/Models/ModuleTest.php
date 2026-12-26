@@ -3,7 +3,10 @@
 declare(strict_types=1);
 
 use Modules\Cms\Models\Module;
+use Modules\Cms\Tests\TestCase;
 use PHPUnit\Framework\Assert;
+
+uses(TestCase::class);
 
 test('Module model can be instantiated', function () {
     $module = new Module;
@@ -31,7 +34,7 @@ test('Module model uses Sushi trait', function () {
     $reflection = new ReflectionClass(Module::class);
     $traits = $reflection->getTraitNames();
 
-    Assert::assertTrue(in_array(Sushi\Sushi::class, $traits));
+    Assert::assertTrue(in_array(Sushi\Sushi::class, $traits, true));
 });
 
 test('Module model has id as route key', function () {

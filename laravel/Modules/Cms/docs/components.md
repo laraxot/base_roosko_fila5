@@ -21,7 +21,7 @@ Il CMS utilizza un sistema di componenti modulare per gestire il rendering delle
 
 Il componente Page è uno dei componenti fondamentali del CMS. Per una documentazione dettagliata sulle best practices di implementazione e utilizzo, consultare:
 
-- [Best Practices per il Rendering delle Pagine](best-practices/page-rendering.md)
+- [Best Practices per il Rendering delle Pagine](wiki/reference/raccolta-conoscenza.md#page-rendering-361188c973)
 
 #### Utilizzo Base
 ```blade
@@ -55,16 +55,16 @@ Il componente Page è uno dei componenti fondamentali del CMS. Per una documenta
 ## Collegamenti Bidirezionali
 
 - [README](README.md) - Documentazione principale del modulo
-- [DaisyUI Componenti](daisyui-componenti.md) - Componenti basati su DaisyUI
-- [Componenti Blocchi](componenti-blocchi-contenuto.md) - Componenti per i blocchi di contenuto
-- [Componenti Header](componenti-header.md) - Componenti per l'header
-- [Componenti Footer](componenti-footer.md) - Componenti per il footer
-- [Filament Components](filament-components.md) - Componenti Filament
-- [Custom Components](custom-components.md) - Creazione di componenti personalizzati
+- [DaisyUI Componenti](wiki/reference/raccolta-interfaccia-parte-a.md#daisyui-componenti-01143eb5d1) - Componenti basati su DaisyUI
+- [Componenti Blocchi](wiki/reference/raccolta-interfaccia.md#componenti-blocchi-contenuto-11f605e99c) - Componenti per i blocchi di contenuto
+- [Componenti Header](wiki/reference/raccolta-interfaccia.md#componenti-header-d4ac2e86cf) - Componenti per l'header
+- [Componenti Footer](wiki/reference/raccolta-interfaccia.md#componenti-footer-b2e7391bf8) - Componenti per il footer
+- [Filament Components](wiki/reference/raccolta-interfaccia-parte-b.md#filament-components-2eb98a4284) - Componenti Filament
+- [Custom Components](wiki/reference/raccolta-interfaccia-parte-a.md#custom-components-e914f4e01e) - Creazione di componenti personalizzati
 
 ## Vedi Anche
 - [Modulo UI](../../UI/docs/README.md) - Componenti UI riutilizzabili
-- [Namespace Componenti](namespace-componenti-blocchi.md) - Convenzioni di namespace
+- [Namespace Componenti](wiki/reference/raccolta-interfaccia-parte-c.md#namespace-componenti-blocchi-8ec82bf836) - Convenzioni di namespace
 - [Standard UI](standard_ui_components.md) - Standard per i componenti UI
 
 ## Riferimenti ai File di Implementazione

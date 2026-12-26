@@ -11,5 +11,5 @@ namespace Modules\Xot\Models;
  */
 abstract class BaseRatingMorph extends BaseModel
 {
-    // Common properties and methods for rating morphs can be added here.
+    // ...
 }

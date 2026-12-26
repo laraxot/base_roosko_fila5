@@ -3,5 +3,8 @@
 declare(strict_types=1);
 
 return [
-    'navigation' => ['group' => 'Aspetto'],
+    'navigation' => [
+        'group' => 'Aspetto',
+    ],
+    'actions' => [],
 ];

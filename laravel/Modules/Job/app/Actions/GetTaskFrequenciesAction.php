@@ -7,6 +7,9 @@ namespace Modules\Job\Actions;
 use Exception;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Restituisce le frequenze di schedulazione definite in `totem.frequencies`.
+ */
 class GetTaskFrequenciesAction
 {
     use QueueableAction;

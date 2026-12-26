@@ -4,10 +4,15 @@ declare(strict_types=1);
 
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Auth\Notifications\VerifyEmail;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Pipeline\Pipeline;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\URL;
 use Modules\User\Database\Factories\UserFactory;
+use Modules\User\Http\Middleware\EnsureVerifiedIdentity;
 use Modules\User\Tests\TestCase;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use PHPUnit\Framework\Assert;
@@ -97,25 +102,42 @@ test('an unsigned link does not verify', function (): void {
     Assert::assertFalse((bool) $user->fresh()?->hasVerifiedEmail());
 });
 
+/*
+ * I middleware si provano direttamente: una rotta aggiunta durante il test finisce dopo le rotte "prendi tutto"
+ * del front office (Folio montato sulla radice) e in alcuni progetti non viene mai raggiunta.
+ *
+ * @param  class-string|string  $middleware  classe o alias registrato nel router
+ */
+function runVerificationMiddleware(string $middleware, Authenticatable $user): Symfony\Component\HttpFoundation\Response
+{
+    $aliases = app('router')->getMiddleware();
+    $class = is_string($aliases[$middleware] ?? null) ? $aliases[$middleware] : $middleware;
+    $request = Request::create('/_test/verified-only');
+    $request->setLaravelSession(app('session.store'));
+    $request->setUserResolver(static fn () => $user);
+    auth()->setUser($user);
+
+    // stessa pipeline del router: risolve la classe dal container e chiama handle()
+    $response = (new Pipeline(app()))
+        ->send($request)
+        ->through([$class])
+        ->then(static fn (): Response => response('ok'));
+    Assert::assertInstanceOf(Symfony\Component\HttpFoundation\Response::class, $response);
+
+    return $response;
+}
+
 test('the verified middleware sends an unverified user to the notice page', function (): void {
-    /** @var TestCase $this */
-    $user = UserFactory::new()->unverified()->createOne();
-    Route::middleware(['web', 'auth', 'verified'])->get('/_test/verified-only', static fn (): string => 'ok');
+    $response = runVerificationMiddleware('verified', UserFactory::new()->unverified()->createOne());
+    Assert::assertTrue($response->isRedirection());
 
-    $this->actingAs($user)->get('/_test/verified-only')->assertRedirect();
-
-    $verified = UserFactory::new()->createOne();
-    $this->actingAs($verified)->get('/_test/verified-only')->assertOk();
+    $response = runVerificationMiddleware('verified', UserFactory::new()->createOne());
+    Assert::assertSame('ok', $response->getContent());
 });
 
 test('EnsureVerifiedIdentity sends an unverified user to the notice page and lets verified users through', function (): void {
-    /** @var TestCase $this */
-    Route::middleware(['web', 'auth', \Modules\User\Http\Middleware\EnsureVerifiedIdentity::class])
-        ->get('/_test/verified-identity-only', static fn (): string => 'ok');
+    $middleware = EnsureVerifiedIdentity::class;
 
-    $unverified = UserFactory::new()->unverified()->createOne();
-    $this->actingAs($unverified)->get('/_test/verified-identity-only')->assertRedirect();
-
-    $verified = UserFactory::new()->createOne();
-    $this->actingAs($verified)->get('/_test/verified-identity-only')->assertOk();
+    Assert::assertTrue(runVerificationMiddleware($middleware, UserFactory::new()->unverified()->createOne())->isRedirection());
+    Assert::assertSame('ok', runVerificationMiddleware($middleware, UserFactory::new()->createOne())->getContent());
 });

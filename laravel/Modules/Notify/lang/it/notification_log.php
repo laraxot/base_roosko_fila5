@@ -9,4 +9,19 @@ return [
         'icon' => 'heroicon-o-bell',
         'sort' => 73,
     ],
+    'actions' => [
+        'create' => [
+            'label' => 'create',
+        ],
+        'applyTableColumnManager' => [
+            'label' => 'applyTableColumnManager',
+        ],
+        'openColumnManager' => [
+            'label' => 'openColumnManager',
+        ],
+        'resetColumnManager' => [
+            'label' => 'resetColumnManager',
+        ],
+    ],
+    'label' => 'notification log',
 ];

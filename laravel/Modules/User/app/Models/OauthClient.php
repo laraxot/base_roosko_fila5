@@ -4,9 +4,10 @@ declare(strict_types=1);
 
 namespace Modules\User\Models;
 
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Support\Carbon;
 use Laravel\Passport\Client as PassportClient;
+use Modules\Xot\Actions\Cast\SafeStringCastAction;
 
 /**
  * @property string $id
@@ -27,11 +28,11 @@ use Laravel\Passport\Client as PassportClient;
  * @property string|null $owner_id
  * @property array<int, string> $redirect_uris
  * @property array<string, bool> $grant_types
- * @property Collection<int, OauthAuthCode> $authCodes
+ * @property EloquentCollection<int, OauthAuthCode> $authCodes
  * @property int|null $auth_codes_count
  * @property \Illuminate\Foundation\Auth\User|null $owner
  * @property string|null $plain_secret
- * @property Collection<int, OauthToken> $tokens
+ * @property EloquentCollection<int, OauthToken> $tokens
  * @property int|null $tokens_count
  *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|OauthClient existsIn(array<int, string> $haystack)
@@ -62,4 +63,26 @@ use Laravel\Passport\Client as PassportClient;
 class OauthClient extends PassportClient
 {
     protected $connection = 'user';
+
+    /**
+     * Gli strumenti che associano un client a un utente scrivono solo `user_id`
+     * (vecchia colonna Passport); il codice reale legge solo `owner_id`/`owner_type`:
+     * senza questo hook il client genera token ma l'API risponde 401.
+     * Perso nel pull dei moduli, ripristinato (a10b3ca8ef).
+     */
+    protected static function booted(): void
+    {
+        static::saving(static function (self $client): void {
+            if ($client->user_id === null) {
+                return;
+            }
+
+            if ($client->owner_id !== null && $client->owner_type !== null) {
+                return;
+            }
+
+            $client->owner_type = (new User)->getMorphClass();
+            $client->owner_id = SafeStringCastAction::cast($client->user_id);
+        });
+    }
 }

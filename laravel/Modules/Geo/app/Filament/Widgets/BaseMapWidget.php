@@ -32,7 +32,6 @@ use Modules\Xot\Filament\Widgets\XotBaseWidget;
  */
 abstract class BaseMapWidget extends XotBaseWidget
 {
-    protected string $view = 'geo::filament.widgets.base-map';
 
     protected int|string|array $columnSpan = 'full';
 

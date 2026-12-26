@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\User\Filament\Widgets\Auth;
 
+use Exception;
 use Filament\Notifications\Notification;
 use Filament\Schemas\Schema;
 use Illuminate\Auth\Events\PasswordReset;
@@ -18,6 +19,8 @@ use Modules\Xot\Contracts\UserContract;
 use Modules\Xot\Datas\XotData;
 use Modules\Xot\Filament\Widgets\XotBaseSchemaWidget;
 use Webmozart\Assert\Assert;
+
+use function in_array;
 
 /**
  * PasswordResetConfirmWidget — conferma reset con token via URL.
@@ -37,19 +40,6 @@ class PasswordResetConfirmWidget extends XotBaseSchemaWidget
     public string $currentState = 'form';
 
     public ?string $errorMessage = null;
-
-    /**
-     * @return class-string<UserForm>
-     */
-    protected static function formClass(): string
-    {
-        return UserForm::class;
-    }
-
-    protected static function schemaMethod(): string
-    {
-        return 'getPasswordResetConfirmFormSchema';
-    }
 
     public function mount(?string $token = null, ?string $email = null): void
     {
@@ -108,7 +98,7 @@ class PasswordResetConfirmWidget extends XotBaseSchemaWidget
             } else {
                 $this->handleResetError(is_string($response) ? $response : 'passwords.generic_error');
             }
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             $this->handleResetError('passwords.generic_error');
         }
     }
@@ -132,7 +122,7 @@ class PasswordResetConfirmWidget extends XotBaseSchemaWidget
 
     public function shouldShowForm(): bool
     {
-        return \in_array($this->currentState, ['form', 'loading'], strict: true);
+        return in_array($this->currentState, ['form', 'loading'], strict: true);
     }
 
     public function isLoading(): bool
@@ -148,6 +138,19 @@ class PasswordResetConfirmWidget extends XotBaseSchemaWidget
     public function hasError(): bool
     {
         return $this->currentState === 'error';
+    }
+
+    /**
+     * @return class-string<UserForm>
+     */
+    protected static function formClass(): string
+    {
+        return UserForm::class;
+    }
+
+    protected static function schemaMethod(): string
+    {
+        return 'getPasswordResetConfirmFormSchema';
     }
 
     protected function handleResetError(string $response): void

@@ -4,7 +4,7 @@ type: index
 tags: [notify, docs, project_docs, troubleshooting]
 module: Notify
 created: 2026-07-20
-updated: 2026-07-20
+updated: 2026-11-23
 qmd: "notify documentazione project_docs troubleshooting readme risoluzione problemi index readme frontmatter qmd search"
 issues:
   - "https://github.com/laraxot/module_notify_fila5/issues/56"
@@ -13,15 +13,9 @@ discussions:
 related:
   - ../../README.md
   - ../../wiki/index.md
-<<<<<<< .merge_file_jMrQfP
-  - ../../notifications/readme.md
-  - ../../integrations/readme.md
-  - ../../templates/readme.md
-=======
   - ../../notifications/README.md
   - ../../integrations/README.md
   - ../../templates/README.md
->>>>>>> .merge_file_0GyOni
 ---
 # Risoluzione Problemi
 
@@ -34,7 +28,7 @@ Questa sezione contiene guide per la risoluzione di problemi comuni nel sistema 
 Risoluzione conflitti Git e merge.
 
 **Contenuti:**
-- [Risoluzione Conflitti Git](./git-conflicts-resolution.md) - Documentazione completa della risoluzione sistematica
+- [Risoluzione Conflitti Git](../../wiki/reference/raccolta-strumenti.md#git-conflicts-resolution-7baa32abcf) - Documentazione completa della risoluzione sistematica
 - Strategie risoluzione conflitti
 - Best practices Git
 - Merge conflicts
@@ -101,7 +95,7 @@ Fix e correzioni specifiche.
 
 ### Collegamenti Correlati
 - [Risoluzione Conflitti Backup](../riepilogo-risoluzione-conflitti-backup.md)
-- [Risoluzione Conflitti Git](./git-conflicts-resolution.md)
+- [Risoluzione Conflitti Git](../../wiki/reference/raccolta-strumenti.md#git-conflicts-resolution-7baa32abcf)
 
 ---
 

@@ -13,5 +13,5 @@ use Modules\Xot\Filament\Clusters\XotBaseCluster;
  */
 final class Test extends XotBaseCluster
 {
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-squares-2x2';
+    // ...
 }

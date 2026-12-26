@@ -20,20 +20,12 @@ qmd: "performance optimization   module **activity** activity"
 **Dopo**: Carico solo what's needed (~2K startup)
 
 ```diff
-<<<<<<< .merge_file_XkFECX
-- 150+ rules embeddate in agents.md
-=======
 - 150+ rules embeddate in AGENTS.md
->>>>>>> .merge_file_dy60Kf
 
 - 150+ rules embeddate in AGENTS.md
 + 0 rules embeddate — tutte on-demand
 
-<<<<<<< .merge_file_XkFECX
-- 150+ rules embeddate in agents.md+ 0 rules embeddate — tutte on-demand
-=======
 - 150+ rules embeddate in AGENTS.md+ 0 rules embeddate — tutte on-demand
->>>>>>> .merge_file_dy60Kf
 ```
 
 ### 2. Cache Esterna al Repo

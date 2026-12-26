@@ -9,6 +9,10 @@ use Illuminate\Support\Facades\Validator;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
+/**
+ * Crea e salva un modello, poi applica le relazioni presenti nei dati tramite le Action
+ * `Model/Store/<Tipo>Action`.
+ */
 class StoreAction
 {
     use QueueableAction;
@@ -19,7 +23,7 @@ class StoreAction
      */
     public function execute(Model $model, array $data, array $rules): Model
     {
-        if (! isset($data['lang']) && \in_array('lang', $model->getFillable(), false)) {
+        if (! isset($data['lang']) && \in_array('lang', $model->getFillable(), true)) {
             $data['lang'] = app()->getLocale();
         }
         $data['updated_by'] = authId();

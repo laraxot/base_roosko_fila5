@@ -3,7 +3,7 @@ title: "workflow init"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "workflow init"
 issues: []
 discussions: []
@@ -176,11 +176,11 @@ Crea lo script di inizializzazione `bashscripts/bmad/workflow-init.sh`:
 ```bash
 #!/bin/bash
 
-# =============================================================================
+# -----------------------------------------------------------------------------
 # BMAD Workflow Init
-# =============================================================================
+# -----------------------------------------------------------------------------
 # Configura BMAD Method per il progetto PTVX
-# =============================================================================
+# -----------------------------------------------------------------------------
 
 set -e
 
@@ -470,8 +470,8 @@ bmad-generate-project-context
 
 ## 📖 Risorse
 
-- **Quick Start**: [docs/bmad/bmad-quickstart-guide.md](./bmad-quickstart-guide.md)
-- **Workflow Catalog**: [docs/bmad/bmad-workflow-catalog.md](./bmad-workflow-catalog.md)
+- **Quick Start**: [docs/bmad/bmad-quickstart-guide.md](../wiki/reference/raccolta-storie-e-requisiti.md#bmad-quickstart-guide-7dcbb63fdb)
+- **Workflow Catalog**: [docs/bmad/bmad-workflow-catalog.md](../wiki/reference/raccolta-storie-e-requisiti.md#bmad-workflow-catalog-bf2ba3b7ca)
 - **Project Context**: [_bmad-output/project-context.md](../../_bmad-output/project-context.md)
 - **Official Docs**: [docs.bmad-method.org](https://docs.bmad-method.org)
 - **Discord**: [discord.gg/gk8jAdXWmj](https://discord.gg/gk8jAdXWmj)

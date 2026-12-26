@@ -9,6 +9,9 @@ use Spipu\Html2Pdf\Html2Pdf;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Webmozart\Assert\Assert;
 
+/**
+ * Genera un PDF da HTML o da vista e restituisce una risposta di download in streaming.
+ */
 class StreamDownloadPdfAction
 {
     use QueueableAction;

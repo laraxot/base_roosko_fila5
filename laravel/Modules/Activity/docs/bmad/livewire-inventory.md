@@ -1,14 +1,14 @@
 ---
-title: "Inventario Http/Livewire → Filament widget: Activity"
+title: "Inventario Http/Livewire → Filament widget — Activity"
 type: inventory
 module: Activity
 status: approved
 track: campaign
 related:
-  - ./livewire-widget-project-context.md
-  - ./livewire-widget-decision-log.md
-  - ./livewire-widget-epics.md
-  - ./livewire-widget-prd.md
+  - ../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-project-context-17f32edc3e
+  - ../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-decision-log-ffde0d1b90
+  - ../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-epics-84ca95e082
+  - ../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-prd-33d155a459
   - ../../Xot/docs/bmad/livewire-widget-project-context.md
   - ../../../Cms/docs/bmad/livewire-inventory.md
 updated: 2026-10-15
@@ -40,7 +40,7 @@ Il primo comando (`extends Component|Livewire` su tutti i `.php` del modulo, ven
 
 | Posizione | Esito |
 |---|---|
-| `Modules/Activity/app/Http/Livewire/` | La directory esiste ma contiene solo `_components.json` (contenuto: `[]`, cioè zero alias registrati) e `.gitkeep`: nessun `.php` |
+| `Modules/Activity/app/Http/Livewire/` | La directory esiste ma contiene solo `_components.json` (contenuto: `[]`, cioè zero alias registrati) e `.gitkeep` — nessun `.php` |
 | `Modules/Activity/app/Livewire/` | Non esiste |
 | `find -iname '*livewire*'` | Unici hit: i file di questa campagna in `docs/bmad/` e la directory vuota `app/Http/Livewire`. Nessuna classe, nessuna vista `livewire/` |
 
@@ -55,9 +55,9 @@ Il modulo può comunque *montare* componenti altrui senza possederne. Verificato
 | `@livewire(...)` | `grep -rn "@livewire" Modules/Activity --include="*.blade.php"` | **0 hit** |
 | `<livewire:... />` | `grep -rn "<livewire:" Modules/Activity --include="*.blade.php"` | **0 hit** |
 | Pagina Folio/Volt | `ls Modules/Activity/resources/views/pages` + lettura del file | Esiste `pages/api/log-download.blade.php` (36 righe): pagina Folio con `render()` closure che streama un file di log via `DownloadLogFileAction` (riga 31). Non è un componente Volt, non monta Livewire: è una risposta binaria |
-| Render hook / widget in provider Filament | `find Modules/Activity/app/Filament -iname '*widget*'` | **0 hit**: sotto `app/Filament/` esistono solo `Actions, Forms, Pages, Resources`: nessuna directory `Widgets` |
+| Render hook / widget in provider Filament | `find Modules/Activity/app/Filament -iname '*widget*'` | **0 hit**: sotto `app/Filament/` esistono solo `Actions, Forms, Pages, Resources` — nessuna directory `Widgets` |
 
-Conclusione verificata: Activity non monta nessun componente Livewire, proprio o altrui. Il suo contributo HTTP è una pagina Folio di download log: forma "endpoint", non frammento di chrome.
+Conclusione verificata: Activity non monta nessun componente Livewire, proprio o altrui. Il suo contributo HTTP è una pagina Folio di download log — forma "endpoint", non frammento di chrome.
 
 ## Widget Filament esistenti nel modulo Activity: nessuno
 
@@ -67,7 +67,7 @@ Conclusione verificata: Activity non monta nessun componente Livewire, proprio o
 
 | Classe | Alias/hook | Gemello widget | Cluster | Nota |
 |---|---|---|---|---|
-|: |: |: |: | Tabella vuota: zero classi da classificare |
+| — | — | — | — | Tabella vuota: zero classi da classificare |
 
 **Cluster A: zero candidati.** Non esistono componenti Livewire in Activity, quindi nessuno può essere montato nel chrome di un panel Filament.
 
@@ -81,15 +81,15 @@ Conclusione verificata: Activity non monta nessun componente Livewire, proprio o
 
 ## Riferimenti correlati (non SSoT, coerenti col verdetto)
 
-- [livewire-widget-architecture.md](./livewire-widget-architecture.md)
-- [livewire-widget-brainstorming.md](./livewire-widget-brainstorming.md)
-- [livewire-widget-decision-log.md](./livewire-widget-decision-log.md)
-- [livewire-widget-epics.md](./livewire-widget-epics.md)
-- [livewire-widget-prd.md](./livewire-widget-prd.md)
-- [livewire-widget-product-brief.md](./livewire-widget-product-brief.md)
-- [livewire-widget-project-context.md](./livewire-widget-project-context.md)
-- [livewire-widget-tech-spec.md](./livewire-widget-tech-spec.md)
-- [livewire-widget-ux.md](./livewire-widget-ux.md)
+- [livewire-widget-architecture.md](../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-architecture-e6c9bc4da1)
+- [livewire-widget-brainstorming.md](../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-brainstorming-c8b308bfea)
+- [livewire-widget-decision-log.md](../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-decision-log-ffde0d1b90)
+- [livewire-widget-epics.md](../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-epics-84ca95e082)
+- [livewire-widget-prd.md](../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-prd-33d155a459)
+- [livewire-widget-product-brief.md](../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-product-brief-c720f95d37)
+- [livewire-widget-project-context.md](../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-project-context-17f32edc3e)
+- [livewire-widget-tech-spec.md](../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-tech-spec-ad798516f2)
+- [livewire-widget-ux.md](../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-ux-66994ff207)
 
 ## Successo
 

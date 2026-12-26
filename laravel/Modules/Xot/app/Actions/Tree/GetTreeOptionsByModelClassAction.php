@@ -12,6 +12,9 @@ use Spatie\QueueableAction\QueueableAction;
 use Staudenmeir\LaravelAdjacencyList\Eloquent\Collection as TreeCollection;
 use Webmozart\Assert\Assert;
 
+/**
+ * Produce le opzioni per un select ad albero da un modello gerarchico.
+ */
 class GetTreeOptionsByModelClassAction
 {
     use QueueableAction;

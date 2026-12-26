@@ -3,7 +3,7 @@ title: "work completed 2025 10 01"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "work completed 2025 10 01"
 issues: []
 discussions: []
@@ -42,7 +42,7 @@ portandole allo stato attuale (Q4 2025) e allineandole con i progressi effettivi
 
 ### 2. 📝 Aggiornamento Roadmap Principali
 
-#### ROADMAP_STATUS_SUMMARY.md
+#### roadmap-status-summary-2.md
 - ✅ Aggiornata data a 2025-10-01
 - ✅ Aggiornato status generale: Fase 1 completata, Fase 2 in corso
 - ✅ Aggiunte metriche: Test Coverage 65%, Production Status: STAGING READY
@@ -50,7 +50,7 @@ portandole allo stato attuale (Q4 2025) e allineandole con i progressi effettivi
 - ✅ Aggiornata sezione progressi chiave
 - ✅ Aggiornato footer con Current Sprint: Q4 2025 - Feature Expansion
 
-**File**: `/ROADMAP_STATUS_SUMMARY.md`
+**File**: `/roadmap-status-summary-2.md`
 
 ---
 
@@ -69,7 +69,7 @@ portandole allo stato attuale (Q4 2025) e allineandole con i progressi effettivi
 
 ---
 
-#### DOCUMENTATION_INDEX.md
+#### documentation-index.md
 **Contenuto**:
 - ✅ Indice completo di tutta la documentazione progetto
 - ✅ Sezioni per ogni modulo con link a docs
@@ -81,11 +81,11 @@ portandole allo stato attuale (Q4 2025) e allineandole con i progressi effettivi
 - ✅ Metriche di successo
 - ✅ Link utili e contatti
 
-**File**: `/DOCUMENTATION_INDEX.md`
+**File**: `/documentation-index.md`
 
 ---
 
-#### QUICK_START.md
+#### quick-start-2.md
 **Contenuto**:
 - ✅ Guida rapida per sviluppatori
 - ✅ Prerequisiti e setup iniziale
@@ -101,7 +101,7 @@ portandole allo stato attuale (Q4 2025) e allineandole con i progressi effettivi
 - ✅ Troubleshooting
 - ✅ Link utili
 
-**File**: `/QUICK_START.md`
+**File**: `/quick-start-2.md`
 
 ---
 
@@ -126,15 +126,7 @@ portandole allo stato attuale (Q4 2025) e allineandole con i progressi effettivi
 
 ### 5. 👥 Aggiornamento Roadmap Modulo User
 
-<<<<<<< .merge_file_orcQaT
 **File**: `/laravel/Modules/User/docs/ROADMAP.md`
-=======
-<<<<<<< .merge_file_YcG2Qg
-**File**: `/laravel/Modules/User/docs/ROADMAP.md`
-=======
-**File**: `/laravel/Modules/User/docs/roadmap.md`
->>>>>>> .merge_file_FtTGuL
->>>>>>> .merge_file_M3gjFA
 
 **Modifiche**:
 - ✅ Ristrutturato "Prossimi Passi" in Q4 2025 e Q1 2026
@@ -180,8 +172,8 @@ portandole allo stato attuale (Q4 2025) e allineandole con i progressi effettivi
 
 ### Documenti Creati
 - ✅ DOCUMENTATION_STATUS.md (65% coverage documentazione)
-- ✅ DOCUMENTATION_INDEX.md (indice completo)
-- ✅ QUICK_START.md (guida sviluppatori)
+- ✅ documentation-index.md (indice completo)
+- ✅ quick-start-2.md (guida sviluppatori)
 - ✅ WORK_COMPLETED_2025-10-01.md (questo documento)
 
 ### Coverage Documentazione
@@ -240,43 +232,17 @@ portandole allo stato attuale (Q4 2025) e allineandole con i progressi effettivi
 ## 🔗 DOCUMENTI PRINCIPALI
 
 ### Roadmap
-<<<<<<< .merge_file_orcQaT
-- **[ROADMAP_STATUS_SUMMARY.md](./ROADMAP_STATUS_SUMMARY.md)** - Status generale
-=======
-<<<<<<< .merge_file_YcG2Qg
-- **[ROADMAP_STATUS_SUMMARY.md](./ROADMAP_STATUS_SUMMARY.md)** - Status generale
-=======
-- **[ROADMAP_STATUS_SUMMARY.md](./roadmap_status_summary.md)** - Status generale
->>>>>>> .merge_file_FtTGuL
->>>>>>> .merge_file_M3gjFA
-- **[MASTER_ROADMAP.md](./laravel/MASTER_ROADMAP.md)** - Roadmap strategica 18 mesi
-- **[roadmap-master.md](./project_docs/roadmaps/roadmap-master.md)** - Consolidamento moduli
+- **[ROADMAP_STATUS_SUMMARY.md](wiki/reference/raccolta-storie-e-requisiti.md#roadmap-status-summary-d922d02b36)** - Status generale
+- **[MASTER_ROADMAP.md](./laravel/master_roadmap.md)** - Roadmap strategica 18 mesi
+- **[roadmap-master.md](wiki/reference/raccolta-storie-e-requisiti.md#roadmap-master-f83e3cc5ab)** - Consolidamento moduli
 
 ### Documentazione
-<<<<<<< .merge_file_orcQaT
-=======
-<<<<<<< .merge_file_YcG2Qg
->>>>>>> .merge_file_M3gjFA
-- **[DOCUMENTATION_INDEX.md](./DOCUMENTATION_INDEX.md)** - Indice completo
-- **[DOCUMENTATION_STATUS.md](./project_docs/DOCUMENTATION_STATUS.md)** - Stato documentazione
-- **[QUICK_START.md](./QUICK_START.md)** - Guida rapida sviluppatori
+- **[documentation-index.md](wiki/integrations/_da-riconciliare/documentation-index-2.md)** - Indice completo
+- **[DOCUMENTATION_STATUS.md](./project_docs/documentation-status-3.md)** - Stato documentazione
+- **[quick-start-2.md](wiki/integrations/_da-riconciliare/quick-start-2.md)** - Guida rapida sviluppatori
 
 ### Moduli Principali
-- **[Fixcity ROADMAP_2025.md](./laravel/Modules/Fixcity/docs/ROADMAP_2025.md)**
-- **[User ROADMAP.md](./laravel/Modules/User/docs/ROADMAP.md)**
-<<<<<<< .merge_file_orcQaT
-=======
-=======
-- **[DOCUMENTATION_INDEX.md](./documentation_index.md)** - Indice completo
-- **[DOCUMENTATION_STATUS.md](./project_docs/documentation_status.md)** - Stato documentazione
-- **[QUICK_START.md](./quick_start.md)** - Guida rapida sviluppatori
-
-### Moduli Principali
-- **[Fixcity ROADMAP_2025.md](./laravel/Modules/Fixcity/docs/ROADMAP_2025.md)**
-- **[User roadmap.md](./laravel/Modules/User/docs/roadmap.md)**
->>>>>>> .merge_file_FtTGuL
->>>>>>> .merge_file_M3gjFA
-- **[Sixteen ROADMAP_2025.md](./laravel/Themes/Sixteen/docs/ROADMAP_2025.md)**
+- **[Fixcity ROADMAP_2025.md](./laravel/Modules/Fixcity/docs/roadmap_2025.md)**
 
 ---
 
@@ -288,23 +254,15 @@ portandole allo stato attuale (Q4 2025) e allineandole con i progressi effettivi
 - [x] Identificate aree da aggiornare
 
 ### Aggiornamenti
-- [x] ROADMAP_STATUS_SUMMARY.md aggiornato
+- [x] roadmap-status-summary-2.md aggiornato
 - [x] Fixcity ROADMAP_2025.md aggiornato
-<<<<<<< .merge_file_orcQaT
 - [x] User ROADMAP.md aggiornato
-=======
-<<<<<<< .merge_file_YcG2Qg
-- [x] User ROADMAP.md aggiornato
-=======
-- [x] User roadmap.md aggiornato
->>>>>>> .merge_file_FtTGuL
->>>>>>> .merge_file_M3gjFA
 - [x] Sixteen ROADMAP_2025.md aggiornato
 
 ### Nuovi Documenti
 - [x] DOCUMENTATION_STATUS.md creato
-- [x] DOCUMENTATION_INDEX.md creato
-- [x] QUICK_START.md creato
+- [x] documentation-index.md creato
+- [x] quick-start-2.md creato
 - [x] WORK_COMPLETED_2025-10-01.md creato
 
 ### Qualità

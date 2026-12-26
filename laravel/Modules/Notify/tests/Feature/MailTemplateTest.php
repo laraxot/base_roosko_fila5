@@ -55,7 +55,8 @@ describe('MailTemplate Model Tests', function () {
         $templateId = $template->id;
         $template->delete();
 
-        XotBasePest::assertTableMissing('notify', 'mail_templates', [
-            'id' => $templateId]);
+        // Soft delete: sparisce dalle query ma resta nella tabella con deleted_at, insieme a versioni e log
+        Assert::assertNull(MailTemplate::query()->find($templateId));
+        Assert::assertNotNull(MailTemplate::withTrashed()->find($templateId)?->deleted_at);
     });
 });

@@ -18,7 +18,7 @@ use Modules\Xot\Models\Traits\InformationSchemaTableCounters;
  * @property string|null $model_class
  * @property Carbon|null $created_at
  * @property string|null $created_by
- * @property int $id
+ * @property string $id
  * @property Carbon|null $updated_at
  * @property string|null $updated_by
  * @property ProfileContract|null $creator

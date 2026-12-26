@@ -3,17 +3,17 @@ title: "Theme Detection System - Notify Fila5"
 type: concept
 tags: [theme, detection, system]
 created: 2026-07-14
-updated: 2026-07-14
+updated: 2026-11-23
 qmd: "theme-detection-system theme detection system - laraxot fila5"
 issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
 discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
 related:
-  - "./2-1-1-plan.md"
-  - "./2-1-context.md"
-  - "./AGENTS.md"
+  - "../wiki/reference/raccolta-funzionalita.md#2-1-1-plan-329ae1a49a"
+  - "../wiki/reference/raccolta-funzionalita.md#2-1-context-bffb7f4435"
+  - "./agents-2.md"
   - "./ai-agent-lessons-learned.md"
   - "./ai-skills-and-plugins-complete.md"
-  - "./commit-message.md"
+  - "../wiki/reference/raccolta-funzionalita.md#commit-message-efed4e9bba"
   - "./configuration.md"
   - "./design-comuni-bmad-master-plan.md"
 status: draft
@@ -497,6 +497,7 @@ pages/tests/amministrazione.blade.php # SBAGLIATO
 - [ ] `npm install` executed
 - [ ] `npm run build` executed
 - niente `npm run copy`: `public_html/themes/<Tema>` è un symlink a `../../laravel/Themes/<Tema>/public`
+- [ ] `public_html/themes/<Tema>` e' un symlink a `laravel/Themes/<Tema>/public` (`npm run copy` dismesso)
 - [ ] Manifest exists: `public_html/themes/{theme}/manifest.json`
 
 ### Blade Components

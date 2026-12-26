@@ -3,7 +3,7 @@ title: "email best practices"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "email best practices"
 issues: []
 discussions: []
@@ -129,8 +129,8 @@ $mailTemplate->send($user->email, [
 
 ## Riferimenti
 
-- [Guida Layout Email](../mail_layouts_guide.md)
-- [Integrazione MailPace](./mailpace_templates_integration.md)
-- [HTML Email Compatibility](./html_email_compatibility.md)
-- [Spatie Email Usage Guide](../spatie_email_usage_guide.md)
-- [Spatie Email Usage Guide](../spatie-email-usage-guide.md)
+- [Guida Layout Email](../mail-layouts-guide-2.md)
+- [Integrazione MailPace](./mailpace-templates-integration-2.md)
+- [HTML Email Compatibility](./html-email-compatibility-2.md)
+- [Spatie Email Usage Guide](../spatie-email-usage-guide-2.md)
+- [Spatie Email Usage Guide](../wiki/reference/raccolta-conoscenza.md#spatie-email-usage-guide-01f7d8d548)

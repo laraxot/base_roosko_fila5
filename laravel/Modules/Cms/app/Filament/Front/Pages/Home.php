@@ -16,8 +16,6 @@ class Home extends XotBasePage
     /** @var array<string, mixed> */
     public array $items = [];
 
-    protected string $view = 'pub_theme::home';
-
     protected static string $layout = 'pub_theme::components.layouts.app';
 
     public function mount(): void

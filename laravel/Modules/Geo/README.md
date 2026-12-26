@@ -1,75 +1,68 @@
 ---
-title: "README"
+title: "Geo — Indirizzi, coordinate e mappe"
 type: note
 tags: [documentation]
 created: 2026-09-26
 updated: 2026-09-26
-qmd: "README"
+qmd: "Geo indirizzi geocoding mappe comuni"
 issues: []
 discussions: []
 ---
 
-# 🗺️ Geo
+# Geo — Indirizzi, coordinate e mappe
 
-[![Domain-Geo](https://img.shields.io/badge/Domain-Maps%20%26%20Geo-2E7D32.svg)](#)
-[![Laravel 12](https://img.shields.io/badge/Laravel-12-red.svg)](https://laravel.com/)
-[![Filament 5](https://img.shields.io/badge/Filament-5-ffab00.svg)](https://filamentphp.com/)
-[![PHP 8.4+](https://img.shields.io/badge/PHP-8.4+-777BB4.svg)](https://php.net/)
-[![PHPStan Level 10](https://img.shields.io/badge/PHPStan-Level%2010-brightgreen.svg)](https://phpstan.org/)
-[![PSR-12](https://img.shields.io/badge/Code-PSR--12-blue.svg)](https://www.php-fig.org/psr/psr-12/)
-[![Strict Types](https://img.shields.io/badge/PHP-strict__types-1-informational.svg)](#)
-[![Laraxot Modules](https://img.shields.io/badge/Architecture-Modular-purple.svg)](#)
-[![FixCity Platform](https://img.shields.io/badge/Platform-FixCity-008758.svg)](#)
+## Scopo: perché esiste
 
-> **Ogni indirizzo ha coordinate. Ogni ticket ha un punto sulla mappa.** Geocoding multi-provider e `map-lit` in Lit — production-grade.
+Ogni indirizzo ha coordinate e ogni commessa, cliente o segnalazione
+ha un punto sulla mappa. Geo è il mattoncino unico Laraxot per
+indirizzi, territorio italiano e geocoding, così le basi non
+reinventano comuni, CAP, distanze e mappe ciascuna a modo suo.
 
----
+## Cosa fa
 
-title: "README"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "README"
-issues: []
-discussions: []
-## Perché esiste
+Verificato nel codice: modelli `Address`, `Location`, `Place`,
+`Comune`, `Province`, `Region`, `Locality`, livelli territoriali;
+Actions di geocoding multi-provider (Google Maps, Bing, HERE,
+Mapbox, LocationIQ), distanza, bounding box, filtro per raggio,
+cluster di punti, comune da CAP; servizi `GeoService`,
+`GeocodingService`, `MapService`; componenti Filament (Fields,
+Columns, Widgets) e mappe Leaflet con componente Lit.
 
-Unico owner dello spazio geografico: ANPR Italia, geocoder, marker, popup ticket, cluster Leaflet.
+- Indirizzi strutturati con coordinate e autocomplete.
+- Geocoding e reverse geocoding con più provider.
+- Distanze, raggio, cluster e selezione su mappa.
+- Dati territoriali italiani: comuni, province, regioni.
 
-## Superpoteri
+## Confini: cosa non fa
 
-- 9+ provider geocoding (Nominatim, Mapbox, Google, …)
-- Web Component `map-lit` (Lit v3) + `popup-ticket.js`
-- Modelli Sushi comuni/address — dati Italia pronti
-- Filament AddressInput e form geo riusabili
+Non è un GIS completo né un servizio di routing/navigazione: fornisce
+indirizzi, coordinate e mappe alle basi. Anagrafica clienti e sedi
+stanno in Customer, che usa Geo per gli indirizzi; la logica di
+dominio (commesse, segnalazioni) resta nei moduli di dominio.
 
-## Certificazioni
+## Installazione (submodule Laraxot)
 
-| Certificazione | Stato |
-|----------------|-------|
-| PHPStan livello 10 | Target progetto |
-| `declare(strict_types=1)` | Su nuovo codice PHP |
-| Filament 5 + XotBase | Admin enterprise |
-| Test PHPUnit / Pest | Suite modulo |
-| Documentazione wiki | Cartella `docs/` |
+Non è un pacchetto standalone da installare da solo: è un mattoncino
+Laraxot, montato come submodule git nella base che lo usa.
 
-## Vuoi entrare nel team?
+```bash
+git submodule add git@github.com:laraxot/module_geo_fila5.git laravel/Modules/Geo
+git submodule update --init --recursive
+```
 
-Amanti di **mappe, coordinate e performance JS** — benvenuti nel modulo più visibile del progetto.
+Poi attivare il modulo in `laravel/modules_statuses.json` della base,
+eseguire le migrazioni e verificare l'avvio con `php artisan about` e
+`php artisan module:list` (se disponibile nella base). Dipendenze e
+provider seguono le convenzioni Laraxot/Xot della base ospitante.
 
-Stack frontoffice: **Tailwind · Alpine · Lit · DaisyUI · Flowbite · Filament v5** — vedi [STORY-133](../../../docs/stories/STORY-133-frontend-stack-religion-tailwind-alpine-lit.md).
+## Stack
 
----
+PHP, Laravel, Filament 5, Leaflet e Lit lato mappa, convenzioni
+Laraxot/Xot. Provider e chiavi API si configurano nella base
+ospitante; versioni esatte in `composer.json` e `package.json`.
 
 ## Documentazione
 
-| Lingua | Link |
-|--------|------|
-| 🇮🇹 Presentazione | Questo file (`README.md`) |
-| 🇬🇧 Business card | [docs/readme-en.md](./docs/readme-en.md) |
-| 📚 Wiki tecnica | [./docs/wiki/](./docs/) |
-
----
-
-**Modulo** `geo` · **Laraxot** · **FixCity Platform** · PHPStan 10 · Filament 5
+- Indice: [docs/README.md](docs/README.md)
+- Nota: `docs/` è molto ampia e contiene materiale storico da
+  consolidare; partire dall'indice, non dai singoli file datati.

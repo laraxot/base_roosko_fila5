@@ -23,7 +23,7 @@ return [
         'clean_after_days' => [
             'label' => 'Giorni di conservazione',
             'placeholder' => '365',
-            'helper_text' => 'Usato da php artisan activitylog:clean, che cancella le attività più vecchie. Il comando non è pianificato: parte solo se qualcuno lo lancia.',
+            'helper_text' => 'Usato da php artisan activitylog:clean, che cancella le attività più vecchie. Il comando è pianificato ogni notte alle 04:15, quindi questo valore viene applicato da solo: non serve lanciare nulla a mano.',
             'tooltip' => '',
             'description' => '',
         ],

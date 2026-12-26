@@ -28,8 +28,6 @@ uses(TestCase::class);
  *
  * Il danno di un override silenzioso non è che qualcosa fallisce: è che qualcosa
  * funziona *quasi*, e la parte che manca la si scopre mesi dopo, altrove.
- *
- * @see docs/wiki/rules/no-method-shadows-composed-trait.md
  */
 
 /**

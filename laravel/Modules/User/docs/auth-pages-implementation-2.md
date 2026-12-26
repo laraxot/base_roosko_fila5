@@ -23,22 +23,18 @@ related:
 ## Collegamenti correlati
 - [Documentazione centrale](../../../../docs/README.md)
 - [Collegamenti documentazione](../../../../docs/collegamenti-documentazione.md)
-<<<<<<< .merge_file_oN2B7s
-- [README modulo User](./readme.md)
-=======
 - [README modulo User](./README.md)
->>>>>>> .merge_file_SZeh5H
-- [Convenzioni Path](./path-conventions-user.md)
-- [Volt Errors](./volt-errors.md)
+- [Convenzioni Path](wiki/reference/raccolta-funzionalita.md#path-conventions-user-5f86453620)
+- [Volt Errors](wiki/reference/raccolta-strumenti.md#volt-errors-2662fdc495)
 - [Volt Folio Logout](./volt-folio-logout-2.md)
-- [Volt Logout Action](./volt-logout-action.md)
+- [Volt Logout Action](wiki/reference/raccolta-strumenti.md#volt-logout-action-deec598202)
 - [Documentazione centrale](../../../../docs/README.md)
 - [Collegamenti documentazione](../../../docs/collegamenti-documentazione.md)
 - [README modulo User](./README.md)
-- [Convenzioni Path](./path-conventions.md)
-- [Volt Errors](./volt-errors.md)
-- [Volt Folio Logout](./volt-folio-logout.md)
-- [Volt Logout Action](./volt-logout-action.md)
+- [Convenzioni Path](wiki/reference/raccolta-funzionalita.md#path-conventions-d8d1cf82c2)
+- [Volt Errors](wiki/reference/raccolta-strumenti.md#volt-errors-2662fdc495)
+- [Volt Folio Logout](wiki/reference/raccolta-funzionalita.md#volt-folio-logout-6a210aaedb)
+- [Volt Logout Action](wiki/reference/raccolta-strumenti.md#volt-logout-action-deec598202)
 
 ## Introduzione
 

@@ -65,10 +65,13 @@ class ScheduleHistory extends BaseModel
     // protected $table;
 
     protected $fillable = [
+        // la pianificazione che ha prodotto l'esecuzione: senza, create() lo scartava e Schedule::histories() restava vuota
+        'schedule_id',
         'command',
         'params',
         'output',
         'options',
+        'schedule_id',
     ];
 
     /*

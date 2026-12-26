@@ -11,12 +11,18 @@ use PHPUnit\Framework\Assert;
 uses(TestCase::class);
 
 test('row widget returns empty form schema', function (): void {
-    $widget = new class extends RowWidget {};
+    $widget = new class extends RowWidget
+    {
+        // ...
+    };
     Assert::assertSame([], $widget->getFormSchema());
 });
 
 test('row widget exposes grid and widgets arrays', function (): void {
-    $widget = new class extends RowWidget {};
+    $widget = new class extends RowWidget
+    {
+        // ...
+    };
     Assert::assertSame([], $widget->grid);
     Assert::assertSame([], $widget->widgets);
 });

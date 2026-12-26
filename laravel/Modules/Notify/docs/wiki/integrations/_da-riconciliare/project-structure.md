@@ -5,7 +5,7 @@ discussions: []
 title: "Project Structure — Module Notify"
 type: documentation
 created: 2026-05-11
-updated: 2026-05-11
+updated: 2026-11-23
 tags: [structure, architecture, module]
 related:
   - "./00-index-1.md"
@@ -14,7 +14,6 @@ related:
   - "./absolute-completion-notify-completamento-assoluto.md"
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
-  - "./acronym-naming-conventions.md"
   - "./action-plan-immediate.md"
 ---
 
@@ -65,24 +64,13 @@ related:
 
 ### Naming
 
-- **Filenames**: lowercase-kebab-case.md
+- **filenames**: lowercase-kebab-case.md
 - **Directories**: lowercase
 - **Titles**: Title Case
 
 ### Frontmatter Schema
 
 \`\`\`yaml
----
-title: "Page Title"
-type: concept|entity|source|comparison|decision|troubleshooting
-sources: []  # Solo per raw sources
-confidence: high|medium|low
-created: YYYY-MM-DD
-updated: YYYY-MM-DD
-tags: [tag1, tag2]
-related:
-  - ../concepts/related.md
----
 \`\`\`
 
 ### Link Rules
@@ -137,14 +125,6 @@ git commit -m "docs: add wiki structure for Notify"
 
 <!-- Merged from project-structure.md, which collided with this file on case-insensitive filesystems. -->
 
----
-title: "Project Structure — Module Notify"
-type: documentation
-created: 2026-05-11
-updated: 2026-05-11
-tags: [structure, architecture, module]
----
-
 # Project Structure — Module **Notify**
 
 ## Directory Structure
@@ -171,17 +151,14 @@ tags: [structure, architecture, module]
 │   │   └── *.md
 │   ├── decisions/                # Architecture decision records
 │   └── troubleshooting/          # Bug fixes, error resolutions
-<<<<<<< .merge_file_FePtJl
 ├── ON-DEMAND-PATTERN.md          # 🌟 QUESTO FILE — Pattern on-demand
 ├── QMD-SETUP.md                  # Configurazione QMD
 ├── PERFORMANCE-OPTIMIZATION.md    # Metriche e best practice
 ├── ARCHITECTURE.md               # (opzionale) Architettura modulo
-=======
 ├── on-demand-pattern.md          # 🌟 QUESTO FILE — Pattern on-demand
 ├── qmd-setup.md                  # Configurazione QMD
 ├── performance-optimization.md    # Metriche e best practice
 ├── architecture.md               # (opzionale) Architettura modulo
->>>>>>> .merge_file_yK3wF1
 └── README.md                     # (opzionale) Overview modulo
 \`\`\`
 
@@ -193,34 +170,19 @@ tags: [structure, architecture, module]
 | `wiki/log.md` | Storico attività (ingest/query/lint) |
 | `wiki/rules/` | Regole + trigger map locale |
 | `wiki/concepts/` | Concetti specifici del modulo |
-<<<<<<< .merge_file_FePtJl
 | `ON-DEMAND-PATTERN.md` | **Leggi prima** — pattern da seguire |
-=======
-| `on-demand-pattern.md` | **Leggi prima** — pattern da seguire |
->>>>>>> .merge_file_yK3wF1
 
 ## Convenzioni
 
 ### Naming
 
-- **Filenames**: lowercase-kebab-case.md
+- **filenames**: lowercase-kebab-case.md
 - **Directories**: lowercase
 - **Titles**: Title Case
 
 ### Frontmatter Schema
 
 \`\`\`yaml
----
-title: "Page Title"
-type: concept|entity|source|comparison|decision|troubleshooting
-sources: []  # Solo per raw sources
-confidence: high|medium|low
-created: YYYY-MM-DD
-updated: YYYY-MM-DD
-tags: [tag1, tag2]
-related:
-  - ../concepts/related.md
----
 \`\`\`
 
 ### Link Rules

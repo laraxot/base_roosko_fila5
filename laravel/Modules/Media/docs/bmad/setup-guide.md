@@ -50,7 +50,7 @@ composer install
 
 Dipendenze del modulo (`composer.json`):
 
-- `pbmedia/laravel-ffmpeg` ^8.5 (usata da `app/Actions/Ffmpeg/ResolveMediaExporterAction.php`)
+- `pbmedia/laravel-ffmpeg` ^8.5 (usata da `app/Actions/Ffmpeg/GetMediaExporterAction.php`)
 - `intervention/image` `*` (usata da `app/Actions/Image/`)
 - `spatie/laravel-medialibrary` (non dichiarata nel `composer.json` del modulo, arriva dal root: il model `app/Models/Media.php` estende `Spatie\MediaLibrary\...\Media`)
 

@@ -8,6 +8,8 @@ use Spatie\QueueableAction\QueueableAction;
 
 /**
  * ---.
+ *
+ * @see Modules/Xot/docs/actions-and-contracts.md
  */
 class DiffAssocRecursiveAction
 {
@@ -48,7 +50,7 @@ class DiffAssocRecursiveAction
 
         $ris = $coll_1->filter(static function (array $value, int|string $key) use ($arr_2) {
             try {
-                return ! \in_array($value, $arr_2, false);
+                return ! \in_array($value, $arr_2, true);
             } catch (\Exception $exception) {
                 throw $exception;
             }

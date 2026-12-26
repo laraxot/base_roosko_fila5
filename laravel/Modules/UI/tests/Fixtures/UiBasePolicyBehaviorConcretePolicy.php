@@ -11,4 +11,5 @@ use Modules\UI\Models\Policies\UiBasePolicy;
  */
 final class UiBasePolicyBehaviorConcretePolicy extends UiBasePolicy
 {
+    // ...
 }

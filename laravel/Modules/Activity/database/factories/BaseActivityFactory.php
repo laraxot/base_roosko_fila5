@@ -34,7 +34,7 @@ class BaseActivityFactory extends Factory
             'causer_type' => $this->faker->randomElement(['Modules\User\Models\User', null]),
             'causer_id' => $this->faker->optional(0.8)->numberBetween(1, 100),
             'properties' => [
-                'ip_address' => $this->faker->ipv4(),
+                'ip_address' => $this->faker->localIpv4(),
                 'user_agent' => $this->faker->userAgent(),
                 'action' => $this->faker->randomElement(['created', 'updated', 'deleted', 'viewed']),
             ],

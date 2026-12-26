@@ -3,7 +3,7 @@ title: "structure"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "structure"
 issues: []
 discussions: []
@@ -99,15 +99,11 @@ Modules/Cms/
 6. Aggiornare i riferimenti nelle routes
 
 ## Collegamenti Bidirezionali
-<<<<<<< .merge_file_dvYODU
-- [README](readme.md) - Documentazione principale del modulo
-=======
 - [README](README.md) - Documentazione principale del modulo
->>>>>>> .merge_file_O11AtD
 - [Architettura](architecture.md) - Architettura del sistema CMS
-- [Struttura Moduli Laravel](struttura-moduli-laravel.md) - Struttura standard dei moduli Laravel
+- [Struttura Moduli Laravel](../wiki/reference/raccolta-funzionalita-parte-f.md#struttura-moduli-laravel-0fbffcaeac) - Struttura standard dei moduli Laravel
 - [Namespace Moduli](namespace-moduli-laravel-<nome progetto>.md) - Convenzioni di namespace
-- [Struttura Route e Viste](struttura-route-e-viste.md) - Organizzazione di route e viste
+- [Struttura Route e Viste](../wiki/reference/raccolta-funzionalita-parte-f.md#struttura-route-e-viste-e3daab1f2c) - Organizzazione di route e viste
 
 ## Vedi Anche
 - [Modulo Xot](../../../Xot/docs/README.md) - Struttura base dei moduli

@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Modules\User\Tests\Feature;
 
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\UniqueConstraintViolationException;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Schema;
@@ -14,7 +16,9 @@ use Modules\User\Database\Factories\RoleFactory;
 use Modules\User\Database\Factories\TeamFactory;
 use Modules\User\Models\Profile;
 use Modules\User\Models\Team;
+use Modules\User\Models\User;
 use Modules\User\Tests\TestCase;
+use Modules\Xot\Actions\Factory\GetFactoryAction;
 use Modules\Xot\Datas\XotData;
 use PHPUnit\Framework\Assert;
 
@@ -56,23 +60,26 @@ describe('User Business Logic', function (): void {
         Assert::assertTrue(Hash::check($strongPassword, (string) $strongUser->password));
     });
 
+    // l'indice unique su users.email (migrazione create_users_table) rifiuta il secondo utente con la stessa email
     test('enforces email uniqueness across the system', function (): void {
         $email = 'unique-'.uniqid('', true).'@example.com';
-
         createTestUser(['email' => $email]);
+
+        expect(static fn (): User => createTestUser(['email' => $email]))
+            ->toThrow(UniqueConstraintViolationException::class);
     });
 
     test('enforces username uniqueness when required', function (): void {
         /* @var TestCase $this */
         if (! TestCase::userTableHasColumn('users', 'username')) {
-            $email = 'alias-'.uniqid('', true).'@example.com';
-            createTestUser(['email' => $email]);
-
-            return;
+            $this->skipTest('users.username non esiste in questo progetto: si accede con l\'email.');
         }
 
         $username = 'user-'.uniqid();
         createTestUser(['username' => $username]);
+
+        expect(static fn (): User => createTestUser(['username' => $username]))
+            ->toThrow(UniqueConstraintViolationException::class);
     });
 
     test('enforces profile completion requirements', function (): void {
@@ -125,16 +132,26 @@ describe('User Business Logic', function (): void {
         $underageUser = createTestUser();
         $adultUser = createTestUser();
 
-        ProfileFactory::new()->createOne(['user_id' => $underageUser->id, 'birth_date' => $underageBirthDate]);
-        ProfileFactory::new()->createOne(['user_id' => $adultUser->id, 'birth_date' => $adultBirthDate]);
+        // il profilo del progetto (XotData), sulla sua connessione: è quello che legge la relazione `profile`
+        $profileClass = XotData::make()->getProfileClass();
+        // stessa factory di HasXotFactory::factory(): ProfileContract non espone factory()
+        $profileFactory = (new GetFactoryAction)->execute($profileClass);
+        $profileFactory->createOne(['user_id' => $underageUser->id, 'birth_date' => $underageBirthDate]);
+        $profileFactory->createOne(['user_id' => $adultUser->id, 'birth_date' => $adultBirthDate]);
 
         $underageProfile = $underageUser->profile;
         $adultProfile = $adultUser->profile;
-        Assert::assertInstanceOf(Profile::class, $underageProfile);
-        Assert::assertInstanceOf(Profile::class, $adultProfile);
+        Assert::assertInstanceOf($profileClass, $underageProfile);
+        Assert::assertInstanceOf($profileClass, $adultProfile);
 
-        $underageAge = now()->diffInYears($underageProfile->birth_date);
-        $adultAge = now()->diffInYears($adultProfile->birth_date);
+        // Carbon 3: now()->diffInYears(passato) è negativo; l'età si misura dalla nascita a oggi
+        // birth_date non e' nel ProfileContract (colonna opzionale) e non ha cast: il database restituisce la stringa della data
+        $underageStored = $underageProfile->getAttribute('birth_date');
+        $adultStored = $adultProfile->getAttribute('birth_date');
+        Assert::assertIsString($underageStored);
+        Assert::assertIsString($adultStored);
+        $underageAge = Carbon::parse($underageStored)->diffInYears(now());
+        $adultAge = Carbon::parse($adultStored)->diffInYears(now());
 
         Assert::assertLessThan(18, $underageAge);
         Assert::assertGreaterThan(17, $adultAge);

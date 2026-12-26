@@ -39,6 +39,6 @@ links: {github_issue: #500, discussion: #501}
 - Come integrare i dati real-time? (Filament widgets? Action che aggrega dati dal DB?)
 
 ## Evidence
-- Competitor analysis (vedi docs/stories/homepage-audit-story.md)
+- Competitor analysis (vedi docs/stories/0022-homepage-audit-story.md)
 - Documentazione esistente (docs/homepage-*.md)
 - Regole architettura (no controller, action-based)

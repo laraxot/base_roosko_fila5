@@ -13,12 +13,12 @@ use Modules\Media\Filament\Actions\AddAttachmentAction;
 use Modules\Media\Filament\Actions\Table\ConvertAction;
 use Modules\Media\Filament\Infolists\VideoEntry;
 use Modules\Media\Filament\Resources\MediaConvertResource;
-use Modules\Media\Filament\Resources\MediaConvertResource\Pages\ListMediaConverts;
 use Modules\Media\Filament\Resources\MediaConvertResource\Schemas\MediaConvertForm;
+use Modules\Media\Filament\Resources\MediaConvertResource\Tables\MediaConvertsTable;
 use Modules\Media\Filament\Resources\MediaResource;
-use Modules\Media\Filament\Resources\MediaResource\Pages\ListMedia;
-use Modules\Media\Filament\Resources\MediaResource\Pages\ViewMedia;
 use Modules\Media\Filament\Resources\MediaResource\Schemas\MediaForm;
+use Modules\Media\Filament\Resources\MediaResource\Schemas\MediaInfolist;
+use Modules\Media\Filament\Resources\MediaResource\Tables\MediaTable;
 use Modules\Media\Filament\Resources\TemporaryUploadResource;
 use Modules\Media\Http\Requests\CreateTemporaryUploadFromDirectS3UploadRequest;
 use Modules\Media\Models\Media;
@@ -28,31 +28,8 @@ use Modules\Media\Tests\TestCase;
 use Modules\Media\View\Components\VideoPlayer;
 use PHPUnit\Framework\Assert;
 use ReflectionClass;
-use ReflectionMethod;
 
 uses(TestCase::class)->group('no-media-db');
-
-/**
- * Invoca un metodo di configurazione tabellare del modulo e ne verifica il contratto.
- *
- * Filament ha deprecato il prototipo ereditato (`@deprecated Override the table() method
- * to configure the table.`), ma le pagine del modulo dichiarano ancora `getTableColumns()`
- * e `getTableActions()` come punto di configurazione: la chiamata passa da Reflection
- * perché il contratto sotto test è quello del modulo, non quello deprecato di Filament.
- *
- * @return array<array-key, mixed>
- */
-function mediaTablePart(object $page, string $method): array
-{
-    $reflection = new ReflectionMethod($page, $method);
-    $reflection->setAccessible(true);
-    $value = $reflection->invoke($page);
-    if (! is_array($value)) {
-        Assert::fail($method.'() doveva restituire un array, ha restituito '.get_debug_type($value));
-    }
-
-    return $value;
-}
 
 describe('Media highest-miss coverage', function (): void {
     test('resources expose model pages and form schema', function (): void {
@@ -61,7 +38,8 @@ describe('Media highest-miss coverage', function (): void {
         Assert::assertArrayHasKey('index', $mediaPages);
         Assert::assertArrayHasKey('view', $mediaPages);
         Assert::assertArrayHasKey('convert', $mediaPages);
-        Assert::assertArrayHasKey('file', (new MediaForm)->getFormSchema());
+        // il form modifica i dati di un media gia' salvato (i media nascono dalle azioni di allegato): niente upload qui
+        Assert::assertArrayHasKey('file_name', (new MediaForm)->getFormSchema());
 
         Assert::assertSame(MediaConvert::class, MediaConvertResource::getModel());
         Assert::assertArrayHasKey('index', MediaConvertResource::getPages());
@@ -72,12 +50,12 @@ describe('Media highest-miss coverage', function (): void {
     });
 
     test('list pages expose table columns and row actions', function (): void {
-        $mediaColumns = mediaTablePart(new ListMedia, 'getTableColumns');
-        Assert::assertArrayHasKey('file_name', $mediaColumns);
-        Assert::assertArrayHasKey('view', mediaTablePart(new ListMedia, 'getTableActions'));
+        // colonne e azioni stanno nelle classi Table delle risorse: le pagine elenco le delegano
+        $mediaTable = new MediaTable;
+        Assert::assertArrayHasKey('file_name', $mediaTable->getTableColumns());
+        Assert::assertArrayHasKey('view', $mediaTable->getTableActions());
 
-        $convertColumns = mediaTablePart(new ListMediaConverts, 'getTableColumns');
-        Assert::assertNotEmpty($convertColumns);
+        Assert::assertNotEmpty((new MediaConvertsTable)->getTableColumns());
     });
 
     test('attachment and convert actions expose schema', function (): void {
@@ -134,8 +112,8 @@ describe('Media highest-miss coverage', function (): void {
     });
 
     test('ViewMedia infolist schema and convert command missing file', function (): void {
-        $page = (new ReflectionClass(ViewMedia::class))->newInstanceWithoutConstructor();
-        Assert::assertArrayHasKey('media_grid', mediaTablePart($page, 'getInfolistSchema'));
+        // la scheda di dettaglio sta in MediaInfolist (la pagina ViewMedia la delega)
+        Assert::assertArrayHasKey('file_name', (new MediaInfolist)->getInfolistSchema());
 
         Storage::fake('local');
         $this->artisan('media:convert-video', ['disk' => 'local', 'file' => 'missing.mp4']);
@@ -169,7 +147,7 @@ describe('Media highest-miss coverage', function (): void {
 
     test('Media model exposes relations and casts without database', function (): void {
         $media = new Media;
-        $media->id = 1;
+        $media->id = '1';
         Assert::assertIsArray($media->getCasts());
     });
 });

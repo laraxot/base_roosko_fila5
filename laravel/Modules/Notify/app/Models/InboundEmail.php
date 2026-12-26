@@ -11,6 +11,8 @@ use Illuminate\Support\Carbon;
 /**
  * Email ricevuta dai webhook inbound (Postmark, Mailgun, SES).
  *
+ * @see Modules/Notify/docs/contracts/process-inbound-mail-action.md
+ *
  * @property string $id
  * @property string $provider
  * @property string|null $message_id
@@ -28,9 +30,11 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  *
- * @method static Builder|InboundEmail newModelQuery()
- * @method static Builder|InboundEmail newQuery()
- * @method static Builder|InboundEmail query()
+ * @method static Builder<static>|InboundEmail newModelQuery()
+ * @method static Builder<static>|InboundEmail newQuery()
+ * @method static Builder<static>|InboundEmail query()
+ * @method static Builder<static>|InboundEmail where(string $column, mixed $operator = null, mixed $value = null, string $boolean = 'and')
+ * @method static InboundEmail|null updateOrCreate(array<string, mixed> $attributes = [], array<string, mixed> $values = [])
  *
  * @mixin \Eloquent
  */

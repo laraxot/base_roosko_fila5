@@ -3,7 +3,7 @@ title: "Epics — Media Livewire"
 type: epics
 module: Media
 related:
-  - ../stories/12.1.media-clip-not-widget.story.md
+  - ../stories/0028-media-clip-not-widget.story.md
   - ./livewire-inventory.md
 ---
 

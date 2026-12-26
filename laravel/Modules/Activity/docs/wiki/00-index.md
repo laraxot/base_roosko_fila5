@@ -17,11 +17,7 @@ updated: 2026-07-23
 **Module Version**: 2.3.0
 
 ## 🎯 **Lettura Essenziale**
-<<<<<<< .merge_file_R0Mm7S
-1. [README.md](./readme.md) - Panoramica completa e Quick Start.
-=======
 1. [README.md](./README.md) - Panoramica completa e Quick Start.
->>>>>>> .merge_file_qIDaTo
 2. [roadmap.md](./roadmap.md) - Visione evolutiva e task aperti.
 3. [philosophy.md](./philosophy.md) - I principi dell'Audit Trail e dell'Event Sourcing.
 
@@ -31,14 +27,14 @@ updated: 2026-07-23
 - 🔧 **[Actions Calling Actions](./actions-calling-actions-pattern.md)** - Pattern per la composizione delle azioni di logging.
 
 ## 📊 **Filament & UI**
-- 📈 **[Filament Resources](./filament-resources.md)** - Gestione Log e Analytics nell'Admin Panel.
-- 📉 **[Analytics Widgets](./dual-label-chart-widget-implementation.md)** - Implementazione dei grafici e delle statistiche.
-- 🧭 **[Nested Resources](./filament-5-nested-resources-complete-guide.md)** - Guida alle risorse nidificate in Filament v5.
+- 📈 **[Filament Resources](../filament-resources.md)** - Gestione Log e Analytics nell'Admin Panel.
+- 📉 **[Analytics Widgets](reference/raccolta-interfaccia.md#dual-label-chart-widget-implementation-bb57a3d079)** - Implementazione dei grafici e delle statistiche.
+- 🧭 **[Nested Resources](reference/raccolta-interfaccia.md#filament-5-nested-resources-complete-guide-48dfa34323)** - Guida alle risorse nidificate in Filament v5.
 
 ## 🧪 **Qualità e Testing**
 - ✅ **[PHPStan Compliance](./phpstan-analysis.md)** - Report sulla stabilità Level 10.
-- 🔬 **[Testing Strategy](./testing-strategy-implementation.md)** - Approccio Pest/PHPUnit per il modulo.
-- 🧹 **[PHPMD Fixes](./phpmd-fixes.md)** - Risoluzione dei problemi di complessità cicromatica.
+- 🔬 **[Testing Strategy](reference/raccolta-verifiche-parte-d.md#testing-strategy-implementation-ccb60761db)** - Approccio Pest/PHPUnit per il modulo.
+- 🧹 **[PHPMD Fixes](reference/raccolta-verifiche-parte-b.md#phpmd-fixes-9f4c35e87d)** - Risoluzione dei problemi di complessità cicromatica.
 - 🧪 **PSR-4 Test Helpers** - Preferire Pest e classi anonime nei test; evitare classi helper top-level non allineate al filepath.
 
 ## 📋 **Documenti Prodotto & Sviluppo**
@@ -80,14 +76,14 @@ updated: 2026-07-23
 - 🔧 **[Actions Calling Actions](./actions-calling-actions-pattern.md)** - Pattern per la composizione delle azioni di logging.
 
 ## 📊 **Filament & UI**
-- 📈 **[Filament Resources](./filament-resources.md)** - Gestione Log e Analytics nell'Admin Panel.
-- 📉 **[Analytics Widgets](./dual-label-chart-widget-implementation.md)** - Implementazione dei grafici e delle statistiche.
-- 🧭 **[Nested Resources](./filament-5-nested-resources-complete-guide.md)** - Guida alle risorse nidificate in Filament v5.
+- 📈 **[Filament Resources](../filament-resources.md)** - Gestione Log e Analytics nell'Admin Panel.
+- 📉 **[Analytics Widgets](reference/raccolta-interfaccia.md#dual-label-chart-widget-implementation-bb57a3d079)** - Implementazione dei grafici e delle statistiche.
+- 🧭 **[Nested Resources](reference/raccolta-interfaccia.md#filament-5-nested-resources-complete-guide-48dfa34323)** - Guida alle risorse nidificate in Filament v5.
 
 ## 🧪 **Qualità e Testing**
 - ✅ **[PHPStan Compliance](./phpstan-analysis.md)** - Report sulla stabilità Level 10.
-- 🔬 **[Testing Strategy](./testing-strategy-implementation.md)** - Approccio Pest/PHPUnit per il modulo.
-- 🧹 **[PHPMD Fixes](./phpmd-fixes.md)** - Risoluzione dei problemi di complessità cicromatica.
+- 🔬 **[Testing Strategy](reference/raccolta-verifiche-parte-d.md#testing-strategy-implementation-ccb60761db)** - Approccio Pest/PHPUnit per il modulo.
+- 🧹 **[PHPMD Fixes](reference/raccolta-verifiche-parte-b.md#phpmd-fixes-9f4c35e87d)** - Risoluzione dei problemi di complessità cicromatica.
 - 🧪 **PSR-4 Test Helpers** - Preferire Pest e classi anonime nei test; evitare classi helper top-level non allineate al filepath.
 
 ## 📋 **Documenti Prodotto & Sviluppo**
@@ -122,14 +118,14 @@ updated: 2026-07-23
 - 🔧 **[Actions Calling Actions](./actions-calling-actions-pattern.md)** - Pattern per la composizione delle azioni di logging.
 
 ## 📊 **Filament & UI**
-- 📈 **[Filament Resources](./filament-resources.md)** - Gestione Log e Analytics nell'Admin Panel.
-- 📉 **[Analytics Widgets](./dual-label-chart-widget-implementation.md)** - Implementazione dei grafici e delle statistiche.
-- 🧭 **[Nested Resources](./filament-5-nested-resources-complete-guide.md)** - Guida alle risorse nidificate in Filament v5.
+- 📈 **[Filament Resources](../filament-resources.md)** - Gestione Log e Analytics nell'Admin Panel.
+- 📉 **[Analytics Widgets](reference/raccolta-interfaccia.md#dual-label-chart-widget-implementation-bb57a3d079)** - Implementazione dei grafici e delle statistiche.
+- 🧭 **[Nested Resources](reference/raccolta-interfaccia.md#filament-5-nested-resources-complete-guide-48dfa34323)** - Guida alle risorse nidificate in Filament v5.
 
 ## 🧪 **Qualità e Testing**
 - ✅ **[PHPStan Compliance](./phpstan-analysis.md)** - Report sulla stabilità Level 10.
-- 🔬 **[Testing Strategy](./testing-strategy-implementation.md)** - Approccio Pest/PHPUnit per il modulo.
-- 🧹 **[PHPMD Fixes](./phpmd-fixes.md)** - Risoluzione dei problemi di complessità cicromatica.
+- 🔬 **[Testing Strategy](reference/raccolta-verifiche-parte-d.md#testing-strategy-implementation-ccb60761db)** - Approccio Pest/PHPUnit per il modulo.
+- 🧹 **[PHPMD Fixes](reference/raccolta-verifiche-parte-b.md#phpmd-fixes-9f4c35e87d)** - Risoluzione dei problemi di complessità cicromatica.
 - 🧪 **PSR-4 Test Helpers** - Preferire Pest e classi anonime nei test; evitare classi helper top-level non allineate al filepath.
 
 ## 📋 **Documenti Prodotto & Sviluppo**
@@ -170,15 +166,9 @@ updated: 2026-07-23
 - `spatie/laravel-event-sourcing` - Event sourcing, CQRS
 
 ## 🔗 **Moduli Correlati**
-<<<<<<< .merge_file_R0Mm7S
-- [Xot](../../xot/docs/readme.md) - Core framework.
-- [Tenant](../../tenant/docs/readme.md) - Isolamento dati per tenant.
-- [User](../../user/docs/readme.md) - Autenticazione e causer activity.
-=======
 - [Xot](../../xot/docs/README.md) - Core framework.
 - [Tenant](../../tenant/docs/README.md) - Isolamento dati per tenant.
 - [User](../../user/docs/README.md) - Autenticazione e causer activity.
->>>>>>> .merge_file_qIDaTo
 
 ---
 *Documentazione conforme agli standard Laraxot - DRY + KISS + SOLID*
@@ -223,15 +213,9 @@ app(LogActivityAction::class)->execute(
 - `spatie/laravel-event-sourcing` - Event sourcing, CQRS
 
 ## 🔗 **Moduli Correlati**
-<<<<<<< .merge_file_R0Mm7S
-- [Xot](../../xot/docs/readme.md) - Core framework.
-- [Tenant](../../tenant/docs/readme.md) - Isolamento dati per tenant.
-- [User](../../user/docs/readme.md) - Autenticazione e causer activity.
-=======
 - [Xot](../../xot/docs/README.md) - Core framework.
 - [Tenant](../../tenant/docs/README.md) - Isolamento dati per tenant.
 - [User](../../user/docs/README.md) - Autenticazione e causer activity.
->>>>>>> .merge_file_qIDaTo
 
 ---
 *Documentazione conforme agli standard Laraxot - DRY + KISS + SOLID*
@@ -331,7 +315,7 @@ Il modulo Activity serve da **riferimento** per compliance nativa:
 
 ## Dependency Intelligence
 
-- [Dependency intelligence](dependency-intelligence.md)
+- [Dependency intelligence](reference/raccolta-funzionalita.md#dependency-intelligence-535a24e29f)
 
 ## Regola Operativa Obbligatoria
 

@@ -24,8 +24,8 @@ return [
         ],
     ],
     'fields' => [
-        'id' => [
-            'label' => 'ID',
+        'name' => [
+            'label' => 'Nome',
         ],
         'user_id' => [
             'label' => 'Utente',
@@ -33,23 +33,23 @@ return [
         'client_id' => [
             'label' => 'Client ID',
         ],
-        'name' => [
-            'label' => 'Nome',
-        ],
-        'scopes' => [
-            'label' => 'Ambiti',
-        ],
         'revoked' => [
             'label' => 'Revocato',
         ],
         'expires_at' => [
             'label' => 'Scade il',
         ],
+        'scopes' => [
+            'label' => 'Ambiti',
+        ],
         'created_at' => [
             'label' => 'Creato il',
         ],
         'updated_at' => [
             'label' => 'Modificato il',
+        ],
+        'id' => [
+            'label' => 'ID',
         ],
         'deleted_at' => [
             'label' => 'Eliminato il',

@@ -18,8 +18,6 @@ class ActionGroup extends XotBaseActionGroup
 {
     use InteractsWithRecord;
 
-    protected string $view = 'job::components.action-group';
-
     public function getActions(): array
     {
         return [];

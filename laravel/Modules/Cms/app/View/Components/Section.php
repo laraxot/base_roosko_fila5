@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Modules\Cms\View\Components;
 
-use Illuminate\Contracts\View\Factory as ViewFactory;
 use Illuminate\Contracts\View\View as ViewContract;
 use Illuminate\View\Component;
 use Modules\Cms\Datas\BlockData;
@@ -17,6 +16,8 @@ use Spatie\LaravelData\DataCollection;
  * Renders a reusable section of the site using the Section model.
  *
  * @property string $slug The unique identifier for the section
+ *
+ * @see Modules/Cms/docs/adr/0001-cms-owns-page-resolution.md
  */
 class Section extends Component
 {
@@ -62,9 +63,10 @@ class Section extends Component
             'section' => $this,
         ];
 
-        /** @var ViewFactory $viewFactory */
-        $viewFactory = app('view');
+        if (! view()->exists($view)) {
+            throw new \RuntimeException('Section view not found: '.$view);
+        }
 
-        return $viewFactory->first([$view], $viewParams);
+        return view($view, $viewParams);
     }
 }

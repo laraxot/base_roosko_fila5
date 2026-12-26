@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Geo\Actions\Map;
 
+use Modules\Geo\Enums\MapExportFormatEnum;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
@@ -26,13 +27,13 @@ final class ExportMapDataAction
     /**
      * @param  array<string, mixed>  $filters
      */
-    public function execute(array $filters = [], string $format = 'json'): string
+    public function execute(array $filters = [], string $format = MapExportFormatEnum::JSON->value): string
     {
-        return match ($format) {
-            self::FORMAT_CSV => '',
-            self::FORMAT_GEOJSON => '{"type":"FeatureCollection","features":[]}',
-            self::FORMAT_KML => '<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"></kml>',
-            default => '[]',
+        return match (MapExportFormatEnum::tryFrom($format) ?? MapExportFormatEnum::JSON) {
+            MapExportFormatEnum::CSV => '',
+            MapExportFormatEnum::GEOJSON => '{"type":"FeatureCollection","features":[]}',
+            MapExportFormatEnum::KML => '<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"></kml>',
+            MapExportFormatEnum::JSON => '[]',
         };
     }
 }

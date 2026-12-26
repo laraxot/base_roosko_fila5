@@ -5,13 +5,11 @@ discussions: []
 title: "Performance Optimization: Module Lang"
 type: documentation
 created: 2026-05-11
-updated: 2026-05-11
+updated: 2026-12-24
 tags: [performance, optimization, tokens, context]
 related:
   - ../../../../docs/wiki/concepts/llm-wiki-operational-discipline.md
   - ../../../../docs/wiki/concepts/llm-wiki-operational-discipline.md
-status: superseded
-superseded_by: performance-optimization.md
 ---
 
 # Performance Optimization: Module **Lang**
@@ -49,7 +47,7 @@ superseded_by: performance-optimization.md
 
 ### 4. Wiki Indici Locali
 
-Ogni modulo ha i propri `rules/skills/commands/memories/INDEX.md`:
+Ogni modulo ha i propri `rules/skills/commands/memories/index.md`:
 - Ricerca più rapida (scope limitato)
 - Context rilevante per il modulo
 - Non mischia contenuti eterogenei

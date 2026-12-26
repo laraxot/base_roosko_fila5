@@ -10,8 +10,10 @@ use Modules\Media\Actions\Image\StripImageMetadataAction;
 use Modules\Media\Models\Media;
 use Modules\Media\Tests\TestCase;
 use PHPUnit\Framework\Assert;
+use RuntimeException;
 
 use function Safe\file_put_contents;
+use function Safe\getimagesize;
 use function Safe\imagecolorat;
 use function Safe\imagecreatefromstring;
 use function Safe\imagecreatetruecolor;
@@ -46,12 +48,37 @@ afterEach(function (): void {
     $GLOBALS['stripActionTempFiles'] = [];
 });
 
+/** Larghezza e altezza in pixel: la fixture resta in memoria (data URI) e Safe\getimagesize lancia ImageException se i byte non sono un'immagine.
+ *
+ * @return array{0: int, 1: int}
+ */
+function stripActionImageSize(string $bytes): array
+{
+    $size = getimagesize('data://application/octet-stream;base64,'.base64_encode($bytes));
+    if (! is_array($size)) {
+        throw new RuntimeException('Impossibile leggere le dimensioni dell\'immagine di test.');
+    }
+
+    return [$size[0], $size[1]];
+}
+
+/** Colore pieno: imagecolorresolve restituisce sempre un int, anche a tavolozza piena (il colore piu' vicino); su truecolor e' quello esatto.
+ *
+ * @param  int<0, 255>  $red
+ * @param  int<0, 255>  $green
+ * @param  int<0, 255>  $blue
+ */
+function stripActionColor(\GdImage $image, int $red, int $green, int $blue): int
+{
+    return imagecolorresolve($image, $red, $green, $blue);
+}
+
 /** JPEG 64x48 con un quadrato rosso 20x20 in alto a sinistra su fondo blu: la rotazione si vede dal pixel. */
 function stripActionPlainJpeg(): string
 {
     $image = imagecreatetruecolor(64, 48);
-    imagefill($image, 0, 0, (int) imagecolorallocate($image, 0, 0, 255));
-    imagefilledrectangle($image, 0, 0, 19, 19, (int) imagecolorallocate($image, 255, 0, 0));
+    imagefill($image, 0, 0, stripActionColor($image, 0, 0, 255));
+    imagefilledrectangle($image, 0, 0, 19, 19, stripActionColor($image, 255, 0, 0));
     ob_start();
     imagejpeg($image, null, 95);
 
@@ -115,7 +142,7 @@ function stripActionExif(string $bytes): array|false
 function stripActionPngWithText(): string
 {
     $image = imagecreatetruecolor(32, 32);
-    imagefill($image, 0, 0, (int) imagecolorallocate($image, 10, 120, 200));
+    imagefill($image, 0, 0, stripActionColor($image, 10, 120, 200));
     ob_start();
     imagepng($image);
     $png = (string) ob_get_clean();
@@ -162,7 +189,7 @@ it('removes GPS and Exif from a JPEG, applies its orientation and updates the st
     Assert::assertIsArray($before);
     Assert::assertSame(['45/1', '27/1', '51/1'], $before['GPS']['GPSLatitude'] ?? null, 'La fixture non ha il GPS.');
     Assert::assertSame(6, $before['IFD0']['Orientation'] ?? null, 'La fixture non ha Orientation=6.');
-    Assert::assertSame([64, 48], array_slice((array) getimagesizefromstring($original), 0, 2));
+    Assert::assertSame([64, 48], stripActionImageSize($original));
 
     $media = stripActionMedia($original, 'foto.jpg', 'image/jpeg');
     $path = $media->getPathRelativeToRoot();
@@ -176,7 +203,7 @@ it('removes GPS and Exif from a JPEG, applies its orientation and updates the st
     Assert::assertStringNotContainsString("Exif\0\0", $clean);
 
     // Orientation=6: larghezza e altezza scambiate, e il quadrato rosso (in alto a sinistra) finisce in alto a destra
-    Assert::assertSame([48, 64], array_slice((array) getimagesizefromstring($clean), 0, 2));
+    Assert::assertSame([48, 64], stripActionImageSize($clean));
     $decoded = imagecreatefromstring($clean);
     $topRight = imagecolorat($decoded, 44, 3);
     Assert::assertGreaterThan(180, ($topRight >> 16) & 0xFF, 'Il quadrato rosso non e\' in alto a destra: orientamento non applicato.');
@@ -186,14 +213,14 @@ it('removes GPS and Exif from a JPEG, applies its orientation and updates the st
     $media->refresh();
     Assert::assertSame(strlen($clean), (int) $media->size, 'La colonna size non e\' stata aggiornata.');
     Assert::assertSame('image/jpeg', $media->mime_type);
-});
+})->group('MEDIA-STRIP-INV-1', 'MEDIA-STRIP-INV-4');
 
 it('removes text and XMP chunks from a PNG and keeps the picture', function (): void {
     $original = stripActionPngWithText();
     Assert::assertStringContainsString('tEXt', $original);
     Assert::assertStringContainsString('posizione segreta', $original);
     Assert::assertStringContainsString('segreto-xmp', $original);
-    Assert::assertSame([32, 32], array_slice((array) getimagesizefromstring($original), 0, 2), 'Il PNG di partenza non e\' valido.');
+    Assert::assertSame([32, 32], stripActionImageSize($original), 'Il PNG di partenza non e\' valido.');
 
     $media = stripActionMedia($original, 'foto.png', 'image/png');
 
@@ -205,10 +232,10 @@ it('removes text and XMP chunks from a PNG and keeps the picture', function (): 
     Assert::assertStringNotContainsString('iTXt', $clean);
     Assert::assertStringNotContainsString('posizione segreta', $clean);
     Assert::assertStringNotContainsString('segreto-xmp', $clean);
-    Assert::assertSame([32, 32], array_slice((array) getimagesizefromstring($clean), 0, 2));
+    Assert::assertSame([32, 32], stripActionImageSize($clean));
     $media->refresh();
     Assert::assertSame(strlen($clean), (int) $media->size);
-});
+})->group('MEDIA-STRIP-INV-2', 'MEDIA-STRIP-INV-4');
 
 it('leaves a PDF byte for byte identical and does not touch the record', function (): void {
     $pdf = "%PDF-1.4\n1 0 obj<</Type/Catalog>>endobj\n%\xE2\xE3\xCF\xD3\ntrailer<</Root 1 0 R>>\n%%EOF\n";
@@ -220,7 +247,7 @@ it('leaves a PDF byte for byte identical and does not touch the record', functio
     Assert::assertSame($pdf, Storage::disk('public')->get($media->getPathRelativeToRoot()));
     $media->refresh();
     Assert::assertSame($size, (int) $media->size);
-});
+})->group('MEDIA-STRIP-INV-3');
 
 it('control: the same GPS JPEG recorded with another mime type keeps its GPS (the action goes by the record, and the GPS check can fail)', function (): void {
     $original = stripActionGpsJpeg();
@@ -233,4 +260,4 @@ it('control: the same GPS JPEG recorded with another mime type keeps its GPS (th
     $exif = stripActionExif($kept);
     Assert::assertIsArray($exif);
     Assert::assertArrayHasKey('GPS', $exif, 'Il controllo "GPS assente" non puo\' mai fallire: exif_read_data non vede il GPS nemmeno dove c\'e\'.');
-});
+})->group('MEDIA-STRIP-INV-5');

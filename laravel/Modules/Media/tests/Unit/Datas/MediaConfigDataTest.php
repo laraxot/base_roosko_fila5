@@ -15,19 +15,21 @@ uses(TestCase::class);
 /**
  * Fa leggere a `MediaConfigData::make()` un file tenant finto, senza scrivere in `config/{tenant}`.
  *
- * @param  array<string, mixed>  $config  contenuto di `config/{tenant}/media.php`
+ * @param  array<string, int|list<string>>  $config  contenuto di `config/{tenant}/media.php`
  */
 function mediaFakeTenantConfig(array $config): void
 {
     app()->instance(GetTenantConfigArrayAction::class, new class($config) extends GetTenantConfigArrayAction
     {
         /**
-         * @param  array<string, mixed>  $config
+         * @param  array<string, int|list<string>>  $config
          */
-        public function __construct(private readonly array $config) {}
+        public function __construct(private readonly array $config)
+        {
+        }
 
         /**
-         * @return array<string, mixed>
+         * @return array<string, int|list<string>>
          */
         public function execute(string $name): array
         {

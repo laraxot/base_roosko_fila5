@@ -19,7 +19,9 @@ final class SendMailRecordLogsFixture
     /**
      * @param  array<string, mixed>  $data
      */
-    public function create(array $data): void {}
+    public function create(array $data): void
+    {
+    }
 }
 
 it('throws if record has no email', function (): void {
@@ -42,4 +44,4 @@ it('throws if record has no email', function (): void {
     } catch (\InvalidArgumentException $e) {
         Assert::assertSame('Model must have email property', $e->getMessage());
     }
-});
+})->group('XOT-MAIL-RECORD-INV-1');

@@ -15,6 +15,8 @@ use Modules\Notify\Notifications\RecordNotification;
 use Modules\Xot\Actions\Cast\SafeEloquentCastAction;
 use Modules\Xot\Traits\EnumTrait;
 
+use function Safe\preg_split;
+
 enum ChannelEnum: string implements HasColor, HasIcon, HasLabel
 {
     use EnumTrait;
@@ -45,13 +47,19 @@ enum ChannelEnum: string implements HasColor, HasIcon, HasLabel
     }
 
     /**
-     * Get email from record.
+     * Prima email valida del campo: chi ne scrive due («a@x.it b@y.it», «a@x.it; b@y.it») riceve sulla prima buona,
+     * invece di non ricevere nulla.
      */
     private function getRecordEmail(Model $record): ?string
     {
-        $email = app(SafeEloquentCastAction::class)->getStringAttribute($record, 'email', '');
-        if ($email !== '' && filter_var($email, FILTER_VALIDATE_EMAIL) !== false) {
-            return $email;
+        $field = app(SafeEloquentCastAction::class)->getStringAttribute($record, 'email', '');
+        foreach (preg_split('/[\s;,]+/', $field) as $email) {
+            if (! \is_string($email) || $email === '') {
+                continue;
+            }
+            if (filter_var($email, FILTER_VALIDATE_EMAIL) !== false) {
+                return $email;
+            }
         }
 
         return null;
@@ -64,7 +72,8 @@ enum ChannelEnum: string implements HasColor, HasIcon, HasLabel
     {
         $phoneNumber = null;
 
-        $phoneAttributes = ['phone', 'mobile', 'telephone', 'contact_phone'];
+        // Il cellulare prima del fisso: un SMS (o un WhatsApp di ripiego) al fisso non arriva.
+        $phoneAttributes = ['mobile', 'phone', 'telephone', 'contact_phone'];
         foreach ($phoneAttributes as $attr) {
             $value = app(SafeEloquentCastAction::class)->getStringAttribute($record, $attr, '');
             if ($value !== '') {

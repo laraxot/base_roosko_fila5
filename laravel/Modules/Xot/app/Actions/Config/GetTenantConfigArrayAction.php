@@ -7,6 +7,9 @@ namespace Modules\Xot\Actions\Config;
 use Illuminate\Support\Facades\File;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Legge il file di configurazione del tenant `{name}.php` e restituisce il suo array con sole chiavi stringa.
+ */
 class GetTenantConfigArrayAction
 {
     use QueueableAction;

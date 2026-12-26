@@ -3,9 +3,17 @@
 declare(strict_types=1);
 
 use Modules\Cms\Models\PageContent;
+use Modules\Cms\Tests\TestCase;
 use Modules\Tenant\Models\Traits\SushiToJsons;
 use PHPUnit\Framework\Assert;
 use Spatie\Translatable\HasTranslations;
+
+// Senza questo binding le closure di `test()`/`it()` restano legate a
+// PHPUnit\Framework\TestCase, cioe' a un caso di test SENZA applicazione
+// Laravel: `app()`, `config()` e le facade non si risolvono. Era la causa di
+// 94 fallimenti «Target class [config] does not exist» nel modulo
+// (base_quaeris_fila5#228).
+uses(TestCase::class);
 
 describe('PageContent Model', function (): void {
     test('page content model can be instantiated', function (): void {
@@ -48,13 +56,13 @@ describe('PageContent Model', function (): void {
     test('page content model uses HasTranslations trait', function (): void {
         $model = new PageContent;
 
-        Assert::assertTrue(in_array(HasTranslations::class, class_uses_recursive($model)));
+        Assert::assertTrue(in_array(HasTranslations::class, class_uses_recursive($model), true));
     });
 
     test('page content model uses SushiToJsons trait', function (): void {
         $model = new PageContent;
 
-        Assert::assertTrue(in_array(SushiToJsons::class, class_uses_recursive($model)));
+        Assert::assertTrue(in_array(SushiToJsons::class, class_uses_recursive($model), true));
     });
 
     test('page content model has getRows method', function (): void {

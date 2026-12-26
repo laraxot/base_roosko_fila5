@@ -13,12 +13,6 @@ return [
         'cancel' => [
             'icon' => 'cancel',
         ],
-        'profile' => [
-            'icon' => 'profile',
-        ],
-        'logout' => [
-            'icon' => 'logout',
-        ],
     ],
     'navigation' => [
         'name' => 'Create Oauth Client',

@@ -1,13 +1,11 @@
 ---
 title: "FixCity LLM Wiki"
-title: "Notify LLM Wiki"
 type: index
 tags: [notify, docs, wiki]
 module: Notify
 created: 2026-07-20
-updated: 2026-07-20
+updated: 2026-11-23
 qmd: "notify documentazione wiki readme fixcity llm wiki index readme frontmatter qmd search"
-qmd: "notify documentazione wiki readme laraxot llm wiki index readme frontmatter qmd search"
 issues:
   - "https://github.com/laraxot/module_notify_fila5/issues/56"
 discussions:
@@ -15,15 +13,9 @@ discussions:
 related:
   - ../README.md
   - index.md
-<<<<<<< .merge_file_ygS7HA
-  - ../notifications/readme.md
-  - ../integrations/readme.md
-  - ../templates/readme.md
-=======
   - ../notifications/README.md
   - ../integrations/README.md
   - ../templates/README.md
->>>>>>> .merge_file_rdqmv7
 ---
 # FixCity LLM Wiki
 # Notify LLM Wiki
@@ -34,7 +26,7 @@ This directory is the canonical compiled wiki layer for the Karpathy-style workf
 
 - Raw corpus: `docs/` excluding `docs/wiki/**`
 - Compiled wiki: `docs/wiki/`
-- Schema layer: `AGENTS.md`, `CLAUDE.md`, `qwen.md`, `gemini.md`, `docs/project/docs-governance.md`
+- Schema layer: `agents-2.md`, `CLAUDE.md`, `qwen-2.md`, `gemini-2.md`, `docs/project/docs-governance.md`
 
 ## Operations
 
@@ -45,7 +37,7 @@ This directory is the canonical compiled wiki layer for the Karpathy-style workf
 ## Structure
 
 - [index.md](./index.md): content index for the compiled wiki
-- [log.md](./log.md): append-only operational history
+- [log.md](reference/raccolta-conoscenza.md#log-4440800135): append-only operational history
 - `concepts/`: reusable cross-module knowledge pages
 - `modules/`: module-level synthesis pages
 - `themes/`: theme-level synthesis pages
@@ -61,6 +53,6 @@ This directory is the canonical compiled wiki layer for the Karpathy-style workf
 
 ## Related Docs
 
-- [Karpathy adoption](../project/karpathy-llm-wiki-adoption.md)
-- [QMD local docs search](../project/qmd-local-docs-search.md)
+- [Karpathy adoption](reference/raccolta-funzionalita.md#karpathy-llm-wiki-adoption-1cd9b2c4a6)
+- [QMD local docs search](reference/raccolta-funzionalita.md#qmd-local-docs-search-3e27790748)
 - [Project docs index](../README.md)

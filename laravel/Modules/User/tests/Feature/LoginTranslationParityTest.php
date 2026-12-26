@@ -17,10 +17,11 @@ uses(TestCase::class);
 it('renders the english login calls to action without raw translation keys', function (): void {
     get('/en/auth/login')
         ->assertOk()
-        ->assertSee('Create an account')
+        // la frase del link di registrazione è del catalogo del progetto ("Create an account", "Sign up"...): conta il link
         ->assertSee('Forgot your password?')
         ->assertSee('/en/auth/register')
         ->assertDontSee('user::login.')
         ->assertDontSee('user::auth.login.')
-        ->assertDontSee('fixcity::auth.login.');
+        ->assertDontSee('fixcity::auth.login.')
+        ->assertDontSee('pub_theme::auth.');
 });

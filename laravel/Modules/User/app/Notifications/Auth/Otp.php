@@ -25,7 +25,8 @@ class Otp extends Notification implements ShouldQueue
     public function __construct(
         public UserContract $user,
         public string $code,
-    ) {}
+    ) {
+    }
 
     /**
      * Get the notification's delivery channels.

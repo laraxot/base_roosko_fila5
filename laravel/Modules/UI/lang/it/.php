@@ -10,16 +10,6 @@ return [
         ],
     ],
     'actions' => [
-        'profile' => [
-            'label' => 'profile',
-            'icon' => 'profile',
-            'tooltip' => 'profile',
-        ],
-        'logout' => [
-            'label' => 'logout',
-            'icon' => 'logout',
-            'tooltip' => 'logout',
-        ],
     ],
     'navigation' => [
         'label' => 'Missing Navigation Label',

@@ -28,7 +28,8 @@ final readonly class MailDeliveryEventData
         public ?string $reason,
         public bool $permanent,
         public array $raw,
-    ) {}
+    ) {
+    }
 
     public function isFailure(): bool
     {

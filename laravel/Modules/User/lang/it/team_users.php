@@ -21,32 +21,32 @@ return [
         ],
     ],
     'fields' => [
-        'id' => [
-            'label' => 'ID',
-        ],
-        'uuid' => [
-            'label' => 'UUID',
-        ],
-        'role' => [
-            'label' => 'Ruolo',
+        'user_id' => [
+            'label' => 'Utente',
         ],
         'team_id' => [
             'label' => 'Team',
         ],
-        'user_id' => [
-            'label' => 'Utente',
-        ],
-        'customer_id' => [
-            'label' => 'customer_id',
+        'role' => [
+            'label' => 'Ruolo',
         ],
         'joined_at' => [
             'label' => 'Entrato il',
+        ],
+        'uuid' => [
+            'label' => 'UUID',
         ],
         'created_at' => [
             'label' => 'Creato il',
         ],
         'updated_at' => [
             'label' => 'Modificato il',
+        ],
+        'id' => [
+            'label' => 'ID',
+        ],
+        'customer_id' => [
+            'label' => 'customer_id',
         ],
     ],
 ];

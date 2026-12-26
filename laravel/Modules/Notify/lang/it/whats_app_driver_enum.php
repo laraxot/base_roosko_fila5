@@ -35,5 +35,23 @@ return [
             'icon' => 'heroicon-o-globe-alt',
             'description' => 'Gateway Infobip',
         ],
+        'facebook' => [
+            'label' => 'Meta (Facebook) Cloud API',
+            'color' => 'info',
+            'icon' => 'heroicon-o-chat-bubble-left-right',
+            'description' => 'WhatsApp Meta Cloud API diretta',
+        ],
+        '360dialog' => [
+            'label' => '360dialog',
+            'color' => 'success',
+            'icon' => 'heroicon-o-arrows-right-left',
+            'description' => 'BSP WhatsApp 360dialog',
+        ],
+        'ycloud' => [
+            'label' => 'YCloud',
+            'color' => 'primary',
+            'icon' => 'heroicon-o-cloud',
+            'description' => 'BSP WhatsApp YCloud',
+        ],
     ],
 ];

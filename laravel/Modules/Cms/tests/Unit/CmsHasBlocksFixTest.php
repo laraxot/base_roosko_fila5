@@ -5,7 +5,10 @@ declare(strict_types=1);
 namespace Modules\Cms\Tests\Unit;
 
 use Modules\Cms\Models\Traits\HasBlocks;
+use Modules\Cms\Tests\TestCase;
 use PHPUnit\Framework\Assert;
+
+uses(TestCase::class);
 
 test('HasBlocks getBlocksBySlug handles MultipleRecordsFoundException', function (): void {
     $reflectionClass = new \ReflectionClass(HasBlocks::class);

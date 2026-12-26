@@ -17,7 +17,9 @@ declare(strict_types=1);
         'md' => 'px-4 py-2 text-sm font-medium rounded-' . $rounded,
         'lg' => 'px-5 py-3  text-sm font-medium rounded-' . $rounded,
         'xl' => 'px-6 py-3.5 text-base font-medium rounded-' . $rounded,
-        '2xl' => 'px-7 py-4 text-base font-medium rounded-' . $rounded
+        '2xl' => 'px-7 py-4 text-base font-medium rounded-' . $rounded,
+        // misura sconosciuta: quella standard, non un errore che rompe la pagina
+        default => 'px-4 py-2 text-sm font-medium rounded-' . $rounded,
     };
 @endphp
 
@@ -29,6 +31,8 @@ declare(strict_types=1);
         'info' => 'bg-blue-600 text-white hover:bg-blue-600/90 focus:ring-2 focus:ring-offset-2 dark:focus:ring-offset-gray-900 focus:bg-blue-700/90 focus:ring-blue-700',
         'warning' => 'bg-amber-500 text-white hover:bg-amber-500/90 focus:ring-2 focus:ring-offset-2 dark:focus:ring-offset-gray-900 focus:bg-amber-600/90 focus:ring-amber-600',
         'danger' => 'bg-red-600 text-white hover:bg-red-600/90 focus:ring-2 focus:ring-offset-2 dark:focus:ring-offset-gray-900 focus:bg-red-700/90 focus:ring-red-700',
+        // variante sconosciuta: quella principale, non un errore che rompe la pagina
+        default => 'bg-gray-800 dark:bg-gray-100 text-white dark:text-gray-700 hover:bg-gray-900 dark:focus:ring-offset-gray-900 dark:focus:ring-gray-100 dark:hover:bg-white dark:hover:text-gray-800 focus:ring-2 focus:ring-gray-900 focus:ring-offset-2',
     };
 @endphp
 
@@ -39,8 +43,9 @@ switch ($tag ?? 'button') {
         $tagClose = 'button';
         break;
     case 'a':
-        $link = $href ?? '';
-        $tagAttr = 'a  href="' . $link . '"';
+        // $tagAttr esce non escapato ({!! !!}): l'href va escapato qui, altrimenti un link con dati dell'utente
+        // poteva chiudere l'attributo e aggiungere script (XSS)
+        $tagAttr = 'a href="' . e((string) ($href ?? '')) . '"';
         $tagClose = 'a';
         break;
     default:

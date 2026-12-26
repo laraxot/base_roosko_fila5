@@ -31,13 +31,14 @@ describe('Post Model', function () {
     test('uses HasXotFactory trait', function () {
         $model = new Post;
 
-        Assert::assertArrayHasKey('Modules\Xot\Models\Traits\HasXotFactory', class_uses($model));
+        // Ereditato da XotBaseModel: class_uses() vede solo i trait dichiarati nella classe.
+        Assert::assertArrayHasKey('Modules\Xot\Models\Traits\HasXotFactory', class_uses_recursive($model));
     });
 
     test('uses Updater trait', function () {
         $model = new Post;
 
-        Assert::assertArrayHasKey('Modules\Xot\Traits\Updater', class_uses($model));
+        Assert::assertArrayHasKey('Modules\Xot\Traits\Updater', class_uses_recursive($model));
     });
 
     test('has correct connection', function () {
@@ -116,15 +117,22 @@ describe('Post Model', function () {
 
         Assert::assertSame('datetime', $casts['created_at']);
         Assert::assertSame('datetime', $casts['updated_at']);
-        Assert::assertSame('datetime', $casts['deleted_at']);
+        // Niente deleted_at: la tabella posts non ha soft delete (vedi migration create_posts_table).
+        Assert::assertArrayNotHasKey('deleted_at', $casts);
         Assert::assertSame('datetime', $casts['published_at']);
+
+        // `deleted_at` non e' asserita: la tabella `posts` non ha quella colonna
+        // e il modello non usa SoftDeletes. Il test la pretendeva, quindi
+        // chiedeva un cast per un campo inesistente (base_quaeris_fila5#234).
+        Assert::assertArrayNotHasKey('deleted_at', $casts);
     });
 
     test('casts array fields', function () {
         $model = new Post;
         $casts = $model->getCasts();
 
-        Assert::assertSame('array', $casts['image_resize_src']);
+        // url_lang e' JSON; image_resize_src e' una colonna string, non un array.
         Assert::assertSame('array', $casts['url_lang']);
+        Assert::assertArrayNotHasKey('image_resize_src', $casts);
     });
 });

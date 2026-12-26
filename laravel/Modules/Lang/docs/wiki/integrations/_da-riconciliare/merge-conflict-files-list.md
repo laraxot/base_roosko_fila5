@@ -38,7 +38,7 @@ This file contains a comprehensive list of files with merge conflict markers (`<
 - ./bashscripts/ai/.agents/todos/f2d6789d-6c29-4e73-88f0-ac6a5ae6a65e-agent-f2d6789d-6c29-4e73-88f0-ac6a5ae6a65e.json
 
 ### Documentation (6 files)
-- ./bashscripts/conflicts/README.md
+- ./bashscripts/conflicts/readme.md
 - ./bashscripts/docs/git-conflict-resolution-execution-log.md
 - ./bashscripts/docs/git-conflict-resolution-incoming-strategy.md
 - ./bashscripts/docs/git-conflict-resolver-best-practice.md

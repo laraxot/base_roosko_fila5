@@ -22,7 +22,10 @@ uses(TestCase::class, DatabaseTransactions::class);
 
 function concreteRowWidget(): RowWidget
 {
-    return new class extends RowWidget {};
+    return new class extends RowWidget
+    {
+        // ...
+    };
 }
 
 it('widgets instantiate and extend filament base', function (): void {

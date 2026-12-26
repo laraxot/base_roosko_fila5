@@ -81,3 +81,47 @@ it('il vincolo su filament/filament esclude le versioni con form() deprecato sui
         'filament/filament '.$declared.' ammette 5.11.1: il minimo deve restare ^5.11.2.',
     );
 });
+
+/**
+ * Versioni escluse con `conflict` in Modules/Xot/composer.json (il merge-plugin le porta nella root).
+ * Il vendor non deve restarci dentro: laravel/framework 13.47.0 (laravel/framework#62857) ha allargato il tipo
+ * di RouteCacheCommand::buildRouteCacheFile() e mcamara/laravel-localization 2.4.2 (modulo Lang), che lo ridefinisce
+ * col tipo vecchio, manda in errore fatale ogni `php artisan`.
+ *
+ * Story: Modules/Xot/docs/digests/stories-aperte.md
+ *
+ * @return array<string, string>
+ */
+function xotDeclaredPackageConflicts(): array
+{
+    $composer = json_decode(file_get_contents(dirname(__DIR__, 2).'/composer.json'), true);
+    $conflicts = is_array($composer) ? ($composer['conflict'] ?? []) : [];
+    $rows = [];
+    if (! is_array($conflicts)) {
+        return $rows;
+    }
+
+    foreach ($conflicts as $package => $constraint) {
+        if (is_string($package) && is_string($constraint)) {
+            $rows[$package] = $constraint;
+        }
+    }
+
+    return $rows;
+}
+
+it('nessun pacchetto installato ricade in una versione esclusa da conflict in Modules/Xot/composer.json', function (): void {
+    $parser = new VersionParser;
+    $offending = [];
+    foreach (xotDeclaredPackageConflicts() as $package => $constraint) {
+        if (InstalledVersions::isInstalled($package) && InstalledVersions::satisfies($parser, $package, $constraint)) {
+            $offending[] = $package.' '.(InstalledVersions::getPrettyVersion($package) ?? '?').' (conflict '.$constraint.')';
+        }
+    }
+
+    Assert::assertSame(
+        [],
+        $offending,
+        'Vendor in una versione esclusa da conflict: lanciare `cd laravel && composer update -W`.',
+    );
+});

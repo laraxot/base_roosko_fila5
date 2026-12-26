@@ -5,7 +5,10 @@ declare(strict_types=1);
 namespace Modules\Cms\Tests\Unit\Actions\Head;
 
 use Modules\Cms\Actions\Head\ComposeDocumentTitleAction;
+use Modules\Cms\Tests\TestCase;
 use PHPUnit\Framework\Assert;
+
+uses(TestCase::class);
 
 test('document title keeps a single separator and the brand once whatever the CMS title already carries', function (string $cmsTitle, string $expected): void {
     $action = new ComposeDocumentTitleAction;
@@ -28,6 +31,14 @@ test('a brand in the middle of the title is left alone', function (): void {
     $title = 'Perché scegliere Sottana Service per la radioprotezione';
 
     Assert::assertSame($title, $action->execute($title, 'Sottana Service'));
+});
+
+test('a word that only contains the brand does not count as the brand', function (): void {
+    $action = new ComposeDocumentTitleAction;
+
+    // «Predict» dentro «Prediction market» non e' il brand: senza il controllo a parola intera il brand spariva dal titolo
+    Assert::assertSame('Prediction market gratis — Predict', $action->execute('Prediction market gratis', 'Predict'));
+    Assert::assertSame('Il blog di Predict', $action->execute('Il blog di Predict', 'Predict'));
 });
 
 test('without a brand the title is returned as written', function (): void {

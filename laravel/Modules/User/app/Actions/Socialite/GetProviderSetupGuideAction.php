@@ -12,6 +12,10 @@ use Webmozart\Assert\Assert;
 /**
  * Valori con cui si riempie il testo `user::auth.provider-setup-guide` (DCP-271): dove si creano le credenziali,
  * quale URI registrare e dove impostarle. Il testo vive nei file di lingua, i dati dei provider solo qui.
+ *
+ * @see docs/contracts/socialite-provider.md
+ *
+ * @contract docs/contracts/socialite-provider.md
  */
 class GetProviderSetupGuideAction
 {

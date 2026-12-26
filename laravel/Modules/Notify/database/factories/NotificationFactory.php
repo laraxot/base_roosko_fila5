@@ -9,8 +9,6 @@ use Illuminate\Support\Str;
 use Modules\Notify\Models\Notification;
 use Modules\User\Models\User;
 
-use function Safe\json_encode;
-
 /**
  * @extends Factory<Notification>
  */
@@ -33,7 +31,7 @@ class NotificationFactory extends Factory
             'type' => 'App\\Notifications\\TestNotification',
             'notifiable_type' => User::class,
             'notifiable_id' => (string) Str::uuid(),
-            'data' => json_encode(['message' => $this->faker->sentence()]),
+            'data' => ['message' => $this->faker->sentence()],
             'read_at' => null];
     }
 }

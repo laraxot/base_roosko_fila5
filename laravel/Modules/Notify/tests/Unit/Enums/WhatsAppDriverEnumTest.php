@@ -2,97 +2,51 @@
 
 declare(strict_types=1);
 
-namespace Modules\Notify\Tests\Unit\Enums;
-
 use Modules\Notify\Enums\WhatsAppDriverEnum;
-use PHPUnit\Framework\TestCase;
+use Modules\Notify\Tests\TestCase;
+use PHPUnit\Framework\Assert;
 
-uses(\Modules\Notify\Tests\TestCase::class);
-class WhatsAppDriverEnumTest extends TestCase
-{
-    /** @test */
-    public function it_has_correct_cases(): void
-    {
-        $this->assertCount(4, WhatsAppDriverEnum::cases());
+uses(TestCase::class);
 
-        $this->assertEquals('twilio', WhatsAppDriverEnum::TWILIO->value);
-        $this->assertEquals('messagebird', WhatsAppDriverEnum::MESSAGEBIRD->value);
-        $this->assertEquals('vonage', WhatsAppDriverEnum::VONAGE->value);
-        $this->assertEquals('infobip', WhatsAppDriverEnum::INFOBIP->value);
-    }
+/**
+ * Prima era una classe PHPUnit con metodi senza prefisso `test`: non girava mai, e per questo
+ * nessuno ha visto che i case (messagebird, infobip) non avevano Action (#424).
+ */
+test('cases are the drivers with a WhatsApp action', function (): void {
+    Assert::assertSame(['twilio', 'vonage', 'facebook', '360dialog', 'ycloud'], array_column(WhatsAppDriverEnum::cases(), 'value'));
+});
 
-    /** @test */
-    public function options_returns_correct_array(): void
-    {
-        $options = WhatsAppDriverEnum::options();
-
-        $this->assertCount(4, $options);
-        $this->assertEquals('Twilio', $options['twilio']);
-        $this->assertEquals('MessageBird', $options['messagebird']);
-        $this->assertEquals('Vonage', $options['vonage']);
-        $this->assertEquals('Infobip', $options['infobip']);
-    }
-
-    /** @test */
-    public function labels_returns_localized_array(): void
-    {
-        $labels = WhatsAppDriverEnum::labels();
-
-        $this->assertCount(4, $labels);
-        $this->assertArrayHasKey('twilio', $labels);
-        $this->assertArrayHasKey('messagebird', $labels);
-        $this->assertArrayHasKey('vonage', $labels);
-        $this->assertArrayHasKey('infobip', $labels);
-    }
-
-    /** @test */
-    public function is_supported_returns_true_for_valid_drivers(): void
-    {
-        $this->assertTrue(WhatsAppDriverEnum::isSupported('twilio'));
-        $this->assertTrue(WhatsAppDriverEnum::isSupported('messagebird'));
-        $this->assertTrue(WhatsAppDriverEnum::isSupported('vonage'));
-        $this->assertTrue(WhatsAppDriverEnum::isSupported('infobip'));
-    }
-
-    /** @test */
-    public function is_supported_returns_false_for_invalid_drivers(): void
-    {
-        $this->assertFalse(WhatsAppDriverEnum::isSupported('invalid'));
-        $this->assertFalse(WhatsAppDriverEnum::isSupported(''));
-        $this->assertFalse(WhatsAppDriverEnum::isSupported('TWILIO'));
-        $this->assertFalse(WhatsAppDriverEnum::isSupported('Twilio'));
-    }
-
-    /** @test */
-    public function get_default_returns_default_driver(): void
-    {
-        $default = WhatsAppDriverEnum::getDefault();
-
-        $this->assertContains($default, WhatsAppDriverEnum::cases());
-    }
-
-    /** @test */
-    public function each_case_has_unique_value(): void
-    {
-        $values = array_map(fn (WhatsAppDriverEnum $case) => $case->value, WhatsAppDriverEnum::cases());
-        $uniqueValues = array_unique($values);
-
-        $this->assertCount(count($values), $uniqueValues, 'All enum cases should have unique values');
-    }
-
-    /** @test */
-    public function cases_returns_all_enum_instances(): void
-    {
-        $cases = WhatsAppDriverEnum::cases();
-
-        $this->assertCount(4, $cases);
-    }
-
-    /** @test */
-    public function all_cases_have_required_methods(): void
-    {
-        foreach (WhatsAppDriverEnum::cases() as $case) {
-            $this->assertIsString($case->value);
+test('labels come from the language file and cover every case', function (): void {
+    foreach (['it', 'en', 'es'] as $locale) {
+        app()->setLocale($locale);
+        $labels = WhatsAppDriverEnum::toArray();
+        Assert::assertSame(array_column(WhatsAppDriverEnum::cases(), 'value'), array_keys($labels));
+        foreach ($labels as $label) {
+            Assert::assertStringStartsNotWith('fix:', $label);
         }
     }
-}
+});
+
+test('isSupported accepts only enum drivers', function (): void {
+    Assert::assertTrue(WhatsAppDriverEnum::isSupported('360dialog'));
+    Assert::assertFalse(WhatsAppDriverEnum::isSupported('messagebird'));
+});
+
+test('default comes from notify.whatsapp.default with twilio as fallback', function (): void {
+    config(['notify.whatsapp.default' => 'facebook']);
+    Assert::assertSame(WhatsAppDriverEnum::FACEBOOK, WhatsAppDriverEnum::getDefault());
+
+    config(['notify.whatsapp.default' => 'messagebird']);
+    Assert::assertSame(WhatsAppDriverEnum::TWILIO, WhatsAppDriverEnum::getDefault());
+});
+
+test('driver enum labels come from whats_app_driver_enum translations', function (): void {
+    app()->setLocale('it');
+    Assert::assertSame('YCloud', WhatsAppDriverEnum::YCLOUD->getLabel());
+    Assert::assertSame('Meta (Facebook) Cloud API', WhatsAppDriverEnum::FACEBOOK->getLabel());
+    foreach (WhatsAppDriverEnum::cases() as $case) {
+        Assert::assertStringStartsNotWith('fix:', (string) $case->getLabel());
+        Assert::assertStringStartsNotWith('fix:', (string) $case->getColor());
+        Assert::assertStringStartsNotWith('fix:', (string) $case->getIcon());
+    }
+});

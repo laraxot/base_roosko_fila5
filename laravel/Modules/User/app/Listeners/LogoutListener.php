@@ -11,11 +11,12 @@ use Illuminate\Auth\Events\Logout;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
-use Modules\User\Actions\Authentication\GetAuthenticationLogQueryForAuthenticatableAction;
+use Modules\User\Actions\Activity\AuthenticationLogQueryAction;
 use Modules\User\Actions\GetCurrentDeviceAction;
 use Modules\User\Contracts\HasAuthentications;
 use Modules\User\Contracts\UserContract;
 use Modules\User\Models\DeviceUser;
+use Modules\Xot\Http\Middleware\EnsureMultiFactorChallengePassedMiddleware;
 
 class LogoutListener
 {
@@ -36,6 +37,8 @@ class LogoutListener
      */
     public function handle(Logout $event): void
     {
+        EnsureMultiFactorChallengePassedMiddleware::forgetSessionVerification();
+
         try {
             // Verifica se l'utente esiste prima di procedere
             if (! $event->user) {
@@ -55,8 +58,12 @@ class LogoutListener
                     ]);
                     $pivot->update(['logout_at' => now()]);
                 } catch (\Exception $e) {
+                    // Nei log va la classe, mai il messaggio: quello di una
+                    // QueryException contiene i bindings interpolati (IP, user
+                    // agent) e li copierebbe fuori dal registro ristretto per
+                    // gestore e fuori dalla sua retention (#165, #49).
                     Log::error('Errore durante l\'aggiornamento del pivot device-user', [
-                        'error' => $e->getMessage(),
+                        'exception' => $e::class,
                         'user_id' => $event->user->getAuthIdentifier(),
                         'device_id' => $device->id,
                     ]);
@@ -76,7 +83,7 @@ class LogoutListener
                         ]);
                 } catch (\Exception $e) {
                     Log::error('Errore durante la creazione del log di autenticazione', [
-                        'error' => $e->getMessage(),
+                        'exception' => $e::class,
                         'user_id' => $event->user->getAuthIdentifier(),
                     ]);
                 }
@@ -90,8 +97,7 @@ class LogoutListener
             ]);
         } catch (\Exception $e) {
             Log::error('Errore durante il logout', [
-                'error' => $e->getMessage(),
-                'trace' => $e->getTraceAsString(),
+                'exception' => $e::class,
                 'user_id' => $event->user->getAuthIdentifier(),
             ]);
         }
@@ -104,14 +110,14 @@ class LogoutListener
     {
         if ($event->user instanceof UserContract && $event->user instanceof Model) {
             try {
-                app(GetAuthenticationLogQueryForAuthenticatableAction::class)->execute($event->user)
+                app(AuthenticationLogQueryAction::class)->execute($event->user)
                     ->whereNotNull('remember_token')
                     ->update([
                         'remember_token' => null,
                     ]);
             } catch (\Exception $e) {
                 Log::error('Errore durante la rimozione dei remember tokens', [
-                    'error' => $e->getMessage(),
+                    'exception' => $e::class,
                     'user_id' => $event->user->getAuthIdentifier(),
                 ]);
             }

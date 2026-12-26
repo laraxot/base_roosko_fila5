@@ -67,7 +67,7 @@ Gestione conformità GDPR, privacy policy, consensi utente e cookie.
 
 - NON creare Service classes - usare Actions (vedi [actions-over-services-governance](../../../../docs/wiki/concepts/actions-over-services-governance.md))
 - NON usare `dehydrated(false)` nei trait - blocca salvataggio (vedi Geo CoordinatePicker fix)
-- NON hardcodare privacy text - usare translation files (vedi [laravel-localization](../../../../docs/wiki/concepts/laravel-localization.md))
+- NON hardcodare privacy text - usare translation files (vedi [laravel-localization](../../../Lang/docs/laravel-localization-2.md))
 
 ## False Friends
 
@@ -81,3 +81,20 @@ Gestione conformità GDPR, privacy policy, consensi utente e cookie.
 | [.gitkeep](./concepts/.gitkeep) | Concept | Template iniziale |
 
 Aggiornato: 2026-04-28
+
+## Raccolte tematiche
+
+- [Architettura](reference/raccolta-architettura.md) · 11 fonti
+- [Conoscenza](reference/raccolta-conoscenza.md) · 21 fonti
+- [Diagnostica](reference/raccolta-diagnostica.md) · 5 fonti
+- [Funzionalita](reference/raccolta-funzionalita.md) · 25 fonti
+- [Funzionalita parte a](reference/raccolta-funzionalita-parte-a.md) · 37 fonti
+- [Funzionalita parte b](reference/raccolta-funzionalita-parte-b.md) · 41 fonti
+- [Funzionalita parte c](reference/raccolta-funzionalita-parte-c.md) · 17 fonti
+- [Interfaccia](reference/raccolta-interfaccia.md) · 18 fonti
+- [Interfaccia parte a](reference/raccolta-interfaccia-parte-a.md) · 7 fonti
+- [Sicurezza](reference/raccolta-sicurezza.md) · 10 fonti
+- [Storie e requisiti](reference/raccolta-storie-e-requisiti.md) · 33 fonti
+- [Strumenti](reference/raccolta-strumenti.md) · 10 fonti
+- [Verifiche](reference/raccolta-verifiche.md) · 16 fonti
+- [Verifiche parte a](reference/raccolta-verifiche-parte-a.md) · 16 fonti

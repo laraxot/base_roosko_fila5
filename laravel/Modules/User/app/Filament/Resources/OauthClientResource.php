@@ -7,4 +7,7 @@ namespace Modules\User\Filament\Resources;
 /**
  * Compatibilità per i riferimenti legacy: la risorsa Passport vive nel cluster.
  */
-class OauthClientResource extends \Modules\User\Filament\Clusters\Passport\Resources\OauthClientResource {}
+class OauthClientResource extends \Modules\User\Filament\Clusters\Passport\Resources\OauthClientResource
+{
+    // ...
+}

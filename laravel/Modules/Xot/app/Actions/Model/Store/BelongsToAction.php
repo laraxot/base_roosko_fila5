@@ -10,6 +10,9 @@ use Modules\Xot\Datas\RelationData as RelationDTO;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
+/**
+ * Crea il modello correlato di una `belongsTo` e lo associa al padre in memoria.
+ */
 class BelongsToAction
 {
     use QueueableAction;

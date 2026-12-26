@@ -7,7 +7,7 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
-updated: 2026-08-24
+updated: 2026-11-23
 ---
 
 # baseuser — Consolidated Documentation
@@ -27,7 +27,7 @@ Consolidated from **6** individual files.
 
 ## baseuser-dry-violation-
 
-*Consolidated from: `baseuser-dry-violation-.md`*
+*Consolidated from: `baseuser-dry-violation-2.md`*
 
 title: "baseuser-dry-violation-2025-10-15.deprecated"
 type: concept
@@ -40,10 +40,10 @@ related:
   - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
-  - "./absolute-completion-100.md"
-  - "./acronym-naming-conventions.md"
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions-2.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./action-plan-immediate.md"
 ---
 
@@ -67,10 +67,10 @@ related:
   - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
-  - "./absolute-completion-100.md"
-  - "./acronym-naming-conventions.md"
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions-2.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./action-plan-immediate.md"
 ---
 
@@ -397,12 +397,12 @@ test('hasRole con pipe syntax', function () {
 ### Modulo User
 - [Analisi Completa DRY Violation](../Modules/User/docs/baseuser-dry-violation-analysis.md)
 - [BaseUser Model](../Modules/User/docs/models/baseuser.md)
-- [Roles & Permissions](../Modules/User/docs/roles-permissions.md)
+- [Roles & Permissions](../../../../User/docs/roles-permissions-2.md)
 
 ### Root Progetto
 - [DRY Violations Analysis](./dry-violations-analysis.md)
 - [Code Quality](./code-quality-analysis.md)
-- [Super Admin Setup](./super-admin-setup-fix.md)
+- [Super Admin Setup](../../super-admin-setup-fix.md)
 
 ### Spatie Documentation
 - [Laravel Permission - Basic Usage](https://spatie.be/docs/laravel-permission/v6/basic-usage/role-permissions)
@@ -414,7 +414,7 @@ Questa è la **quarta analisi** del 15 Ottobre 2025:
 
 1. ✅ [View Cache Components](./view-cache-components-fix.md)
 2. ✅ [Transaction Model Removal](./transaction-removal-fix.md)
-3. ✅ [Super Admin Setup](./super-admin-setup-fix.md)
+3. ✅ [Super Admin Setup](../../super-admin-setup-fix.md)
 4. 📋 **BaseUser DRY Violation** (questa analisi)
 
 **Pattern Consistente**: Analisi approfondita → Documentazione completa → Piano implementazione chiaro
@@ -475,14 +475,14 @@ related:
   - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
-  - "./absolute-completion-100.md"
-  - "./acronym-naming-conventions.md"
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions-2.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./action-plan-immediate.md"
 ---
 
-> Questo file è stato rinominato in [baseuser-dry-violation.md](baseuser-dry-violation.md). Non aggiungere date nel filename; usare `created/updated` nel front matter.
+> Questo file è stato rinominato in [baseuser-dry-violation.md](../../baseuser-dry-violation.md). Non aggiungere date nel filename; usare `created/updated` nel front matter.
 
 ---
 
@@ -501,14 +501,14 @@ related:
   - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
-  - "./absolute-completion-100.md"
-  - "./acronym-naming-conventions.md"
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions-2.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./action-plan-immediate.md"
 ---
 
-> Questo file è stato rinominato in [baseuser-refactoring-completed-.deprecated.md](baseuser-refactoring-completed-.deprecated.md). Non aggiungere date nel filename; usare `created/updated` nel front matter.
+> Questo file è stato rinominato in [baseuser-refactoring-completed-2.deprecated.md](baseuser-refactoring-completed-2.deprecated.md). Non aggiungere date nel filename; usare `created/updated` nel front matter.
 
 ---
 
@@ -528,10 +528,10 @@ related:
   - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
-  - "./absolute-completion-100.md"
-  - "./acronym-naming-conventions.md"
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions-2.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./action-plan-immediate.md"
 ---
 
@@ -789,7 +789,7 @@ Questa è stata la **quinta implementazione** della giornata!
 
 ### Analisi e Piano
 - [DRY Violation Analysis](../Modules/User/docs/baseuser-dry-violation-analysis.md) - Analisi completa
-- [Refactoring Plan](./baseuser-dry-violation.md) - Piano esecutivo
+- [Refactoring Plan](../../baseuser-dry-violation.md) - Piano esecutivo
 
 ### Completamento
 - [Refactoring Completed](../Modules/User/docs/baseuser-refactoring-completed-.md.md) - Dettagli implementazione
@@ -797,13 +797,13 @@ Questa è stata la **quinta implementazione** della giornata!
 
 ### Modulo User
 - [User Module README](../Modules/User/docs/README.md)
-- [Roles & Permissions](../Modules/User/docs/roles-permissions.md)
+- [Roles & Permissions](../../../../User/docs/roles-permissions-2.md)
 - [BaseUser Model](../Modules/User/docs/models/baseuser.md)
 
 ### Altri Fix del Giorno
 1. [View Cache Components](./view-cache-components-fix.md)
 2. [Transaction Removal](./transaction-removal-fix.md)
-3. [Super Admin Setup](./super-admin-setup-fix.md)
+3. [Super Admin Setup](../../super-admin-setup-fix.md)
 
 ### Spatie Documentation
 - [Laravel Permission Docs](https://spatie.be/docs/laravel-permission)
@@ -938,14 +938,14 @@ related:
   - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
-  - "./absolute-completion-100.md"
-  - "./acronym-naming-conventions.md"
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions-2.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./action-plan-immediate.md"
 ---
 
-> Questo file è stato rinominato in [baseuser-refactoring-completed.md](baseuser-refactoring-completed.md). Non aggiungere date nel filename; usare `created/updated` nel front matter.
+> Questo file è stato rinominato in [baseuser-refactoring-completed.md](../../baseuser-refactoring-completed.md). Non aggiungere date nel filename; usare `created/updated` nel front matter.
 
 ---
 

@@ -9,6 +9,10 @@ use PHPUnit\Framework\Assert;
 
 uses(TestCase::class);
 
+beforeEach(function (): void {
+    config(['auth.registration_enabled' => true]);
+});
+
 /*
  * Localization Tests for Registration Page.
  *

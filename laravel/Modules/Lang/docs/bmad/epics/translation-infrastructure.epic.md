@@ -1,4 +1,5 @@
 ---
+status: active
 title: "Lang — epic 5.252: infrastruttura traduzioni e file"
 type: epic
 tags: [lang, epic, translations, i18n, localization, infrastructure]
@@ -10,7 +11,7 @@ related:
   - ../architecture/module-boundary.md
   - ../brainstorming.md
   - ./module-roadmap.md
-  - ../stories/module-bmad-audit-lang-baseline-analisi-completa.story.md
+  - ../stories/0074-module-bmad-audit-lang-baseline-analisi-completa.story.md
 ---
 
 # Epic 5.252 — infrastruttura traduzioni e file di localizzazione

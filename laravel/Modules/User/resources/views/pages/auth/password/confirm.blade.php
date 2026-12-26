@@ -5,8 +5,11 @@ declare(strict_types=1);
 use Livewire\Attributes\Validate;
 use Livewire\Volt\Component;
 
+use function Laravel\Folio\middleware;
 use function Laravel\Folio\name;
 
+// Si conferma la password dell'utente in sessione: un ospite non ne ha una.
+middleware(['auth', 'throttle:6,1']);
 name('password.confirm');
 
 new class extends Component {
@@ -34,7 +37,7 @@ new class extends Component {
 >
     @volt('auth.password.confirm')
         <div class="page-content content" data-dc data-slug="auth.password.confirm" data-side="content">
-            @include('pub_theme::components.pages.auth.password-confirm')
+            @includeFirst(['pub_theme::components.pages.auth.password-confirm', 'user::partials.auth.password-confirm'])
         </div>
     @endvolt
 </x-layouts.app>

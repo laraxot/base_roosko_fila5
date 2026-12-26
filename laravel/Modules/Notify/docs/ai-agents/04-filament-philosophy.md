@@ -3,7 +3,7 @@ title: "04 Filament Philosophy"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "04 Filament Philosophy"
 issues: []
 discussions: []
@@ -11,30 +11,23 @@ discussions: []
 
 # 🎨 Filament Forms & Tables Philosophy
 
-<<<<<<< .merge_file_7ICvMm
-**Part of**: [00-INDEX.md](00-INDEX.md) — AI Agents Coordination  
-**Related**: [03-ARCHITECTURE-ZEN.md](03-ARCHITECTURE-ZEN.md) — Architecture
+**Part of**: [00-INDEX.md](00-index.md) — AI Agents Coordination  
+**Related**: [03-architecture-zen-2.md](03-architecture-zen.md) — Architecture
 
 ---
 
 title: "04 filament philosophy"
-=======
 **Part of**: [00-index.md](00-index.md) — AI Agents Coordination  
 **Related**: [03-architecture-zen.md](03-architecture-zen.md) — Architecture
 
 ---
 
 title: "04 FILAMENT PHILOSOPHY"
->>>>>>> .merge_file_5ctBsQ
 type: note
 tags: [documentation]
 created: 2026-09-26
 updated: 2026-09-26
-<<<<<<< .merge_file_7ICvMm
 qmd: "04 filament philosophy"
-=======
-qmd: "04 FILAMENT PHILOSOPHY"
->>>>>>> .merge_file_5ctBsQ
 issues: []
 discussions: []
 ## 🔴 Fundamental Rule

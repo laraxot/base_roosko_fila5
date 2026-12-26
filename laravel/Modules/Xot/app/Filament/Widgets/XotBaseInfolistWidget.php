@@ -22,8 +22,6 @@ abstract class XotBaseInfolistWidget extends XotBaseWidget implements HasSchemas
 {
     use InteractsWithSchemas;
 
-    /** @var view-string */
-    protected string $view = 'xot::filament.widgets.infolist';
 
     protected int|string|array $columnSpan = 'full';
 
@@ -56,18 +54,16 @@ abstract class XotBaseInfolistWidget extends XotBaseWidget implements HasSchemas
 
     private function resolveView(): void
     {
-        $defaultView = 'xot::filament.widgets.infolist';
-
-        if ($this->view !== $defaultView && view()->exists($this->view)) {
+        // `$this->view` e' il ripiego di XotBaseWidget (`base`) finche' nessuna sottoclasse ne imposta una: non conta come scelta.
+        if ($this->view !== 'xot::filament.widgets.base' && view()->exists($this->view)) {
             return;
         }
 
         try {
-            $view = app(GetViewByClassAction::class)->execute(static::class);
-            if (view()->exists($view)) {
-                $this->view = $view;
-            }
+            $this->view = app(GetViewByClassAction::class)->executeInHierarchy(static::class);
         } catch (\Exception) {
+            // nessuna vista dedicata: il ripiego della famiglia infolist (la base astratta non la dichiara)
+            $this->view = 'xot::filament.widgets.infolist';
         }
     }
 }

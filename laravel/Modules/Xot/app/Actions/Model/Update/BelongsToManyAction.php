@@ -12,6 +12,10 @@ use Modules\Xot\Datas\RelationData as RelationDTO;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
+/**
+ * Aggiorna una `belongsToMany`: con `to`/`from` sincronizza gli id; altrimenti aggiorna ogni correlato per
+ * chiave e ne collega gli id senza staccare gli altri.
+ */
 class BelongsToManyAction
 {
     use QueueableAction;
@@ -21,8 +25,8 @@ class BelongsToManyAction
         Assert::isInstanceOf($rows = $relationDTO->rows, BelongsToMany::class);
         // dddx(['row' => $row, 'relation' => $relation]);
         if (
-            \in_array('to', array_keys($relationDTO->data), false)
-                || \in_array('from', array_keys($relationDTO->data), false)
+            array_key_exists('to', $relationDTO->data)
+                || array_key_exists('from', $relationDTO->data)
         ) {
             // $this->saveMultiselectTwoSides($row, $relation->name, $relation->data);
             $to = $relationDTO->data['to'] ?? [];

@@ -3,7 +3,7 @@ title: "mail template migration guide"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "mail template migration guide"
 issues: []
 discussions: []
@@ -139,16 +139,12 @@ if (!$this->hasColumn('nuovo_campo')) {
 
 Per una comprensione completa, consultare anche:
 
-- [Struttura della Migrazione](mail-templates/migration_structure.md) - Dettagli sulla struttura di migrazione
-- [Implementazione del Campo Slug](mail-templates/slug_field_implementation.md) - Guida completa all'implementazione e utilizzo del campo slug
-<<<<<<< .merge_file_s93Gor
-- [Spatie Email Usage Guide](./SPATIE_EMAIL_USAGE_GUIDE.md) - Come utilizzare SpatieEmail con i template
-=======
-- [Spatie Email Usage Guide](./spatie_email_usage_guide.md) - Come utilizzare SpatieEmail con i template
->>>>>>> .merge_file_at6GJ1
-- [Struttura della Migrazione](./mail-templates/migration_structure.md) - Dettagli sulla struttura di migrazione
-- [Implementazione del Campo Slug](./mail-templates/slug_field_implementation.md) - Guida completa all'implementazione e utilizzo del campo slug
-- [Spatie Email Usage Guide](./spatie_email_usage_guide.md) - Come utilizzare SpatieEmail con i template
+- [Struttura della Migrazione](mail-templates/migration-structure-2.md) - Dettagli sulla struttura di migrazione
+- [Implementazione del Campo Slug](mail-templates/slug-field-implementation-2.md) - Guida completa all'implementazione e utilizzo del campo slug
+- [Spatie Email Usage Guide](./spatie-email-usage-guide-2.md) - Come utilizzare SpatieEmail con i template
+- [Struttura della Migrazione](./mail-templates/migration-structure-2.md) - Dettagli sulla struttura di migrazione
+- [Implementazione del Campo Slug](./mail-templates/slug-field-implementation-2.md) - Guida completa all'implementazione e utilizzo del campo slug
+- [Spatie Email Usage Guide](./spatie-email-usage-guide-2.md) - Come utilizzare SpatieEmail con i template
 
 ## Vantaggi del Pattern XotBaseMigration
 
@@ -287,16 +283,12 @@ if (!$this->hasColumn('nuovo_campo')) {
 
 Per una comprensione completa, consultare anche:
 
-- [Struttura della Migrazione](mail-templates/migration_structure.md) - Dettagli sulla struttura di migrazione
-- [Implementazione del Campo Slug](mail-templates/slug_field_implementation.md) - Guida completa all'implementazione e utilizzo del campo slug
-<<<<<<< .merge_file_s93Gor
-- [Spatie Email Usage Guide](./SPATIE_EMAIL_USAGE_GUIDE.md) - Come utilizzare SpatieEmail con i template
-=======
-- [Spatie Email Usage Guide](./spatie_email_usage_guide.md) - Come utilizzare SpatieEmail con i template
->>>>>>> .merge_file_at6GJ1
-- [Struttura della Migrazione](./mail-templates/migration_structure.md) - Dettagli sulla struttura di migrazione
-- [Implementazione del Campo Slug](./mail-templates/slug_field_implementation.md) - Guida completa all'implementazione e utilizzo del campo slug
-- [Spatie Email Usage Guide](./spatie_email_usage_guide.md) - Come utilizzare SpatieEmail con i template
+- [Struttura della Migrazione](mail-templates/migration-structure-2.md) - Dettagli sulla struttura di migrazione
+- [Implementazione del Campo Slug](mail-templates/slug-field-implementation-2.md) - Guida completa all'implementazione e utilizzo del campo slug
+- [Spatie Email Usage Guide](./spatie-email-usage-guide-2.md) - Come utilizzare SpatieEmail con i template
+- [Struttura della Migrazione](./mail-templates/migration-structure-2.md) - Dettagli sulla struttura di migrazione
+- [Implementazione del Campo Slug](./mail-templates/slug-field-implementation-2.md) - Guida completa all'implementazione e utilizzo del campo slug
+- [Spatie Email Usage Guide](./spatie-email-usage-guide-2.md) - Come utilizzare SpatieEmail con i template
 
 ## Vantaggi del Pattern XotBaseMigration
 

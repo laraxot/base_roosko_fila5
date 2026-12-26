@@ -5,6 +5,11 @@ declare(strict_types=1);
 namespace Modules\Xot\Tests;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Process;
+use Illuminate\Support\Facades\Queue;
 use Mockery;
 use PHPUnit\Framework\Assert;
 use ReflectionClass;
@@ -20,11 +25,37 @@ use function Safe\preg_match;
  */
 final class ModuleDeepCoverage
 {
+    /**
+     * Azioni che toccano il mondo fuori dal database di test: file, `.env`, shell, invii. Chiamate con argomenti
+     * inventati hanno lanciato `composer dump-autoload` (autoload senza moduli), creato `laravel/Xot` e scritto nella
+     * document root. Qui non si eseguono: hanno test propri, con Process/Storage finti.
+     */
+    private const string SIDE_EFFECT_PATTERN = '/\\\\(File|Generate|Module)\\\\|Write|Sync|Clean|Save|Copy|Link|Delete|Remove|Drop|Truncate|Composer|Artisan|Env|Shell|Process|Backup|Restore|Deploy|Upload|Download|Send|Sms|Gammu|Mail|Import|Export|Install|Publish|Fix/i';
+
+    public static function isSideEffectAction(string $class): bool
+    {
+        return preg_match(self::SIDE_EFFECT_PATTERN, $class) === 1;
+    }
+
+    /** Nessun comando, invio o richiesta veri durante i test di copertura. */
+    public static function fakeOutsideWorld(): void
+    {
+        Process::fake();
+        Mail::fake();
+        Notification::fake();
+        Http::fake();
+        Queue::fake();
+    }
+
     public static function testExecuteAllActions(string $appRoot, string $moduleNamespace): void
     {
         $executed = 0;
+        self::fakeOutsideWorld();
 
         foreach (ModuleBusinessCoverage::discoverPhpClasses($appRoot, $moduleNamespace, 'Actions') as $class) {
+            if (self::isSideEffectAction($class)) {
+                continue;
+            }
             $ref = new ReflectionClass($class);
             if (! $ref->hasMethod('execute')) {
                 continue;

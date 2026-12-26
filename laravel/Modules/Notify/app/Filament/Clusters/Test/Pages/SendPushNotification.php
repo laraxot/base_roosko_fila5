@@ -4,114 +4,79 @@ declare(strict_types=1);
 
 namespace Modules\Notify\Filament\Clusters\Test\Pages;
 
-use Exception;
 use Filament\Actions\Action;
-use Filament\Facades\Filament;
-use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\KeyValue;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
-use Filament\Notifications\Notification;
+use Filament\Forms\Components\Toggle;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
-use Illuminate\Contracts\Auth\Authenticatable;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Stringable;
-use Kreait\Firebase\Contract\Messaging;
-use Kreait\Firebase\Messaging\CloudMessage;
-use Kreait\Firebase\Messaging\MessageData;
+use Modules\Notify\Actions\Push\SendFirebasePushNowAction;
 use Modules\Notify\Filament\Clusters\Test;
+use Modules\Notify\Filament\Clusters\Test\Concerns\ReportsSendOutcome;
 use Modules\User\Models\DeviceUser;
 use Modules\Xot\Filament\Pages\XotBasePage;
-use Modules\Xot\Filament\Traits\NavigationLabelTrait;
 use Modules\Xot\Filament\Traits\SuperAdminOnlyTrait;
+use Throwable;
 use Webmozart\Assert\Assert;
 
-use function Safe\json_encode;
-
 /**
+ * Pagina unica di prova push (Firebase Cloud Messaging v1). Unisce SendPushNotificationPage
+ * (copia identica) e SendFirebasePushNotificationPage (che mostrava "inviata" senza inviare):
+ * dispositivo registrato o token digitato, invio sincrono, risposta di Firebase o errore.
+ *
  * @property Schema $notificationForm
+ *
+ * @see ../../../../../docs/adr/0006-test-cluster-sends-synchronously-from-enums.md
  */
 class SendPushNotification extends XotBasePage
 {
+    use ReportsSendOutcome;
     use SuperAdminOnlyTrait;
-
-    // use NavigationLabelTrait;
 
     /** @var array<string, mixed>|null */
     public ?array $notificationData = [];
-
-    // protected static ?string $navigationIcon = 'heroicon-o-envelope';
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-paper-airplane';
-
-    protected string $view = 'notify::filament.pages.send-push-notification';
 
     protected static ?string $cluster = Test::class;
 
     public function mount(): void
     {
-        $this->fillForms();
+        $this->notificationForm->fill(['notification_type' => 'message', 'high_priority' => true]);
+    }
+
+    /** @return array<int|string, string|Schema> */
+    protected function getForms(): array
+    {
+        return ['notificationForm'];
     }
 
     public function notificationForm(Schema $schema): Schema
     {
-        $devices = DeviceUser::with(['profile', 'device'])
-            ->where('push_notifications_token', '!=', null)
-            ->where('push_notifications_token', '!=', 'unknown')
-            ->where('push_notifications_enabled', 1)
-            // ->whereHas('profile') //db separato percio' da errore cosi'
-            ->whereHas('device')
-            ->get();
+        return $schema->components($this->getPushFormSchema())->statePath('notificationData');
+    }
 
-        /**
-         * Callback per mappare i dispositivi in opzioni per il select.
-         */
-        $callback = static function (DeviceUser $item): array {
-            // Relations & attributes in a Laravel-safe way
-            $profile = $item->getRelationValue('profile');
-            if (! is_object($profile)) {
-                return [];
-            }
-            $fullNameRaw = data_get($profile, 'full_name');
-            $fullName = is_scalar($fullNameRaw) ? (string) $fullNameRaw : 'Utente';
-
-            $tokenAttr = $item->getAttribute('push_notifications_token');
-            $token = is_string($tokenAttr) ? $tokenAttr : '';
-            if ($token === '' || $token === 'unknown') {
-                return [];
-            }
-
-            $device = $item->getRelationValue('device');
-            $robotVal = data_get($device, 'robot');
-            $robot = is_string($robotVal) ? $robotVal : null;
-
-            // Creiamo la label con gli ultimi 5 caratteri del token
-            $tokenSuffix = mb_substr($token, -5);
-            $label = $fullName.' ('.($robot ?? '').') '.$tokenSuffix;
-
-            return [$token => $label];
-        };
-
-        /**
-         * Callback per filtrare i dispositivi.
-         */
-        $filterCallback = static function (DeviceUser $item): bool {
-            return is_object($item->getRelationValue('profile'));
-        };
-
-        $to = $devices->filter($filterCallback)->mapWithKeys($callback)->toArray();
-
-        Assert::isArray($to);
-
-        return $schema
-            ->components([
-                Select::make('deviceToken')->options(fn () => $to),
-                TextInput::make('type')->required(),
-                TextInput::make('title')->required(),
-                TextInput::make('body')->required(),
-                Repeater::make('data')->schema([
-                    TextInput::make('name')->required(),
-                    TextInput::make('value')->required()])])
-            // ->model($this->getUser())
-            ->statePath('notificationData');
+    /**
+     * @return array<string, Select|TextInput|Textarea|Toggle|KeyValue>
+     */
+    public function getPushFormSchema(): array
+    {
+        return [
+            'device_token' => Select::make('device_token')
+                ->options(fn (): array => $this->deviceOptions())
+                ->searchable()
+                ->live(),
+            'token' => TextInput::make('token')
+                ->required(static fn (Get $get): bool => blank($get('device_token'))),
+            'title' => TextInput::make('title')->required()->maxLength(100),
+            'body' => Textarea::make('body')->required()->rows(3),
+            'notification_type' => Select::make('notification_type')
+                ->options(['message' => 'Message', 'alert' => 'Alert', 'reminder' => 'Reminder', 'update' => 'Update'])
+                ->required(),
+            'image_url' => TextInput::make('image_url')->url(),
+            'high_priority' => Toggle::make('high_priority'),
+            'custom_data' => KeyValue::make('custom_data'),
+        ];
     }
 
     public function sendNotification(): void
@@ -119,117 +84,63 @@ class SendPushNotification extends XotBasePage
         abort_unless(static::canAccess(), 403);
 
         $data = $this->notificationForm->getState();
-        $deviceToken = $data['deviceToken'] ?? '';
+        $token = is_string($data['token'] ?? null) && $data['token'] !== '' ? $data['token'] : ($data['device_token'] ?? '');
+        Assert::string($token);
+        Assert::string($title = $data['title'] ?? null);
+        Assert::string($body = $data['body'] ?? null);
+        $custom = is_array($data['custom_data'] ?? null) ? $data['custom_data'] : [];
 
-        // Verifichiamo che deviceToken sia una stringa non vuota
-        if ($deviceToken === '') {
-            Notification::make()
-                ->danger()
-                ->title('Error')
-                ->body('Token del dispositivo non valido')
-                ->send();
+        try {
+            $result = app(SendFirebasePushNowAction::class)->execute(
+                $token,
+                $title,
+                $body,
+                ['type' => $data['notification_type'] ?? 'message', ...array_filter($custom, is_string(...), ARRAY_FILTER_USE_KEY)],
+                is_string($data['image_url'] ?? null) ? $data['image_url'] : null,
+                (bool) ($data['high_priority'] ?? true),
+            );
+        } catch (Throwable $e) {
+            $this->notifySendFailed($e);
 
             return;
         }
 
-        // Verifichiamo che i dati siano del tipo corretto
-        $type = $data['type'] ?? '';
-        $title = $data['title'] ?? '';
-        $body = $data['body'] ?? '';
-        $jsonData = isset($data['data']) ? json_encode($data['data']) : '{}';
-
-        // Verifichiamo che jsonData sia una stringa
-        $jsonData = $jsonData ?: '{}';
-
-        // Creiamo un array con chiavi non vuote e valori stringa che implementano Stringable
-        $pushDataTemp = [];
-
-        // Aggiungiamo i valori all'array solo se non sono vuoti
-        // PHPStan sa che queste stringhe non possono essere vuote a questo punto
-        $pushDataTemp['type'] = $type;
-        $pushDataTemp['title'] = $title;
-        $pushDataTemp['body'] = $body;
-        // Adding data field (we know jsonData can't be empty due to fallback to '{}' earlier)
-        $pushDataTemp['data'] = $jsonData;
-
-        // Verifichiamo che l'array contenga almeno un elemento
-        if (count($pushDataTemp) === 0) {
-            $pushDataTemp['type'] = 'notification';
-        }
-
-        // Creiamo un MessageData object
-        // Convertiamo tutti i valori in stringa come richiesto da MessageData
-        $sanitizedData = [];
-        foreach ($pushDataTemp as $key => $value) {
-            // All keys are non-empty strings by this point
-            if (is_scalar($value) || is_null($value)) {
-                $sanitizedData[$key] = is_string($value) ? $value : ((string) $value);
-            } else {
-                // Handle non-scalar values (arrays, objects) by converting to JSON
-                $sanitizedData[$key] = (string) json_encode($value);
-            }
-        }
-        $messageData = MessageData::fromArray($sanitizedData);
-
-        // Verifichiamo che deviceToken sia una stringa non vuota (per soddisfare il tipo non-empty-string)
-        Assert::stringNotEmpty($deviceToken, 'Il token del dispositivo non può essere vuoto');
-
-        $message = CloudMessage::new()
-            ->withToken($deviceToken)
-            ->withHighestPossiblePriority()
-            ->withData($messageData);
-
-        try {
-            // Otteniamo l'istanza di messaging e verifichiamo che sia valida
-            /** @var Messaging $messaging */
-            $messaging = app('firebase.messaging');
-            Assert::isInstanceOf($messaging, Messaging::class, 'Invalid messaging instance');
-
-            $messaging->send($message);
-        } catch (Exception $e) {
-            throw new \RuntimeException('Removed debug dddx');
-        }
-
-        Notification::make()
-            ->success()
-            // ->title(__('filament-panels::pages/auth/edit-profile.notifications.saved.title'))
-            ->title(__('check your client'))
-            ->send();
+        $this->notifySent('Firebase → …'.mb_substr($result['token'], -8).' · '.$this->describeProviderResponse($result['response']));
     }
 
-    protected function getForms(): array
+    /**
+     * Dispositivi con push attive: token → "Nome (robot) …ultimi caratteri".
+     *
+     * @return array<string, string>
+     */
+    public function deviceOptions(): array
     {
-        return [
-            'notificationForm'];
+        $options = [];
+        $devices = DeviceUser::query()
+            ->with(['profile', 'device'])
+            ->whereNotNull('push_notifications_token')
+            ->where('push_notifications_token', '!=', 'unknown')
+            ->where('push_notifications_enabled', 1)
+            ->whereHas('device')
+            ->get();
+
+        foreach ($devices as $item) {
+            $token = $item->getAttribute('push_notifications_token');
+            if (! is_string($token) || $token === '') {
+                continue;
+            }
+            $name = data_get($item->getRelationValue('profile'), 'full_name');
+            $robot = data_get($item->getRelationValue('device'), 'robot');
+            $options[$token] = (is_scalar($name) ? (string) $name : '?').' ('.(is_string($robot) ? $robot : '').') …'.mb_substr($token, -5);
+        }
+
+        return $options;
     }
 
     /** @return array<string, Action> */
     protected function getNotificationFormActions(): array
     {
         return [
-            'submit' => Action::make('notificationFormActions')
-
-                ->submit('notificationFormActions')];
-    }
-
-    protected function getUser(): Authenticatable&Model
-    {
-        $user = Filament::auth()->user();
-
-        if (! ($user instanceof Model)) {
-            throw new Exception(
-                'The authenticated user object must be an Eloquent model to allow the profile page to update it.',
-            );
-        }
-
-        return $user;
-    }
-
-    protected function fillForms(): void
-    {
-        // $data = $this->getUser()->attributesToArray();
-
-        // $this->editProfileForm->fill($data);
-        $this->notificationForm->fill();
+            'submit' => Action::make('sendNotification')->action('sendNotification')];
     }
 }

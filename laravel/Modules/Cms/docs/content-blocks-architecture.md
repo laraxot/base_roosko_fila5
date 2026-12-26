@@ -150,8 +150,8 @@ Builder::make('content_blocks')
 4. **Real-time Collaboration**: Editing collaborativo delle pagine
 
 ## Collegamenti
-- [Documentazione Sistema Content Blocks](./content_blocks_system.md)
-- [Implementazione Register Disabled](./register_disabled_implementation.md)
+- [Documentazione Sistema Content Blocks](wiki/reference/raccolta-funzionalita-parte-b.md#content-blocks-system-7505df7b83)
+- [Implementazione Register Disabled](wiki/reference/raccolta-funzionalita-parte-e.md#register-disabled-implementation-5b4c88d0f7)
 - [Implementazione BlockData](../app/Datas/BlockData.php)
 - [Configurazione Builder](../app/Filament/Resources/PageResource.php)
 - [Theme Components](../../../Themes/One/resources/views/components/blocks/)

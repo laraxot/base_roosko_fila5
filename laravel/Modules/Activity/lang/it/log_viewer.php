@@ -28,6 +28,9 @@ return [
         'refresh' => [
             'label' => 'Aggiorna',
         ],
+        'download' => [
+            'label' => 'Scarica il file',
+        ],
     ],
     'messages' => [
         'no_files' => 'Nessun file di log trovato in storage/logs.',
@@ -38,6 +41,7 @@ return [
         'file_info' => ':size, ultima modifica :date',
         'partial_read' => 'Letti solo gli ultimi :read di :size. Ricerca e filtri valgono su questa parte: usa «Scarica il file» per averlo completo o allarga «Parte da leggere».',
         'entry_omitted' => '... :count caratteri omessi al centro: usa «Scarica il file» per il testo completo ...',
-        'sensitive' => 'Attenzione: i log possono contenere dati personali (email, telefoni) e altre informazioni riservate.',
+        'sensitive' => 'Attenzione: mascheramento disattivato, i log possono contenere dati personali (email, telefoni) e altre informazioni riservate.',
+        'masked' => 'Dati personali e segreti (email, telefoni, token) sono mascherati in pagina e nel download. Il mascheramento è su pattern: tratta comunque i log come riservati.',
     ],
 ];

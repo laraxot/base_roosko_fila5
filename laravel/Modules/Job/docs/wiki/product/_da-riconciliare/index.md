@@ -5,6 +5,7 @@ type: product
 tags: [product, modules, job]
 created: 2026-08-24
 updated: 2026-08-24
+qmd: "product"
 ---
 
 # job — product
@@ -13,11 +14,8 @@ Documentation for `job` module categorized as **product**.
 
 ## Files
 
-<<<<<<< .merge_file_TrphnC
 - [`INDEX.md`](./index.md)
-=======
 - [`index.md`](./index.md)
->>>>>>> .merge_file_euKrH1
 - [`configuration.md`](./configuration.md)
 
 ---

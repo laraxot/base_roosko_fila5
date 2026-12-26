@@ -1,9 +1,9 @@
 ---
-title: "SECURITY"
+title: "Security"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-12-24
 qmd: "SECURITY"
 issues: []
 discussions: []

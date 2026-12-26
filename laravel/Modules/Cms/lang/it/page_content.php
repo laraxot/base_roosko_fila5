@@ -110,6 +110,12 @@ return [
         'view' => 'Visualizza Contenuto',
         'edit' => 'Modifica Contenuto',
         'delete' => 'Elimina Contenuto',
+        'create' => [
+            'label' => 'create',
+        ],
+        'activeLocale' => [
+            'label' => 'activeLocale',
+        ],
     ],
     'messages' => [
         'created' => 'Contenuto creato con successo',

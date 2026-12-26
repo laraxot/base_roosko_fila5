@@ -23,13 +23,13 @@ Secondo le regole di organizzazione della documentazione:
 ## Collegamenti ai Temi nel Modulo UI
 
 - [Componenti UI](../../UI/docs/README.md) - Panoramica dei componenti UI disponibili
-- [Layout e Temi](../../UI/docs/layouts-and-themes.md) - Documentazione sui layout e temi
-- [Componenti Blade](../../UI/docs/blade-components.md) - Componenti Blade riutilizzabili
+- [Layout e Temi](../../UI/docs/wiki/reference/raccolta-interfaccia-parte-e.md#layouts-and-themes-a7d38d445a) - Documentazione sui layout e temi
+- [Componenti Blade](../../UI/docs/wiki/reference/raccolta-interfaccia.md#blade-components-dabea4aab7) - Componenti Blade riutilizzabili
 
 ## Collegamenti ai Temi nel Modulo Cms
 
 - [Compilazione dei Temi](./theme_compilation.md) - Processo di compilazione e pubblicazione dei temi
-- [Processo di Build del Tema](./theme-build-process.md) - Dettagli sul processo di build
+- [Processo di Build del Tema](wiki/reference/raccolta-interfaccia-parte-c.md#theme-build-process-492d34212d) - Dettagli sul processo di build
 - [Struttura dei Temi](./themes/structure.md) - Organizzazione dei file nei temi
 
 ## Collegamenti ai Temi nella Root

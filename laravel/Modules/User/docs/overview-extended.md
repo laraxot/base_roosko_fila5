@@ -1038,7 +1038,7 @@ test('user can switch teams', function () {
 
 ### Troubleshooting
 - [Common Issues](./troubleshooting/common-issues.md) - Frequently encountered problems
-- [Login Component Troubleshooting](./troubleshooting-login-component.md) - Login widget issues
+- [Login Component Troubleshooting](wiki/reference/raccolta-interfaccia.md#troubleshooting-login-component-2e6b8aa32d) - Login widget issues
 - [FAQ](./troubleshooting/faq.md) - Frequently asked questions
 
 ---
@@ -1057,7 +1057,7 @@ test('user can switch teams', function () {
 - **Fixed**: File locking pattern implementation
 - **Improved**: Security alert widgets
 
-See [CHANGELOG.md](./CHANGELOG.md) for full history.
+See [CHANGELOG.md](wiki/reference/raccolta-funzionalita.md#changelog-06572a96a5) for full history.
 
 ---
 
@@ -1088,13 +1088,10 @@ See [roadmap.md](./roadmap.md) for details.
 - [Tenant Module](../../Tenant/docs/README.md) - Enhanced tenancy
 
 ### Project Documentation
-<<<<<<< .merge_file_sL2VS7
 - [CLAUDE.md](../../../CLAUDE.md) - Project architecture
 - [Security Guidelines](../../../../docs/security.md)
-=======
 - [CLAUDE.md](../../../claude.md) - Project architecture
 - [Security Guidelines](../../../../docs/SECURITY.md)
->>>>>>> .merge_file_TTqvpn
 
 ### External Resources
 - [Laravel Authentication](https://laravel.com/docs/12.x/authentication)

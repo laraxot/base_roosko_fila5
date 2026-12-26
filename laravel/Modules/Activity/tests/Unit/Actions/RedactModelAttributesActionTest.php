@@ -10,6 +10,8 @@ use PHPUnit\Framework\Assert;
 
 uses(TestCase::class)->group('no-activity-db');
 
+uses()->group('no-activity-db');
+
 describe('coverage senza database activity_log', function (): void {
     test('RedactModelAttributesAction rimuove chiavi sensibili', function (): void {
         $action = new RedactModelAttributesAction;
@@ -24,7 +26,7 @@ describe('coverage senza database activity_log', function (): void {
         ]);
 
         Assert::assertSame(['name' => 'Marco', 'email' => 'a@b.it'], $redacted);
-    });
+    })->group('ACT-REDACT-INV-1');
 
     test('Activity espone connection e scopes SQL', function (): void {
         $batchUuid = 'batch-123';

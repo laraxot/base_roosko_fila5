@@ -70,7 +70,7 @@ This document outlines the structure and usage of the `BaseUser` model within a 
 - [User Module Index](./index.md)
 - [Authentication Pages Implementation](./auth-pages-implementation.md)
 - [Profile Management](./profile-management.md)
-- [Routing Best Practices](./routing-best-practices.md)
+- [Routing Best Practices](wiki/reference/raccolta-conoscenza.md#routing-best-practices-febb78cf9a)
 - [Session Management](./session-management.md)
 - [[HasTeamsContract]]
 - [[UserContract]]

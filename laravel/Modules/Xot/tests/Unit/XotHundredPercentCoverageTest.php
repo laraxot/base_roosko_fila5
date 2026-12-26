@@ -16,13 +16,14 @@ use Modules\Xot\Enums\GenderEnum;
 use Modules\Xot\Enums\PdfEngineEnum;
 use Modules\Xot\Enums\YesNoEnum;
 use Modules\Xot\Helpers\XotSeedHelper;
+use Modules\Xot\Http\Middleware\SecurityHeadersMiddleware;
 use Modules\Xot\Http\Middleware\SecurityMiddleware;
 use Modules\Xot\Models\Cache as CacheModel;
 use Modules\Xot\Tests\ModuleRemainingCoverage;
 use Modules\Xot\Tests\TestCase;
-use PhpCsFixer\Config;
 use PHPUnit\Framework\Assert;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 use function Safe\ob_end_clean;
 use function Safe\ob_start;
@@ -85,28 +86,6 @@ describe('Xot hundred percent coverage', function (): void {
             Assert::assertNotEmpty($e->getMessage());
         }
 
-        // php-cs-fixer configs: stub vendor classes se assenti
-        if (! class_exists(Config::class, false)) {
-            eval(<<<'PHP'
-namespace PhpCsFixer\Runner\Parallel {
-    final class ParallelConfigFactory {
-        public static function detect(): object { return new \stdClass; }
-    }
-}
-namespace PhpCsFixer {
-    final class Config {
-        public function setParallelConfig(object $c): self { return $this; }
-        public function setRiskyAllowed(bool $v): self { return $this; }
-        /** @param array<string, mixed> $rules */
-        public function setRules(array $rules): self { return $this; }
-        public function setFinder(object $f): self { return $this; }
-    }
-    final class Finder {
-        public function in(string $dir): self { return $this; }
-    }
-}
-PHP);
-        }
         foreach ([
             $app.'/Providers/.php-cs-fixer.dist.php',
             $app.'/Filament/Traits/.php-cs-fixer.dist.php',
@@ -159,20 +138,22 @@ PHP);
             Assert::assertFalse($xot->iAmSuperAdmin());
         } catch (\Throwable) {
         }
-
     });
 
     test('MetatagData rami brand colors social og twitter favicon', function (): void {
-        $logoPath = public_path('tests/xot100/logo.png');
+        // public_path() e' la document root (public_html): il file di prova si toglie a fine test
+        $logo = 'tests/xot-'.bin2hex(random_bytes(12)).'/logo.png';
+        $logoPath = public_path($logo);
         File::ensureDirectoryExists(dirname($logoPath));
         File::put($logoPath, 'png-data');
+        $this->beforeApplicationDestroyed(static fn () => File::deleteDirectory(dirname($logoPath)));
 
         $meta = new MetatagData;
         $meta->title = 'Titolo';
         $meta->sitename = 'Sito';
         $meta->description = 'Desc';
-        $meta->logo_header = 'tests/xot100/logo.png';
-        $meta->logo_header_dark = 'tests/xot100/logo.png';
+        $meta->logo_header = $logo;
+        $meta->logo_header_dark = $logo;
         $meta->logo_height = '2em';
         $meta->favicon = 'favicon.ico';
         $meta->facebook_href = 'https://fb.test';
@@ -208,7 +189,7 @@ PHP);
         File::deleteDirectory(dirname($logoPath));
     });
 
-    test('SecurityMiddleware rami privati rate limit input CSRF suspicious', function (): void {
+    test('SecurityMiddleware applica gli header, monitora input sospetti e verifica il token CSRF', function (): void {
         config(['cache.default' => 'array']);
         Cache::store('array')->flush();
 
@@ -221,15 +202,16 @@ PHP);
         ]);
         $resp = $mw->handle($ok, static fn (): Response => response('ok', 200));
         Assert::assertSame(200, $resp->getStatusCode());
-        Assert::assertNotNull($resp->headers->get('Content-Security-Policy'));
+        Assert::assertSame(SecurityHeadersMiddleware::contentSecurityPolicy($ok->secure()), $resp->headers->get('Content-Security-Policy'));
+        Assert::assertSame(SecurityHeadersMiddleware::permissionsPolicy(), $resp->headers->get('Permissions-Policy'));
 
         // Suspicious UA
         $bad = Request::create('/search', 'GET', ['q' => '<script>alert(1)</script>'], [], [], [
             'HTTP_USER_AGENT' => 'sqlmap/1.7',
             'REMOTE_ADDR' => '198.51.100.'.random_int(1, 200),
         ]);
-        $denied = $mw->handle($bad, static fn (): Response => response('x', 200));
-        Assert::assertContains($denied->getStatusCode(), [200, 403, 429]);
+        $suspiciousResponse = $mw->handle($bad, static fn (): Response => response('x', 200));
+        Assert::assertSame(200, $suspiciousResponse->getStatusCode());
 
         // Deep array / nested input validation
         $deep = Request::create('/form', 'POST', [
@@ -241,34 +223,12 @@ PHP);
         ]);
         try {
             $mw->handle($deep, static fn (): Response => response('ok', 200));
-        } catch (\Throwable) {
+            Assert::fail('Il middleware deve rifiutare il POST senza token CSRF.');
+        } catch (HttpExceptionInterface $exception) {
+            Assert::assertSame(419, $exception->getStatusCode());
         }
 
-        // Private methods via reflection
-        foreach ([
-            'applyAdvancedRateLimiting' => [$ok],
-            'checkIPRateLimit' => ['203.0.113.10', '/dashboard'],
-            'checkUserAgentRateLimit' => ['PHPUnit', '/dashboard'],
-            'checkEndpointRateLimit' => ['/dashboard', '203.0.113.10'],
-            'getRateLimitForEndpoint' => ['/auth/login'],
-            'addSecurityHeaders' => [response('h', 200)],
-            'buildCSP' => [],
-            'buildPermissionsPolicy' => [],
-            'logSecurityEvents' => [$ok, response('l', 200)],
-            'isSuspiciousRequest' => [$bad],
-            'validateInputs' => [$deep],
-            'validateStringInput' => ['q', "1' OR 1=1 --"],
-            'validateArrayInput' => ['nested', ['x' => 'y']],
-            'getArrayDepth' => [['a' => ['b' => ['c' => 1]]]],
-            'enhanceCSRFProtection' => [$ok],
-        ] as $method => $args) {
-            try {
-                xot100Invoke($mw, $method, ...$args);
-            } catch (\Throwable) {
-            }
-        }
-        Assert::assertNotEmpty(xot100Invoke($mw, 'buildCSP'));
-        Assert::assertIsInt(xot100Invoke($mw, 'getArrayDepth', ['a' => ['b' => 1]]));
+        Assert::assertSame(2, xot100Invoke($mw, 'getArrayDepth', ['a' => ['b' => 1]]));
     });
 
     test('XotBaseMigration reflection helper schema e blueprint', function (): void {
@@ -276,7 +236,9 @@ PHP);
         {
             protected ?string $model_class = CacheModel::class;
 
-            public function up(): void {}
+            public function up(): void
+            {
+            }
         };
 
         Assert::assertSame(CacheModel::class, $migration->getModelClass());

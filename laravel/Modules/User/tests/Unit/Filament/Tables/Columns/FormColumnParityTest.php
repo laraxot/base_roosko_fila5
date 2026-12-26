@@ -13,7 +13,7 @@ uses(TestCase::class);
 /*
  * Regola: ogni componente in Forms/Components ha gemello in Tables/Columns.
  *
- * @see Modules/User/docs/form-column-parity.md
+ * @see Modules/UI/docs/form-column-parity.md
  */
 it('ha una Column per ogni componente Forms', function (): void {
     $formsDir = module_path('User', 'app/Filament/Forms/Components');

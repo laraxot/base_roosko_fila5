@@ -11,15 +11,11 @@ qmd: "ui documentazione indice naming debt kebab-case wiki bmad"
 
 Ingresso del modulo UI. Nomi: kebab-case, **senza date** nel filename
 ([55-md-conventions](../../../../bashscripts/docs/prompts/55-md-conventions.md)).
-<<<<<<< .merge_file_XZDDyW
 `INDEX.md` (maiuscolo) e' stub superseded → questo file.
-=======
-`index.md` (maiuscolo) e' stub superseded → questo file.
->>>>>>> .merge_file_IsjWRp
 
 ## Orientamento
 
-- [completion-status.md](./completion-status.md) — cosa manca
+- [completion-status.md](wiki/reference/raccolta-funzionalita.md#completion-status-0650aa3402) — cosa manca
 - [wiki/index.md](./wiki/index.md) — wiki locale
 - [theme-build.md](./theme-build.md) — build tema
 - [bmad/](./bmad/) — story e decisioni BMAD
@@ -30,19 +26,53 @@ Ingresso del modulo UI. Nomi: kebab-case, **senza date** nel filename
 File con date/mesi nel nome ancora presenti (non cancellare; marca `superseded` +
 canonico senza data via [docs-clean.md](../../../../bashscripts/docs/prompts/docs-clean.md)):
 
-<<<<<<< .merge_file_XZDDyW
-- `audits/2026-11-05-quality-gates.md`
-- `bugfix-*-2025-01-27.md` (+ copie in `archive/`)
-- `phpstan-fixes-january-2025.md` / `phpstan-fixes-correzioni-gennaio.md` / `phpstan-fixes-november-2025.md` (+ varianti)
-=======
 - `audits/quality-gates.md`
 - `bugfix-*-2025-01-27.md` (+ copie in `archive/`)
-- `phpstan-fixes-january.md` / `phpstan-fixes-correzioni-gennaio.md` / `phpstan-fixes-november.md` (+ varianti)
->>>>>>> .merge_file_IsjWRp
-- `translations-update.md`
+- `phpstan-fixes.md` (canon; snapshot month → `*-historical.md` + stub)
+- `translations-update.md` / `translations-update-january.md`
 - `wiki/troubleshooting/*-2026-*.md`
 - collisione case: `ARCHITECTURE_2025.md` / `architecture-2025.md` / `architecture_2025.md`
 
 ```bash
 python3 -I bashscripts/tools/docs/md-filenames.py check --paths laravel/Modules/UI/docs
 ```
+
+## Mappa delle cartelle
+
+Elenco generato dall'audit qualita' (issue #64): ogni cartella di `docs/` con il numero di file `.md`.
+Le cartelle di import grezzo (`raw/`, `root-*-files/`), immagini e log sono escluse.
+
+| Cartella | File .md |
+|---|---|
+| [`actions/`](actions/) | 3 |
+| [`archive/`](archive/) | 140 |
+| [`audits/`](audits/) | 1 |
+| [`bmad/`](bmad/README.md) | 52 |
+| [`bugfix/`](bugfix/) | 4 |
+| [`charts/`](charts/) | 6 |
+| [`clean-code/`](clean-code/) | 1 |
+| [`components/`](components/) | 5 |
+| [`concepts/`](concepts/) | 1 |
+| [`ecc/`](ecc/) | 2 |
+| [`epics/`](epics/) | 1 |
+| [`filament/`](wiki/reference/raccolta-interfaccia-parte-c.md) | 3 |
+| [`icons/`](icons/) | 1 |
+| [`investigation/`](wiki/reference/raccolta-funzionalita-parte-a.md) | 1 |
+| [`lessons-learned/`](lessons-learned/) | 1 |
+| [`llm-wiki/`](llm-wiki/index.md) | 4 |
+| [`prompts/`](prompts/) | 4 |
+| [`quality-analysis/`](quality-analysis/) | 1 |
+| [`roadmap/`](roadmap/index.md) | 34 |
+| [`standards/`](standards/README.md) | 6 |
+| [`stories/`](stories/) | 37 |
+| [`tasks/`](tasks/) | 9 |
+| [`themes/`](themes/) | 2 |
+| [`wiki/`](wiki/index.md) | 119 |
+
+## Contenuto fuso (origine: INDEX)
+
+- [Purpose](wiki/reference/raccolta-funzionalita-parte-c.md#purpose-8379d77865)
+- [BMAD](./bmad/00-index.md)
+- [ECC](./ecc/00-index.md)
+- [Audit](./bmad/audit.md)
+- [Piano di miglioramento](./bmad/piano-miglioramento.md)

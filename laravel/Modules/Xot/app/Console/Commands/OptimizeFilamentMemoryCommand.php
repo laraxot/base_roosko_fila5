@@ -24,10 +24,10 @@ class OptimizeFilamentMemoryCommand extends Command
      *
      * @var string
      */
-    protected $signature = 'filament:optimize-memory 
+    // `--verbose` non si dichiara: e' gia' un'opzione globale di Artisan (`option('verbose')` la legge).
+    protected $signature = 'filament:optimize-memory
                             {--clear-cache : Clear all caches before optimization}
-                            {--analyze : Only analyze without applying changes}
-                            {--verbose : Show detailed output}';
+                            {--analyze : Only analyze without applying changes}';
 
     /**
      * The console command description.

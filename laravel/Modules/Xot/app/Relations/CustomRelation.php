@@ -11,7 +11,7 @@ namespace Modules\Xot\Relations;
 
 use Closure;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Webmozart\Assert\Assert;
@@ -19,7 +19,7 @@ use Webmozart\Assert\Assert;
 /**
  * Class CustomRelation.
  *
- * @extends Relation<Model, Model, Collection<int, Model>>
+ * @extends Relation<Model, Model, EloquentCollection<int, Model>>
  *
  * @method Builder<Model> when(mixed $value = null, ?callable $callback = null, ?callable $default = null)
  * @method Builder<Model> whereBetween(string $column, iterable<int, mixed> $values, string $boolean = 'and', bool $not = false)
@@ -99,11 +99,11 @@ class CustomRelation extends Relation
      */
     /**
      * @param  array<int, Model>  $models
-     * @param  Collection<int, Model>  $collection
+     * @param  EloquentCollection<int, Model>  $collection
      * @param  string  $relation  the relation name (parent signature is untyped)
      * @return array<int, Model>
      */
-    public function match(array $models, Collection $collection, mixed $relation): array
+    public function match(array $models, EloquentCollection $collection, mixed $relation): array
     {
         // Trying to invoke Closure|null but it might not be a callable.
         if (! \is_callable($this->eagerMatcher)) {
@@ -123,9 +123,9 @@ class CustomRelation extends Relation
     /**
      * Get the results of the relationship.
      *
-     * @return Collection<int, Model>
+     * @return EloquentCollection<int, Model>
      */
-    public function getResults(): Collection
+    public function getResults(): EloquentCollection
     {
         return $this->get();
     }
@@ -135,9 +135,9 @@ class CustomRelation extends Relation
      */
     /**
      * @param  array<int, string>|string  $columns
-     * @return Collection<int, Model>
+     * @return EloquentCollection<int, Model>
      */
-    public function get($columns = ['*']): Collection
+    public function get($columns = ['*']): EloquentCollection
     {
         // First we'll add the proper select columns onto the query so it is run with
         // the proper columns. Then, we will get the results and hydrate out pivot

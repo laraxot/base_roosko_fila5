@@ -326,7 +326,9 @@ final class ModuleExecuteCoverage
         {
             protected ?string $model_class = Cache::class;
 
-            public function up(): void {}
+            public function up(): void
+            {
+            }
         };
 
         $executed = 0;

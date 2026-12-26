@@ -10,12 +10,12 @@ created: 2026-08-24
 updated: 2026-08-24
 ---
 
-# Divergenza: `file-naming.md`
+# Divergenza: `file-naming-rules.md`
 
-Questo file veniva da `docs/wiki/integrations/modules/lang/file-naming.md`, cancellato dal working tree senza migrazione. Il modulo ha gia' un file con lo stesso nome, ma con **corpo diverso**:
+Questo file veniva da `docs/wiki/integrations/modules/lang/file-naming-rules.md`, cancellato dal working tree senza migrazione. Il modulo ha gia' un file con lo stesso nome, ma con **corpo diverso**:
 
-- versione del modulo: `laravel/Modules/Lang/docs/file-naming.md`
-- versione recuperata: `laravel/Modules/Lang/docs/wiki/integrations/_da-riconciliare/file-naming.md`
+- versione del modulo: `laravel/Modules/Lang/docs/file-naming-rules.md`
+- versione recuperata: `laravel/Modules/Lang/docs/wiki/integrations/_da-riconciliare/file-naming-rules.md`
 
 Vanno confrontate e fuse a mano. Quando la fusione e' fatta, questo file e la nota vanno rimossi.
 

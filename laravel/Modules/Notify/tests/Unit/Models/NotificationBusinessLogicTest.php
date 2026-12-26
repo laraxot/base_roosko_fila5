@@ -13,17 +13,18 @@ describe('Notification Business Logic', function (): void {
     test('notification extends xot base model', function (): void {
         $notification = new Notification;
 
-        Assert::assertContains('channels', $notification->getFillable());
-        Assert::assertContains('sent_at', $notification->getFillable());
+        // Le colonne della tabella standard `notifications`, niente colonne inesistenti
+        Assert::assertSame(['id', 'type', 'notifiable_type', 'notifiable_id', 'data', 'read_at'], $notification->getFillable());
     });
 
     test('notification can store polymorphic notifiable relationships', function (): void {
         $notification = new Notification;
         $notification->notifiable_type = 'App\\Models\\User';
-        $notification->notifiable_id = 1;
+        // notifiable_id e' una colonna uuid: gli id utente sono stringhe UUID/ULID
+        $notification->notifiable_id = '0195a3b0-0000-7000-8000-000000000001';
 
         Assert::assertSame('App\\Models\\User', $notification->notifiable_type);
-        Assert::assertSame(1, $notification->notifiable_id);
+        Assert::assertSame('0195a3b0-0000-7000-8000-000000000001', $notification->notifiable_id);
     });
 
     test('notification has notification type', function (): void {
@@ -49,41 +50,13 @@ describe('Notification Business Logic', function (): void {
         Assert::assertTrue($readAt->equalTo($notification->read_at));
     });
 
-    test('notification can track tenant and user', function (): void {
+    test('notification keeps status, channels and sent time inside data', function (): void {
         $notification = new Notification;
-        $notification->tenant_id = 1;
-        $notification->user_id = 5;
+        $notification->data = ['status' => 'sent', 'channels' => ['mail', 'database'], 'sent_at' => '2023-01-01T14:00:00+00:00'];
 
-        Assert::assertSame(1, $notification->tenant_id);
-        Assert::assertSame(5, $notification->user_id);
-    });
-
-    test('notification can store polymorphic subject relationships', function (): void {
-        $notification = new Notification;
-        $notification->subject_type = 'App\\Models\\Order';
-        $notification->subject_id = 123;
-
-        Assert::assertSame('App\\Models\\Order', $notification->subject_type);
-        Assert::assertSame(123, $notification->subject_id);
-    });
-
-    test('notification can track multiple channels', function (): void {
-        $notification = new Notification;
-        $notification->channels = ['mail', 'sms', 'database'];
-
-        Assert::assertIsArray($notification->channels);
-        Assert::assertContains('mail', $notification->channels);
-        Assert::assertContains('sms', $notification->channels);
-    });
-
-    test('notification can track status and sent time', function (): void {
-        $notification = new Notification;
-        $notification->status = 'sent';
-        $sentAt = Carbon::parse('2023-01-01 14:00:00');
-        $notification->sent_at = $sentAt;
-
-        Assert::assertSame('sent', $notification->status);
-        Assert::assertTrue($sentAt->equalTo($notification->sent_at));
+        Assert::assertSame('sent', $notification->data['status']);
+        Assert::assertContains('mail', $notification->data['channels']);
+        Assert::assertSame('2023-01-01T14:00:00+00:00', $notification->data['sent_at']);
     });
 
     test('notification has factory for testing', function (): void {

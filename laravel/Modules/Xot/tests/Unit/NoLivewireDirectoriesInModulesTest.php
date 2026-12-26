@@ -16,7 +16,7 @@ uses(TestCase::class)->group('no-xot-db');
  * `app/Http/Livewire` (o `User/app/Livewire`) ricomparsa, anche vuota o con il solo
  * `_components.json`, e' una regressione: la registrazione automatica non esiste piu'.
  *
- * @see Modules/Xot/docs/bmad/stories/lw2fw-01.livewire-to-filament.story.md
+ * @see Modules/Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md#lw2fw-01-livewire-to-filament-story-0aaa18ad44
  */
 it('non esiste alcuna cartella Modules/*/app/Http/Livewire', function (): void {
     $patterns = [

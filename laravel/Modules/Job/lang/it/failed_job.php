@@ -96,11 +96,13 @@ return [
             'description' => '',
         ],
         'toggleColumns' => [
+            'label' => 'toggleColumns',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'reorderRecords' => [
+            'label' => 'reorderRecords',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -157,20 +159,27 @@ return [
                 'success' => 'Jobs falliti eliminati con successo',
             ],
         ],
-        'logout' => [
-            'icon' => 'logout',
-        ],
         'reorderRecords' => [
             'icon' => 'reorderRecords',
         ],
         'cancel' => [
             'icon' => 'cancel',
+            'label' => 'cancel',
         ],
         'openColumnManager' => [
+            'tooltip' => 'openColumnManager',
             'icon' => 'openColumnManager',
+            'label' => 'openColumnManager',
         ],
         'submit' => [
             'icon' => 'submit',
+            'label' => 'submit',
+        ],
+        'applyTableColumnManager' => [
+            'label' => 'applyTableColumnManager',
+        ],
+        'resetColumnManager' => [
+            'label' => 'resetColumnManager',
         ],
     ],
     'messages' => [

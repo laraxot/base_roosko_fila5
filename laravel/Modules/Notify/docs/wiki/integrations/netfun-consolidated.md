@@ -7,7 +7,7 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
-updated: 2026-08-24
+updated: 2026-11-23
 status: draft
 ---
 
@@ -42,7 +42,7 @@ Consolidated from **20** individual files.
 
 ## netfun-action-errors-1
 
-*Consolidated from: `netfun-action-errors.md`*
+*Consolidated from: `netfun-action-errors-2.md`*
 
 title: "Errori in SendNetfunSMSAction e Correzioni"
 type: concept
@@ -57,7 +57,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -266,7 +266,7 @@ Queste correzioni garantiscono che l'azione funzioni correttamente con la config
 
 ## netfun-action-errors
 
-*Consolidated from: `netfun-action-errors.md`*
+*Consolidated from: `netfun-action-errors-2.md`*
 
 
 ## Errori Identificati
@@ -466,7 +466,7 @@ Queste correzioni garantiscono che l'azione funzioni correttamente con la config
 
 ## netfun-action-updates-1
 
-*Consolidated from: `netfun-action-updates.md`*
+*Consolidated from: `netfun-action-updates-2.md`*
 
 
 ## Panoramica delle Modifiche
@@ -792,7 +792,7 @@ Questi miglioramenti garantiscono:
 
 ## netfun-action-updates-2
 
-*Consolidated from: `netfun-action-updates.md`*
+*Consolidated from: `netfun-action-updates-2.md`*
 
 title: "Aggiornamenti a SendNetfunSMSAction"
 type: concept
@@ -807,7 +807,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -1142,7 +1142,7 @@ Questi miglioramenti garantiscono:
 
 ## netfun-action-updates
 
-*Consolidated from: `netfun-action-updates.md`*
+*Consolidated from: `netfun-action-updates-2.md`*
 
 
 ## Panoramica delle Modifiche
@@ -1666,7 +1666,7 @@ Queste correzioni garantiscono che l'azione funzioni correttamente con la config
 
 ## netfun-channel-1
 
-*Consolidated from: `netfun-channel.md`*
+*Consolidated from: `netfun-channel-2.md`*
 
 
 ## 1. Struttura Base
@@ -2357,7 +2357,7 @@ Log::info('SMS inviato', [
 
 ## netfun-channel-2
 
-*Consolidated from: `netfun-channel.md`*
+*Consolidated from: `netfun-channel-2.md`*
 
 title: "Implementazione Canale Netfun"
 type: concept
@@ -2372,7 +2372,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -3073,7 +3073,7 @@ Log::info('SMS inviato', [
 
 ## netfun-channel
 
-*Consolidated from: `netfun-channel.md`*
+*Consolidated from: `netfun-channel-2.md`*
 
 
 ## 1. Struttura Base
@@ -3765,7 +3765,7 @@ Log::info('SMS inviato', [
 
 ## netfun-config-requirements-1
 
-*Consolidated from: `netfun-config-requirements.md`*
+*Consolidated from: `netfun-config-requirements-2.md`*
 
 title: "Requisiti di Configurazione per Netfun SMS"
 type: concept
@@ -3780,7 +3780,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -3805,7 +3805,7 @@ Aggiungi la seguente sezione nel file `config/sms.php`:
 
 ## Introduzione
 
-Questo documento descrive i requisiti di configurazione per l'integrazione con il provider SMS Netfun nel modulo Notify, seguendo la [struttura standardizzata della configurazione SMS](./standardized-sms-config-structure.md).
+Questo documento descrive i requisiti di configurazione per l'integrazione con il provider SMS Netfun nel modulo Notify, seguendo la [struttura standardizzata della configurazione SMS](../../standardized-sms-config-structure-2.md).
 
 ## Struttura di Configurazione
 
@@ -3875,9 +3875,9 @@ NETFUN_API_URL=https://v2.smsviainternet.it/api/rest/v1/sms-batch.json
 ## Documentazione Correlata
 
 - [Struttura Standardizzata della Configurazione SMS](./standardized-sms-config-structure.md)
-- [Canale SMS Netfun](./sms-netfun-channel.md)
+- [Canale SMS Netfun](../reference/raccolta-funzionalita.md#sms-netfun-channel-5bd61fff7d)
 - [Struttura Standardizzata della Configurazione SMS](./standardized-sms-config-structure.md)
-- [Canale SMS Netfun](./sms-netfun-channel.md)
+- [Canale SMS Netfun](../reference/raccolta-funzionalita.md#sms-netfun-channel-5bd61fff7d)
 
 ## Supporto
 
@@ -3932,9 +3932,9 @@ NETFUN_ENDPOINT=https://v2.smsviainternet.it/api/rest/v1/sms-batch.json
 
 ## Collegamenti
 
-- [Documentazione Completa Netfun Channel](./sms-netfun-channel.md)
+- [Documentazione Completa Netfun Channel](../reference/raccolta-funzionalita.md#sms-netfun-channel-5bd61fff7d)
 - [Esempi di Utilizzo Netfun](./netfun-examples.md)
-- [Documentazione Completa Netfun Channel](./sms-netfun-channel.md)
+- [Documentazione Completa Netfun Channel](../reference/raccolta-funzionalita.md#sms-netfun-channel-5bd61fff7d)
 - [Esempi di Utilizzo Netfun](./netfun-examples.md)
 - [Risoluzione Conflitti Netfun](../../netfunchannel-conflict-resolution.md)
 
@@ -3945,7 +3945,7 @@ NETFUN_ENDPOINT=https://v2.smsviainternet.it/api/rest/v1/sms-batch.json
 
 ## netfun-config-requirements
 
-*Consolidated from: `netfun-config-requirements.md`*
+*Consolidated from: `netfun-config-requirements-2.md`*
 
 
 Questa guida descrive la configurazione necessaria per utilizzare il provider Netfun come driver SMS nel modulo Notify.
@@ -3960,8 +3960,8 @@ Aggiungi la seguente sezione nel file `config/sms.php`:
 
 ## Introduzione
 
-Questo documento descrive i requisiti di configurazione per l'integrazione con il provider SMS Netfun nel modulo Notify, seguendo la [struttura standardizzata della configurazione SMS](./standardized_sms_config_structure.md).
-Questo documento descrive i requisiti di configurazione per l'integrazione con il provider SMS Netfun nel modulo Notify, seguendo la [struttura standardizzata della configurazione SMS](../../standardized_sms_config_structure.md).
+Questo documento descrive i requisiti di configurazione per l'integrazione con il provider SMS Netfun nel modulo Notify, seguendo la [struttura standardizzata della configurazione SMS](../../standardized-sms-config-structure-2.md).
+Questo documento descrive i requisiti di configurazione per l'integrazione con il provider SMS Netfun nel modulo Notify, seguendo la [struttura standardizzata della configurazione SMS](../../standardized-sms-config-structure-2.md).
 
 ## Struttura di Configurazione
 
@@ -4030,10 +4030,10 @@ NETFUN_API_URL=https://v2.smsviainternet.it/api/rest/v1/sms-batch.json
 
 ## Documentazione Correlata
 
-- [Struttura Standardizzata della Configurazione SMS](./standardized_sms_config_structure.md)
-- [Canale SMS Netfun](./sms_netfun_channel.md)
-- [Struttura Standardizzata della Configurazione SMS](../../standardized_sms_config_structure.md)
-- [Canale SMS Netfun](../../sms_netfun_channel.md)
+- [Struttura Standardizzata della Configurazione SMS](../../standardized-sms-config-structure-2.md)
+- [Canale SMS Netfun](../../sms-netfun-channel-2.md)
+- [Struttura Standardizzata della Configurazione SMS](../../standardized-sms-config-structure-2.md)
+- [Canale SMS Netfun](../../sms-netfun-channel-2.md)
 
 ## Supporto
 
@@ -4088,10 +4088,10 @@ NETFUN_ENDPOINT=https://v2.smsviainternet.it/api/rest/v1/sms-batch.json
 
 ## Collegamenti
 
-- [Documentazione Completa Netfun Channel](./sms_netfun_channel.md)
-- [Esempi di Utilizzo Netfun](./netfun_examples.md)
-- [Documentazione Completa Netfun Channel](../../sms_netfun_channel.md)
-- [Esempi di Utilizzo Netfun](../../netfun_examples.md)
+- [Documentazione Completa Netfun Channel](../../sms-netfun-channel-2.md)
+- [Esempi di Utilizzo Netfun](../../netfun-examples-2.md)
+- [Documentazione Completa Netfun Channel](../../sms-netfun-channel-2.md)
+- [Esempi di Utilizzo Netfun](../../netfun-examples-2.md)
 - [Risoluzione Conflitti Netfun](./netfunchannel_conflict_resolution.md)
 
 ---
@@ -4102,7 +4102,7 @@ NETFUN_ENDPOINT=https://v2.smsviainternet.it/api/rest/v1/sms-batch.json
 
 ## netfun-examples-1
 
-*Consolidated from: `netfun-examples.md`*
+*Consolidated from: `netfun-examples-2.md`*
 
 
 ## 1. Invio SMS OTP
@@ -5034,7 +5034,7 @@ class NetfunNotificationIntegrationTest extends TestCase
 
 ## netfun-examples-2
 
-*Consolidated from: `netfun-examples.md`*
+*Consolidated from: `netfun-examples-2.md`*
 
 title: "Netfun Examples"
 type: concept
@@ -5049,7 +5049,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -5752,7 +5752,7 @@ This document provides examples for Netfun integration.
 
 ## netfun-examples
 
-*Consolidated from: `netfun-examples.md`*
+*Consolidated from: `netfun-examples-2.md`*
 
 
 ## 1. Invio SMS OTP
@@ -6684,7 +6684,7 @@ class NetfunNotificationIntegrationTest extends TestCase
 
 ## netfun_action_errors
 
-*Consolidated from: `netfun_action_errors.md`*
+*Consolidated from: `netfun-action-errors-2.md`*
 
 
 ## Errori Identificati
@@ -6884,7 +6884,7 @@ Queste correzioni garantiscono che l'azione funzioni correttamente con la config
 
 ## netfun_action_updates
 
-*Consolidated from: `netfun_action_updates.md`*
+*Consolidated from: `netfun-action-updates-2.md`*
 
 
 ## Panoramica delle Modifiche
@@ -7199,7 +7199,7 @@ Questi miglioramenti garantiscono:
 
 ## netfun_channel
 
-*Consolidated from: `netfun_channel.md`*
+*Consolidated from: `netfun-channel-2.md`*
 
 
 ## 1. Struttura Base
@@ -7885,7 +7885,7 @@ Log::info('SMS inviato', [
 
 ## netfun_config_requirements
 
-*Consolidated from: `netfun_config_requirements.md`*
+*Consolidated from: `netfun-config-requirements-2.md`*
 
 
 Questa guida descrive la configurazione necessaria per utilizzare il provider Netfun come driver SMS nel modulo Notify.
@@ -7900,8 +7900,8 @@ Aggiungi la seguente sezione nel file `config/sms.php`:
 
 ## Introduzione
 
-Questo documento descrive i requisiti di configurazione per l'integrazione con il provider SMS Netfun nel modulo Notify, seguendo la [struttura standardizzata della configurazione SMS](./STANDARDIZED_SMS_CONFIG_STRUCTURE.md).
-Questo documento descrive i requisiti di configurazione per l'integrazione con il provider SMS Netfun nel modulo Notify, seguendo la [struttura standardizzata della configurazione SMS](../../standardized_sms_config_structure.md).
+Questo documento descrive i requisiti di configurazione per l'integrazione con il provider SMS Netfun nel modulo Notify, seguendo la [struttura standardizzata della configurazione SMS](../../standardized-sms-config-structure-2.md).
+Questo documento descrive i requisiti di configurazione per l'integrazione con il provider SMS Netfun nel modulo Notify, seguendo la [struttura standardizzata della configurazione SMS](../../standardized-sms-config-structure-2.md).
 
 ## Struttura di Configurazione
 
@@ -7970,10 +7970,10 @@ NETFUN_API_URL=https://v2.smsviainternet.it/api/rest/v1/sms-batch.json
 
 ## Documentazione Correlata
 
-- [Struttura Standardizzata della Configurazione SMS](./STANDARDIZED_SMS_CONFIG_STRUCTURE.md)
-- [Canale SMS Netfun](./SMS_NETFUN_CHANNEL.md)
-- [Struttura Standardizzata della Configurazione SMS](../../standardized_sms_config_structure.md)
-- [Canale SMS Netfun](../../sms_netfun_channel.md)
+- [Struttura Standardizzata della Configurazione SMS](../../standardized-sms-config-structure-2.md)
+- [Canale SMS Netfun](../../sms-netfun-channel-2.md)
+- [Struttura Standardizzata della Configurazione SMS](../../standardized-sms-config-structure-2.md)
+- [Canale SMS Netfun](../../sms-netfun-channel-2.md)
 
 ## Supporto
 
@@ -8028,10 +8028,10 @@ NETFUN_ENDPOINT=https://v2.smsviainternet.it/api/rest/v1/sms-batch.json
 
 ## Collegamenti
 
-- [Documentazione Completa Netfun Channel](./SMS_NETFUN_CHANNEL.md)
-- [Esempi di Utilizzo Netfun](./NETFUN_EXAMPLES.md)
-- [Documentazione Completa Netfun Channel](../../sms_netfun_channel.md)
-- [Esempi di Utilizzo Netfun](../../netfun_examples.md)
+- [Documentazione Completa Netfun Channel](../../sms-netfun-channel-2.md)
+- [Esempi di Utilizzo Netfun](../../netfun-examples-2.md)
+- [Documentazione Completa Netfun Channel](../../sms-netfun-channel-2.md)
+- [Esempi di Utilizzo Netfun](../../netfun-examples-2.md)
 - [Risoluzione Conflitti Netfun](./netfunchannel_conflict_resolution.md)
 
 ---
@@ -8042,7 +8042,7 @@ NETFUN_ENDPOINT=https://v2.smsviainternet.it/api/rest/v1/sms-batch.json
 
 ## netfun_examples
 
-*Consolidated from: `netfun_examples.md`*
+*Consolidated from: `netfun-examples-2.md`*
 
 
 ## 1. Invio SMS OTP

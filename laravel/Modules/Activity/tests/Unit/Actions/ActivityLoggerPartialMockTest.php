@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Activity\Tests\Unit\Actions;
 
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Mockery;
 use Modules\Activity\Actions\ActivityLogger as ActivityLoggerAction;
 use Modules\Activity\Adapters\ActivityLogger as ActivityLoggerAdapter;
@@ -33,7 +33,7 @@ test('ActivityLogger Action custom delega a log', function (): void {
 });
 
 test('ActivityLogger Action getByType rifiuta type vuoto', function (): void {
-    expect(fn (): Collection => (new ActivityLoggerAction)->getByType(''))
+    expect(fn (): EloquentCollection => (new ActivityLoggerAction)->getByType(''))
         ->toThrow(\InvalidArgumentException::class);
 });
 

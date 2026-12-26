@@ -9,6 +9,9 @@ namespace Modules\Xot\Actions\File;
 
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Sostituisce `/` e `\` con il separatore di directory del sistema.
+ */
 class FixPathAction
 {
     use QueueableAction;

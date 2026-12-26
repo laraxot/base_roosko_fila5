@@ -8,6 +8,7 @@ use Illuminate\Console\Command;
 use Mailtrap\Helper\ResponseHelper;
 use Mailtrap\MailtrapClient;
 use Mailtrap\Mime\MailtrapEmail;
+use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use Symfony\Component\Mime\Address;
 use Throwable;
 
@@ -20,7 +21,7 @@ use function Safe\json_encode;
  * XotBaseServiceProvider::registerCommands(). Never put it under `laravel/app/Console`.
  * Useful after a DNS change (SPF/DKIM CNAMEs) to prove the sending domain delivers.
  *
- * @see Modules/Notify/docs/command-ownership.md
+ * @see Modules/Notify/docs/wiki/reference/raccolta-funzionalita.md#command-ownership-ee1401131d
  */
 final class SendTestMail extends Command
 {
@@ -49,21 +50,22 @@ final class SendTestMail extends Command
             return self::FAILURE;
         }
 
-        $email = (new MailtrapEmail)
-            ->from(new Address(
-                $this->configString('mail.from.address', 'noreply@fixcity.eu'),
-                $this->configString('mail.from.name', 'FixCity'),
-            ))
-            ->to(new Address($recipient))
-            ->subject($this->textInput($this->option('subject')) ?: 'FixCity test email')
-            ->category('Integration Test')
-            ->text('Test email sent by FixCity (notify:test-mail).');
+        $email = new MailtrapEmail;
+        $email->from(new Address(
+            $this->configString('mail.from.address', 'noreply@localhost'),
+            $this->configString('mail.from.name', SafeStringCastAction::cast(config('app.name'))),
+        ));
+        $email->to(new Address($recipient));
+        $email->subject($this->textInput($this->option('subject')) ?: SafeStringCastAction::cast(config('app.name')).' test email');
+        $email->category('Integration Test');
+        $email->text('Test email sent by '.SafeStringCastAction::cast(config('app.name')).' (notify:test-mail).');
 
         try {
-            $response = MailtrapClient::initSendingEmails(
+            $client = MailtrapClient::initSendingEmails(
                 apiKey: $apiKey,
                 isBulk: false,
-            )->send($email);
+            );
+            $response = $client->send($email);
 
             $this->info('Email sent successfully to '.$recipient.'.');
             $this->line(json_encode(ResponseHelper::toArray($response)));

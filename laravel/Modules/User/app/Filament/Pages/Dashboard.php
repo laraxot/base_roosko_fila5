@@ -18,8 +18,6 @@ class Dashboard extends XotBaseDashboard
     // protected static ?string $title = 'Finance dashboard';
     // protected static ?int $navigationSort = 15;
 
-    // protected static string $view = 'user::filament.pages.dashboard';
-
     /**
      * @return array<class-string<Widget>|WidgetConfiguration>
      */

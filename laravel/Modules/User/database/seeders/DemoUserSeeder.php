@@ -8,8 +8,8 @@ use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Modules\User\Models\BaseUser;
 use Modules\User\Models\Role;
-use Modules\User\Models\User;
 use Modules\Xot\Datas\XotData;
 
 /**
@@ -31,7 +31,9 @@ class DemoUserSeeder extends Seeder
         }
 
         $userClass = XotData::make()->getUserClass();
-        \assert(is_subclass_of($userClass, User::class));
+        // Il contratto che serve qui (childTypes di parental, ruoli Spatie) sta in BaseUser:
+        // il modello del progetto ospite la estende (Quaeris\Models\User), non estende User.
+        \assert(is_a($userClass, BaseUser::class, true));
 
         $userTable = (new $userClass)->getTable();
         $userConnection = (new $userClass)->getConnectionName() ?? 'user';
@@ -43,40 +45,60 @@ class DemoUserSeeder extends Seeder
 
         $demoUsers = [
             [
-                'email' => 'marco.sottana@gmail.com',
-                'name' => 'Marco Sottana',
-                'password' => 'marco',
+                // Un indirizzo di esempio, non quello di una persona vera: i dati di test non
+                // contengono dati personali reali (REQ-38, module_quaeris_fila5#172).
+                'email' => 'admin@example.test',
+                'name' => 'Demo Admin',
+                'password' => 'password123',
                 'type' => 'master_admin',
                 'role' => 'super-admin',
             ],
             [
                 'email' => 'cittadino@example.test',
-                'name' => 'Demo Citizen',
+                'name' => 'Cittadino Demo',
                 'password' => 'password123',
                 'type' => 'customer_user',
                 'role' => 'user',
             ],
             [
                 'email' => 'waiter1@example.test',
-                'name' => 'Mario Waiter',
+                'name' => 'Mario Cameriere',
                 'password' => 'waiter123',
                 'type' => 'waiter_user',
                 'role' => 'waiter',
             ],
             [
                 'email' => 'waiter2@example.test',
-                'name' => 'Luisa Waitress',
+                'name' => 'Luisa Cameriera',
                 'password' => 'waiter123',
                 'type' => 'waiter_user',
                 'role' => 'waiter',
             ],
         ];
 
+        // Il modulo User e' condiviso tra progetti: semina solo i tipi che il
+        // modello utente del progetto ospite dichiara in childTypes. Un tipo
+        // non mappato (es. waiter_user su Quaeris) farebbe esplodere parental
+        // con "Class ... not found" a meta' seed, lasciando gli utenti
+        // precedenti creati e gli altri no.
+        $supportedTypes = array_keys((new $userClass)->getChildTypes());
+        $skipped = array_values(array_filter(
+            $demoUsers,
+            static fn (array $demo): bool => ! in_array($demo['type'], $supportedTypes, true),
+        ));
+        $demoUsers = array_values(array_filter(
+            $demoUsers,
+            static fn (array $demo): bool => in_array($demo['type'], $supportedTypes, true),
+        ));
+        foreach ($skipped as $demo) {
+            $this->command?->warn('DemoUserSeeder: saltato '.$demo['email'].' (tipo '.$demo['type'].' non supportato dal progetto ospite).');
+        }
+
         foreach ($demoUsers as $demo) {
             $roleName = $demo['role'];
             unset($demo['role']);
 
-            /** @var User $user */
+            /** @var BaseUser $user */
             $user = $userClass::query()->updateOrCreate(
                 ['email' => $demo['email']],
                 [

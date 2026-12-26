@@ -119,7 +119,7 @@ Modules/User/
 ### 🛠️ **Troubleshooting**
 - **[Login Issues](./troubleshooting-login-component.md)** - Problemi autenticazione
 - **[Merge Conflicts](./git-conflicts-resolution.md)** - Risoluzione conflitti Git
-- **[PHPStan Fixes](./phpstan-fixes.md)** - Errori analisi statica
+- **[PHPStan Fixes](../../phpstan-fixes.md)** - Errori analisi statica
 
 ### 🧪 **Qualità & Testing**
 - **[Testing Structure](./testing-structure.md)** - Organizzazione test
@@ -307,7 +307,7 @@ $userQuery = User::where('tenant_id', $tenant->id);
 
 **🎉 Modulo User: Architettura solida, codice pulito, documentazione completa!**
 
-**🚀 Pronto a sviluppare? Inizia da [Getting Started](../../navigation/getting-started.md)!**
+**🚀 Pronto a sviluppare? Inizia da [Getting Started](../../wiki/reference/raccolta-funzionalita-parte-b.md#getting-started-8bb78c8546)!**
 
 ---
 

@@ -1,8 +1,20 @@
 {
     "name": "Lang",
     "alias": "lang",
-    "description": "label language",
-    "keywords": [],
+    "description": "Modulo Lang Laraxot: internazionalizzazione e traduzioni, editor admin, sincronizzazione chiavi, locale e switcher lingua per Laravel/Filament 5.",
+    "keywords": [
+        "i18n",
+        "localization",
+        "translations",
+        "multilingual",
+        "locale",
+        "language-switcher",
+        "laravel",
+        "laravel-module",
+        "filament-5",
+        "laraxot",
+        "php"
+    ],
     "active": 1,
     "priority": 4,
     "order": 5,

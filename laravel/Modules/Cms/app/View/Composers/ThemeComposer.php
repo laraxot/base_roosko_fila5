@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\Cms\View\Composers;
 
 use Illuminate\Contracts\View\View;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Modules\Cms\Models\Menu;
 use Modules\Cms\Models\Page;
 use Modules\UI\View\Components\Render\Blocks;
@@ -135,9 +135,9 @@ class ThemeComposer
     }
     */
     /**
-     * @return Collection<int, Page>
+     * @return EloquentCollection<int, Page>
      */
-    public function getPages(): Collection
+    public function getPages(): EloquentCollection
     {
         return Page::all();
     }

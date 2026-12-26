@@ -1,18 +1,10 @@
 ---
-<<<<<<< .merge_file_GyvprS
-title: "page component architecture"
-=======
 title: "Page Component Architecture"
->>>>>>> .merge_file_VxpOK2
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
-<<<<<<< .merge_file_GyvprS
+updated: 2026-12-24
 qmd: "page component architecture"
-=======
-qmd: "Page Component Architecture"
->>>>>>> .merge_file_VxpOK2
 issues: []
 discussions: []
 ---
@@ -26,22 +18,6 @@ discussions: []
 
 ---
 
-<<<<<<< .merge_file_GyvprS
-title: "page component architecture"
-=======
-title: "PAGE COMPONENT ARCHITECTURE"
->>>>>>> .merge_file_VxpOK2
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-<<<<<<< .merge_file_GyvprS
-qmd: "page component architecture"
-=======
-qmd: "PAGE COMPONENT ARCHITECTURE"
->>>>>>> .merge_file_VxpOK2
-issues: []
-discussions: []
 ## 🎯 Scopo
 
 Questo documento spiega l'architettura del componente `Page` nel modulo Cms e come i temi devono (o non devono) overridearlo.
@@ -353,7 +329,7 @@ class BlockData extends Data {
 ### Module Documentation
 
 - → [Cms Module Docs](Modules/Cms/docs/README.md) - Cms documentation
-- → [BlockData](Modules/Cms/docs/block-data.md) - Block data structure
+- → [BlockData](wiki/reference/raccolta-funzionalita-parte-b.md#block-data-0bd4456480) - Block data structure
 - → [Page Model](Modules/Cms/docs/page-model.md) - Page model docs
 
 ---

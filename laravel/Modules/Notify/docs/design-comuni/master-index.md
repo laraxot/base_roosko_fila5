@@ -64,8 +64,8 @@ Replicazione delle 38 pagine statiche del progetto [Design Comuni Italia](https:
 | **Screenshots Argomenti** | [screenshots/argomenti/](../laravel/Themes/Sixteen/docs/design-comuni/screenshots/argomenti/) | Screenshots argomenti |
 | **Screenshots All Pages** | [screenshots/all-pages/](../laravel/Themes/Sixteen/docs/design-comuni/screenshots/all-pages/) | Screenshots tutte 54 pagine |
 | **All Pages Analysis** | [ALL_PAGES_analysis.md](../laravel/Themes/Sixteen/docs/design-comuni/ALL_PAGES_analysis.md) | Analisi completa 54 pagine |
-| **Progress Report** | [progress-report.md](../progress-report.md) | Report progresso aggiornato |
-| **Progress Report** | [progress-report.md](../progress-report.md) | Report progresso aggiornato |
+| **Progress Report** | [progress-report.md](../wiki/reference/raccolta-funzionalita.md#progress-report-ea29b60eb7) | Report progresso aggiornato |
+| **Progress Report** | [progress-report.md](../wiki/reference/raccolta-funzionalita.md#progress-report-ea29b60eb7) | Report progresso aggiornato |
 | **Fail Pages Analysis** | [FAIL_PAGES_analysis.md](../laravel/Themes/Sixteen/docs/design-comuni/FAIL_PAGES_analysis.md) | Analisi pagine fail |
 | **Skills & Rules** | [SKILLS_RULES.md](../laravel/Themes/Sixteen/docs/design-comuni/skills-rules.md) | Skills, rules e best practices |
 | **Segnalazioni Elenco Analisi** | [SEGNALAZIONI_ELENCO_ANALISI.md](../laravel/Themes/Sixteen/docs/design-comuni/segnalazioni-elenco-analisi.md) | Analisi segnalazioni elenco (95.7%) |
@@ -99,7 +99,7 @@ Replicazione delle 38 pagine statiche del progetto [Design Comuni Italia](https:
 
 | Documento | File | Descrizione |
 |-----------|------|-------------|
-| **Cms Design Comuni Index** | [DESIGN_COMUNI_INDEX.md](../laravel/Modules/Cms/docs/DESIGN_COMUNI_INDEX.md) | **INDEX COMPLETO** modulo Cms |
+| **Cms Design Comuni Index** | [design_comuni_index.md](../laravel/Modules/Cms/docs/design_comuni_index.md) | **INDEX COMPLETO** modulo Cms |
 | **FAQ Architecture** | [design-comuni-faq.md](../laravel/Modules/Cms/docs/design-comuni-faq.md) | Architettura pagina FAQ |
 | **Homepage Analysis** | [design-comuni-homepage.md](../laravel/Modules/Cms/docs/design-comuni-homepage.md) | Analisi homepage |
 | **Argomenti** | [design-comuni-argomenti.md](../laravel/Modules/Cms/docs/design-comuni-argomenti.md) | Pagina argomenti |

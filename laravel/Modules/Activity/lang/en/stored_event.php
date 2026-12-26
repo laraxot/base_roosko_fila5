@@ -248,6 +248,52 @@ return [
             'confirmation' => 'WARNING: Do you want to replay all selected events? This is a critical operation.',
             'requires_permission' => 'events.bulk_replay',
         ],
+        'logout' => [
+            'tooltip' => 'Log out',
+            'label' => 'Log out',
+        ],
+        'create' => [
+            'label' => 'Create',
+        ],
+        'applyFilters' => [
+            'label' => 'Apply filters',
+        ],
+        'resetFilters' => [
+            'label' => 'Reset filters',
+        ],
+        'openFilters' => [
+            'label' => 'Filters',
+        ],
+        'applyTableColumnManager' => [
+            'label' => 'Apply columns',
+        ],
+        'openColumnManager' => [
+            'label' => 'Choose columns',
+        ],
+        'resetColumnManager' => [
+            'label' => 'Reset columns',
+        ],
+        'reorderRecords' => [
+            'label' => 'Reorder',
+        ],
+        'profile' => [
+            'label' => 'Profile',
+        ],
+        'createAnother' => [
+            'label' => 'Create & create another',
+        ],
+        'cancel' => [
+            'label' => 'Cancel',
+        ],
+        'add' => [
+            'label' => 'Add',
+        ],
+        'delete' => [
+            'label' => 'Delete',
+        ],
+        'reorder' => [
+            'label' => 'Reorder',
+        ],
     ],
     'messages' => [
         'no_events' => 'No events found',

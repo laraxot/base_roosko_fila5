@@ -45,6 +45,10 @@ return [
             'title' => 'Test Invio Email',
             'description' => 'Utilizza questo form per testare l\'invio di email tramite diversi provider e configurazioni.',
         ],
+        'custom_smtp' => [
+            'label' => 'SMTP personalizzato',
+            'description' => 'Parametri usati solo per questo invio di prova.',
+        ],
     ],
     'fields' => [
         'subject' => [
@@ -180,10 +184,42 @@ return [
             'helper_text' => '',
         ],
         'recipient' => [
-            'label' => 'recipient',
-            'placeholder' => 'recipient',
-            'helper_text' => 'recipient',
-            'description' => 'recipient',
+            'label' => 'Destinatario',
+            'placeholder' => 'Inserisci l\'indirizzo email del destinatario',
+            'helper_text' => '',
+            'description' => 'Indirizzo email a cui inviare il messaggio di prova',
+        ],
+        'mailer' => [
+            'label' => 'Mailer',
+            'helper_text' => 'Trasporto usato per questo invio. «SMTP personalizzato» usa i parametri digitati qui sotto.',
+        ],
+        'from_address' => [
+            'label' => 'Mittente (facoltativo)',
+            'helper_text' => 'Vuoto = mittente di config/mail.php. Con Mailtrap deve appartenere a un dominio verificato.',
+        ],
+        'mail_template_slug' => [
+            'label' => 'Template',
+            'helper_text' => 'Template spatie/laravel-database-mail-templates (Notify → Mail templates).',
+        ],
+        'host' => [
+            'label' => 'Host SMTP',
+            'helper_text' => '',
+        ],
+        'port' => [
+            'label' => 'Porta',
+            'helper_text' => '',
+        ],
+        'username' => [
+            'label' => 'Utente',
+            'helper_text' => '',
+        ],
+        'password' => [
+            'label' => 'Password',
+            'helper_text' => 'Non viene salvata: serve solo per questo invio.',
+        ],
+        'encryption' => [
+            'label' => 'Cifratura',
+            'helper_text' => '',
         ],
     ],
     'actions' => [
@@ -254,20 +290,16 @@ return [
             'icon' => 'emailFormActions',
             'tooltip' => 'emailFormActions',
         ],
-        'logout' => [
-            'tooltip' => 'logout',
-            'label' => 'logout',
-            'icon' => 'logout',
-        ],
         'save' => [
             'label' => 'save',
             'icon' => 'save',
             'tooltip' => 'save',
         ],
-        'profile' => [
-            'label' => 'profile',
-            'icon' => 'profile',
-            'tooltip' => 'profile',
+        'showPassword' => [
+            'label' => 'showPassword',
+        ],
+        'hidePassword' => [
+            'label' => 'hidePassword',
         ],
     ],
     'messages' => [
@@ -371,4 +403,23 @@ return [
     ],
     'label' => 'Send Email',
     'plural_label' => 'Send Email (Plurale)',
+    'diagnostics' => [
+        'title' => 'Configurazione email',
+        'default_mailer' => 'Mailer predefinito: :mailer',
+        'from' => 'Mittente: :from',
+        'queue' => 'Coda: :queue',
+        'default_mailer_missing' => 'ATTENZIONE: il mailer predefinito ":mailer" non è definito in config/mail.php o in MailerEnum.',
+        'default_mailer_incomplete' => 'ATTENZIONE: al mailer predefinito ":mailer" manca nel .env :keys (vedi il manuale "Configurazione provider email").',
+        'config_cache_stale' => 'ATTENZIONE: .env è più recente della config in cache: le modifiche a .env non sono attive finché non si esegue php artisan config:cache.',
+        'pending_jobs' => 'ATTENZIONE: :count notifiche email ferme in coda (nessun queue worker attivo?). Questa pagina invia senza coda.',
+    ],
+    'notifications' => [
+        'sent' => [
+            'title' => 'Email accettata dal server di posta',
+            'body' => 'Destinatario: :recipient · mailer: :mailer · Message-ID: :message_id. Se non arriva, controlla lo spam.',
+        ],
+        'error' => [
+            'title' => 'Invio non riuscito',
+        ],
+    ],
 ];

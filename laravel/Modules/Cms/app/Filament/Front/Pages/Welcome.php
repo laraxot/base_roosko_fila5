@@ -19,8 +19,6 @@ class Welcome extends XotBasePage
 
     public ?Model $instanceModel = null;
 
-    protected string $view = 'pub_theme::home';
-
     protected static string $layout = 'pub_theme::components.layouts.app';
 
     public function mount(): void

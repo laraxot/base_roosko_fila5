@@ -7,6 +7,9 @@ namespace Modules\Xot\Actions\View;
 use Illuminate\Support\Str;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Converte un nome di vista `ns::a.b` nel percorso del file `.blade.php` su disco.
+ */
 class GetViewPathAction
 {
     use QueueableAction;

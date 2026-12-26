@@ -2,7 +2,7 @@
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-12-23
 qmd: "no services no support queueable actions"
 issues: []
 discussions: []
@@ -21,14 +21,13 @@ title: No Services/No Support — QueueableAction
 - Caller aggiornati: `ScheduleObserver::clearCache()`, `ScheduleClearCacheCommand::handle()` → `app(Modules\Job\Actions\Schedule\ClearScheduleCacheAction::class)->execute()`.
 - Test `tests/Unit/Services/ScheduleServiceTest.php` (reflection sul vecchio Service) archiviato in `.bak`; sostituito da `tests/Unit/Actions/Schedule/ScheduleActionsTest.php` che verifica trait `QueueableAction` + metodo `execute()` su entrambe le Action in `app/Actions/Schedule/`.
 
-## ⚠️ Duplicati orfani non risolti
+## Duplicati orfani rimossi (2026-12-23, #1286)
 
-Oltre alle due Action in `app/Actions/Schedule/` (quelle realmente usate dai caller), esistono **due classi omonime a livello root** di `app/Actions/`, non referenziate da nessun caller applicativo:
-
-- `Modules\Job\Actions\GetActiveSchedulesAction` (app/Actions/GetActiveSchedulesAction.php) — variante con `$model` risolto nel costruttore invece che in `getModel()` privato.
-- `Modules\Job\Actions\ClearScheduleCacheAction` (app/Actions/ClearScheduleCacheAction.php) — identica a quella in `Schedule/`.
-
-Entrambe hanno anche test propri (`tests/Unit/Actions/GetActiveSchedulesActionTest.php`, `tests/Unit/Actions/ClearScheduleCacheActionTest.php`) che le tengono "verdi" e nascondono la duplicazione. La migrazione a QueueableAction è completa nel senso che non esistono più `app/Services/` o `app/Support/`, ma la cancellazione dei doppioni root non è mai stata fatta. Non toccare senza verificare prima con `grep -rn` tutti i caller reali (vedi sopra): solo le classi in `Actions/Schedule/` sono agganciate a Observer e Command.
+Le due classi omonime a livello root di `app/Actions/` (`GetActiveSchedulesAction`,
+`ClearScheduleCacheAction`, zero caller applicativi) e il risorto
+`app/Services/ScheduleService.php` sono stati rimossi dopo verifica dei caller:
+solo le classi in `Actions/Schedule/` sono agganciate a Observer e Command.
+`tests/Arch/debt.php`: chiave `services` vuota.
 
 ## Perché
 

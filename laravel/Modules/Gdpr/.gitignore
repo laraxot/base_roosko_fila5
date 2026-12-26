@@ -61,27 +61,6 @@ Homestead.json
 *.exe
 *:Zone.Identifier
 .DS_Store
-# Dependencies
-vendor/
-node_modules/
-package-lock.json
-
-# Build and compiled files
-/build
-docs/cache/
-cache/
-
-# Cache and temporary files
-*.cache
-*.lock
-*.phar
-*.log
-.php-cs-fixer.cache
-
-# Git related
-.git-rewrite/
-.git-blame-ignore-revs
-
 # Backup files
 *.old
 *.old1
@@ -92,21 +71,13 @@ cache/
 
 # Documentation and cache
 docs/phpstan/
-docs/cache/
-cache/
-
 # Development tools
 .windsurf/
 .cursor/
 
-# PHPStan documentation
-docs/phpstan/
-
 # Old directories
 resources/views/Components_old
-database/Migrations_old
 database/Seeders_old
-database/Factories_old
 database_old
 
 # Other
@@ -117,7 +88,6 @@ database_old
 laravel
 public_html
 lang/lang/
-_docs/
 _docs/
 
 # Second brain: no-docs-archive (wiki) — non tracciare albero legacy docs/archive/
@@ -130,3 +100,27 @@ docs/archive/
 *.orig
 *.rej
 *~head
+# screenshot di comparazione visiva (artefatti locali)
+docs/project/visual-comparison/
+docs/visual-comparison/
+tests/coverage-*.*
+docs/screenshots/
+# --- entries uniti da laraxot/dev (sync merge) ---
+# da unione con laraxot/dev (pattern mancanti)
+tests/coverage-*.xml
+tests/graphify-out/
+docs/project/visual-comparison/
+docs/visual-comparison/
+ruvector.db
+# Indice vettoriale locale (non versionare)
+ruvector.db
+# Dipendenze: mai nel repo di un modulo/tema, a qualsiasi profondita' (ADR Xot 0044)
+node_modules/
+vendor/
+
+# Lock delle dipendenze e degli agenti: li tiene la app root, mai il pacchetto (ADR Xot 0057)
+pnpm-lock.yaml
+bun.lockb
+
+# Grafo di graphify: output generato e rigenerabile (graphify update .), mai versionato (ADR Xot 0058)
+docs/graphify/

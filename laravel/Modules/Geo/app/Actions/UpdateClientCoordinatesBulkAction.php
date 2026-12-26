@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Geo\Actions;
 
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Modules\Geo\Models\Address;
@@ -12,6 +12,10 @@ use Spatie\QueueableAction\QueueableAction;
 
 /**
  * Action to update coordinates for multiple addresses based on their full addresses.
+ *
+ * @see docs/contracts/update-client-coordinates-bulk-action.md
+ *
+ * @contract docs/contracts/update-client-coordinates-bulk-action.md
  */
 class UpdateClientCoordinatesBulkAction
 {
@@ -20,10 +24,10 @@ class UpdateClientCoordinatesBulkAction
     /**
      * Execute the action to update coordinates for a collection of addresses.
      *
-     * @param  Collection<int, Address>  $addresses
+     * @param  EloquentCollection<int, Address>  $addresses
      * @return array{success_count: int, error_messages: array<string>}
      */
-    public function execute(Collection $addresses): array
+    public function execute(EloquentCollection $addresses): array
     {
         $successCount = 0;
         $errorMessages = [];

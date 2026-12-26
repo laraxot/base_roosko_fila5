@@ -11,7 +11,7 @@ discussions:
   - "https://github.com/laraxot/base_fixcity_fila5/discussions/273"
 related:
   - ../../../../../../docs/wiki/bmad/architecture-folio-page-shell.md
-  - ../../folio_routing_system.md
+  - ../reference/raccolta-funzionalita-parte-b.md#folio-routing-system-035c977a4c
   - ../../../../../../docs/wiki/memories/volt-route-params-mount-contract.md
   - ../../../../../Themes/Sixteen/docs/wiki/concepts/folio-route-params-mount.md
 ---
@@ -91,7 +91,7 @@ Shell canon: [folio-page-shell-no-props-extends.md](../../../../../../docs/wiki/
 
 ## Backlink
 
-- [page-component-context-data.md](../../page-component-context-data.md)
+- [page-component-context-data.md](../reference/raccolta-interfaccia-parte-c.md#page-component-context-data-3be3150392)
 - [x-page-data-bag-only.md](./x-page-data-bag-only.md)
 
 

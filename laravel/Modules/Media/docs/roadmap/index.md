@@ -17,14 +17,14 @@ related:
 
 ## Indice
 
-- [Visione](vision.md)
-- [Fasi di sviluppo](phases.md)
+- [Visione](../wiki/reference/raccolta-storie-e-requisiti-parte-a.md#vision-319851775c)
+- [Fasi di sviluppo](../wiki/reference/raccolta-storie-e-requisiti-parte-a.md#phases-81f59e1e87)
 - [Checklist qualità](quality.md)
-- [Current State](01-current-state.md)
-- [Goals](02-goals.md)
-- [Workstreams](03-workstreams.md)
-- [Milestones](04-milestones.md)
-- [Risks](05-risks.md)
+- [Current State](../wiki/reference/raccolta-storie-e-requisiti-parte-a.md#current-state-05986e5471)
+- [Goals](../wiki/reference/raccolta-storie-e-requisiti-parte-a.md#goals-448c91a16c)
+- [Workstreams](../wiki/reference/raccolta-storie-e-requisiti-parte-a.md#workstreams-339f4d7238)
+- [Milestones](../wiki/reference/raccolta-storie-e-requisiti-parte-a.md#milestones-81deae39bb)
+- [Risks](../wiki/reference/raccolta-storie-e-requisiti-parte-a.md#05-risks-a3c00940d0)
 
 ## Metriche rapide
 

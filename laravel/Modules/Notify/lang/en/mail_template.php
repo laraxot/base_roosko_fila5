@@ -153,6 +153,48 @@ return [
             'description' => 'Parametri disponibili per il template email',
             'tooltip' => '',
         ],
+        'delete' => [
+            'tooltip' => '',
+            'helper_text' => '',
+            'description' => '',
+        ],
+        'sms_template' => [
+            'helper_text' => 'Text of the invitation SMS',
+            'placeholder' => 'Enter the SMS text',
+            'label' => 'SMS text',
+            'tooltip' => '',
+        ],
+        'sms_from' => [
+            'helper_text' => 'SMS sender for this template (max 11 alphanumeric characters). If empty, the global sender is used (config sms.from).',
+            'placeholder' => 'e.g. VIVASERVIZI',
+            'label' => 'SMS sender',
+            'tooltip' => '',
+        ],
+        'edit' => [
+            'tooltip' => '',
+            'helper_text' => '',
+            'description' => '',
+        ],
+        'view' => [
+            'tooltip' => '',
+            'helper_text' => '',
+            'description' => '',
+        ],
+        'create' => [
+            'tooltip' => '',
+            'helper_text' => '',
+            'description' => '',
+        ],
+        'counter' => [
+            'tooltip' => '',
+            'helper_text' => '',
+            'description' => '',
+        ],
+        'html_layout_path' => [
+            'label' => 'HTML layout',
+            'tooltip' => '',
+            'helper_text' => 'HTML layout that wraps the content of the email template',
+        ],
     ],
     'filters' => [
         'search_placeholder' => 'Search templates...',
@@ -163,12 +205,14 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'New Template',
+            'label' => 'New template',
             'modal' => [
                 'heading' => 'Create Email Template',
                 'description' => 'Enter the details for the new email template',
                 'submit' => 'Create',
             ],
+            'icon' => 'create',
+            'tooltip' => 'New template',
         ],
         'edit' => [
             'label' => 'Edit',
@@ -177,6 +221,7 @@ return [
                 'description' => 'Modify the email template details',
                 'submit' => 'Save',
             ],
+            'icon' => 'edit',
         ],
         'delete' => [
             'label' => 'Delete',
@@ -185,6 +230,7 @@ return [
                 'description' => 'Are you sure you want to delete this template? This action cannot be undone.',
                 'submit' => 'Delete',
             ],
+            'icon' => 'delete',
         ],
         'restore' => [
             'label' => 'Restore',
@@ -234,6 +280,18 @@ return [
             'tooltip' => 'Importa un template da un file JSON',
             'success_message' => 'Template importato con successo',
             'error_message' => 'Errore nell\'importazione del template',
+        ],
+        'activeLocale' => [
+            'icon' => 'activeLocale',
+        ],
+        'createAnother' => [
+            'icon' => 'createAnother',
+        ],
+        'save' => [
+            'icon' => 'save',
+        ],
+        'view' => [
+            'icon' => 'view',
         ],
     ],
     'messages' => [
@@ -285,6 +343,6 @@ return [
     'model' => [
         'label' => 'mail template.model',
     ],
-    'label' => 'Missing Label',
-    'plural_label' => 'Missing Plural label',
+    'label' => 'Mail template',
+    'plural_label' => 'Mail templates',
 ];

@@ -1,8 +1,19 @@
 {
     "name": "Gdpr",
     "alias": "gdpr",
-    "description": "Conformità GDPR completa con gestione consensi, privacy policy e diritti utente",
-    "keywords": ["gdpr", "privacy", "compliance", "consent", "data-protection"],
+    "description": "Modulo Gdpr Laraxot: consensi cookie e privacy, prova del consenso, trattamenti, profilo privacy e cancellazione account, con pannello Filament 5.",
+    "keywords": [
+        "gdpr",
+        "privacy",
+        "cookie-consent",
+        "consent-management",
+        "data-protection",
+        "laravel",
+        "laravel-module",
+        "filament-5",
+        "laraxot",
+        "php"
+    ],
     "priority": 0,
     "providers": [
         "Modules\\Gdpr\\Providers\\GdprServiceProvider",

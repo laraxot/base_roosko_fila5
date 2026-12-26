@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Cms\Actions;
 
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\QueueableAction\QueueableAction;
 
@@ -62,7 +62,7 @@ class ResolveBlockQueryAction
         $limit = is_int($limitValue) ? $limitValue : 10;
         $query->limit($limit);
 
-        /** @var Collection<int, Model> $results */
+        /** @var EloquentCollection<int, Model> $results */
         $results = $query->get();
 
         // Transform results if model has toBlockArray

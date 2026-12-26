@@ -69,11 +69,5 @@ test('list log activities pagination mode returns default', function (): void {
 });
 
 test('list log activities view is correct', function (): void {
-    $reflection = new \ReflectionClass(ListLogActivities::class);
-    $property = $reflection->getProperty('view');
-    $property->setAccessible(true);
-
-    $page = makeListLogActivitiesPage();
-
-    Assert::assertSame('activity::filament.pages.list-log-activities', $property->getValue($page));
+    Assert::assertSame('activity::filament.pages.list-log-activities', makeListLogActivitiesPage()->getView());
 });

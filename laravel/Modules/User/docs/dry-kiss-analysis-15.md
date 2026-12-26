@@ -111,7 +111,7 @@ class RouteServiceProvider extends XotBaseRouteServiceProvider
 
 ## 🔗 Collegamenti
 
-- [Base Classes Hierarchy](./models/base-classes-hierarchy.md)
+- [Base Classes Hierarchy](wiki/reference/raccolta-strumenti.md#base-classes-hierarchy-0b4eaf015d)
 - [Base Classes Corrections](./fixes/base-classes-corrections-2025-10-15.md)
 - [Architecture](./core/architecture.md)
 - [DRY/KISS Global](../../docs/DRY_KISS_ANALYSIS_2025-10-15.md)

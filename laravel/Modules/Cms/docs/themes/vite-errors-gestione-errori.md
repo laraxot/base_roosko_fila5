@@ -62,7 +62,7 @@ cd /var/www/html/_bases/base_predict_fila3_mono/laravel/Themes/[NomeTema]
 npm install
 
 # Compilazione tema
-# niente npm run copy: public_html/themes/<Tema> è un symlink a ../../laravel/Themes/<Tema>/public
+# public_html/themes/<Tema> è un symlink a laravel/Themes/<Tema>/public: niente npm run copy (Modules/Xot/docs/wiki/concepts/public-html-symlink-assets.md)
 ```
 
 ### 3. Verifica Post-Compilazione
@@ -89,7 +89,7 @@ ls -la dist/
 ## Collegamenti Correlati
 - [Documentazione Generale Errori](/docs/errors/README.md)
 - [Gestione Temi CMS](../../../../Themes/README.md)
-- [Processo di Deploy](../frontoffice/themes.md)
+- [Processo di Deploy](../wiki/reference/raccolta-interfaccia-parte-b.md#themes-03a1b484c7)
 
 ## Note Tecniche
 - La compilazione deve essere eseguita per ogni tema individualmente

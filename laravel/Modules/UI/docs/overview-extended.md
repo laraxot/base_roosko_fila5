@@ -237,8 +237,8 @@ php artisan ui:test-components
 ### 🏗️ **Architettura**
 - [Components Guide](components.md) - Guida completa componenti
 - [Design System](design-system.md) - Sistema design modulare
-- [Architecture Rules](archive/architecture_rules.md) - Regole architetturali
-- [Best Practices](best-practices.md) - Linee guida sviluppo
+- [Architecture Rules](archive/architecture-rules-2.md) - Regole architetturali
+- [Best Practices](best-practices-3.md) - Linee guida sviluppo
 
 ### 🔗 **Collegamenti Moduli**
 - **[Xot Module](../Xot/docs/README.md)** - Framework core e convenzioni
@@ -254,7 +254,7 @@ php artisan ui:test-components
 - [Navigation Components](archive/navigation-components.md) - Componenti navigazione
 
 ### 🎨 **Filament Integration**
-- [Filament Components](filament-components.md) - Componenti Filament
+- [Filament Components](filament-components-2.md) - Componenti Filament
 - [Widget System](widget-optimization.md) - Sistema widget personalizzati
 - [TableLayoutEnum](table-layout-enum-complete-guide.md) - Guida completa enum layout
 - [File Upload Components](filament-fileupload.md) - Componenti upload file
@@ -463,21 +463,21 @@ php artisan ui:list-components
 # Pubblicare componenti
 php artisan ui:publish-components
 ```
-**Soluzione**: Consulta [Components Guide](components.md)
+**Soluzione**: Consulta [Components Guide](wiki/reference/raccolta-interfaccia-parte-b.md#components-000ec40866)
 
 #### 🌐 **Traduzioni mancanti**
 ```php
 // Verificare file traduzioni
 // lang/it/ui.php, lang/en/ui.php, lang/de/ui.php
 ```
-**Soluzione**: Consulta [Translation Fixes](theme-translation-sync.md)
+**Soluzione**: Consulta [Translation Fixes](wiki/reference/raccolta-interfaccia-parte-f.md#theme-translation-sync-e0e53e62ba)
 
 #### 📱 **Layout non responsive**
 ```php
 // Verificare TableLayoutEnum
 protected TableLayoutEnum $layout = TableLayoutEnum::GRID;
 ```
-**Soluzione**: Consulta [TableLayoutEnum Guide](table-layout-enum-complete-guide.md)
+**Soluzione**: Consulta [TableLayoutEnum Guide](wiki/reference/raccolta-interfaccia-parte-f.md#table-layout-enum-complete-guide-5871580dd2)
 
 ## 🤝 **Contributing**
 
@@ -558,12 +558,12 @@ protected TableLayoutEnum $layout = TableLayoutEnum::GRID;
 **🚀 Performance**: 97/100 score 
 ## Collegamenti
 
-- [Documentazione Root](../../../docs/translation_standards_links.md)
+- [Documentazione Root](../../../docs/translation-standards-links-2.md)
 - [Regole Traduzioni](translation_rules.md)
-- [Best Practices Filament](filament_best_practices.md)
-- [Componenti UI](components.md)
+- [Best Practices Filament](filament-best-practices-2.md)
+- [Componenti UI](wiki/reference/raccolta-interfaccia-parte-b.md#components-000ec40866)
 - [TableLayoutEnum Analysis](archive/table_layout_enum_analysis.md)
-- [TableLayoutEnum Usage](table-layout-enum-usage.md)
+- [TableLayoutEnum Usage](wiki/reference/raccolta-interfaccia-parte-f.md#table-layout-enum-usage-77b78df1aa)
 - **[REGOLA CRITICA: MAI usare ->label()](archive/never_use_label_rule.md)**
 - **[REGOLA CRITICA: SEMPRE usa transClass()](archive/transclass_rule.md)**
 

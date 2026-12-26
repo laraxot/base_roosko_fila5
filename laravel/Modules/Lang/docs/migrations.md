@@ -1,9 +1,9 @@
 ---
-title: "migrations"
+title: "Migrations"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-12-24
 qmd: "migrations"
 issues: []
 discussions: []
@@ -22,10 +22,8 @@ Nel modulo Lang, ogni modello database-backed ha esattamente una migrazione corr
 | Model | Migration | Status |
 |-------|-----------|--------|
 | `LanguageLine` | `2024_03_20_000001_create_language_lines_table.php` | ✅ DB-backed |
-| `Post` | `2026_01_21_211814_create_posts_table.php` + update UUID | ✅ DB-backed |
-| `Translation` | `2026_01_21_211815_create_translations_table.php` + update UUID | ✅ DB-backed |
-| `Post` | `2026_01_21_211814_create_posts_table.php` + `2026_11_05_100000_create_posts_table.php` | ✅ DB-backed |
-| `Translation` | `2026_01_21_211815_create_translations_table.php` + `2026_11_05_100001_create_translations_table.php` | ✅ DB-backed |
+| `Post` | owner `2026_12_16_140000_create_posts_table.php`, più le versioni precedenti elencate sotto | ✅ DB-backed |
+| `Translation` | owner `2026_12_16_140001_create_translations_table.php`, più le versioni precedenti elencate sotto | ✅ DB-backed |
 | `TranslationFile` | *none* (uses Sushi trait) | ✅ In-memory |
 
 **Parity Rule**: `TranslationFile` estende `BaseModel` con il trait `Sushi` (in-memory model), quindi non richiede una migrazione di creazione. Le migrazioni additive di aggiornamento sono distinte dalle migrazioni di creazione e non violano la parità modello/tabella.
@@ -69,26 +67,24 @@ Modello Sushi (in-memory, non-persistent) che carica dinamicamente file di tradu
 Tutti i filename mantengono timestamp, azione, tabella owner plurale in
 `snake_case` e suffisso `_table.php`. Le creazioni seguono
 `YYYY_MM_DD_HHMMSS_create_<table_plurale>_table.php`; `XotBaseMigration`
-singularizza la tabella e ricava il modello. Le migrazioni additive usano un
+singolarizza la tabella e ricava il modello. Le migrazioni additive usano un
 verbo descrittivo (per esempio `update_<table_plurale>_table`) e dichiarano
 `$model_class`, perché il modello non è derivabile dal pattern `create_*_table`.
-singularizza la tabella e ricava il modello. Una tabella ha una sola migrazione
+Una tabella ha una sola migrazione
 owner `create_*_table`: i cambi colonna si applicano dentro il suo `tableUpdate()`
 e si cambia il timestamp (one-migration-per-model). Le eccezioni `add_*` /
 `update_*` / `fix_*` già pubblicate restano finché non sono consolidate.
 
-Esempi:
+File presenti in `Modules/Lang/database/migrations/` (13, elencati il 2026-12-24):
 
-- `2024_03_20_000001_create_language_lines_table.php`: creazione `LanguageLine`.
-- `2026_01_21_211814_create_posts_table.php`: creazione `Post`.
-- `2026_01_21_211815_create_translations_table.php`: creazione `Translation`.
-- `2026_11_05_100000_update_posts_table.php`: aggiornamento `Post`.
-- `2026_11_05_100001_update_translations_table.php`: aggiornamento `Translation`.
-- `2026_11_05_100000_create_posts_table.php`: migrazione owner `Post`, inclusa la compatibilità UUID.
-- `2026_11_05_100001_create_translations_table.php`: migrazione owner `Translation`, inclusa la compatibilità UUID.
+- `2024_03_20_000001_create_language_lines_table.php`: `LanguageLine`.
+- `create_posts_table`: `2026_01_21_211814`, `2026_08_06_190000`, `2026_11_05_100000`, `2026_12_16_140000`.
+- `create_translations_table`: `2026_01_21_211815`, `2026_08_06_190100`, `2026_11_05_100001`, `2026_12_16_140001`.
+- `2026_11_05_100000_update_posts_table.php` e `2026_11_05_100000_update_user_id_uuid_on_posts_table.php`: UUID su `Post`.
+- `2026_11_05_100001_update_translations_table.php` e `2026_11_05_100001_update_user_id_uuid_on_translations_table.php`: UUID su `Translation`.
 
 L'audit del naming sulle migrazioni dei moduli è documentato nella
-[story BMAD di convenzione](./bmad/stories/user-id-uuid-migration-convention.story.md):
+[story BMAD di convenzione](./stories/0082-user-id-uuid-migration-convention.story.md):
 245 file su 252 in `Modules/*/database/migrations/` rispettano il formato
 `timestamp_azione_modello-plurale_table.php`; `Themes/*/database/migrations/`
 non contiene migrazioni. Le sette eccezioni già pubblicate sono censite nella
@@ -278,7 +274,7 @@ echo "Migrations: $MIGRATIONS"
 **Expected**:
 ```
 Models with DB: 3
-Migrations: 3
+Migrations: 13
 ```
 
 ### List migrations with their models
@@ -350,7 +346,7 @@ php artisan migrate --path=Modules/Lang/database/migrations
 
 ## Audit Status
 
-**Date**: 2026-07-15  
+**Date**: 2026-07-15 (prima delle migrazioni di agosto, novembre e dicembre: da rifare)  
 **Status**: ✅ COMPLIANT: 100% parity (3 DB models = 3 migrations)  
 **XotBaseMigration compliance**: ✅ All 3 migrations conform  
 **Naming compliance**: ✅ All follow `create_` prefix convention  

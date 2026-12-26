@@ -32,12 +32,12 @@ updated: 2026-10-07
 
 ## Shard
 
-- [brainstorming/module-opportunities.md](brainstorming/module-opportunities.md) — domande ad alto valore, ipotesi e rischi del modulo
+- [brainstorming/module-opportunities.md](../wiki/reference/raccolta-storie-e-requisiti.md#module-opportunities-7f8b1a9f86) — domande ad alto valore, ipotesi e rischi del modulo
 
 ## Decisioni da prendere (evidenza sui file)
 
 ### D1 — Due implementazioni di `TableLayoutTrait`
-- [brainstorming/module-opportunities.md](brainstorming/module-opportunities.md) - domande ad alto valore, ipotesi e rischi del modulo
+- [brainstorming/module-opportunities.md](../wiki/reference/raccolta-storie-e-requisiti.md#module-opportunities-7f8b1a9f86) - domande ad alto valore, ipotesi e rischi del modulo
 
 ## Decisioni da prendere (evidenza sui file)
 
@@ -76,18 +76,18 @@ updated: 2026-10-07
 ### D6 - Widget congelati
 
 In `app/Filament/Widgets/` coesistono `UserCalendarWidget.php` attivo e le varianti `.disabled`, `.disabled2`, `.fila5`. `TestWidget.php` e `TestChartWidget.php` restano in produzione accanto a `app/Filament/Clusters/Test.php` e `app/Filament/Pages/Dashboard.php`.
-**Domanda**: i file `.disabled` sono backlog o spazzatura? Lo storico della conversione Livewire → Filament è in [livewire-widget-decision-log.md](livewire-widget-decision-log.md).
+**Domanda**: i file `.disabled` sono backlog o spazzatura? Lo storico della conversione Livewire → Filament è in [livewire-widget-decision-log.md](../wiki/reference/raccolta-storie-e-requisiti-parte-a.md#livewire-widget-decision-log-ffde0d1b90).
 
 ## Ipotesi già registrate nel modulo
 
-- Le Action (`app/Actions/`) sono il punto di orchestrazione: `GetAllBlocksAction`, `ResolveLocalizedBlockDataAction`, `GetAllIconsAction`, `GetDaysMappingAction`, `GetUserDataAction`, `Panel/ApplyCalendarToPanelAction`.
+- Le Action (`app/Actions/`) sono il punto di orchestrazione: `GetAllBlocksAction`, `GetLocalizedBlockDataAction`, `GetAllIconsAction`, `GetDaysMappingAction`, `GetUserDataAction`, `Panel/ApplyCalendarToPanelAction`.
 - Le Resource Filament sono adattatori: il modulo non ha Resource CRUD proprie, solo `app/Filament/Resources/Pages/BaseListRecords.php`.
 - I test esistenti (77 file) sono evidenza parziale: i nomi `UiGapCloser100Test`, `UiRemainingCoverage100Test`, `UiHighestMissCoverageTest` indicano campionamento guidato dal gap, non copertura esaustiva del design system.
 
 ## Prossime mosse
 
-1. Risolvere D1–D5 in [epics/epic-1-design-system-components.md](epics/epic-1-design-system-components.md).
-2. Aggiornare [architecture.md](architecture.md) quando una duplicazione viene sciolta.
+1. Risolvere D1–D5 in [epics/epic-1-design-system-components.md](../wiki/reference/raccolta-storie-e-requisiti.md#epic-1-design-system-components-de5db45ab3).
+2. Aggiornare [architecture.md](../wiki/reference/raccolta-storie-e-requisiti.md#architecture-93fb08bfac) quando una duplicazione viene sciolta.
 3. Portare ogni decisione chiusa nelle story in `stories/`.
 # Brainstorming - Modulo UI
 
@@ -111,8 +111,8 @@ In `app/Filament/Widgets/` coesistono `UserCalendarWidget.php` attivo e le varia
 
 - [DOMANDA 1]
 - [DOMANDA 2]
-1. Risolvere D1-D5 in [epics/epic-1-design-system-components.md](epics/epic-1-design-system-components.md).
-2. Aggiornare [architecture.md](architecture.md) quando una duplicazione viene sciolta.
+1. Risolvere D1-D5 in [epics/epic-1-design-system-components.md](../wiki/reference/raccolta-storie-e-requisiti.md#epic-1-design-system-components-de5db45ab3).
+2. Aggiornare [architecture.md](../wiki/reference/raccolta-storie-e-requisiti.md#architecture-93fb08bfac) quando una duplicazione viene sciolta.
 3. Portare ogni decisione chiusa nelle story in `stories/`.
 
 ## Opzioni sui finding (2026-11-16)

@@ -86,8 +86,6 @@ return [
         'privacy_policy' => 'Ho letto e accetto l\'informativa sulla privacy',
         'terms' => 'Accetto i termini e le condizioni d\'uso',
         'marketing' => 'Desidero ricevere comunicazioni di marketing (facoltativo)',
-        'privacy_checkbox_html' => 'Ho letto l\'<a href=":privacy_url" target="_blank" class="text-primary-600 dark:text-primary-400 underline font-semibold hover:text-primary-700">Informativa privacy</a>',
-        'terms_checkbox_html' => 'Accetto i <a href=":terms_url" target="_blank" class="text-primary-600 dark:text-primary-400 underline font-semibold hover:text-primary-700">Termini e condizioni</a>',
         'required_consent_missing' => 'Devi accettare tutti i consensi obbligatori per procedere.',
     ],
     'actions' => [

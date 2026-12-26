@@ -15,6 +15,7 @@ use Modules\Gdpr\Actions\SaveGdprConsentsAction;
 use Modules\Gdpr\Actions\Validation\ValidateGdprConsentAction;
 use Modules\Gdpr\Actions\Validation\ValidateUserDataAction;
 use Modules\User\Actions\Activity\LogRegistrationAction;
+use Modules\User\Actions\Auth\IsPublicRegistrationEnabledAction;
 use Modules\User\Actions\User\CreateUserAction;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use Modules\Xot\Filament\Widgets\XotBaseWidget;
@@ -102,7 +103,7 @@ class RegisterWidget extends XotBaseWidget
 
     public static function canView(): bool
     {
-        return ! Auth::check();
+        return ! Auth::check() && app(IsPublicRegistrationEnabledAction::class)->execute();
     }
 
     /**
@@ -116,6 +117,8 @@ class RegisterWidget extends XotBaseWidget
 
     public function submit(): void
     {
+        abort_unless(self::canView(), 404);
+
         // Ogni invio conta, valido o no: serve a frenare chi riempie il modulo in serie
         $throttleKey = 'register|'.request()->ip();
         if (RateLimiter::tooManyAttempts($throttleKey, self::MAX_ATTEMPTS)) {
@@ -123,7 +126,7 @@ class RegisterWidget extends XotBaseWidget
 
             return;
         }
-        RateLimiter::hit($throttleKey, self::DECAY_SECONDS);
+        RateLimiter::increment($throttleKey, self::DECAY_SECONDS);
 
         // Validate form data using Livewire attributes
         $this->validate();

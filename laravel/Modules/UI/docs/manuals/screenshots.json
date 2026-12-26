@@ -1,0 +1,74 @@
+{
+  "shots": [
+    {
+      "name": "login",
+      "path": "/ui/admin/login",
+      "auth": false,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:27:34.251Z",
+        "status": 200,
+        "url": "http://trade.local/ui/admin/login",
+        "bytes": 9306,
+        "sha256": "32c02e107e32648f1d6af58df2f0ce2cc06fa519fde90a7b36be206f8b2f9cd5"
+      }
+    },
+    {
+      "name": "password-reset-request",
+      "path": "/ui/admin/password-reset/request",
+      "auth": false,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:27:38.962Z",
+        "status": 200,
+        "url": "http://trade.local/ui/admin/password-reset/request",
+        "bytes": 8432,
+        "sha256": "d357ed7ee4cb81bd65af1b64881fec47b0c3147a7b67b6730aaf559da5f3a29f"
+      }
+    },
+    {
+      "name": "dashboard",
+      "path": "/ui/admin",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 2500,
+      "captured": {
+        "at": "2026-12-01T11:27:46.667Z",
+        "status": 200,
+        "url": "http://trade.local/ui/admin",
+        "bytes": 33228,
+        "sha256": "f29ab308b27ee68a91b7c7c7641b4a1a6908cde0e2f5bb450bab7d8288258784"
+      }
+    },
+    {
+      "name": "setting",
+      "path": "/ui/admin/setting",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:27:50.513Z",
+        "status": 200,
+        "url": "http://trade.local/ui/admin/setting",
+        "bytes": 16318,
+        "sha256": "6ee5729127998c2f18a68f0f356b3d07df8dd30714fa6b38d31f106f53dfb15c"
+      }
+    },
+    {
+      "name": "test-cluster",
+      "path": "/ui/admin/test",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:27:55.108Z",
+        "status": 200,
+        "url": "http://trade.local/ui/admin/test",
+        "bytes": 9368,
+        "sha256": "5779d5bb8c394e2d6a2f9c45f66aebab61730e0efd225e2f8ca3cbfe33b348fa"
+      }
+    }
+  ]
+}

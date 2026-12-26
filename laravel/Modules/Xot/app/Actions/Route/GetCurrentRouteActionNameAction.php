@@ -7,6 +7,9 @@ namespace Modules\Xot\Actions\Route;
 use Illuminate\Support\Str;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Restituisce il nome del metodo del controller della route corrente, in snake_case.
+ */
 class GetCurrentRouteActionNameAction
 {
     use QueueableAction;

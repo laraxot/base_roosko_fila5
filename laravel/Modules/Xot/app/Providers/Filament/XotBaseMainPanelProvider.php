@@ -23,8 +23,13 @@ use Modules\User\Filament\Pages\MyProfilePage;
 use Modules\Xot\Actions\Filament\GetModulesNavigationItems;
 use Modules\Xot\Actions\Filament\GetSidebarStateScriptAction;
 use Modules\Xot\Actions\Panel\ApplyMetatagToPanelAction;
+use Modules\Xot\Actions\Panel\ApplyMultiFactorAuthenticationToPanelAction;
+use Modules\Xot\Datas\XotData;
 use Modules\Xot\Filament\AvatarProviders\InitialsAvatarProvider;
+use Modules\Xot\Filament\Pages\Auth\PanelLogin;
 use Modules\Xot\Filament\Pages\MainDashboard;
+use Modules\Xot\Http\Middleware\EnsureMultiFactorChallengePassedMiddleware;
+use Modules\Xot\Http\Middleware\SecurityHeadersMiddleware;
 use Modules\Xot\Http\Middleware\SetPanelLocaleFromUserMiddleware;
 
 abstract class XotBaseMainPanelProvider extends PanelProvider
@@ -34,17 +39,10 @@ abstract class XotBaseMainPanelProvider extends PanelProvider
     public function panel(Panel $panel): Panel
     {
         $panel->id('admin')
-            ->path('admin');
-
-        $modules = app('modules');
-        $hasCms = is_object($modules) && method_exists($modules, 'has')
-            ? (bool) $modules->has('Cms')
-            : false;
-
-        if (! $hasCms) {
-            // $panel->login(Login::class);
-            $panel->login();
-        }
+            ->path('admin')
+            // Anche il panel root deve segnare la sessione dopo la challenge MFA.
+            // Il panel CMS ha id/percorso propri e non sostituisce il login di /admin.
+            ->login(PanelLogin::class);
 
         $panel = $panel
             ->passwordReset()
@@ -53,6 +51,12 @@ abstract class XotBaseMainPanelProvider extends PanelProvider
             ->sidebarFullyCollapsibleOnDesktop()
             ->spa()
             ->profile(null, true);
+
+        // Stessa modalita' MFA del dominio dei pannelli modulo: qui c'e' il profilo, da cui la si attiva se facoltativa.
+        // @see Modules/Xot/docs/adr/0047-mfa-mode-per-domain.md
+        // @see Modules/Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md#0211-mfa-facoltativa-personale2022-story-b4589d2d6e
+        $panel = app(ApplyMultiFactorAuthenticationToPanelAction::class)
+            ->execute($panel, XotData::make()->multi_factor_authentication);
 
         $panel = app(ApplyMetatagToPanelAction::class)->execute(panel: $panel);
 
@@ -100,6 +104,11 @@ abstract class XotBaseMainPanelProvider extends PanelProvider
                 SubstituteBindings::class,
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
+                // Header di sicurezza (CSP, HSTS, X-Frame-Options): i pannelli non usano il
+                // gruppo `web`, quindi SecurityMiddleware non li raggiungeva (REQ-33, #76).
+                // Questo provider non estende XotBasePanelProvider: il panel id `admin`
+                // va elencato qui, nello stesso punto dei pannelli modulo.
+                SecurityHeadersMiddleware::class,
             ])
             ->authMiddleware([
                 Authenticate::class,
@@ -107,6 +116,8 @@ abstract class XotBaseMainPanelProvider extends PanelProvider
             // Lingua preferita dell'utente (users.lang): persistente, vale anche per le richieste Livewire.
             ->authMiddleware([
                 SetPanelLocaleFromUserMiddleware::class,
+                // Chi ha l'MFA attiva entra solo dopo il codice, da qualunque login arrivi (ADR Xot 0049).
+                EnsureMultiFactorChallengePassedMiddleware::class,
             ], isPersistent: true)
             // Fix "This page has expired" (Livewire) sulla pagina di login del
             // panel admin principale: vedi spiegazione e riproduzione in
@@ -147,9 +158,10 @@ abstract class XotBaseMainPanelProvider extends PanelProvider
          */
         $panel->navigationItems($navs);
 
-        // Temporaneamente disabilitato per debug tenancy
-        // $profile_url = MyProfilePage::getUrl(panel: $panel->getId());
-        $profile_url = '#';
+        // L'URL si risolve al render: al boot del provider le rotte non ci sono ancora e `getUrl()` fallirebbe.
+        // Con l'MFA facoltativa e' da questa pagina che l'utente la attiva (ADR Xot 0047).
+        // Il link «#» era un debug tenancy: toglieva la pagina da cui si attiva il secondo fattore.
+        $panelId = $panel->getId();
 
         $profileLabelRaw = __('user::default.profile.my_profile');
         $profileLabel = is_string($profileLabelRaw) ? $profileLabelRaw : null;
@@ -157,7 +169,7 @@ abstract class XotBaseMainPanelProvider extends PanelProvider
         $panel->userMenuItems([
             Action::make('profile')
                 ->label($profileLabel)
-                ->url($profile_url)
+                ->url(static fn (): string => MyProfilePage::getUrl(panel: $panelId))
                 ->icon('heroicon-o-user'),
         ]);
 

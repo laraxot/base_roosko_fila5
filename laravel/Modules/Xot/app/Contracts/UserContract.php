@@ -8,7 +8,7 @@ use Filament\Models\Contracts\HasName;
 use Filament\Models\Contracts\HasTenants;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -43,10 +43,10 @@ use Spatie\Permission\Traits\HasRoles;
  * @property string|null $current_team_id
  * @property TeamContract $currentTeam
  * @property ProfileContract|null $profile
- * @property Collection<int, UserRole> $roles
- * @property Collection<int, Team> $membershipTeams
- * @property Collection<int, Team> $teams
- * @property Collection<int, Tenant> $tenants
+ * @property EloquentCollection<int, UserRole> $roles
+ * @property EloquentCollection<int, Team> $membershipTeams
+ * @property EloquentCollection<int, Team> $teams
+ * @property EloquentCollection<int, Tenant> $tenants
  *
  * @phpstan-require-extends Model
  *
@@ -85,28 +85,28 @@ interface UserContract extends Authenticatable, HasMedia, HasName, HasTenants, M
      * Determine if the model has (one of) the given role(s).
      */
     /**
-     * @param  string|int|array<int|string>|UserRole|Collection<int, UserRole>  $roles
+     * @param  string|int|array<int|string>|UserRole|EloquentCollection<int, UserRole>  $roles
      */
     public function hasRole(
-        string|int|array|UserRole|Collection $roles,
+        string|int|array|UserRole|EloquentCollection $roles,
         ?string $guard = null,
     ): bool;
 
     /**
      * Assign the given role to the model.
      *
-     * @param  array<int|string>|string|int|UserRole|Collection<int, UserRole>  $roles
+     * @param  array<int|string>|string|int|UserRole|EloquentCollection<int, UserRole>  $roles
      * @return $this
      */
-    public function assignRole(array|string|int|UserRole|Collection $roles = []): static;
+    public function assignRole(array|string|int|UserRole|EloquentCollection $roles = []): static;
 
     /**
      * Remove all current roles and set the given ones.
      *
-     * @param  array<int|string>|string|int|UserRole|Collection<int, UserRole>  $roles
+     * @param  array<int|string>|string|int|UserRole|EloquentCollection<int, UserRole>  $roles
      * @return $this
      */
-    public function syncRoles(array|string|int|UserRole|Collection $roles = []): static;
+    public function syncRoles(array|string|int|UserRole|EloquentCollection $roles = []): static;
 
     /**
      * Determine if the model has (one of) the given permission(s).
@@ -156,7 +156,7 @@ interface UserContract extends Authenticatable, HasMedia, HasName, HasTenants, M
     /**
      * Revoke the given role from the model.
      *
-     * @param  string|int|array<int|string>|UserRole|Collection<int, UserRole>|\BackedEnum  ...$role
+     * @param  string|int|array<int|string>|UserRole|EloquentCollection<int, UserRole>|\BackedEnum  ...$role
      * @return $this
      */
     public function removeRole(...$role): static;

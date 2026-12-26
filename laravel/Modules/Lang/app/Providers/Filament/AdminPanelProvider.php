@@ -12,6 +12,9 @@ class AdminPanelProvider extends XotBasePanelProvider
 {
     protected string $module = 'Lang';
 
+    /**
+     * Aggiunge SpatieTranslatable al pannello admin Lang.
+     */
     #[\Override]
     public function panel(Panel $panel): Panel
     {

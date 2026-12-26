@@ -6,6 +6,9 @@ namespace Modules\Xot\Actions\Class;
 
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Ritorna il percorso del file sorgente di una classe.
+ */
 class GetFilenameByClassnameAction
 {
     use QueueableAction;

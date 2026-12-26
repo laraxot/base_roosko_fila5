@@ -6,17 +6,26 @@ namespace Modules\Notify\Channels;
 
 use Exception;
 use Illuminate\Notifications\Notification;
-use Modules\Notify\Actions\SMS\SendSmsFactorSMSAction;
+use Modules\Notify\Actions\SMS\SendNetfunSMSAction;
 use Modules\Notify\Datas\SmsData;
 
+/**
+ * Delivers notifications through the Netfun SMS provider.
+ */
 class NetfunChannel
 {
+    /**
+     * Netfun, non SmsFactor: il canale prende il nome dal fornitore e deve usarne il token
+     * (sms.drivers.netfun.token). Prima iniettava SendSmsFactorSMSAction, quindi gli SMS
+     * indirizzati a Netfun partivano da SMSFactor, che richiede un token diverso.
+     */
     public function __construct(
-        private readonly SendSmsFactorSMSAction $action,
-    ) {}
+        private readonly SendNetfunSMSAction $action,
+    ) {
+    }
 
     /**
-     * Il ritorno è quello di SendSmsFactorSMSAction::execute(), già tipizzato alla fonte.
+     * Il ritorno è quello di SendNetfunSMSAction::execute(), già tipizzato alla fonte.
      *
      * @return array{status_code: int, status_txt: string}|null
      */

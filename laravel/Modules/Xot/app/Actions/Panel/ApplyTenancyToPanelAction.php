@@ -10,6 +10,10 @@ use Modules\User\Filament\Pages\Tenancy\RegisterTenant;
 use Modules\Xot\Datas\XotData;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Configura la multi-tenancy di un pannello Filament con la classe tenant di `XotData`, registrazione e profilo
+ * del modulo User.
+ */
 class ApplyTenancyToPanelAction
 {
     use QueueableAction;

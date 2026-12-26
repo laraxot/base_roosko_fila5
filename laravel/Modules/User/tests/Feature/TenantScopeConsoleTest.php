@@ -7,7 +7,7 @@ namespace Modules\User\Tests\Feature;
 use Filament\Facades\Filament;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Contracts\Foundation\Application;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Support\Facades\Artisan;
 use Modules\User\Database\Factories\TenantFactory;
 use Modules\User\Database\Factories\UserFactory;
@@ -143,7 +143,7 @@ describe('Tenant Scope Console', function (): void {
 
         $users = User::query()->limit(1)->get();
 
-        Assert::assertInstanceOf(Collection::class, $users);
+        Assert::assertInstanceOf(EloquentCollection::class, $users);
     });
 
     test('allows user creation when filament context is not available', function (): void {

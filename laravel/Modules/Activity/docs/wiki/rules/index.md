@@ -19,10 +19,10 @@ status: draft
 
 ## Available Rules
 - [best-practices](./best-practices.md) — DRY/KISS, centralized orchestration, clean code principles
-- [phpstan-pest-discipline](../concepts/phpstan-pest-discipline.md) — PHPStan dal root Laravel; `phpstan.neon` intoccabile; test Activity sempre Pest
+- [phpstan-pest-discipline](../reference/raccolta-verifiche-parte-d.md#phpstan-pest-discipline-6fe2823c5f) — PHPStan dal root Laravel; `phpstan.neon` intoccabile; test Activity sempre Pest
 - [context-overflow-prevention](../../../../../../docs/wiki/rules/context-overflow-prevention.md) — prevenzione 262K token overflow; file vietati; tool output compression
 
-- [xotbase-resource-zen-pattern](../concepts/xotbase-resource-zen-pattern.md) — NON override form()/table(), auto-discovery Schemas/Tables
+- [xotbase-resource-zen-pattern](../reference/raccolta-architettura.md#xotbase-resource-zen-pattern-a36b3b0bb7) — NON override form()/table(), auto-discovery Schemas/Tables
 - [code-redundancy-deep-dive-2026-05](../../../../../docs/wiki/audits/code-redundancy-deep-dive-2026-05.md) — 2026-05 deep audit of duplication across the monorepo (technical + zen/political/philosophical reflections). Activity module must contribute local findings.
 - [filament-resource-property](../../../../../../docs/wiki/rules/filament-resource-property.md) — `$resource` è `protected static`
 - [filament-rules-summary](../../../../../../docs/wiki/rules/filament-rules-summary.md) — no `->label()`, XotBase sempre

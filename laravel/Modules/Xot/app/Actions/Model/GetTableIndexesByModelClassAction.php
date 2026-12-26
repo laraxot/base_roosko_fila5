@@ -9,6 +9,9 @@ use Illuminate\Database\Eloquent\Model;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
+/**
+ * Elenca gli indici della tabella di un modello, via schema manager Doctrine.
+ */
 class GetTableIndexesByModelClassAction
 {
     use QueueableAction;

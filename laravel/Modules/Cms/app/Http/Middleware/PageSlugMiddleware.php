@@ -7,26 +7,56 @@ namespace Modules\Cms\Http\Middleware;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Modules\Cms\Actions\GetPageAction;
 use Modules\Cms\Actions\ValidatePageMiddlewareAction;
 use Modules\Cms\Models\Page;
 use Symfony\Component\HttpFoundation\Response;
 
+/**
+ * Applica la protezione dichiarata dal contenuto CMS senza conoscere domini applicativi.
+ *
+ * @contract docs/contracts/page-slug-middleware.md
+ *
+ * @see Modules/Cms/docs/contracts/page-slug-middleware.md
+ */
 class PageSlugMiddleware
 {
-    /**
-     * Gruppi gia' applicati dallo stack Folio: una voce `web` nel JSON non ha effetto.
-     * Prima faceva `Target class [web] does not exist` (500 per tutti): D17, 2026-10-13.
-     */
-    private const array GROUPS_ALREADY_APPLIED = ValidatePageMiddlewareAction::FOLIO_APPLIED_GROUPS;
-
     protected Kernel $kernel;
 
+    /** @see Modules/Cms/docs/adr/0001-cms-owns-page-resolution.md */
     public function handle(Request $request, \Closure $next): Response
     {
+        $this->rejectLegacyProfileRoutes($request);
         $middlewares = $this->middlewaresOrRefuse($request);
 
         // Execute middlewares manually in a chain (con lista vuota la catena chiama solo `$next`).
         return $this->executeMiddlewareChain($request, $middlewares, $next);
+    }
+
+    /**
+     * @see Modules/Cms/docs/adr/0001-cms-owns-page-resolution.md
+     */
+    private function rejectLegacyProfileRoutes(Request $request): void
+    {
+        $route = $request->route();
+        if ($route === null) {
+            return;
+        }
+
+        $container0 = $route->parameter('container0');
+        $slug0 = $route->parameter('slug0');
+        if (! is_string($container0) || ! is_string($slug0) || $slug0 === '') {
+            return;
+        }
+
+        if (! in_array($container0, ['profile', 'user', 'users'], true)) {
+            return;
+        }
+
+        $resolved = app(GetPageAction::class)->execute($container0, $slug0);
+        if ($resolved->item === null) {
+            abort(404);
+        }
     }
 
     /**
@@ -60,7 +90,7 @@ class PageSlugMiddleware
             $middlewares = app(ValidatePageMiddlewareAction::class)->execute($declared);
             foreach ($middlewares as $middleware) {
                 $name = $this->parseMiddleware($middleware)[0];
-                if (! \in_array($name, self::GROUPS_ALREADY_APPLIED, true)) {
+                if (! \in_array($name, ValidatePageMiddlewareAction::FOLIO_APPLIED_GROUPS, true)) {
                     $this->assertResolvable($this->resolveMiddlewareClass($name), $middleware);
                 }
             }
@@ -127,19 +157,30 @@ class PageSlugMiddleware
         if ($segments !== [] && \in_array($segments[0], array_keys((array) config('laravellocalization.supportedLocales', [])), true)) {
             array_shift($segments);
         }
+        $container0 = $route->parameter('container0');
+        $name = $route->getName();
+        // La pagina Folio cerca prima il file del contenitore e poi lo slug semplice.
+        if ($name === 'container0.index' && is_string($container0) && $container0 !== '') {
+            $candidates[] = $container0.'.index';
+            $candidates[] = $container0;
+        }
         if ($segments !== []) {
             $candidates[] = implode('.', $segments);
         }
 
-        $name = $route->getName();
         if (\is_string($name) && $name !== '') {
             $candidates[] = $name;
         }
 
-        $container0 = $route->parameter('container0');
         $slug0 = $route->parameter('slug0');
         if (\is_string($container0) && $container0 !== '' && \is_string($slug0) && $slug0 !== '') {
+            // Stesso ordine di ResolvePageAction: pagina esatta '{c}.{s}', poi la vista generica '{c}.view'
+            // (dettaglio dinamico, es. /predicts/{slug}). Senza '{c}.view' i middleware dichiarati dalla
+            // pagina di dettaglio non venivano applicati.
             $candidates[] = $container0.'.'.$slug0;
+            if ($route->parameter('container1') === null) {
+                $candidates[] = $container0.'.view';
+            }
         }
 
         // Route a 3 segmenti ({container0}/{slug0}/{container1}, es. /restaurants/{slug}/menu):
@@ -158,10 +199,15 @@ class PageSlugMiddleware
             $candidates[] = $container0.'.'.$slug;
         }
 
-        foreach (['slug0', 'slug'] as $param) {
-            $value = $route->parameter($param);
-            if (\is_string($value) && $value !== '') {
-                $candidates[] = $value;
+        // Lo slug nudo vale solo per le route senza contenitore (/{lingua}/{slug}). Sotto un contenitore
+        // '{c}/{s}' e' un'altra pagina: /it/settings/profile prendeva l'auth della pagina 'profile' e
+        // rimandava l'ospite al login invece di rispondere 404 (pagina inesistente).
+        if (! (\is_string($container0) && $container0 !== '') && ! (\is_string($container) && $container !== '')) {
+            foreach (['slug0', 'slug'] as $param) {
+                $value = $route->parameter($param);
+                if (\is_string($value) && $value !== '') {
+                    $candidates[] = $value;
+                }
             }
         }
 
@@ -226,7 +272,7 @@ class PageSlugMiddleware
 
         [$middlewareClass, $parameters] = $this->parseMiddleware($middleware);
 
-        if (\in_array($middlewareClass, self::GROUPS_ALREADY_APPLIED, true)) {
+        if (\in_array($middlewareClass, ValidatePageMiddlewareAction::FOLIO_APPLIED_GROUPS, true)) {
             return $this->executeMiddlewareChain($request, $middlewares, $finalNext);
         }
 
@@ -264,13 +310,9 @@ class PageSlugMiddleware
      */
     protected function resolveMiddlewareClass(string $middleware): string
     {
-        // Get middleware aliases from HTTP kernel
-        // $kernel = app(\Illuminate\Contracts\Http\Kernel::class);
-
-        // Try to get from route middleware (custom middleware)
-        // method_exists will always be true for Http\Kernel, so we can remove the check
+        // `getRouteMiddleware()` e' deprecato: si chiama `getMiddlewareAliases()` direttamente. Niente `method_exists()`:
+        // sul mock del contratto e' falso, gli alias sparirebbero e la protezione dichiarata dalla pagina non si risolverebbe.
         /** @var array<string, class-string> $routeMiddleware */
-        // `getRouteMiddleware()` e' deprecato e delega a `getMiddlewareAliases()`.
         $routeMiddleware = $this->kernel->getMiddlewareAliases();
         if (isset($routeMiddleware[$middleware])) {
             /* @var class-string */

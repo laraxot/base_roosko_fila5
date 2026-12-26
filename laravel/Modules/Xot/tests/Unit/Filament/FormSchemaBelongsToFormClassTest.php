@@ -32,9 +32,6 @@ uses(TestCase::class);
  *
  * File scritto da due sessioni: i primi tre test da `base-ptvx-fila5-be [8397b5]`,
  * gli ultimi tre da `base-ptvx-fila5-92 [6a95f1]`.
- *
- * @see docs/wiki/rules/form-schema-lives-on-form-class.md
- * @see laravel/Modules/Xot/docs/stories/18.21.getformschema-ownership-regressione-e-guardia.story.md
  */
 
 /**

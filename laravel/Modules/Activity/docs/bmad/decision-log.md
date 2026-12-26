@@ -6,7 +6,7 @@ updated: 2026-11-16
 module: Activity
 qmd: "decision log Activity ADR registro append-only redazione login listener migrazioni"
 related:
-  - ./audits/activity-audit.md
+  - ./audits/0008-activity-audit.md
   - ./epics.md
 ---
 

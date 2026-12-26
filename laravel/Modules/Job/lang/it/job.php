@@ -359,7 +359,10 @@ return [
             'description' => '',
         ],
         'value' => [
+            'label' => 'value',
+            'placeholder' => 'value',
             'helper_text' => '',
+            'description' => 'value',
         ],
     ],
     'actions' => [
@@ -412,6 +415,36 @@ return [
             'label' => 'Riprova Falliti',
             'icon' => 'heroicon-o-arrow-path',
             'tooltip' => 'Riprova tutti i job falliti',
+        ],
+        'applyFilters' => [
+            'label' => 'Applica filtri',
+        ],
+        'resetFilters' => [
+            'label' => 'Azzera filtri',
+        ],
+        'openFilters' => [
+            'label' => 'Filtri',
+        ],
+        'applyTableColumnManager' => [
+            'label' => 'Applica colonne',
+        ],
+        'openColumnManager' => [
+            'label' => 'Scegli colonne',
+        ],
+        'resetColumnManager' => [
+            'label' => 'Ripristina colonne',
+        ],
+        'reorderRecords' => [
+            'label' => 'Riordina',
+        ],
+        'profile' => [
+            'label' => 'Profilo',
+        ],
+        'logout' => [
+            'label' => 'Esci',
+        ],
+        'createAnother' => [
+            'label' => 'Crea e aggiungi un altro',
         ],
     ],
     'messages' => [
@@ -547,5 +580,18 @@ return [
     'stream_widget' => [
         'start_stop' => 'Avvia/Ferma',
         'time' => 'Ora',
+    ],
+    'board' => [
+        'intro' => 'Job in coda, divisi per stato. Ogni colonna mostra al massimo :limit job.',
+        'failed' => '{1} C\'è :count job fallito: apri l\'elenco.|[2,*] Ci sono :count job falliti: apri l\'elenco.',
+        'queue' => 'Coda',
+        'attempts' => 'Tentativi',
+        'available_at' => 'Da eseguire dal',
+        'empty' => 'Nessun job.',
+        'columns' => [
+            'waiting' => 'In attesa',
+            'delayed' => 'Programmati',
+            'running' => 'In esecuzione',
+        ],
     ],
 ];

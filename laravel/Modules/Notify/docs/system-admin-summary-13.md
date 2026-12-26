@@ -3,7 +3,7 @@ title: "system admin summary 2026 03 13"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "system admin summary 2026 03 13"
 issues: []
 discussions: []
@@ -161,7 +161,7 @@ vm.dirty_background_ratio=5     # Background writeback
 ## 📝 Files Created
 
 ### Documentation
-1. **[docs/OLLAMA_OPTIMIZATION_GUIDE.md](docs/OLLAMA_OPTIMIZATION_GUIDE.md)**
+1. **[ollama-optimization-guide-2.md](ollama-optimization-guide-2.md)**
    - Complete optimization guide
    - Model recommendations
    - Performance tips
@@ -321,9 +321,9 @@ systemctl is-active apache2 ollama
 
 ## 📚 Documentation References
 
-- [Ollama Optimization Guide](docs/OLLAMA_OPTIMIZATION_GUIDE.md)
-- [Documentation Governance](docs/DOCUMENTATION_GOVERNANCE.md)
-- [Master Documentation Index](docs/MASTER_DOCUMENTATION_INDEX.md)
+- [Ollama Optimization Guide](ollama-optimization-guide-2.md)
+- [Documentation Governance](wiki/integrations/_da-riconciliare/documentation-governance-2.md)
+- [Master Documentation Index](wiki/integrations/_da-riconciliare/master-documentation-index-2.md)
 
 ---
 

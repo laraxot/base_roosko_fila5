@@ -517,6 +517,6 @@ tests/Unit
 
 - Tutti i comandi console sono autoregistrati tramite la struttura di XotBaseServiceProvider.
 - Non aggiungere mai manualmente $this->commands([...]) nei provider.
-- Perché? Vedi [lang-service-provider.md](./lang-service-provider.md) e [PHILOSOPHY.md](philosophy.md)
-- Perché? Vedi [lang-service-provider.md](./lang-service-provider.md) e [PHILOSOPHY.md](philosophy.md)
-- Perché? Vedi [lang-service-provider.md](./lang-service-provider.md) e [PHILOSOPHY.md](philosophy.md)
+- Perché? Vedi [lang-service-provider.md](wiki/reference/raccolta-funzionalita-parte-a.md#lang-service-provider-f93d9299c5) e [philosophy.md](philosophy.md)
+- Perché? Vedi [lang-service-provider.md](wiki/reference/raccolta-funzionalita-parte-a.md#lang-service-provider-f93d9299c5) e [philosophy.md](philosophy.md)
+- Perché? Vedi [lang-service-provider.md](wiki/reference/raccolta-funzionalita-parte-a.md#lang-service-provider-f93d9299c5) e [philosophy.md](philosophy.md)

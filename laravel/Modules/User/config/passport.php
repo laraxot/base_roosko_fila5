@@ -42,6 +42,19 @@ return [
     'scopes' => [
         'view-user' => 'View user information',
         'core-technicians' => 'Access to core technician features',
+        'quaeris-contacts-write' => 'Create contacts in the owner\'s Quaeris surveys',
+        'quaeris-progress-read' => 'Read progress of the owner\'s Quaeris surveys',
+        // Risultati aggregati (module_quaeris_fila5#125/#159): e' l'unica rotta che pubblica
+        // risposte, quindi non condivide lo scope di chi scrive contatti ne' quello
+        // dell'avanzamento, che espone solo conteggi di invio.
+        'quaeris-results-read' => 'Read aggregated results of the owner\'s Quaeris surveys',
+        'quaeris-surveys-activate' => 'Activate Quaeris surveys from a preconfigured template',
+        // Eventi d'intervista multicanale (module_quaeris_fila5#199): scope a se', cosi' un fornitore CATI
+        // registra eventi senza poter scrivere contatti, e i client esistenti non lo ricevono.
+        'quaeris-interview-events-write' => 'Record interview events in the owner\'s Quaeris surveys',
+        // Eventi di servizio del gestore (quaeris-tv/base_quaeris_fila5#1106, M21): scope a se',
+        // un client per gestore dichiarato in service_events.customers.<slug>.api_client_ids.
+        'quaeris-service-events-write' => 'Acquire service events for the declared Quaeris customer',
     ],
 
     /*

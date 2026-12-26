@@ -21,8 +21,6 @@ class AddressField extends XotBaseField
     /** @var string|callable|null */
     public $relationship;
 
-    protected string $view = 'filament-schemas::components.grid';
-
     protected function setUp(): void
     {
         parent::setUp();

@@ -21,23 +21,21 @@ test('map markers action accepts typed filters and returns marker list', functio
 test('map stats action counts nothing on an empty map', function (): void {
     $stats = app(GetMapStatsAction::class)->execute([]);
 
-    Assert::assertSame([], array_filter($stats));
+    Assert::assertSame(['total' => 0, 'categories' => 0], $stats);
 });
 
-it('SENZA SORGENTE nel worktree: map stats action exposes total and categories counters (HEAD e MERGE_HEAD del repo Geo li hanno, GetMapStatsAction.php del worktree e lo stub che torna [])')->todo();
-
-test('export map data action supports typed format constants', function (): void {
+test('export map data action serializes each supported format', function (): void {
     $action = app(ExportMapDataAction::class);
 
-    Assert::assertSame('[]', $action->execute([], ExportMapDataAction::FORMAT_JSON));
-    Assert::assertSame('', $action->execute([], ExportMapDataAction::FORMAT_CSV));
-    Assert::assertStringContainsString('FeatureCollection', $action->execute([], ExportMapDataAction::FORMAT_GEOJSON));
-    Assert::assertStringContainsString('<kml', $action->execute([], ExportMapDataAction::FORMAT_KML));
+    Assert::assertSame('[]', $action->execute([], 'json'));
+    Assert::assertSame('', $action->execute([], 'csv'));
+    Assert::assertStringContainsString('FeatureCollection', $action->execute([], 'geojson'));
+    Assert::assertStringContainsString('<kml', $action->execute([], 'kml'));
 });
 
 test('export map data action falls back to json when the format is omitted or unknown', function (): void {
     $action = app(ExportMapDataAction::class);
 
-    Assert::assertSame($action->execute([], ExportMapDataAction::FORMAT_JSON), $action->execute());
-    Assert::assertSame($action->execute([], ExportMapDataAction::FORMAT_JSON), $action->execute([], 'xlsx'));
+    Assert::assertSame($action->execute([], 'json'), $action->execute());
+    Assert::assertSame($action->execute([], 'json'), $action->execute([], 'xlsx'));
 });

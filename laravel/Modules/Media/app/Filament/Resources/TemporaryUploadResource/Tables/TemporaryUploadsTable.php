@@ -38,6 +38,7 @@ class TemporaryUploadsTable extends XotBaseResourceTable
      */
     public function getTableFilters(): array
     {
+        // la tabella temporary_uploads non ha la colonna "folder" (migrazione 2026_01_18): il filtro dava 500
         return [
             // La tabella temporary_uploads non ha una colonna "folder" (il filtro precedente dava errore 500):
             // si filtra per stato dell'upload.

@@ -6,6 +6,7 @@ return [
     'navigation' => [
         'label' => 'Slack Notification',
         'group' => 'Notifiche',
+        'icon' => 'heroicon-o-paper-airplane',
     ],
     'label' => 'Slack Notification',
     'plural_label' => 'Slack Notification (Plurale)',

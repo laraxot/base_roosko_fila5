@@ -2,19 +2,32 @@
 
 declare(strict_types=1);
 
+/*
+ * QUESTO FILE NON E' LA POLICY CHE GIRA.
+ *
+ * `Modules\User\Datas\PasswordData::make()` non legge `config()`: carica
+ * `config/<tenant>/password.php` (GetTenantConfigArrayAction) e, se manca, usa i default
+ * del costruttore. Nel repo quel file di tenant non esiste, quindi vale quanto scritto qui
+ * sotto, che e' una copia dei default di PasswordData (provata il 2026-12-01 con
+ * `PasswordData::make()` a runtime). Per cambiare la policy di un gestore si crea il file
+ * di tenant; se si cambia un default nel costruttore, si aggiorna anche questo elenco.
+ *
+ * Prima diceva min 6 e tutto spento, e chi lo leggeva (offerta di gara compresa) ne
+ * concludeva una policy debole che in realta' non c'era.
+ *
+ * Rif: module_quaeris_fila5#76, REQ-33.
+ */
 return [
-    'otp_expiration_minutes' => 15, // Durata in minuti della validità della password temporanea
+    'otp_expiration_minutes' => 5, // Durata in minuti della validità della password temporanea
     'otp_length' => 6, // Lunghezza del codice OTP
-    'expires_in' => 30, // The number of days before the password expires.
-    'min' => 6, // The minimum size of the password.
-    'mixedCase' => false, // If the password requires at least one uppercase and one lowercase letter.
-    'letters' => false, // If the password requires at least one letter.
-    'numbers' => false, // If the password requires at least one number.
-    'symbols' => false, // If the password requires at least one symbol.
-    // uppercase
-    'uncompromised' => false, // If the password should not have been compromised in data leaks.
-    'compromisedThreshold' => 1, // The number of times a password can appear in data leaks before being considered compromised.
-    // requireSpecialCharacter(); // at least one special character required
+    'expires_in' => 60, // The number of days before the password expires.
+    'min' => 8, // The minimum size of the password.
+    'mixedCase' => true, // If the password requires at least one uppercase and one lowercase letter.
+    'letters' => true, // If the password requires at least one letter.
+    'numbers' => true, // If the password requires at least one number.
+    'symbols' => true, // If the password requires at least one symbol.
+    'uncompromised' => true, // If the password should not have been compromised in data leaks.
+    'compromisedThreshold' => 0, // The number of times a password can appear in data leaks before being considered compromised.
 ];
 
 /*

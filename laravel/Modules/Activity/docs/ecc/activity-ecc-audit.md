@@ -7,7 +7,7 @@ module: Activity
 qmd: "ECC audit Activity checklist security-review clean-code verification-loop inventario misurato finding"
 related:
   - ./00-index.md
-  - ../bmad/audits/activity-audit.md
+  - ../bmad/audits/0008-activity-audit.md
   - ../bmad/audit.md
 ---
 
@@ -16,7 +16,7 @@ related:
 ## Contratto PTVX
 
 ECC non sostituisce `AGENTS.md`/BMAD. Ogni finding: story BMAD, lock, fix alla causa,
-PHPStan + Pest, aggiornamento docs/QMD. Dettaglio dei finding: [audit profondo](../bmad/audits/activity-audit.md).
+PHPStan + Pest, aggiornamento docs/QMD. Dettaglio dei finding: [audit profondo](../stories/0008-activity-audit.md).
 
 ## Checklist (stato misurato 2026-11-16)
 
@@ -64,4 +64,4 @@ Test svuotati per silenziare: **8 file** (vedi P1-4).
 
 Activity **non** chiama `Folio::path`. File `pages/` sì, mount no.
 Owner mount: `Cms/FolioVolt` (FO); progetti senza Cms → niente surrogato in Activity/App.
-Story: [folio-routing-centralization](../bmad/stories/folio-routing-centralization.story.md).
+Story: [folio-routing-centralization](../stories/0030-folio-routing-centralization.story.md).

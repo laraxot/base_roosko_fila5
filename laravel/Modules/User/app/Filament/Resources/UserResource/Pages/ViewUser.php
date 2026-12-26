@@ -28,8 +28,6 @@ class ViewUser extends BaseViewUser
 
     protected static string $resource = UserResource::class;
 
-    protected string $view = 'user::filament.resources.user.pages.view-user';
-
     protected bool $persistsFiltersInSession = true;
 
     public function filtersForm(Schema $schema): Schema

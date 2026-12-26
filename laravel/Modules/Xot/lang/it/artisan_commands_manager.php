@@ -82,17 +82,13 @@ return [
         'save' => [
             'icon' => 'save',
         ],
-        'profile' => [
-            'icon' => 'profile',
-        ],
-        'logout' => [
-            'icon' => 'logout',
-        ],
         'composer_dump_autoload' => [
             'icon' => 'composer_dump_autoload',
+            'label' => 'composer_dump_autoload',
         ],
         'notify_migrate_themes_to_mail_templates' => [
             'icon' => 'notify_migrate_themes_to_mail_templates',
+            'label' => 'notify_migrate_themes_to_mail_templates',
         ],
         'submit' => [
             'icon' => 'submit',

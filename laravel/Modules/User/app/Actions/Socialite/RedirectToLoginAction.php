@@ -10,10 +10,15 @@ namespace Modules\User\Actions\Socialite;
 // use DutchCodingCompany\FilamentSocialite\FilamentSocialite;
 use Filament\Notifications\Notification;
 use Illuminate\Http\RedirectResponse;
-use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
+use Modules\User\Actions\Auth\GetLoginUrlAction;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
+/**
+ * @see docs/contracts/redirect-to-login-action.md
+ *
+ * @contract docs/contracts/redirect-to-login-action.md
+ */
 class RedirectToLoginAction
 {
     use QueueableAction;
@@ -23,9 +28,8 @@ class RedirectToLoginAction
      */
     public function execute(string $message, array $replace = []): RedirectResponse
     {
-        // Il login FO e' la pagina Folio `/{lang}/auth/login`. Il nome Folio `login` risolve sempre la lingua di
-        // default: chi annulla Google da /en/ tornerebbe su /it/. Si localizza quindi l'URL con la lingua corrente.
-        $loginUrl = LaravelLocalization::localizeURL('/auth/login', app()->getLocale());
+        // Folio `login` se montato; altrimenti il login del pannello, che in PTVX è l'unica pagina servita.
+        $loginUrl = app(GetLoginUrlAction::class)->execute();
         Assert::string($loginUrl);
         $translated = __('user::'.$message);
         if (is_array($translated)) {

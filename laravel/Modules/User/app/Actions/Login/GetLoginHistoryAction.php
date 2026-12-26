@@ -6,7 +6,8 @@ namespace Modules\User\Actions\Login;
 
 use Carbon\CarbonImmutable;
 use InvalidArgumentException;
-use Modules\User\Actions\Login\Concerns\ResolvesLoginLogQuery;
+use Modules\User\Actions\Login\Concerns\GetLoginLogQuery;
+use Modules\Xot\Contracts\UserContract;
 
 /**
  * Serie storica degli accessi da authentication_logs.
@@ -18,11 +19,21 @@ use Modules\User\Actions\Login\Concerns\ResolvesLoginLogQuery;
  * login_successful = false, in parita' con il backfill Pulse e con
  * GetLoginStatsAction ("tutto AuthenticationLog").
  *
- * I bucket sono calcolati sul timestamp UTC della colonna configurata.
+ * I bucket sono calcolati sul timestamp naive della colonna configurata,
+ * nel fuso di monitoraggio (di difetto quello applicativo, lo stesso con
+ * cui le righe sono scritte): assumere UTC tagliava fuori le prime ore
+ * del giorno locale (quarto giro, module_quaeris_fila5#165).
+ * La serie e' ristretta al visualizzatore come ogni altra lettura del
+ * registro (REQ-27, module_quaeris_fila5#165): senza utente autenticato
+ * e' vuota, non globale.
+ *
+ * @see docs/contracts/registro-accessi.md
+ *
+ * @contract docs/contracts/registro-accessi.md
  */
 final class GetLoginHistoryAction
 {
-    use ResolvesLoginLogQuery;
+    use GetLoginLogQuery;
 
     private const int MAX_BUCKETS = 5000;
 
@@ -32,33 +43,51 @@ final class GetLoginHistoryAction
     public function execute(
         ?CarbonImmutable $since = null,
         string $granularity = 'day',
+        ?UserContract $viewer = null,
     ): array {
-        if (! in_array($granularity, ['day', 'month'], true)) {
+        if (! in_array($granularity, ['hour', 'day', 'month'], true)) {
             throw new InvalidArgumentException(
-                "Invalid granularity [{$granularity}]: day|month."
+                "Invalid granularity [{$granularity}]: hour|day|month."
             );
         }
 
         $column = $this->loginLogColumn();
+        $timezone = $this->loginMonitoringTimezone();
 
-        $query = $this->authenticationLogQuery();
+        $query = $this->authenticationLogQuery($viewer);
 
         if ($since === null) {
-            $oldest = (clone $query)->min($column);
+            // Una data zero legacy non e' il primo accesso: da li'
+            // la serie chiedeva migliaia di bucket e lanciava
+            // invece di partire dal primo accesso credibile
+            // (quindicesimo giro #165).
+            $oldest = (clone $query)->where($column, '>=', '1000-01-01 00:00:00')->min($column);
 
             if (! is_string($oldest)) {
                 return ['labels' => [], 'data' => []];
             }
 
-            $since = CarbonImmutable::parse($oldest, 'UTC')
+            $since = CarbonImmutable::parse($oldest, $timezone)
                 ->startOfDay();
+
+            if ($granularity === 'hour') {
+                $since = $since->startOfHour();
+            }
         }
 
-        $end = CarbonImmutable::now('UTC');
+        // Chi chiama puo' passare l'inizio in un altro fuso (il widget
+        // Pulse lo passa in UTC): si porta nella scala della colonna prima
+        // di confrontarlo come stringa naive.
+        $since = $since->setTimezone($timezone);
+        $end = CarbonImmutable::now($timezone);
 
         // ponytail: scansione in PHP; authentication_logs e' nell'ordine di
         // 10^3-10^5 righe. Se cresce, spostare l'aggregazione in SQL.
-        $bucketLength = $granularity === 'month' ? 7 : 10;
+        $bucketLength = match ($granularity) {
+            'month' => 7,
+            'hour' => 13,
+            default => 10,
+        };
 
         $counts = [];
 
@@ -79,9 +108,11 @@ final class GetLoginHistoryAction
             $counts[$bucket] = ($counts[$bucket] ?? 0) + 1;
         }
 
-        $cursor = $granularity === 'month'
-            ? $since->startOfMonth()
-            : $since->startOfDay();
+        $cursor = match ($granularity) {
+            'month' => $since->startOfMonth(),
+            'hour' => $since->startOfHour(),
+            default => $since->startOfDay(),
+        };
 
         $labels = [];
         $data = [];
@@ -94,18 +125,24 @@ final class GetLoginHistoryAction
                 );
             }
 
-            $key = $granularity === 'month'
-                ? $cursor->format('Y-m')
-                : $cursor->format('Y-m-d');
+            $key = match ($granularity) {
+                'month' => $cursor->format('Y-m'),
+                'hour' => $cursor->format('Y-m-d H'),
+                default => $cursor->format('Y-m-d'),
+            };
 
-            $labels[] = $granularity === 'month'
-                ? $cursor->format('m/Y')
-                : $cursor->format('d/m/y');
+            $labels[] = match ($granularity) {
+                'month' => $cursor->format('m/Y'),
+                'hour' => $cursor->format('d/m H:00'),
+                default => $cursor->format('d/m/y'),
+            };
             $data[] = $counts[$key] ?? 0;
 
-            $cursor = $granularity === 'month'
-                ? $cursor->addMonth()
-                : $cursor->addDay();
+            $cursor = match ($granularity) {
+                'month' => $cursor->addMonth(),
+                'hour' => $cursor->addHour(),
+                default => $cursor->addDay(),
+            };
         }
 
         return ['labels' => $labels, 'data' => $data];

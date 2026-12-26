@@ -7,7 +7,7 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
-updated: 2026-08-24
+updated: 2026-11-23
 status: draft
 ---
 
@@ -1652,7 +1652,7 @@ Tasks:
 - CLAUDE.md (AI assistant instructions)
 - PROJECT_ROADMAP.md (high-level vision)
 - README.md (basic setup)
-- This document (ARCHITECTURE_ANALYSIS.md)
+- This document (architecture-analysis-3.md)
 
 ⚠️ Needs Improvement:
 - API documentation (OpenAPI spec)
@@ -1669,7 +1669,7 @@ Tasks:
    - Database schema diagrams
    - Workflow state machine diagram
 
-2. API.md
+2. api-2.md
    - REST API endpoints
    - Authentication
    - Request/response examples
@@ -1681,7 +1681,7 @@ Tasks:
    - Configuration guide
    - Troubleshooting
 
-4. CONTRIBUTING.md
+4. contributing-2.md
    - Development setup
    - Coding standards
    - Testing requirements
@@ -1829,6 +1829,7 @@ Monitoring:
 Frontend:
 [ ] Theme built (npm run build)
 niente `npm run copy`: `public_html/themes/<Tema>` è un symlink a `../../laravel/Themes/<Tema>/public`
+[ ] Asset buildati (`npm run build`) e serviti via symlink in `public_html/themes` (`npm run copy` obsoleto)
 [ ] Dark mode tested
 [ ] Responsive design tested
 [ ] Accessibility tested

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\Job\Models;
 
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
@@ -26,7 +26,7 @@ use Modules\Xot\Contracts\ProfileContract;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property-read ProfileContract|null $creator
- * @property-read Collection<int, Parameter> $parameters
+ * @property-read EloquentCollection<int, Parameter> $parameters
  * @property-read int|null $parameters_count
  * @property-read Task|null $task
  * @property-read ProfileContract|null $updater

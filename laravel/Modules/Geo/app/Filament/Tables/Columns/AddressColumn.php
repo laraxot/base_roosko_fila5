@@ -32,7 +32,6 @@ class AddressColumn extends XotBaseViewColumn
     /**
      * View Blade per il rendering della colonna.
      */
-    protected string $view = 'geo::filament.tables.columns.address';
 
     protected function setUp(): void
     {

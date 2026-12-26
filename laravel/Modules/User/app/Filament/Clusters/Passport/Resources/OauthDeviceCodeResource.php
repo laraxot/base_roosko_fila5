@@ -18,6 +18,7 @@ use Modules\User\Filament\Clusters\Passport;
 use Modules\User\Filament\Clusters\Passport\Resources\OauthDeviceCodeResource\Pages\ListOauthDeviceCodes;
 use Modules\User\Filament\Clusters\Passport\Resources\OauthDeviceCodeResource\Pages\ViewOauthDeviceCode;
 use Modules\User\Models\OauthDeviceCode;
+use Modules\Xot\Actions\User\ScopeRecordsToViewerAction;
 use Modules\Xot\Filament\Resources\XotBaseResource;
 
 /**
@@ -120,6 +121,6 @@ class OauthDeviceCodeResource extends XotBaseResource
     #[\Override]
     public static function getEloquentQuery(): Builder
     {
-        return parent::getEloquentQuery()->with(['user', 'client']);
+        return app(ScopeRecordsToViewerAction::class)->execute(parent::getEloquentQuery(), userIdColumns: ['user_id'])->with(['user', 'client']);
     }
 }

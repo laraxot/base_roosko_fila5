@@ -301,7 +301,7 @@ base_ptv_fila5/
 
 ### Per Sviluppatori
 - **Quick Start**: [quick-start.md](./quick-start.md)
-- **Documentation Index**: [documentation-index.md](./documentation-index.md)
+- **Documentation Index**: [documentation-index.md](wiki/reference/raccolta-funzionalita.md#documentation-index-aa7192c054)
 - **Slack**: #fixcity-dev
 - **Slack**: #ptv-dev
 

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\User\Models;
 
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 use Modules\Xot\Contracts\ProfileContract;
@@ -25,13 +25,13 @@ use Modules\Xot\Contracts\ProfileContract;
  * @property string|null $deleted_by
  * @property ProfileContract|null $creator
  * @property TeamUser $pivot
- * @property Collection<int, User> $members
+ * @property EloquentCollection<int, User> $members
  * @property int|null $members_count
  * @property User|null $owner
- * @property Collection<int, TeamInvitation> $teamInvitations
+ * @property EloquentCollection<int, TeamInvitation> $teamInvitations
  * @property int|null $team_invitations_count
  * @property ProfileContract|null $updater
- * @property Collection<int, User> $users
+ * @property EloquentCollection<int, User> $users
  * @property int|null $users_count
  *
  * @method static Builder|Team newModelQuery()
@@ -71,9 +71,9 @@ use Modules\Xot\Contracts\ProfileContract;
  * @property string|null $description
  * @property string|null $avatar_path
  * @property array<array-key, mixed>|null $settings
- * @property Collection<int, TeamPermission> $permissions
+ * @property EloquentCollection<int, TeamPermission> $permissions
  * @property int|null $permissions_count
- * @property Collection<int, TeamUser> $teamUsers
+ * @property EloquentCollection<int, TeamUser> $teamUsers
  * @property int|null $team_users_count
  *
  * @method static Builder<static>|Team whereAvatarPath($value)
@@ -85,7 +85,6 @@ use Modules\Xot\Contracts\ProfileContract;
  */
 class Team extends BaseTeam
 {
-
     protected $fillable = [
         'user_id',
         'name',

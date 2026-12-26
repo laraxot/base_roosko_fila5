@@ -3,6 +3,7 @@ title: "UI Module Roadmap (2025 Q4)"
 qmd: "ui roadmap q4 roadmap md"
 type: note
 tags: [documentation]
+created: 2025
 ---
 
 # UI Module Roadmap (2025 Q4)
@@ -18,7 +19,7 @@ tags: [documentation]
 ## Milestones
 - [ ] Audit Filament v4 changes in components/pages
 - [ ] Replace labels with translations (expanded structure)
-- [ ] Optimize icons/assets; document in `docs/paths_and_assets.md`
+- [ ] Optimize icons/assets; document in `docs/paths-and-assets-2.md`
 - [ ] Strengthen tests for critical widgets
 
 ## Acceptance Criteria
@@ -38,7 +39,7 @@ tags: [documentation]
 ## Milestones
 - [ ] Audit Filament v4 changes in components/pages
 - [ ] Replace labels with translations (expanded structure)
-- [ ] Optimize icons/assets; document in `docs/paths_and_assets.md`
+- [ ] Optimize icons/assets; document in `docs/paths-and-assets-2.md`
 - [ ] Strengthen tests for critical widgets
 
 ## Acceptance Criteria

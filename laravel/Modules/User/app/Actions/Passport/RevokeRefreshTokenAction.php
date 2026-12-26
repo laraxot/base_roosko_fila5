@@ -9,6 +9,10 @@ use Spatie\QueueableAction\QueueableAction;
 
 /**
  * RevokeRefreshTokenAction: Revoca un refresh token OAuth2.
+ *
+ * @see docs/contracts/oauth-client-e-token.md
+ *
+ * @contract docs/contracts/oauth-client-e-token.md
  */
 class RevokeRefreshTokenAction
 {
@@ -16,7 +20,8 @@ class RevokeRefreshTokenAction
 
     public function __construct(
         private readonly OauthRefreshToken $refreshTokenModel,
-    ) {}
+    ) {
+    }
 
     /**
      * Revoca un refresh token OAuth2.

@@ -29,9 +29,6 @@ uses(TestCase::class);
  *    classe, `getModelClass()` ridichiarato direttamente (stesso pattern di
  *    `XotBaseListRecords::getModelClass()`), `table()` chiama i setter
  *    nativi di `Table` dopo aver delegato a `$resourceClass::table()`.
- *
- * @see Modules/Xot/docs/stories/xotbasemanagerelatedrecords-convention-over-configuration.story.md
- * @see Modules/Xot/docs/stories/18.27.hasxottable-fuori-dai-componenti-filament.story.md
  */
 it('usa i trait richiesti (NavigationLabelTrait, TransFuncTrait) e NON HasXotTable', function (): void {
     $traits = class_uses_recursive(XotBaseManageRelatedRecords::class);

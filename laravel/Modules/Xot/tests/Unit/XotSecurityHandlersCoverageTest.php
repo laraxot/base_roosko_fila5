@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Facades\RateLimiter;
 use Mockery;
 use Modules\Xot\Exceptions\Handlers\HandlersRepository;
 use Modules\Xot\Http\Middleware\SecurityMiddleware;
@@ -49,7 +50,12 @@ describe('Xot security handlers deep', function (): void {
         Log::shouldReceive('warning')->once();
 
         $ip = '203.0.113.99';
-        Cache::put("rate_limit:ip:{$ip}", 60, 60);
+        // Contatore attuale del middleware: RateLimiter, gruppo "default" per le pagine aperte in GET
+        $limit = (new \ReflectionClassConstant(SecurityMiddleware::class, 'DEFAULT_LIMIT'))->getValue();
+        Assert::assertIsInt($limit);
+        for ($i = 0; $i < $limit; $i++) {
+            RateLimiter::increment("security:rate_limit:default:{$ip}", 60);
+        }
         $request = Request::create('/api/flood', 'GET', [], [], [], ['REMOTE_ADDR' => $ip]);
 
         try {

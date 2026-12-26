@@ -8,7 +8,7 @@ use Carbon\Carbon;
 use Exception;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Seeder;
 use Modules\Activity\Database\Factories\ActivityFactory;
@@ -70,7 +70,7 @@ class ActivityMassSeeder extends Seeder
             ]);
 
         // PHPStan Level 10: Type safety for Eloquent collection
-        $activitiesCount = $activities instanceof Collection
+        $activitiesCount = $activities instanceof EloquentCollection
             ? $activities->count()
             : 0;
 
@@ -100,7 +100,7 @@ class ActivityMassSeeder extends Seeder
             ]);
 
         // PHPStan Level 10: Type safety for Eloquent collection
-        $snapshotsCount = $snapshots instanceof Collection
+        $snapshotsCount = $snapshots instanceof EloquentCollection
             ? $snapshots->count()
             : 0;
 
@@ -135,7 +135,7 @@ class ActivityMassSeeder extends Seeder
         ]);
 
         // PHPStan Level 10: Type safety for Eloquent collection
-        $eventsCount = $events instanceof Collection
+        $eventsCount = $events instanceof EloquentCollection
             ? $events->count()
             : 0;
 

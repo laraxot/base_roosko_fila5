@@ -10,6 +10,7 @@ use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 use Illuminate\Database\Eloquent\Model;
+use LogicException;
 use Modules\User\Filament\Clusters\Appearance;
 use Modules\Xot\Filament\Pages\XotBasePage;
 
@@ -21,7 +22,7 @@ use Modules\Xot\Filament\Pages\XotBasePage;
  * @property Schema $form
  *
  * @see XotBasePage
- * @see \Modules\User\docs\errori\class-page-not-found.md
+ * @see Modules/User/docs/wiki/reference/raccolta-strumenti.md#class-page-not-found-a8395113ca
  */
 class Alignment extends XotBasePage
 {
@@ -78,15 +79,16 @@ class Alignment extends XotBasePage
      */
     public function updateData(): void
     {
-        throw new \LogicException('Alignment::updateData() non implementato');
+        throw new LogicException('Alignment::updateData() non implementato');
     }
 
     protected function fillForms(): void
     {
-        // $data = $this->getUser()->attributesToArray();
-        $data = [];
+        $this->form->fill();
 
-        $this->form->fill($data);
+        // heading e container non sono campi del form ma li usa l'anteprima della vista (@entangle('data.heading')):
+        // senza un valore iniziale Livewire segnala "property data.heading cannot be found".
+        $this->data = [...$this->data, ...$this->getViewData()];
     }
 
     /**

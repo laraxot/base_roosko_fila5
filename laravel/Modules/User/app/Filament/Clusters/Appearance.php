@@ -12,6 +12,8 @@ use Modules\Xot\Filament\Clusters\XotBaseCluster;
  * ⚠️ IMPORTANTE: Estende XotBaseCluster, MAI Filament\Clusters\Cluster direttamente!
  *
  * @see XotBaseCluster
- * @see \Modules\User\docs\errori\class-page-not-found.md
  */
-class Appearance extends XotBaseCluster {}
+class Appearance extends XotBaseCluster
+{
+    // ...
+}

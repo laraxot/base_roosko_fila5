@@ -6,28 +6,65 @@ namespace Modules\Cms\Tests;
 
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
+use Illuminate\View\View as BladeView;
+use Laravel\Folio\FolioManager;
+use Laravel\Folio\Router;
+use Livewire\Exceptions\ComponentNotFoundException;
+use Livewire\Livewire;
+use Livewire\Volt\FragmentAlias;
+use Modules\Cms\Models\Page;
 use Modules\Tenant\Actions\Config\GetTenantFilePathAction;
 use Modules\User\Models\User;
 use Modules\Xot\Contracts\UserContract;
 use Modules\Xot\Datas\XotData;
+use Modules\Xot\Tests\XotBaseTestCase;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\MockObject\MockObject;
-use Modules\Xot\Tests\XotBaseTestCase;
 
 use function Safe\file_get_contents;
 use function Safe\json_decode;
+use function Safe\json_encode;
 
 /**
  * TestCase base per il modulo Cms.
  */
 abstract class TestCase extends XotBaseTestCase
 {
+    /** Risolve il frammento della pagina attiva senza scandire i temi e le copie non montate. */
+    public static function themePasswordFragment(string $page): string
+    {
+        $view = match ($page) {
+            'confirm' => 'pub_theme::pages.auth.password.confirm',
+            'reset' => 'pub_theme::pages.auth.password.reset',
+            'token' => 'pub_theme::pages.auth.password.[token]',
+            default => throw new \InvalidArgumentException('Unknown password page: '.$page),
+        };
+
+        return FragmentAlias::encode('auth.password.'.$page, View::getFinder()->find($view));
+    }
+
+    use DatabaseTransactions;
+
+    /** @var list<string> La classe base aggiunge sempre la connessione predefinita. */
+    protected $connectionsToTransact = ['user', 'tenant', 'xot'];
+
     public static ?self $currentTest = null;
+
+    /** @return list<string> */
+    protected function connectionsToTransact(): array
+    {
+        return parent::connectionsToTransact();
+    }
 
     protected function setUp(): void
     {
+        $this->prepareSharedSqliteForTesting();
+
         parent::setUp();
         self::$currentTest = $this;
     }
@@ -97,6 +134,130 @@ abstract class TestCase extends XotBaseTestCase
     public function skipTest(string $message = ''): never
     {
         $this->markTestSkipped($message);
+    }
+
+    /**
+     * Salta il test se il componente Livewire/Volt non esiste o non ha la proprieta' pubblica attesa.
+     *
+     * I test `LivewireVolt::test('auth.login')` nascono per i temi con un componente Volt di login
+     * con stato (email, password, authenticate()). In TwentyOne `livewire/auth/login.blade.php` e'
+     * solo una vista senza classe e `auth.forgot-password` non esiste: il login reale di questo
+     * progetto e' `Modules\User\Filament\Widgets\Auth\LoginWidget`, coperto da LoginWidgetTest.
+     * Senza quel componente i test non hanno oggetto: si saltano dichiarandolo, non si cancellano.
+     */
+    public static function skipUnlessLivewireComponentHas(string $component, string $property): void
+    {
+        try {
+            $instance = Livewire::new($component);
+        } catch (\Throwable $exception) {
+            // Livewire::new() non dichiara l'eccezione: si salta solo per "componente inesistente".
+            if (! $exception instanceof ComponentNotFoundException) {
+                throw $exception;
+            }
+            Assert::markTestSkipped('Livewire component ['.$component.'] does not exist in the current theme.');
+        }
+
+        if (! property_exists($instance, $property)) {
+            Assert::markTestSkipped('Livewire component ['.$component.'] has no public $'.$property.' in the current theme (stateless view; this project logs in through User LoginWidget).');
+        }
+    }
+
+    /**
+     * Salta il test se la pagina pubblica `/{lingua}/{$path}` non fa parte di questo progetto.
+     *
+     * I test di rotta del front office sono nati sui temi di altri progetti (pazienti/dottori, learn,
+     * genesis, classi-css, ...). Si chiede a Folio quale vista servirebbe l'URL, nello stesso ordine
+     * dei percorsi montati usato a runtime: una vista statica vuol dire che la pagina esiste. Se vince
+     * un segmento jolly ([container0], [slug0]) decide il CMS: serve una pagina del tenant con slug
+     * `a.b` o `a.b.index`. Una vista di un modulo coperta dal jolly del tema non e' raggiungibile.
+     * Se la pagina esiste il test resta attivo e un 404 e' un errore vero; altrimenti si salta dicendolo.
+     */
+    public static function skipUnlessFrontPageExists(string $path): void
+    {
+        $path = trim($path, '/');
+        $requestPath = '/'.app()->getLocale().'/'.$path;
+        $request = Request::create($requestPath);
+
+        foreach (app(FolioManager::class)->mountPaths() as $mountPath) {
+            if (! str_starts_with($requestPath, $mountPath->baseUri)) {
+                continue;
+            }
+            $uri = '/'.ltrim(substr($requestPath, strlen($mountPath->baseUri)), '/');
+            $matched = (new Router($mountPath))->match($request, $uri);
+            if ($matched === null) {
+                continue;
+            }
+            if (! str_contains($matched->relativePath(), '[')) {
+                return;
+            }
+            break;
+        }
+
+        $slug = str_replace('/', '.', $path);
+        if (Page::findUniqueBySlug($slug) !== null || Page::findUniqueBySlug($slug.'.index') !== null) {
+            return;
+        }
+
+        Assert::markTestSkipped('Page /{locale}/'.$path.' is not part of this project: no reachable Folio view and no CMS page "'.$slug.'" (it belongs to another project or was retired).');
+    }
+
+    /**
+     * Etichette dei pulsanti ospite dell'header (blocco `auth/simple` del tema) in una lingua.
+     *
+     * Vengono dalle chiavi che il blocco usa davvero, non da frasi scritte nel test: ogni progetto
+     * ha le sue parole ("Sign in" qui, "Log in" altrove). Una lingua diversa dall'italiano deve
+     * avere etichette diverse da quelle italiane, altrimenti la traduzione manca e il test fallisce.
+     *
+     * @return array{login: string, register: string}
+     */
+    public static function headerAuthLabels(string $locale): array
+    {
+        $login = trans('user::auth.login-in.text', [], $locale);
+        $register = trans('user::auth.sign-up', [], $locale);
+        if (! is_string($login) || ! is_string($register)) {
+            Assert::fail('Header auth labels for locale "'.$locale.'" are not strings (translation key shape mismatch).');
+        }
+
+        if ($locale !== 'it') {
+            Assert::assertNotSame(trans('user::auth.login-in.text', [], 'it'), $login, 'user::auth.login-in.text is not translated for "'.$locale.'" (falls back to Italian).');
+            Assert::assertNotSame(trans('user::auth.sign-up', [], 'it'), $register, 'user::auth.sign-up is not translated for "'.$locale.'" (falls back to Italian).');
+        }
+
+        return ['login' => $login, 'register' => $register];
+    }
+
+    /**
+     * Salta il test se la homepage del tenant non e' quella del progetto per cui il test e' scritto.
+     *
+     * Alcuni test controllano testi, immagini e classi della homepage di un progetto preciso
+     * (es. <nome progetto>: "Benvenuta su <nome progetto>", hero con CTA "INIZIA ORA"). Sugli altri tenant non
+     * hanno oggetto; la homepage di ogni tenant e' coperta dai test guidati dal suo home.json.
+     */
+    public static function skipUnlessHomepageMentions(string $brand): void
+    {
+        if (! str_contains(json_encode(self::homepageJsonForBlocksArchitecture()), $brand)) {
+            Assert::markTestSkipped('Homepage assertions written for the "'.$brand.'" project; the current tenant homepage is a different one.');
+        }
+    }
+
+    /**
+     * Nomi delle viste Blade rese da una GET su `$uri`.
+     *
+     * Il componente `<x-page>` rende solo i blocchi (nessun wrapper con side/slug nell'HTML): per
+     * verificare che la pagina CMS passi davvero dai blocchi del JSON si guardano le viste composte.
+     *
+     * @return list<string>
+     */
+    public function viewsRenderedBy(string $uri): array
+    {
+        $rendered = [];
+        View::composer('*', static function (BladeView $view) use (&$rendered): void {
+            $rendered[] = $view->getName();
+        });
+
+        $this->get($uri)->assertOk();
+
+        return array_values(array_unique($rendered));
     }
 
     /**

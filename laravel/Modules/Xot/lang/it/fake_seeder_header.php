@@ -8,6 +8,7 @@ return [
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
+            'label' => 'qty',
         ],
     ],
     'label' => 'Fake Seeder Header',

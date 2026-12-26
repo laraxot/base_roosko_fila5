@@ -79,7 +79,7 @@ abstract class TestCase extends XotBaseTestCase
 
         $testFile = $this->resolvePestTestFile();
 
-        if (null !== $testFile && is_file($testFile)) {
+        if ($testFile !== null && is_file($testFile)) {
             $source = file_get_contents($testFile);
             if (str_contains($source, "group('no-ui-db')")) {
                 return false;
@@ -89,27 +89,11 @@ abstract class TestCase extends XotBaseTestCase
             }
         }
 
-        if (null !== $testFile && str_contains($testFile, '/tests/Unit/')) {
+        if ($testFile !== null && str_contains($testFile, '/tests/Unit/')) {
             return false;
         }
 
         return true;
-    }
-
-    private function resolvePestTestFile(): ?string
-    {
-        $class = static::class;
-
-        if (property_exists($class, '__filename')) {
-            /** @var string $filename */
-            $filename = $class::$__filename;
-
-            return $filename;
-        }
-
-        $file = (new \ReflectionClass($this))->getFileName();
-
-        return false !== $file ? $file : null;
     }
 
     /**
@@ -138,5 +122,16 @@ abstract class TestCase extends XotBaseTestCase
         } catch (\Throwable) {
             return true;
         }
+    }
+
+    /**
+     * Il trait DatabaseTransactions ridefinisce connectionsToTransact() e nasconderebbe quello di XotBaseTestCase
+     * (connessioni non configurate saltate, una transazione per connessione fisica).
+     *
+     * @return array<int, string|null>
+     */
+    protected function connectionsToTransact()
+    {
+        return parent::connectionsToTransact();
     }
 }

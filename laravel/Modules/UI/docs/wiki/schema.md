@@ -21,12 +21,7 @@ docs/
 │   ├── index.md           # Catalogo
 │   ├── log.md             # Registro
 │   ├── schema.md          # Questo file
-<<<<<<< .merge_file_HpJSEY
-│   ├── SCHEMA.md          # Questo file
-=======
-│   ├── schema.md          # Questo file
->>>>>>> .merge_file_aVH8vF
-│   ├── schema.md          # Questo file
+
 │   ├── schema.md          # Questo file
 │   ├── concepts/          # Pattern, architettura
 │   ├── entities/          # Modelli, azioni
@@ -41,16 +36,3 @@ docs/
 - Frontmatter: title, description, tags, created
 - Cross-ref: `[Link](../concepts/name.md)`
 - NON modificare mai `docs/raw/`
-
-
----
-
-<<<<<<< .merge_file_HpJSEY
-## Contenuto assorbito da `SCHEMA.md`
-=======
-## Contenuto assorbito da `schema.md`
->>>>>>> .merge_file_aVH8vF
-
-# Documento unificato
-
-Questo file era un duplicato esatto che differiva solo per maiuscole/minuscole, in violazione della regola no-case-only-variations. Il contenuto canonico si trova in [schema.md](./schema.md).

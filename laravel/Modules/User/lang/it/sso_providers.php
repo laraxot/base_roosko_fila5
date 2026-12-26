@@ -21,20 +21,14 @@ return [
         ],
     ],
     'fields' => [
-        'id' => [
-            'label' => 'ID',
-        ],
-        'uuid' => [
-            'label' => 'UUID',
-        ],
         'name' => [
             'label' => 'Nome',
         ],
-        'slug' => [
-            'label' => 'Codice',
+        'display_name' => [
+            'label' => 'Nome visualizzato',
         ],
-        'provider' => [
-            'label' => 'Provider',
+        'type' => [
+            'label' => 'Tipo',
         ],
         'is_active' => [
             'label' => 'Attivo',
@@ -45,17 +39,23 @@ return [
         'updated_at' => [
             'label' => 'Modificato il',
         ],
+        'id' => [
+            'label' => 'ID',
+        ],
+        'uuid' => [
+            'label' => 'UUID',
+        ],
+        'slug' => [
+            'label' => 'Codice',
+        ],
+        'provider' => [
+            'label' => 'Provider',
+        ],
         'updated_by' => [
             'label' => 'Modificato da',
         ],
         'created_by' => [
             'label' => 'Creato da',
-        ],
-        'display_name' => [
-            'label' => 'Nome visualizzato',
-        ],
-        'type' => [
-            'label' => 'Tipo',
         ],
         'entity_id' => [
             'label' => 'entity_id',

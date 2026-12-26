@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Gdpr\Tests\Unit\Models;
 
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Support\Facades\Crypt;
 use Modules\Gdpr\Models\Event;
 use Modules\Gdpr\Tests\TestCase;
 use PHPUnit\Framework\Assert;
@@ -50,14 +51,19 @@ test('event_is_uuid', function (): void {
     Assert::assertArrayHasKey(HasUuids::class, $traits);
 });
 
-test('event_has_set_payload_attribute', function (): void {
-    $event = new Event;
+test('event_encrypts_ip_and_payload_in_the_database_and_reads_them_in_clear', function (): void {
+    $event = Event::create([
+        'subject_id' => 'subject-'.uniqid(),
+        'action' => 'consent_given',
+        'ip' => '203.0.113.7',
+        'payload' => '{"consent":"marketing"}',
+    ]);
 
-    Assert::assertTrue((new \ReflectionClass($event))->hasMethod('setPayloadAttribute'));
-});
+    $rawIp = gdprRawEventValue($event->id, 'ip');
+    Assert::assertNotSame('203.0.113.7', $rawIp);
+    Assert::assertSame('203.0.113.7', Crypt::decrypt($rawIp));
 
-test('event_has_set_ip_attribute', function (): void {
-    $event = new Event;
-
-    Assert::assertTrue((new \ReflectionClass($event))->hasMethod('setIpAttribute'));
+    $fresh = Event::query()->findOrFail($event->id);
+    Assert::assertSame('203.0.113.7', $fresh->ip);
+    Assert::assertSame('{"consent":"marketing"}', $fresh->payload);
 });

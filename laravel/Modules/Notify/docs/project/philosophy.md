@@ -3,7 +3,7 @@ title: "philosophy"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "philosophy"
 issues: []
 discussions: []
@@ -144,6 +144,6 @@ issues: []
 discussions: []
 ## Riferimenti
 
-- [PROJECT.md](./project.md) - Visione e obiettivi
-- [AGENTS.md](./AGENTS.md) - Regole per agenti AI
+- [project-2.md](./project.md) - Visione e obiettivi
+- [agents-2.md](./agents-2.md) - Regole per agenti AI
 - [docs/](../docs/) - Documentazione completa

@@ -1,9 +1,9 @@
 ---
-title: "projecthome"
+title: "Projecthome"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-12-24
 issues: []
 discussions: []
 concept: Project Home
@@ -26,7 +26,7 @@ Welcome to the central knowledge base for the **PTVX** project. This wiki is aut
 ## Architectural Principles
 
 - [BaseModel Pattern](../../laravel/Modules/Xot/docs/wiki/BaseModel.md): The sacred inheritance chain.
-- [Actions Over Services](concepts/actions-over-services.md): Preferred business logic pattern.
+- [Actions Over Services](../architecture/actions-over-services.md): Preferred business logic pattern.
 - [Database guidelines](rules/database-guidelines.md): Managing connections across modules.
 - [Translation standards](rules/translation-standards.md): Automatic localization rules.
 
@@ -39,7 +39,7 @@ Welcome to the central knowledge base for the **PTVX** project. This wiki is aut
 ## Developer Guide
 
 - [Agents index](agents/index.md): Agent roles and coordination.
-- [On-demand pattern](rules/on-demand-pattern.md): How to maintain this wiki.
+- [On-demand pattern](../on-demand-pattern.md): How to maintain this wiki.
 - [QMD search guide](how-to/qmd-search-guide.md): Searching and indexing documentation.
 - [Validation post-edit](rules/validation-post-edit-rule.md): PHPStan, PHPMD, PHPInsights, UI checks.
 

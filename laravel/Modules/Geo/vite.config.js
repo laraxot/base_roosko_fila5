@@ -34,7 +34,6 @@ export default defineConfig({
             'leaflet': path.resolve(nodeModules, 'leaflet'),
             'leaflet/dist/leaflet.css': path.resolve(nodeModules, 'leaflet/dist/leaflet.css'),
             'leaflet.markercluster': path.resolve(nodeModules, 'leaflet.markercluster'),
-            'leaflet.markercluster/dist/MarkerCluster.css': path.resolve(nodeModules, 'leaflet.markercluster/dist/MarkerCluster.css'),
             'leaflet.markercluster/dist/MarkerCluster.Default.css': path.resolve(nodeModules, 'leaflet.markercluster/dist/MarkerCluster.Default.css'),
             'leaflet.heat': path.resolve(nodeModules, 'leaflet.heat'),
         }
@@ -46,6 +45,9 @@ export default defineConfig({
             input: [
                 resolve(__dirname, 'resources/css/app.css'),
                 resolve(__dirname, 'resources/js/components/coordinate-picker-lit.js'),
+                // Mappa della dashboard del modulo (`<geo-map-widget>`, GeoMapWidget): senza questa voce il
+                // componente non veniva mai compilato e la dashboard mostrava un riquadro vuoto (#114).
+                resolve(__dirname, 'resources/js/widgets/geo-map-widget.js'),
             ],
             refresh: true,
         }),

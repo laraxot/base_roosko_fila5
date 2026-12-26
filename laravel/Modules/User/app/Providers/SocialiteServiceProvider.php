@@ -18,6 +18,8 @@ class SocialiteServiceProvider extends BaseSocialiteServiceProvider
     public function register(): void
     {
         parent::register();
+        // Niente mergeConfigFrom('socialite') qui: questo provider eredita DeferrableProvider da
+        // Laravel Socialite e gira solo quando si risolve la Factory. Il merge sta in UserServiceProvider.
         $this->mergeSocialProviderCredentialsFromEnv();
 
         // Load admin-configured OAuth settings from secure file

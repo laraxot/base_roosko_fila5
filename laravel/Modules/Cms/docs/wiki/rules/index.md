@@ -5,7 +5,7 @@ discussions: []
 title: "Index"
 type: index
 created: 2026-05-11
-updated: 2026-05-11
+updated: 2026-12-24
 tags: [rules, index, on-demand]
 related:
   - ../rules/00-TRIGGER_MAP.md
@@ -45,4 +45,3 @@ Le Rules progettuali vivono qui, nel wiki del Module **Cms**, e vengono caricate
 2. Aggiungi la voce in `../rules/00-TRIGGER_MAP.md`
 3. Aggiorna questo indice se la Rules e' ricorrente
 4. Committa: `docs: add rules <nome>`
-

@@ -12,6 +12,10 @@ use PHPUnit\Framework\Assert;
 
 uses(TestCase::class);
 
+beforeEach(function (): void {
+    config(['auth.registration_enabled' => true]);
+});
+
 /*
  * Pagina /<lingua>/auth/register e form di registrazione (RegisterWidget).
  *
@@ -141,6 +145,18 @@ it('creates the user with a hashed password when everything is valid', function 
     'without marketing' => false,
     'with marketing' => true,
 ]);
+
+it('blocks a mounted registration form when public registration is closed before submission', function (): void {
+    $email = 'closed-registration-'.uniqid('', true).'@example.test';
+    $component = gdprRegisterForm(['email' => $email]);
+
+    config(['auth.registration_enabled' => false]);
+
+    $component->call('submit')->assertStatus(404);
+
+    expect(User::query()->where('email', $email)->exists())->toBeFalse()
+        ->and(RegisterWidget::canView())->toBeFalse();
+});
 
 it('does not show the form to a user who is already logged in', function (): void {
     Assert::assertTrue(RegisterWidget::canView());

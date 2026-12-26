@@ -5,7 +5,10 @@ declare(strict_types=1);
 use Modules\Cms\Models\Page;
 use Modules\Cms\Models\Section;
 use Modules\Cms\Models\Traits\HasBlocks;
+use Modules\Cms\Tests\TestCase;
 use PHPUnit\Framework\Assert;
+
+uses(TestCase::class);
 
 // Si usano i modelli reali che adottano il trait (Page, Section): un'anonymous class
 // ereditata da BaseModel farebbe analizzare il trait fuori dal suo contesto e falserebbe

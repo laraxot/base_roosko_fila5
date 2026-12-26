@@ -16,5 +16,7 @@ final class MailDeliveryEventReceived
 {
     use Dispatchable;
 
-    public function __construct(public readonly MailDeliveryEventData $event) {}
+    public function __construct(public readonly MailDeliveryEventData $event)
+    {
+    }
 }

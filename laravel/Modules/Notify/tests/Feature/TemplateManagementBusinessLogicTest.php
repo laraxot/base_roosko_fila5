@@ -20,7 +20,5 @@ uses(TestCase::class);
  * Quando i template email di Notify verranno modellati con queste funzioni (migration +
  * colonne nel model), ripristinare il corpo da git:
  * `git -C Modules/Notify show 13f2cb04f:tests/Feature/TemplateManagementBusinessLogicTest.php`.
- *
- * @see Modules/Notify/docs/stories/phpstan-test-wave-notify-b.story.md
  */
 it('template management business logic')->skip('email_templates and themes tables not implemented');

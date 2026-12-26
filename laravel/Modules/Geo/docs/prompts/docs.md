@@ -518,7 +518,7 @@ Ogni documento deve includere:
 ## Collegamenti Correlati
 - [Architecture Overview](../../docs/architecture-overview.md)
 - [Coding Standards](../../docs/coding-standards.md)
-- [Testing Guidelines](../../docs/testing-guidelines.md)
+- [Testing Guidelines](../testing/testing-guidelines.md)
 - [Filament Best Practices](../../docs/filament-best-practices.md)
 - [Translation Rules](../../docs/translation-rules.md)
 - [Frontend Guidelines](../../docs/frontend-guidelines.md)
@@ -589,7 +589,7 @@ find docs/ -name "*" | grep '[A-Z]' | grep -v "README.md"
 ## Documentazione Correlata
 - [Architecture Overview](../../docs/architecture-overview.md)
 - [Coding Standards](../../docs/coding-standards.md)
-- [Testing Guidelines](../../docs/testing-guidelines.md)
+- [Testing Guidelines](../testing/testing-guidelines.md)
 - [Filament Best Practices](../../docs/filament-best-practices.md)
 - [Translation Rules](../../docs/translation-rules.md)
 - [Frontend Guidelines](../../docs/frontend-guidelines.md)

@@ -26,45 +26,47 @@ qmd: "**indice documentazione modulo notify** notify"
 - 📧 **[Email System](./email-templates.md)** - Gestione template dinamici e stagionali (Spatie integration).
 - 💬 **[SMS & WhatsApp](./whatsapp-integration.md)** - Integrazione con NetFun e altri provider.
 - 🚀 **[Bulk Notifications](./send-notification-bulk-action.md)** - Azioni massive per migliaia di utenti.
-- 🧱 **[Base Templates](./base-templates.md)** - Struttura HTML responsive per messaggi transazionali.
+- 🧱 **[Base Templates](reference/raccolta-funzionalita.md#base-templates-82b0cc55ae)** - Struttura HTML responsive per messaggi transazionali.
 
 ## ⚙️ **Configurazione Avanzata**
-- 📦 **[Composer Dependencies](../composer-dependencies.md)** - Firebase, FCM, Telegram: package nel modulo Notify, mai nel root.
+- 📦 **[Composer Dependencies](reference/raccolta-funzionalita.md#composer-dependencies-315a810885)** - Firebase, FCM, Telegram: package nel modulo Notify, mai nel root.
 - 📦 **[Riferimento pacchetti](../../../../docs/composer-packages-reference.md)** | [Inventario 312 pacchetti](../../../../docs/architecture/composer-packages-full-inventory.md) - AWS, Telegram, Postmark, Spatie mail templates
 - 🛠️ **[Channel Provider](./provider-actions-architecture.md)** - Come estendere il modulo con nuovi driver.
 - 🏷️ **[Acronym Naming](./acronym-naming-conventions.md)** - Standard per la denominazione dei driver e canali.
-- 🔄 **[Queue Management](../monitoring.md)** - Monitoraggio delle code e dei fallback.
-- 📧 **[Email System](../email-templates.md)** - Gestione template dinamici e stagionali (Spatie integration).
-- 💬 **[SMS & WhatsApp](./whatsapp-integration.md)** - Integrazione con NetFun e altri provider.
-- 🚀 **[Bulk Notifications](./send-notification-bulk-action.md)** - Azioni massive per migliaia di utenti.
-- 🧱 **[Base Templates](../base-templates.md)** - Struttura HTML responsive per messaggi transazionali.
-
-## ⚙️ **Configurazione Avanzata**
-- 📦 **[Composer Dependencies](../composer-dependencies.md)** - Firebase, FCM, Telegram: package nel modulo Notify, mai nel root.
-- 📦 **[Riferimento pacchetti](../../../../docs/composer-packages-reference.md)** | [Inventario 312 pacchetti](../../../../docs/architecture/composer-packages-full-inventory.md) - AWS, Telegram, Postmark, Spatie mail templates
-- 🛠️ **[Channel Provider](../provider-actions-architecture.md)** - Come estendere il modulo con nuovi driver.
-- 🏷️ **[Acronym Naming](./acronym-naming-conventions.md)** - Standard per la denominazione dei driver e canali.
-- 🔄 **[Queue Management](../monitoring.md)** - Monitoraggio delle code e dei fallback.
+- 🔄 **[Queue Management](./monitoring.md)** - Monitoraggio delle code e dei fallback.
 
 ## 🧪 **Qualità e Sviluppo**
-<<<<<<< .merge_file_vKQOV2
-- ✅ **[PHPStan Analysis](../phpstan-fixes.md)** - Report di conformità Level 10.
-=======
+- ✅ **[PHPStan Analysis](../bmad/architecture/phpstan-fixes.md)** - Report di conformità Level 10.
+- 🚨 **[PHPStan Cluster 2026-03-10](./phpstan-cluster-2026-03-10.md)** - Modelli canonici mancanti per log/canali e impatto su factory/controller.
+- 🧭 **[No Orphan Http Controllers](./no-orphan-http-controllers.md)** - I controller web senza route o boundary chiaro non devono restare nel modulo.
+- 🚫 **[No NotificationTrackingController](./no-notification-tracking-controller.md)** - Il tracking notifiche non deve vivere in un controller HTTP legacy.
+- 🧹 **[PHPStan cleanup Notify 2026-10-06](../stories/2026-10-06-phpstan-cleanup-notify.dev.md)** - NotificationLog ripristinato + enum, stub push, pagine Test Filament ([story](../stories/2026-10-06-phpstan-cleanup-notify.story.md)).
+- 🔄 **[Queue Management](reference/raccolta-funzionalita.md#monitoring-5ca05a10f7)** - Monitoraggio delle code e dei fallback.
+- 📧 **[Email System](reference/raccolta-funzionalita.md#email-templates-a56a7312f2)** - Gestione template dinamici e stagionali (Spatie integration).
+- 💬 **[SMS & WhatsApp](./whatsapp-integration.md)** - Integrazione con NetFun e altri provider.
+- 🚀 **[Bulk Notifications](./send-notification-bulk-action.md)** - Azioni massive per migliaia di utenti.
+- 🧱 **[Base Templates](reference/raccolta-funzionalita.md#base-templates-82b0cc55ae)** - Struttura HTML responsive per messaggi transazionali.
+## ⚙️ **Configurazione Avanzata**
+- 📦 **[Composer Dependencies](reference/raccolta-funzionalita.md#composer-dependencies-315a810885)** - Firebase, FCM, Telegram: package nel modulo Notify, mai nel root.
+- 📦 **[Riferimento pacchetti](../../../../docs/composer-packages-reference.md)** | [Inventario 312 pacchetti](../../../../docs/architecture/composer-packages-full-inventory.md) - AWS, Telegram, Postmark, Spatie mail templates
+- 🛠️ **[Channel Provider](reference/raccolta-architettura.md#provider-actions-architecture-df4db26ef7)** - Come estendere il modulo con nuovi driver.
+- 🏷️ **[Acronym Naming](./acronym-naming-conventions.md)** - Standard per la denominazione dei driver e canali.
 - ✅ **[PHPStan Analysis](../PHPSTAN-FIXES.md)** - Report di conformità Level 10.
->>>>>>> .merge_file_kNA5dT
 - 🚨 **[PHPStan Cluster 2026-03-10](../phpstan-cluster.md)** - Modelli canonici mancanti per log/canali e impatto su factory/controller.
-- 🧭 **[No Orphan Http Controllers](../no-orphan-http-controllers.md)** - I controller web senza route o boundary chiaro non devono restare nel modulo.
-- 🚫 **[No NotificationTrackingController](../no-notification-tracking-controller.md)** - Il tracking notifiche non deve vivere in un controller HTTP legacy.
+- 🧭 **[No Orphan Http Controllers](reference/raccolta-funzionalita.md#no-orphan-http-controllers-7d7baa3473)** - I controller web senza route o boundary chiaro non devono restare nel modulo.
+- 🚫 **[No NotificationTrackingController](reference/raccolta-funzionalita.md#no-notification-tracking-controller-7ab09dbf7d)** - Il tracking notifiche non deve vivere in un controller HTTP legacy.
 - 🧹 **[PHPStan cleanup Notify 2026-10-06](../stories/phpstan-cleanup-notify.dev.md)** - NotificationLog ripristinato + enum, stub push, pagine Test Filament ([story](../stories/phpstan-cleanup-notify.story.md)).
 - 🧹 **[PHPStan Notify push delivery 2026-10-08](../stories/2026-10-08-phpstan-notify-push-delivery.story.md)** - Tre copie del recapito push ridotte alle Action `Actions/Push/*` (il facade residuo e' stato poi eliminato).
-- 🧹 **[Notify senza Services 2026-10-08](../stories/services-to-actions-notify.story.md)** - `app/Services` eliminata (test sulle Action), `STATUS_*` -> `NotificationLogStatusEnum`, consegne push simulate tracciate.
+- 🧹 **[Notify senza Services 2026-10-08](reference/raccolta-storie-e-requisiti.md#services-to-actions-notify-story-e5db389fd0)** - `app/Services` eliminata (test sulle Action), `STATUS_*` -> `NotificationLogStatusEnum`, consegne push simulate tracciate.
 - 🔬 **[Testing Guidelines](./testing.md)** - Mocking dei canali e verifica invio.
-- 📘 **[Docs-First Workflow](../docs-first-workflow.md)** - Sequenza obbligatoria docs -> codice -> tracking GitHub.
+- 📘 **[Docs-First Workflow](reference/raccolta-funzionalita.md#docs-first-workflow-6d85cd30cd)** - Sequenza obbligatoria docs -> codice -> tracking GitHub.
 - 🧪 **PSR-4 Test Helpers** - Nei file Pest usare helper anonimi o support file dedicati; evitare classi top-level extra che rompono `composer dump-autoload`.
 
 ## 🪮 **Ponytail audit**
-- 📋 **[Over-engineering audit](../ponytail-audit-over-engineering.md)** - SMS multi-driver, policy stub, remediation `.bak`.
-- 🧾 **[SMS Actions consolidation decision](./decisions/sms-actions-consolidation.md)** - Cosa è stato consolidato in `.bak`, cosa resta attivo (netfun/smsfactor raggiungibili da Filament `SendSmsPage`) e perché.
+- 📋 **[Over-engineering audit](./ponytail-audit-over-engineering.md)** - SMS multi-driver, policy stub, remediation `.bak`.
+- 🧾 **[SMS Actions consolidation decision](./wiki/decisions/sms-actions-consolidation-2026-06-30.md)** - Cosa è stato consolidato in `.bak`, cosa resta attivo (netfun/smsfactor raggiungibili da Filament `SendSmsPage`) e perché.
+- 📋 **[Over-engineering audit](reference/raccolta-interfaccia.md#ponytail-audit-over-engineering-3b0962b141)** - SMS multi-driver, policy stub, remediation `.bak`.
+- 🧾 **[SMS Actions consolidation decision](reference/raccolta-architettura.md#sms-actions-consolidation-ec083325ef)** - Cosa è stato consolidato in `.bak`, cosa resta attivo (netfun/smsfactor raggiungibili da Filament `SendSmsPage`) e perché.
 
 ## 🧹 **Manutenzione**
 - 🗑️ **[Cleanup Plan](./translation-cleanup-plan.md)** - Rimozione dei 500+ file obsoleti accumulati.
@@ -73,22 +75,22 @@ qmd: "**indice documentazione modulo notify** notify"
 ## 🔗 **Moduli Correlati**
 - [Xot](../../xot/docs/README.md) - Dispatcher centrale.
 - [User](../../user/docs/README.md) - Definizione dei destinatari e preferenze.
-- 🧭 **[No Orphan Http Controllers](../no-orphan-http-controllers.md)** - I controller web senza route o boundary chiaro non devono restare nel modulo.
-- 🚫 **[No NotificationTrackingController](../no-notification-tracking-controller.md)** - Il tracking notifiche non deve vivere in un controller HTTP legacy.
+- 🧭 **[No Orphan Http Controllers](reference/raccolta-funzionalita.md#no-orphan-http-controllers-7d7baa3473)** - I controller web senza route o boundary chiaro non devono restare nel modulo.
+- 🚫 **[No NotificationTrackingController](reference/raccolta-funzionalita.md#no-notification-tracking-controller-7ab09dbf7d)** - Il tracking notifiche non deve vivere in un controller HTTP legacy.
 - 🧹 **[PHPStan cleanup Notify 2026-10-06](../stories/phpstan-cleanup-notify.dev.md)** - NotificationLog ripristinato + enum, stub push, pagine Test Filament ([story](../stories/phpstan-cleanup-notify.story.md)).
 - 🧹 **[PHPStan Notify push delivery 2026-10-08](../stories/phpstan-notify-push-delivery.story.md)** - Tre copie del recapito push ridotte alle Action `Actions/Push/*` (il facade residuo e' stato poi eliminato).
-- 🧹 **[Notify senza Services 2026-10-08](../stories/services-to-actions-notify.story.md)** - `app/Services` eliminata (test sulle Action), `STATUS_*` -> `NotificationLogStatusEnum`, consegne push simulate tracciate.
+- 🧹 **[Notify senza Services 2026-10-08](reference/raccolta-storie-e-requisiti.md#services-to-actions-notify-story-e5db389fd0)** - `app/Services` eliminata (test sulle Action), `STATUS_*` -> `NotificationLogStatusEnum`, consegne push simulate tracciate.
 - 🔬 **[Testing Guidelines](./testing.md)** - Mocking dei canali e verifica invio.
-- 📘 **[Docs-First Workflow](../docs-first-workflow.md)** - Sequenza obbligatoria docs -> codice -> tracking GitHub.
+- 📘 **[Docs-First Workflow](reference/raccolta-funzionalita.md#docs-first-workflow-6d85cd30cd)** - Sequenza obbligatoria docs -> codice -> tracking GitHub.
 - 🧪 **PSR-4 Test Helpers** - Nei file Pest usare helper anonimi o support file dedicati; evitare classi top-level extra che rompono `composer dump-autoload`.
 
 ## 🪮 **Ponytail audit**
-- 📋 **[Over-engineering audit](../ponytail-audit-over-engineering.md)** - SMS multi-driver, policy stub, remediation `.bak`.
-- 🧾 **[SMS Actions consolidation decision](./decisions/sms-actions-consolidation-consolidamento-contracts-ponytail-audit.md)** - Cosa è stato consolidato in `.bak`, cosa resta attivo (netfun/smsfactor raggiungibili da Filament `SendSmsPage`) e perché.
+- 📋 **[Over-engineering audit](reference/raccolta-interfaccia.md#ponytail-audit-over-engineering-3b0962b141)** - SMS multi-driver, policy stub, remediation `.bak`.
+- 🧾 **[SMS Actions consolidation decision](reference/raccolta-interfaccia.md#sms-actions-consolidation-consolidamento-contracts-ponytail--22e90d77a0)** - Cosa è stato consolidato in `.bak`, cosa resta attivo (netfun/smsfactor raggiungibili da Filament `SendSmsPage`) e perché.
 
 ## 🧹 **Manutenzione**
-- 🗑️ **[Cleanup Plan](../translation-cleanup-plan.md)** - Rimozione dei 500+ file obsoleti accumulati.
-- 🛡️ **[Security Analysis](../security-analysis.md)** - Protezione dei webhook dei provider (es. WhatsApp).
+- 🗑️ **[Cleanup Plan](reference/raccolta-funzionalita.md#translation-cleanup-plan-8f3443778d)** - Rimozione dei 500+ file obsoleti accumulati.
+- 🛡️ **[Security Analysis](reference/raccolta-interfaccia.md#security-analysis-411d019828)** - Protezione dei webhook dei provider (es. WhatsApp).
 
 ## 🔗 **Moduli Correlati**
 - [Xot](../../../Xot/docs/README.md) - Dispatcher centrale.
@@ -99,5 +101,5 @@ qmd: "**indice documentazione modulo notify** notify"
 
 ## Dependency Intelligence
 
-- [Dependency intelligence](../dependency-intelligence.md)
-- [Dependency intelligence](../dependency-intelligence.md)
+- [Dependency intelligence](dependency-intelligence.md)
+- [Dependency intelligence](reference/raccolta-funzionalita.md#dependency-intelligence-535a24e29f)

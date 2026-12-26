@@ -9,7 +9,8 @@ declare(strict_types=1);
 --}}
 <div class="filament-widget-login space-y-6">
     @if ($errors->any())
-        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative text-sm">
+        {{-- role="alert": lettori di schermo annunciano subito l'errore (es. accesso social non riuscito) --}}
+        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative text-sm" role="alert" aria-live="assertive">
             <div class="font-semibold">{{ __('user::login_widget.ui.errors_title') }}</div>
             @foreach ($errors->all() as $error)
                 <div>{{ $error }}</div>

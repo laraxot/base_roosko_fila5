@@ -8,14 +8,10 @@ qmd: "console-commands-philosophy filosofia dei comandi console - modulo user"
 issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
 discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
 related:
-  - "./assign-module-command.md"
-  - "./change-password-command.md"
-  - "./console-commands.md"
-<<<<<<< .merge_file_cOjHvO
-  - "./readme.md"
-=======
+  - "../wiki/reference/raccolta-funzionalita.md#assign-module-command-7c1b021ab9"
+  - "../wiki/reference/raccolta-strumenti.md#change-password-command-744f083daf"
+  - "../wiki/reference/raccolta-funzionalita.md#console-commands-5dc54f0ca8"
   - "./README.md"
->>>>>>> .merge_file_hCSMA9
 ---
 
 # Filosofia dei Comandi Console - Modulo User
@@ -459,9 +455,9 @@ private function getPasswordLegacy(): string
 ```
 
 ## Collegamenti
-- [README Comandi Console](readme.md)
-- [ChangePasswordCommand](change-password-command.md)
-- [AssignModuleCommand](assign-module-command.md)
+- [README Comandi Console](README.md)
+- [ChangePasswordCommand](../wiki/reference/raccolta-strumenti.md#change-password-command-744f083daf)
+- [AssignModuleCommand](../wiki/reference/raccolta-funzionalita.md#assign-module-command-7c1b021ab9)
 - [Testing Strategy](../testing/console-commands-testing.md)
 - [Security Guidelines](../security/console-commands-security.md)
 

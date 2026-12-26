@@ -8,6 +8,10 @@ use Illuminate\Support\Str;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
+/**
+ * Converte un nome di vista `ns::a.b` nel percorso del file `.blade.php` usando la cartella del namespace
+ * risolta da `File\GetViewNameSpacePathAction`.
+ */
 class ViewPathAction
 {
     use QueueableAction;

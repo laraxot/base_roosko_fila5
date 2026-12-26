@@ -4,7 +4,7 @@ type: ecc-audit
 status: review
 updated: 2026-11-16
 module: Job
-qmd: "ECC audit Job checklist security-review clean-code verification-loop inventario misurato finding scheduler policy"
+qmd: "ECC audit Job verification security testing laravel checklist security-review clean-code verification-loop inventario misurato finding scheduler policy"
 related:
   - ./00-index.md
   - ../bmad/audits/job-audit.md
@@ -15,6 +15,20 @@ related:
 
 ## Contratto PTVX
 
+ECC non sostituisce AGENTS.md/BMAD. Ogni finding: story BMAD, lock, fix causa,
+PHPStan + Pest, aggiornamento docs/QMD.
+
+## Checklist
+
+- [ ] `clean-code`: DRY/KISS, Actions su Services, niente wrapper inutili
+- [ ] `security-review`: policy, mass assignment, export, log, privacy, tenant
+- [ ] `laravel-verification`: route, config, migration additive, container
+- [ ] `verification-loop`: PHPStan level max + Pest mirato
+- [ ] `tdd-workflow`: regressione sui finding P0
+- [ ] `documentation-sync`: story + indici + qmd
+- [ ] `context-engineering`: QMD/graphify prima; registrare il perché dopo
+
+## Input misurato (2026-11-16)
 ECC non sostituisce `AGENTS.md`/BMAD. Ogni finding: story BMAD, lock, fix alla causa,
 PHPStan + Pest, aggiornamento docs/QMD. Dettaglio: [audit profondo](../bmad/audits/job-audit.md).
 
@@ -22,7 +36,7 @@ PHPStan + Pest, aggiornamento docs/QMD. Dettaglio: [audit profondo](../bmad/audi
 
 | Skill ECC | Stato | Evidenza |
 |---|---|---|
-| `clean-code` | **aperto** | 1 Service morto (`ScheduleService`), 2 coppie di Action duplicate, junk `.aaa`/`.pid`/`.backup`, `Config/` vs `config/` |
+| `clean-code` | **aperto** | Service morto e duplicati flat rimossi il 2026-12-23 (#1286); restano junk `.aaa`/`.pid`/`.backup`, `Config/` vs `config/` |
 | `security-review` | **P0-1 chiuso; resta P0-2 + P1** | E1: deny-default + JobResource senza create; Livewire Status allowlist; scheduler D-2 e widget guard aperti |
 | `laravel-verification` | **aperto** | scheduler non cablato (`JobServiceProvider.php:38,48-66`); `ExecuteTaskAction.php:18` stub |
 | `verification-loop` | PHPStan: 0 errori — Pest: parziale (17 pass su `JobStatusAuthorizationTest`) | |
@@ -35,6 +49,24 @@ PHPStan + Pest, aggiornamento docs/QMD. Dettaglio: [audit profondo](../bmad/audi
 | Voce | N |
 |---|---:|
 | app PHP | 176 |
+| test | 84 |
+| resources | 9 |
+| actions | 16 |
+| services | 1 |
+| policies (files approx) | 32 |
+
+## Gate osservati
+
+- PHPStan `Modules` (2026-11-16): 0 errori
+- Pest: pending (ambiente testing)
+
+## Anti-pattern vietati
+
+- baseline/`@phpstan-ignore` senza motivazione
+- test svuotati per silenziare errori
+- migrate:fresh / RefreshDatabase / --force
+- docs con date nel nome file
+- comportamento o screenshot inventati
 | test PHP / `*Test.php` / casi Pest | 55 / 49 / 369 |
 | Models / Policy / Resource | 17 / 16 / 9 |
 | Pagine standalone / pagine Resource / Widget | 4 / 26 / 8 |

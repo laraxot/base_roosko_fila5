@@ -7,8 +7,5 @@ return [
         'my-profile' => [
             'icon' => 'my-profile',
         ],
-        'profile' => [
-            'icon' => 'profile',
-        ],
     ],
 ];

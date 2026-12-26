@@ -3,16 +3,19 @@
 declare(strict_types=1);
 
 use Modules\Cms\Filament\Clusters\Appearance\Pages\Breadcrumb;
+use Modules\Cms\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 
-test('Breadcrumb page uses correct view', function () {
-    $page = new Breadcrumb;
-    // Access protected property via reflection
-    $reflection = new ReflectionClass($page);
-    $property = $reflection->getProperty('view');
-    $property->setAccessible(true);
+use function Safe\file_get_contents;
 
-    Assert::assertSame('cms::filament.clusters.appearance.pages.headernav', $property->getValue($page));
+uses(TestCase::class);
+
+test('Breadcrumb page uses correct view', function () {
+    // La vista si ricava dal nome della classe (ADR Xot 0050): `breadcrumb.blade.php` include la vista condivisa `headernav`.
+    $page = new Breadcrumb;
+
+    Assert::assertSame('cms::filament.clusters.appearance.pages.breadcrumb', $page->getView());
+    Assert::assertStringContainsString('headernav', file_get_contents(view()->getFinder()->find($page->getView())));
 });
 
 test('Breadcrumb page can be instantiated', function () {

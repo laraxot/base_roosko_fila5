@@ -11,7 +11,9 @@ use Spatie\QueueableAction\QueueableAction;
 /**
  * Validazione struttura JSON comuni/regioni.
  *
- * Sostituisce GeoDataValidator.
+ * Sostituiva `GeoDataValidator`, cancellata il 2026-12-03 (#247): `checkIntegrity()` e'
+ * `execute()` con lo stesso corpo, `getErrors()` ha tenuto il nome, e `validate()` e' il
+ * metodo privato qui sotto, che non aveva chiamanti esterni.
  */
 final class ValidateGeoDataIntegrityAction
 {

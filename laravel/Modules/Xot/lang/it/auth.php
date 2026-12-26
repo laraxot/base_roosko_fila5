@@ -54,4 +54,7 @@ return [
             'label' => 'Elimina Auth',
         ],
     ],
+    'multi_factor' => [
+        'challenge_required' => "Hai attivato la verifica in due passaggi: accedi di nuovo e inserisci il codice dell'app di autenticazione.",
+    ],
 ];

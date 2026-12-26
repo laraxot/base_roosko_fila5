@@ -425,8 +425,8 @@ describe('Notify Theme', function (): void {
             ],
         ]);
 
-        $highPriorityThemes = NotifyTheme::whereJsonPath('view_params.priority', 'high')->get();
-        $securityThemes = NotifyTheme::whereJsonPath('view_params.category', 'security')->get();
+        $highPriorityThemes = NotifyTheme::where('view_params->priority', 'high')->get();
+        $securityThemes = NotifyTheme::where('view_params->category', 'security')->get();
 
         Assert::assertCount(1, $highPriorityThemes);
         Assert::assertCount(1, $securityThemes);
@@ -470,7 +470,7 @@ describe('Notify Theme', function (): void {
 
         $italianEmailHighPriority = NotifyTheme::where('lang', 'it')
             ->where('type', 'email')
-            ->whereJsonPath('view_params.priority', 'high')
+            ->where('view_params->priority', 'high')
             ->get();
 
         Assert::assertCount(1, $italianEmailHighPriority);

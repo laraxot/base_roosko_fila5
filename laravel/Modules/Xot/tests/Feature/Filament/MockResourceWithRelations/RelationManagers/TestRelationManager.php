@@ -6,4 +6,7 @@ namespace Modules\Xot\Tests\Feature\Filament\MockResourceWithRelations\RelationM
 
 use Modules\Xot\Filament\Resources\RelationManagers\XotBaseRelationManager;
 
-class TestRelationManager extends XotBaseRelationManager {}
+class TestRelationManager extends XotBaseRelationManager
+{
+    // ...
+}

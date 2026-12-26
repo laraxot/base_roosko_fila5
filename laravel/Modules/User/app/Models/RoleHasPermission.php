@@ -12,7 +12,7 @@ use Webmozart\Assert\Assert;
 /**
  * Modules\User\Models\RoleHasPermission.
  *
- * @property int $id
+ * @property string $id
  * @property int $permission_id
  * @property int $role_id
  *

@@ -16,5 +16,8 @@ return [
             'helper_text' => 'Seleziona un valore dall\'enumerazione',
             'description' => 'Valore enumerato selezionato',
         ],
+        'x' => [
+            'label' => 'x',
+        ],
     ],
 ];

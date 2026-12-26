@@ -13,6 +13,10 @@ use Spatie\QueueableAction\QueueableAction;
  * CreateClientAction: Crea un nuovo client OAuth2.
  *
  * Questa action crea un nuovo client OAuth2 con le configurazioni specificate.
+ *
+ * @see docs/contracts/oauth-client-e-token.md
+ *
+ * @contract docs/contracts/oauth-client-e-token.md
  */
 class CreateClientAction
 {

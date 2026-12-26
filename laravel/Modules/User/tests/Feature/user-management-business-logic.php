@@ -70,7 +70,7 @@ describe('User Management Business Logic', function (): void {
         $role1 = RoleFactory::new()->createOne(['name' => 'doctor']);
         $role2 = RoleFactory::new()->createOne(['name' => 'admin']);
 
-        $user->assignRole([$role1, $role2]);
+        $user->assignRole($role1, $role2);
 
         Assert::assertTrue($user->hasRole('doctor'));
         Assert::assertTrue($user->hasRole('admin'));
@@ -97,9 +97,9 @@ describe('User Management Business Logic', function (): void {
         $role2 = RoleFactory::new()->createOne(['name' => 'admin']);
         $role3 = RoleFactory::new()->createOne(['name' => 'nurse']);
 
-        $user->assignRole([$role1, $role2]);
+        $user->assignRole($role1, $role2);
 
-        $user->syncRoles([$role2, $role3]);
+        $user->syncRoles($role2, $role3);
 
         Assert::assertFalse($user->hasRole('doctor'));
         Assert::assertTrue($user->hasRole('admin'));
@@ -161,7 +161,7 @@ describe('User Management Business Logic', function (): void {
         $role1 = RoleFactory::new()->createOne(['name' => 'doctor']);
         $role2 = RoleFactory::new()->createOne(['name' => 'admin']);
 
-        $user->assignRole([$role1, $role2]);
+        $user->assignRole($role1, $role2);
 
         Assert::assertTrue($user->hasAllRoles(['doctor', 'admin']));
         Assert::assertFalse($user->hasAllRoles(['doctor', 'nurse']));
@@ -188,7 +188,7 @@ describe('User Management Business Logic', function (): void {
         $role1 = RoleFactory::new()->createOne(['name' => 'doctor']);
         $role2 = RoleFactory::new()->createOne(['name' => 'admin']);
 
-        $user->assignRole([$role1, $role2]);
+        $user->assignRole($role1, $role2);
 
         $roles = $user->getRoleNames();
 

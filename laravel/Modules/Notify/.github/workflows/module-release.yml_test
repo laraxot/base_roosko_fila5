@@ -40,7 +40,7 @@ jobs:
     outputs:
       changed: ${{ steps.changes.outputs.changed }}
       modules: ${{ steps.changes.outputs.modules }}
-    
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
@@ -79,7 +79,7 @@ jobs:
       matrix:
         module: ${{ fromJson(format('[{0}]', needs.detect-changes.outputs.modules)) }}
       fail-fast: false
-    
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
@@ -107,24 +107,24 @@ jobs:
         run: |
           MODULE_PATH="${{ inputs.module-path }}/${{ matrix.module }}"
           LAST_TAG=$(git describe --tags --abbrev=0 --match "${{ inputs.tag-prefix }}${{ matrix.module }}-*" HEAD~1 2>/dev/null || echo "")
-          
+
           if [ -z "$LAST_TAG" ]; then
             COMMIT_RANGE="HEAD"
           else
             COMMIT_RANGE="${LAST_TAG}..HEAD"
           fi
-          
+
           cat > MODULE_CHANGELOG.md << EOF
           ## 🚀 ${{ matrix.module }} v${{ steps.calculate-version.outputs.version-string }}
-          
+
           ### 📋 Changes in this release
           EOF
-          
+
           # Get changes specific to this module
           git log $COMMIT_RANGE --pretty=format:"%h %s" -- "$MODULE_PATH" | while read -r commit; do
             commit_hash=$(echo "$commit" | cut -d' ' -f1)
             commit_msg=$(echo "$commit" | cut -d' ' -f2-)
-            
+
             if echo "$commit_msg" | grep -q "^feat"; then
               echo "✨ **$commit_msg**" >> MODULE_CHANGELOG.md
             elif echo "$commit_msg" | grep -q "^fix"; then
@@ -135,25 +135,25 @@ jobs:
               echo "🔧 **$commit_msg**" >> MODULE_CHANGELOG.md
             fi
           done
-          
+
           # Add module information
           cat >> MODULE_CHANGELOG.md << EOF
-          
+
           ### 📦 Module Information
           - **Module**: ${{ matrix.module }}
           - **Path**: $MODULE_PATH
           - **Version Tag**: ${{ inputs.tag-prefix }}${{ matrix.module }}-${{ steps.calculate-version.outputs.version-string }}
-          
+
           ### 🔗 Dependencies
           EOF
-          
+
           # Check for dependencies if composer.json exists
           if [ -f "$MODULE_PATH/composer.json" ]; then
             echo "```json" >> MODULE_CHANGELOG.md
             cat "$MODULE_PATH/composer.json" | jq '.require // {}' >> MODULE_CHANGELOG.md 2>/dev/null || echo "{}" >> MODULE_CHANGELOG.md
             echo "```" >> MODULE_CHANGELOG.md
           fi
-          
+
           echo "changelog<<EOF" >> $GITHUB_OUTPUT
           cat MODULE_CHANGELOG.md >> $GITHUB_OUTPUT
           echo "EOF" >> $GITHUB_OUTPUT
@@ -178,7 +178,7 @@ jobs:
         run: |
           MODULE_PATH="${{ inputs.module-path }}/${{ matrix.module }}"
           VERSION="${{ steps.calculate-version.outputs.version-string }}"
-          
+
           # Update module version in composer.json if it exists
           if [ -f "$MODULE_PATH/composer.json" ]; then
             # Update version field or add it
@@ -189,10 +189,10 @@ jobs:
               sed -i "1a\    \"version\": \"$VERSION\"," "$MODULE_PATH/composer.json"
             fi
           fi
-          
+
           # Create module VERSION file
           echo "$VERSION" > "$MODULE_PATH/VERSION"
-          
+
           # Commit changes
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
@@ -204,47 +204,48 @@ jobs:
         if: ${{ github.event_name == 'push' }}
         run: |
           MODULE_PATH="${{ inputs.module-path }}/${{ matrix.module }}"
-          
+
           # Create roadmap from issues and TODOs
           cat > "$MODULE_PATH/ROADMAP.md" << EOF
           # 🗺️ ${{ matrix.module }} Roadmap
-          
+
           This roadmap outlines the planned development and improvements for the ${{ matrix.module }} module.
-          
+
           ## 📊 Current Status
           - **Current Version**: ${{ steps.calculate-version.outputs.version-string }}
           - **Last Updated**: $(date +%Y-%m-%d)
           - **Maintainer**: ${{ github.repository_owner }}
-          
+
           ## 🎯 Upcoming Features
-          
+
           ### Priority: High
           - Feature improvements based on user feedback
           - Performance optimizations
           - Security enhancements
-          
+
           ### Priority: Medium
           - Documentation improvements
           - Test coverage expansion
           - Code quality enhancements
-          
+
           ### Priority: Low
           - Dependency updates
           - Code refactoring
-          
+
           ## 📝 Development Notes
           - This module follows semantic versioning
           - Breaking changes will increment major version
           - New features will increment minor version
           - Bug fixes will increment patch version
-          
+
           ## 🤝 Contributing
           Please see [CONTRIBUTING.md](../../CONTRIBUTING.md) for guidelines on contributing to this module.
-          
+          Please see [CONTRIBUTING.md](../../docs/contributing-2.md) for guidelines on contributing to this module.
+
           ---
           *This roadmap is automatically updated on each release.*
           EOF
-          
+
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
           git add "$MODULE_PATH/ROADMAP.md"
@@ -255,7 +256,7 @@ jobs:
     needs: [detect-changes, release-module]
     if: needs.detect-changes.outputs.changed == 'true' && github.event_name == 'push'
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
@@ -267,21 +268,21 @@ jobs:
       - name: Update global changelog
         run: |
           echo "Updating global changelog with module releases..."
-          
+
           # Add to global CHANGELOG.md
           cat >> CHANGELOG.md << EOF
-          
+
           ## 📦 Module Releases - $(date +%Y-%m-%d)
-          
+
           The following modules were updated in this release:
           EOF
-          
+
           # List all released modules
           IFS=' ' read -ra MODULE_ARRAY <<< "${{ needs.detect-changes.outputs.modules }}"
           for module in "${MODULE_ARRAY[@]}"; do
             echo " - **$module**: Latest version released" >> CHANGELOG.md
           done
-          
+
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
           git add CHANGELOG.md

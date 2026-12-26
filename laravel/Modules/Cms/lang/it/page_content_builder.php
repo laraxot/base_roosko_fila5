@@ -9,15 +9,21 @@ return [
         ],
         'content_blocks' => [
             'tooltip' => '',
+            'label' => 'Blocchi di contenuto',
         ],
         'sidebar_blocks' => [
             'tooltip' => '',
+            'label' => 'Blocchi della barra laterale',
         ],
         'footer_blocks' => [
             'tooltip' => '',
+            'label' => 'Blocchi del piè di pagina',
         ],
         'content' => [
             'tooltip' => '',
+        ],
+        'view' => [
+            'label' => 'view',
         ],
     ],
     'label' => 'Page Content Builder',

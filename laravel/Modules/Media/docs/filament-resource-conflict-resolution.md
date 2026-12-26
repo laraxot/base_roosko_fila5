@@ -9,7 +9,7 @@ created: 2026-07-14
 updated: 2026-07-14
 qmd: "filament resource conflict resolution"
 related:
-  - "./webm.md"
+  - "wiki/reference/raccolta-funzionalita-parte-b.md#webm-fb8ae4fe9f"
 ---
 # Risoluzione conflitto git su Filament MediaConvertResource
 

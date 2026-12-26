@@ -1,12 +1,19 @@
 {
     "name": "Xot",
     "alias": "xot",
-    "description": "Modulo base che fornisce funzionalita core e strutture fondamentali per gli altri moduli",
+    "description": "Modulo Xot, cuore di Laraxot: classi base XotBase, trait e convenzioni condivise che ogni modulo Laraxot eredita. Laravel 13, Filament 5.",
     "keywords": [
-        "core",
-        "base",
+        "laraxot",
+        "laravel",
+        "laravel-module",
+        "nwidart",
+        "filament",
+        "filament-5",
+        "livewire",
+        "php",
+        "architecture",
         "foundation",
-        "structure"
+        "base-classes"
     ],
     "priority": 2,
     "active": 1,

@@ -46,6 +46,9 @@ return [
             'description' => 'Fax number',
             'tooltip' => '',
         ],
+        'notes' => [
+            'tooltip' => '',
+        ],
     ],
     'navigation' => [
         'label' => 'Missing Navigation Label',
@@ -53,7 +56,20 @@ return [
         'group' => 'Missing Group',
         'icon' => 'heroicon-o-puzzle-piece',
         'sort' => 100,
+        'name' => 'Contact type',
+        'plural' => 'Contact type',
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'actions' => [
+        'create' => [
+            'label' => 'Create contact type',
+        ],
+        'edit' => [
+            'label' => 'Edit contact type',
+        ],
+        'delete' => [
+            'label' => 'Delete contact type',
+        ],
+    ],
 ];

@@ -9,6 +9,9 @@ use Modules\Xot\Actions\File\GetComponentsAction;
 use Modules\Xot\Datas\ComponentFileData;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Registra nel compilatore Blade i componenti trovati sotto un percorso, con namespace e prefisso.
+ */
 class RegisterBladeComponentsAction
 {
     use QueueableAction;

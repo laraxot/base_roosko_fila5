@@ -142,5 +142,5 @@ function login(): void {
 
 - [Folio ](./FOLIO_OVERVIEW.md)
 - [Volt Best Practices](./VOLT_BEST_PRACTICES.md)
-- [Autenticazione con Volt e Folio](../../User/docs/volt_folio_auth_implementation.md)
+- [Autenticazione con Volt e Folio](../../User/docs/wiki/reference/raccolta-strumenti.md#volt-folio-auth-implementation-76b9b3b619)
 - [Layout Components](../components/LAYOUTS.md)

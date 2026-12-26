@@ -351,6 +351,9 @@ return [
             'helper_text' => 'created_until',
             'description' => 'created_until',
         ],
+        'x' => [
+            'label' => 'x',
+        ],
     ],
     'actions' => [
         'create' => [
@@ -428,20 +431,16 @@ return [
             'icon' => 'heroicon-o-x-circle',
             'tooltip' => 'Disattiva l\'utente',
         ],
-        'logout' => [
-            'icon' => 'logout',
-        ],
-        'profile' => [
-            'icon' => 'profile',
-        ],
         'reorderRecords' => [
             'icon' => 'reorderRecords',
         ],
         'openColumnManager' => [
             'icon' => 'openColumnManager',
+            'label' => 'openColumnManager',
         ],
         'applyTableColumnManager' => [
             'icon' => 'applyTableColumnManager',
+            'label' => 'applyTableColumnManager',
         ],
         'resetFilters' => [
             'icon' => 'resetFilters',
@@ -459,12 +458,15 @@ return [
         ],
         'changePassword' => [
             'icon' => 'changePassword',
+            'label' => 'Cambia password',
+            'tooltip' => 'Cambia password',
         ],
         'layout' => [
             'icon' => 'layout',
         ],
         'export_xls' => [
             'icon' => 'export_xls',
+            'label' => 'export_xls',
         ],
         'cancel' => [
             'icon' => 'cancel',
@@ -477,9 +479,18 @@ return [
         ],
         'resetColumnManager' => [
             'icon' => 'resetColumnManager',
+            'label' => 'resetColumnManager',
         ],
         'removeAllFilters' => [
             'icon' => 'removeAllFilters',
+            'label' => 'removeAllFilters',
+        ],
+        'change_password' => 'Cambia password',
+        'deselectAll' => [
+            'label' => 'deselectAll',
+        ],
+        'selectAll' => [
+            'label' => 'selectAll',
         ],
     ],
     'messages' => [
@@ -766,4 +777,14 @@ return [
     ],
     'label' => 'Utente',
     'plural_label' => 'User (Plurale)',
+    'sections' => [
+        'empty' => [
+            'heading' => '',
+            'label' => '',
+        ],
+        'worker' => [
+            'label' => 'worker',
+            'heading' => 'worker',
+        ],
+    ],
 ];

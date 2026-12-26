@@ -14,6 +14,11 @@ use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
 
 use function Safe\json_encode;
 
+/**
+ * Snapshot table configuration.
+ *
+ * @see Modules/Activity/Models/Snapshot
+ */
 class SnapshotsTable extends XotBaseResourceTable
 {
     /**

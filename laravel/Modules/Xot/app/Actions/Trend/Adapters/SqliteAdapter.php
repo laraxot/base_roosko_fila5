@@ -7,6 +7,9 @@ namespace Modules\Xot\Actions\Trend\Adapters;
 use Error;
 use Override;
 
+/**
+ * Adapter SQLite per il raggruppamento temporale: produce `strftime(formato, colonna)`.
+ */
 class SqliteAdapter extends AbstractAdapter
 {
     #[Override]

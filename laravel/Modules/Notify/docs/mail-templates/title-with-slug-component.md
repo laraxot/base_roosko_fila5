@@ -3,7 +3,7 @@ title: "title with slug component"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "title with slug component"
 issues: []
 discussions: []
@@ -237,6 +237,6 @@ L'implementazione dovrebbe seguire le convenzioni del progetto, con particolare 
 
 - [Repository GitHub del Pacchetto](https://github.com/camya/filament-title-with-slug)
 - [Documentazione Filament](https://filamentphp.com/docs)
-- [Implementazione Modello con Slug](./model_slug_implementation.md)
-- [Implementazione Risorsa con Slug](./resource_slug_implementation.md)
-- [Miglioramenti UI/UX](./ui_ux_enhancements.md)
+- [Implementazione Modello con Slug](./model-slug-implementation-2.md)
+- [Implementazione Risorsa con Slug](./resource-slug-implementation-2.md)
+- [Miglioramenti UI/UX](./ui-ux-enhancements-2.md)

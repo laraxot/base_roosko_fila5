@@ -5,63 +5,20 @@ declare(strict_types=1);
 namespace Modules\User\Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Modules\User\Models\Role;
 
+/**
+ * Alias storico di {@see RoleSeeder} (laraxot/module_quaeris_fila5#120).
+ *
+ * Prima i due seeder creavano la stessa lista di ruoli in due copie: cambiarne una lasciava l'altra
+ * indietro in silenzio. Ora la lista vive solo in `RoleSeeder` (il seeder chiamato da
+ * `UserDatabaseSeeder`) e questa classe resta per i chiamanti che la invocano per nome, delegando.
+ * I ruoli generici (`moderator`, `editor`, `guest`) non si rimuovono qui: il modulo User e condiviso
+ * fra domini e possono essere assegnati in qualche ambiente; toglierli e un'operazione sui dati.
+ */
 final class RolesSeeder extends Seeder
 {
-    /**
-     * Table headers for output display.
-     *
-     * @var array<int, string>
-     */
-    private static array $OUTPUT_TABLE_HEADERS = [
-        '#',
-        'Name',
-        'Guard',
-    ];
-
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        $roles = [
-            ['name' => 'super-admin', 'guard_name' => 'web'],
-            ['name' => 'admin', 'guard_name' => 'web'],
-            ['name' => 'moderator', 'guard_name' => 'web'],
-            ['name' => 'editor', 'guard_name' => 'web'],
-            ['name' => 'user', 'guard_name' => 'web'],
-            ['name' => 'guest', 'guard_name' => 'web'],
-        ];
-
-        $createdRoles = [];
-        foreach ($roles as $roleData) {
-            $createdRoles[] = Role::firstOrCreate($roleData);
-        }
-
-        // Display results in a table format
-        $this->displayResults($createdRoles);
-    }
-
-    /**
-     * Display the seeding results in a table format.
-     *
-     * @param  array<int, Role>  $roles
-     */
-    private function displayResults(array $roles): void
-    {
-        if ($this->command === null) {
-            return;
-        }
-
-        $this->command->info('Roles seeded successfully:');
-        $rows = collect($roles)
-            ->map(static fn (Role $role, int $index) => [
-                $index + 1,
-                $role->name,
-                $role->guard_name,
-            ])
-            ->toArray();
-        $this->command->table(self::$OUTPUT_TABLE_HEADERS, $rows);
+        $this->callSilent(RoleSeeder::class);
     }
 }

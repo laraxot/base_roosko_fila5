@@ -8,9 +8,11 @@ return [
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
+            'label' => 'newstate',
         ],
         'pack' => [
             'tooltip' => '',
+            'label' => 'pack',
         ],
         'icon' => [
             'tooltip' => '',
@@ -43,6 +45,7 @@ return [
         ],
         'icon' => [
             'icon' => 'icon',
+            'label' => 'icon',
         ],
     ],
 ];

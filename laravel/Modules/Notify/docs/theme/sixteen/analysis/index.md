@@ -4,7 +4,7 @@ type: index
 tags: [notify, docs, theme, sixteen, analysis]
 module: Notify
 created: 2026-07-20
-updated: 2026-07-20
+updated: 2026-11-23
 qmd: "notify documentazione theme sixteen analysis index theme sixteen analysis index index readme frontmatter qmd search"
 issues:
   - "https://github.com/laraxot/module_notify_fila5/issues/56"
@@ -13,15 +13,9 @@ discussions:
 related:
   - ../../../README.md
   - ../../../wiki/index.md
-<<<<<<< .merge_file_lrleKy
-  - ../../../notifications/readme.md
-  - ../../../integrations/readme.md
-  - ../../../templates/readme.md
-=======
   - ../../../notifications/README.md
   - ../../../integrations/README.md
   - ../../../templates/README.md
->>>>>>> .merge_file_anGw44
 ---
 # Theme Sixteen Analysis Index
 
@@ -29,12 +23,12 @@ related:
 
 | Document | Description |
 |---|---|
-| [homepage-comparison.md](./homepage-comparison.md) | Detailed HTML structure comparison between reference and local |
+| [homepage-comparison.md](../../../wiki/reference/raccolta-interfaccia.md#homepage-comparison-4d98b803a8) | Detailed HTML structure comparison between reference and local |
 
 ## Analysis Files
 
-- [homepage-comparison.md](./homepage-comparison.md) - Structure mapping and action items
-- [body-structure-parity.md](./body-structure-parity.md) - Neutral bridge between agnostic bashscripts tooling and Sixteen parity artifacts
+- [homepage-comparison.md](../../../wiki/reference/raccolta-interfaccia.md#homepage-comparison-4d98b803a8) - Structure mapping and action items
+- [body-structure-parity.md](../../../wiki/reference/raccolta-interfaccia.md#body-structure-parity-b78ca3ea84) - Neutral bridge between agnostic bashscripts tooling and Sixteen parity artifacts
 
 ## Related Documentation
 

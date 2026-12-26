@@ -7,6 +7,9 @@ namespace Modules\Job\Actions\Command;
 use Spatie\QueueableAction\QueueableAction;
 use Symfony\Component\Console\Command\Command;
 
+/**
+ * Separa le opzioni di un comando Artisan in quelle che accettano un valore e quelle che sono solo flag.
+ */
 class GetCommandOptionsActions
 {
     use QueueableAction;

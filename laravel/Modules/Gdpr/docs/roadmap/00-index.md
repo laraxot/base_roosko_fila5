@@ -17,10 +17,10 @@ Questo piano copre il module **Gdpr** e le sue integrazioni principali.
 
 ## Files
 
-- [Current State](01-current-state.md)
-- [Goals](02-goals.md)
-- [Workstreams](03-workstreams.md)
-- [Milestones](04-milestones.md)
+- [Current State](../wiki/reference/raccolta-storie-e-requisiti.md#01-current-state-811aadb00c)
+- [Goals](../wiki/reference/raccolta-storie-e-requisiti.md#02-goals-7e5101f2fd)
+- [Workstreams](../wiki/reference/raccolta-storie-e-requisiti.md#03-workstreams-054ff2df00)
+- [Milestones](../wiki/reference/raccolta-storie-e-requisiti.md#04-milestones-43de9a6aa3)
 - [Risks](05-risks.md)
 
 ## Note operative

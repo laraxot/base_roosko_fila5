@@ -115,7 +115,7 @@ order (dati sacri, host `10.100.200.15`).
 
 ## Opzioni sui finding dell'audit (2026-11-16)
 
-Da [audit profondo](./audits/activity-audit.md). Ogni opzione ha un costo; la scelta va a [decision-log](./decision-log.md).
+Da [audit profondo](../stories/0008-activity-audit.md). Ogni opzione ha un costo; la scelta va a [decision-log](./decision-log.md).
 
 ### O1 — `LoginListener`: implementare o rimuovere (D-3)
 

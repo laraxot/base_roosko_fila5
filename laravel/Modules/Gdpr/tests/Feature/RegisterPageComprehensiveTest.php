@@ -12,6 +12,10 @@ use PHPUnit\Framework\Assert;
 
 uses(TestCase::class);
 
+beforeEach(function (): void {
+    config(['auth.registration_enabled' => true]);
+});
+
 /*
  * Comprehensive Registration Page Tests.
  *

@@ -10,7 +10,6 @@ return [
         'close_menu' => 'Cerrar menú principal',
         'dashboard' => 'Panel de control',
         'home' => 'Inicio',
-        'learn_more' => 'Más información',
         'open_menu' => 'Abrir menú principal',
         'primary' => 'Navegación principal',
     ],

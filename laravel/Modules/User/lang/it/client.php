@@ -146,14 +146,8 @@ return [
         'cancel' => [
             'icon' => 'cancel',
         ],
-        'logout' => [
-            'icon' => 'logout',
-        ],
         'createAnother' => [
             'icon' => 'createAnother',
-        ],
-        'profile' => [
-            'icon' => 'profile',
         ],
         'view' => [
             'icon' => 'view',

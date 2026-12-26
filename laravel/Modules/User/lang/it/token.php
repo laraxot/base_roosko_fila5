@@ -16,10 +16,10 @@ return [
     ],
     'fields' => [
         'name' => [
+            'label' => 'Nome',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
-            'label' => 'Nome',
         ],
         'create' => [
             'tooltip' => '',

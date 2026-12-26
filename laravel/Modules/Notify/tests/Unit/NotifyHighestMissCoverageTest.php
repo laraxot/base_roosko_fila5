@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace Modules\Notify\Tests\Unit;
 
+use GuzzleHttp\Client;
+use GuzzleHttp\Handler\MockHandler;
+use GuzzleHttp\HandlerStack;
+use GuzzleHttp\Psr7\Response;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Mail\Mailables\Address;
@@ -77,6 +81,7 @@ use Safe\DateTime;
 
 use function Pest\Laravel\artisan;
 use function Safe\file_put_contents;
+use function Safe\json_decode;
 use function Safe\unlink;
 
 uses(TestCase::class);
@@ -121,6 +126,17 @@ function notifyDummyRecipient(array $attributes = []): Model
             return is_string($phone) ? $phone : '';
         }
     };
+}
+
+function notifyFakeMessagingClient(): MockHandler
+{
+    $handler = new MockHandler;
+    app()->bind(Client::class, static fn (): Client => new Client([
+        'handler' => HandlerStack::create($handler),
+        'base_uri' => 'https://test.invalid',
+    ]));
+
+    return $handler;
 }
 
 function notifyEnsureTemplateTable(): void
@@ -238,7 +254,7 @@ describe('Notify highest-miss coverage', function (): void {
 
         $jobId = (new SchedulePushNotificationAction)->execute(['t1'], $notification, [], new DateTime('+1 hour'));
         Assert::assertStringStartsWith('push_', $jobId);
-    });
+    })->group('NOTIFY-PUSHDEV-INV-3', 'NOTIFY-PUSHALL-INV-1', 'NOTIFY-PUSHTGT-INV-1', 'NOTIFY-PUSHTPL-INV-1');
 
     test('simulated apns and webpush deliveries are traced in the log', function (): void {
         config(['notify.fcm.server_key' => 'test-key']);
@@ -257,7 +273,7 @@ describe('Notify highest-miss coverage', function (): void {
 
         Assert::assertSame(['apns', 'webpush', 'apns', 'webpush'], array_column($traced, 'platform'));
         Assert::assertSame(['news', 'news'], array_column(array_column($traced, 'payload'), 'topic'));
-    });
+    })->group('NOTIFY-SIMPUSH-INV-1', 'NOTIFY-PUSHTOPIC-INV-3');
 
     test('push targeting explains why it resolved no tokens', function (): void {
         Log::shouldReceive('warning')->once();
@@ -266,7 +282,7 @@ describe('Notify highest-miss coverage', function (): void {
 
         (new SendPushWithTargetingAction)->execute(PushCriteriaData::from(['platform' => 'unknown']), $notification);
         (new SendPushWithTargetingAction)->execute(PushCriteriaData::from(['platform' => 'fcm']), $notification);
-    });
+    })->group('NOTIFY-PUSHTGT-INV-2');
 
     test('ConfigHelper replaces template variables from notify config', function (): void {
         config([
@@ -319,42 +335,46 @@ describe('Notify highest-miss coverage', function (): void {
 
         $topic = (new SendPushToTopicAction)->execute('news', $notification);
         Assert::assertArrayHasKey('fcm', $topic);
-    });
+    })->group('NOTIFY-PUSHPLAT-INV-5');
 
     test('whatsapp and telegram actions execute with mocked http', function (): void {
         config([
             'services.360dialog.api_key' => '360-key',
             'services.vonage.api_key' => 'vonage-key',
             'services.vonage.api_secret' => 'vonage-secret',
+            'services.facebook.access_token' => 'facebook-token',
+            'services.facebook.phone_number_id' => '12345',
+            'services.twilio.account_sid' => 'test-sid',
+            'services.twilio.auth_token' => 'test-token',
             'services.telegram.token' => 'telegram-token',
             'whatsapp.debug' => false,
             'whatsapp.timeout' => 5,
-            'whatsapp.from' => '+390000000000']);
+            'whatsapp.from' => '+390000000000',
+        ]);
 
-        $whatsappData = WhatsAppData::from([
-            'recipient' => '+393331112233',
-            'body' => 'Ciao']);
-        $telegramData = TelegramData::from([
-            'chatId' => '12345',
-            'text' => 'Ciao']);
+        $handler = notifyFakeMessagingClient();
 
+        $whatsapp = WhatsAppData::from(['recipient' => '+393331112233', 'body' => 'Ciao']);
         foreach ([
-            Send360dialogWhatsAppAction::class,
-            SendVonageWhatsAppAction::class,
-            SendFacebookWhatsAppAction::class,
-            SendTwilioWhatsAppAction::class,
-            SendBotmanTelegramAction::class,
-            SendNutgramTelegramAction::class,
-            SendOfficialTelegramAction::class] as $class) {
-            try {
-                $action = new $class;
-                $data = str_contains($class, 'Telegram') ? $telegramData : $whatsappData;
-                $result = $action->execute($data);
-                Assert::assertNotEmpty($result);
-            } catch (\Throwable $e) {
-                Assert::assertNotSame('', $e->getMessage());
-            }
+            Send360dialogWhatsAppAction::class => '{"messages":[{"id":"sent"}]}',
+            SendVonageWhatsAppAction::class => '{"message_uuid":"sent"}',
+            SendFacebookWhatsAppAction::class => '{"messages":[{"id":"sent"}]}',
+            SendTwilioWhatsAppAction::class => '{"sid":"sent"}',
+        ] as $class => $body) {
+            $handler->append(new Response(200, [], $body));
+            $result = (new $class)->execute($whatsapp);
+            Assert::assertTrue($result['success'], $class);
+            Assert::assertSame('sent', $result['message_id'], $class);
         }
+
+        $telegram = TelegramData::from(['chatId' => '12345', 'text' => 'Ciao']);
+        foreach ([SendBotmanTelegramAction::class, SendNutgramTelegramAction::class, SendOfficialTelegramAction::class] as $class) {
+            $handler->append(new Response(200, [], '{"ok":true,"result":{"message_id":123}}'));
+            $result = (new $class)->execute($telegram);
+            Assert::assertTrue($result['success'], $class);
+            Assert::assertSame(123, $result['message_id'], $class);
+        }
+        Assert::assertCount(0, $handler);
     });
 
     test('SendSmsAction validates missing engine and accepts local vars', function (): void {
@@ -365,7 +385,7 @@ describe('Notify highest-miss coverage', function (): void {
 
         Assert::assertSame('+390000000000', $action->to);
         Assert::assertSame('bar', $action->vars['foo']);
-    });
+    })->group('NOTIFY-SMSDISP-INV-1');
 
     test('sms actions normalize recipients before provider call', function (): void {
         config([
@@ -546,20 +566,23 @@ describe('Notify highest-miss coverage', function (): void {
             'whatsapp.debug' => false,
             'whatsapp.timeout' => 1]);
 
+        $handler = notifyFakeMessagingClient();
         $cases = [
-            ['recipient' => '+393331112233', 'body' => 'Ciao', 'type' => 'text'],
-            ['recipient' => '+393331112233', 'body' => '', 'type' => 'template', 'template' => ['name' => 'hello']],
-            ['recipient' => '+393331112233', 'body' => '', 'type' => 'media', 'media' => ['https://example.test/a.jpg']]];
+            'text' => ['recipient' => '+393331112233', 'body' => 'Ciao', 'type' => 'text'],
+            'template' => ['recipient' => '+393331112233', 'body' => '', 'type' => 'template', 'template' => ['name' => 'hello']],
+            'image' => ['recipient' => '+393331112233', 'body' => '', 'type' => 'media', 'media' => ['https://example.test/a.jpg']],
+        ];
 
-        foreach ($cases as $payload) {
-            try {
-                $result = (new SendFacebookWhatsAppAction)->execute(
-                    WhatsAppData::from($payload),
-                );
-                Assert::assertNotEmpty($result);
-            } catch (\Throwable $e) {
-                Assert::assertNotSame('', $e->getMessage());
-            }
+        foreach ($cases as $type => $payload) {
+            $handler->append(new Response(200, [], '{"messages":[{"id":"sent"}]}'));
+            $result = (new SendFacebookWhatsAppAction)->execute(WhatsAppData::from($payload));
+            Assert::assertTrue($result['success']);
+            $request = $handler->getLastRequest();
+            Assert::assertNotNull($request);
+            $body = json_decode((string) $request->getBody(), true);
+            Assert::assertIsArray($body);
+            Assert::assertSame($type, $body['type']);
+            Assert::assertArrayHasKey($type, $body);
         }
     });
 

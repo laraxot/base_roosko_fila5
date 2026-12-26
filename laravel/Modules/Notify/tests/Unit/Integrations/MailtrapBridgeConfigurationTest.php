@@ -10,7 +10,7 @@ use PHPUnit\Framework\Assert;
 uses(TestCase::class);
 
 test('Mailtrap SDK bridge is registered as a Laravel mailer', function (): void {
-    Assert::assertSame('mailtrap-sdk', config('mail.mailers.mailtrap-sdk.transport'));
+    Assert::assertSame('mailtrap-sdk', config('mail.mailers.mailtrap.transport'));
     $mailtrap = config('services.mailtrap-sdk');
     Assert::assertIsArray($mailtrap);
     Assert::assertArrayHasKey('apiKey', $mailtrap);

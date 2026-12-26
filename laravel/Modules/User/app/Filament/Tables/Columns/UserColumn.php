@@ -20,23 +20,11 @@ use Modules\User\Filament\Forms\Components\UserSection;
  * 'user' => UserColumn::make(),
  * ```
  *
- * @see Modules/User/docs/form-column-parity.md
+ * @see Modules/UI/docs/form-column-parity.md
  */
 class UserColumn extends GroupColumn
 {
     protected const string DEFAULT_NAME = 'user';
-
-    /**
-     * @return array<string, Column>
-     */
-    protected static function getSchema(): array
-    {
-        return [
-            'first_name' => TextColumn::make('first_name'),
-            'last_name' => TextColumn::make('last_name'),
-            'email' => TextColumn::make('email'),
-        ];
-    }
 
     public static function make(?string $name = null): static
     {
@@ -49,5 +37,17 @@ class UserColumn extends GroupColumn
         return parent::make($name ?? static::DEFAULT_NAME)
             ->schema($validatedColumns)
             ->searchable($searchable);
+    }
+
+    /**
+     * @return array<string, Column>
+     */
+    protected static function getSchema(): array
+    {
+        return [
+            'first_name' => TextColumn::make('first_name'),
+            'last_name' => TextColumn::make('last_name'),
+            'email' => TextColumn::make('email'),
+        ];
     }
 }

@@ -10,6 +10,9 @@ namespace Modules\Xot\Actions\Model;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
+/**
+ * Risolve il FQCN di un modello per nome, prima dal `morph_map` e poi, in mancanza, scansionando i moduli.
+ */
 class GetModelClassByModelNameAction
 {
     use QueueableAction;

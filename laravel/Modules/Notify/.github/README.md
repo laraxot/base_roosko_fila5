@@ -15,26 +15,10 @@ Benvenuto nel sistema di tracking delle issue per il progetto **Design Comuni Re
 
 ## 📋 Quick Links
 
-<<<<<<< .merge_file_Ttxrfe
-- **🗺️ Roadmap**: [View 12-week plan](../.planning/ROADMAP.md)
-=======
-- **🗺️ Roadmap**: [View 12-week plan](../.planning/roadmap.md)
->>>>>>> .merge_file_3HYQKn
-- **📊 Project Summary**: [View status](../laravel/Themes/Sixteen/docs/DESIGN_COMUNI_PROJECT_SUMMARY.md)
-- **📚 Team Guide**: [Read guide](../laravel/Themes/Sixteen/docs/DESIGN_COMUNI_TEAM_GUIDE.md)
-- **🏗️ Architecture**: [View decisions](../_bmad-output/design-comuni-architecture.md)
-- **🔍 Research**: [View analysis](../.planning/research/design-comuni-pages.md)
+- [Notify](../README.md)
+- [Documentazione](../docs/index.md)
+- [Guida alle issue](design-comuni-issue-tracking.md)
 
----
-
-title: "README"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "README"
-issues: []
-discussions: []
 ## 🎯 What We're Building
 
 Replicating **38 Design Comuni static pages** using **Tailwind CSS + Alpine.js** with **JSON-driven content blocks**.
@@ -268,10 +252,10 @@ We use GitHub Projects to track progress:
 **A**: Create a Discussion in the "Component Design" category. Propose the component, explain use cases, and get feedback.
 
 ### Q: Where do I document my work?
-**A**: Update the component catalog (`Themes/Sixteen/docs/COMPONENT_CATALOG.md`) and add bidirectional links to the [Master Index](../docs/module_docs_index.md).
+**A**: Update the component catalog (`Themes/Sixteen/docs/COMPONENT_CATALOG.md`) and add bidirectional links to the [Master Index](../docs/wiki/reference/raccolta-funzionalita.md#module-docs-index-75693fab83).
 
 ### Q: How do I run tests?
-**A**: See the [Team Guide](../laravel/Themes/Sixteen/docs/DESIGN_COMUNI_TEAM_GUIDE.md#testing) for test commands and examples.
+**A**: See the [Team Guide](../laravel/Themes/Sixteen/docs/design-comuni-team-guide.md#testing) for test commands and examples.
 
 ---
 
@@ -353,12 +337,39 @@ Maintain professional communication at all times.
 
 ## 🔗 Quick Navigation
 
-- [Back to Project Summary](../laravel/Themes/Sixteen/docs/DESIGN_COMUNI_PROJECT_SUMMARY.md)
-- [Back to Team Guide](../laravel/Themes/Sixteen/docs/DESIGN_COMUNI_TEAM_GUIDE.md)
-<<<<<<< .merge_file_Ttxrfe
-- [Back to Master Index](../docs/MODULE_DOCS_INDEX.md)
-- [View Roadmap](../.planning/ROADMAP.md)
-=======
-- [Back to Master Index](../docs/module_docs_index.md)
-- [View Roadmap](../.planning/roadmap.md)
->>>>>>> .merge_file_3HYQKn
+
+# Notify
+<p align="center">
+  <strong>Laravel module</strong><br>
+  <a href="https://github.com/laraxot/module_notify_fila5"><code>laraxot/module_notify_fila5</code></a>
+</p>
+
+[![PHP](https://img.shields.io/badge/PHP-%5E8.4-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white)](https://laravel.com/)
+[![License](https://img.shields.io/badge/license-MIT-yellow.svg)](../LICENSE)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/laraxot/module_notify_fila5/pulls)
+
+> Notifiche multicanale (email, SMS, WhatsApp, Telegram, push FCM) per applicazioni Laravel nell'ecosistema Laraxot.
+
+Notify è un pacchetto indipendente e riusabile: non contiene assunzioni su un singolo prodotto, ente o progetto. Il progetto ospitante fornisce configurazione, branding, contenuti e integrazioni specifiche.
+
+## Per iniziare
+
+- [README del pacchetto](../README.md)
+- [Indice della documentazione](../docs/index.md)
+- [ADR](../docs/adr) · [Contratti](../docs/contracts)
+- [Issue](https://github.com/laraxot/module_notify_fila5/issues) · [Discussions](https://github.com/laraxot/module_notify_fila5/discussions)
+
+## Collaborare
+
+Sviluppo sul branch `dev`; apri una issue riproducibile o una proposta, collega la pull request all'issue e mantieni la documentazione vicino al codice owner. Prima di inviare una modifica esegui i test del progetto ospitante, PHPStan/Pint quando disponibili e il controllo dei link/documenti.
+
+- [Contribuire](CONTRIBUTING.md) · [Sicurezza](SECURITY.md) · [Changelog](../CHANGELOG.md)
+- [Actions](https://github.com/laraxot/module_notify_fila5/actions) · [Milestones](https://github.com/laraxot/module_notify_fila5/milestones) · [Labels](https://github.com/laraxot/module_notify_fila5/labels)
+- [Wiki](https://github.com/laraxot/module_notify_fila5/wiki)
+
+## Tracciamento Design Comuni
+
+Le pagine di lavoro sulla conversione Design Comuni (issue, discussioni, prassi di tracciamento) stanno in [design-comuni-issue-tracking.md](design-comuni-issue-tracking.md) e [DESIGN_COMUNI_CONVERSION.md](DESIGN_COMUNI_CONVERSION.md).
+
+> Le guide descrivono capacità riusabili; URL, ruoli e flussi effettivi possono essere ridefiniti dall'applicazione che installa il pacchetto.

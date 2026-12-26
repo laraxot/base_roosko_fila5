@@ -39,22 +39,21 @@ class UserMassSeeder extends Seeder
         $startTime = microtime(true);
 
         try {
-            // 1. Creazione ruoli e permessi avanzati
-            $this->createAdvancedRolesAndPermissions();
-
-            // 2. Creazione team specializzati
+            // Ruoli e permessi non si creano qui: catalogo unico dichiarato in
+            // PermissionSeeder/RoleSeeder (#104). Qui solo dati di massa.
+            // 1. Creazione team specializzati
             $this->createSpecializedTeams();
 
-            // 3. Creazione utenti con profili completi
+            // 2. Creazione utenti con profili completi
             $this->createUsersWithProfiles();
 
-            // 4. Creazione log di autenticazione
+            // 3. Creazione log di autenticazione
             $this->createAuthenticationLogs();
 
-            // 5. Creazione dispositivi utente
+            // 4. Creazione dispositivi utente
             $this->createUserDevices();
 
-            // 6. Creazione provider social
+            // 5. Creazione provider social
             $this->createSocialProviders();
 
             $endTime = microtime(true);
@@ -66,81 +65,6 @@ class UserMassSeeder extends Seeder
             $this->error('Errore durante il seeding: '.$e->getMessage());
             throw $e;
         }
-    }
-
-    /**
-     * Crea ruoli e permessi avanzati.
-     */
-    private function createAdvancedRolesAndPermissions(): void
-    {
-        $this->info('Creazione ruoli e permessi avanzati...');
-
-        // Permessi avanzati
-        $advancedPermissions = [
-            'manage-system-settings',
-            'view-system-logs',
-            'manage-backups',
-            'manage-api-keys',
-            'view-analytics',
-            'manage-notifications',
-            'manage-webhooks',
-            'manage-integrations',
-            'view-financial-data',
-            'manage-billing',
-            'manage-subscriptions',
-            'view-audit-trail',
-            'manage-data-export',
-            'manage-data-import',
-        ];
-
-        foreach ($advancedPermissions as $permission) {
-            Permission::firstOrCreate(['name' => $permission]);
-        }
-
-        // Ruoli avanzati
-        $advancedRoles = [
-            'system-architect' => [
-                'manage-system-settings',
-                'view-system-logs',
-                'manage-backups',
-                'manage-api-keys',
-                'view-analytics',
-                'manage-integrations',
-                'view-audit-trail',
-            ],
-            'data-analyst' => [
-                'view-analytics',
-                'view-financial-data',
-                'view-audit-trail',
-                'manage-data-export',
-                'manage-data-import',
-            ],
-            'billing-manager' => [
-                'view-financial-data',
-                'manage-billing',
-                'manage-subscriptions',
-                'view-audit-trail',
-            ],
-            'integration-specialist' => [
-                'manage-integrations',
-                'manage-webhooks',
-                'manage-api-keys',
-                'view-system-logs',
-            ],
-        ];
-
-        foreach ($advancedRoles as $roleName => $rolePermissions) {
-            $role = Role::firstOrCreate(['name' => $roleName]);
-            $role->syncPermissions($rolePermissions);
-        }
-
-        $this->info(
-            'Creati '.
-            count($advancedPermissions).
-                ' permessi avanzati e '.
-                count($advancedRoles).
-                ' ruoli specializzati.',
-        );
     }
 
     /**
@@ -224,7 +148,7 @@ class UserMassSeeder extends Seeder
         }
 
         // Assegna ruoli casuali
-        /** @var Collection<int, \Spatie\Permission\Models\Role> $roles */
+        /** @var Collection<int, Role> $roles */
         $roles = Role::all();
         foreach ($users as $user) {
             $randomRole = $roles->random();

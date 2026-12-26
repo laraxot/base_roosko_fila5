@@ -7,6 +7,10 @@ namespace Modules\Xot\Actions\View;
 use Nwidart\Modules\Facades\Module;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Restituisce la cartella delle viste di un modulo (`resources/views`), o quella globale
+ * `resource_path('views')` se il modulo non è indicato.
+ */
 class GetViewNameSpacePathAction
 {
     use QueueableAction;

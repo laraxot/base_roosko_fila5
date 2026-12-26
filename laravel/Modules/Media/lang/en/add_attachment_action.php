@@ -10,6 +10,7 @@ return [
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
+            'label' => 'File',
         ],
         'file_hint' => [
             'label' => '',
@@ -36,6 +37,19 @@ return [
         'group' => 'Missing Group',
         'icon' => 'heroicon-o-puzzle-piece',
         'sort' => 100,
+        'name' => 'Add attachment action',
+        'plural' => 'Add attachment action',
     ],
     'plural_label' => 'Missing Plural label',
+    'actions' => [
+        'create' => [
+            'label' => 'Create add attachment action',
+        ],
+        'edit' => [
+            'label' => 'Edit add attachment action',
+        ],
+        'delete' => [
+            'label' => 'Delete add attachment action',
+        ],
+    ],
 ];

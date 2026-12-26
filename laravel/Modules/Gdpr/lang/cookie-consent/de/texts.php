@@ -7,7 +7,7 @@ return [
     'alert_title_info' => 'Cookies',
     'alert_text_info' => 'Diese Website verwendet nur technische Cookies, die für ihren Betrieb nötig sind: Dafür ist keine Einwilligung erforderlich. Wir verwenden keine Profiling- oder Analyse-Cookies.',
     'alert_title_consent' => 'Diese Website verwendet Cookies',
-    'alert_text_consent' => 'Wir verwenden technische Cookies, die für den Betrieb nötig sind, und nur mit Ihrer Einwilligung Analyse- und Marketing-Cookies. Wenn Sie das Banner schließen, ohne zu wählen, bleiben nur die technischen Cookies aktiv. Ihre Auswahl können Sie über den Link „Cookies verwalten“ am Seitenende ändern.',
+    'alert_text_consent' => 'Wir verwenden technische Cookies, die für den Betrieb nötig sind, und nur mit Ihrer Einwilligung Analyse- und Marketing-Cookies. Wenn Sie das Banner schließen, ohne zu wählen, bleiben nur die technischen Cookies aktiv.',
     'alert_accept' => 'Alle akzeptieren',
     'alert_reject' => 'Alle ablehnen',
     'alert_settings' => 'Anpassen',
@@ -50,4 +50,16 @@ return [
     'policy_external_title' => 'Karten und externe Dienste',
     'policy_external_text' => 'Karten und Adresssuche nutzen Daten von OpenStreetMap, laufen aber über den Server dieser Website: Ihr Browser kontaktiert OpenStreetMap nicht, und kein externer Dienst erhält Ihre IP-Adresse. Nur wenn Sie die Satelliten-, topografische oder humanitäre Kartenansicht wählen, fordert Ihr Browser die Bilder direkt bei Esri oder OpenStreetMap France an.',
     'policy_privacy_link' => 'Lesen Sie auch die Datenschutzerklärung',
+
+    // Schlüssel der Paketansicht (resources/views/vendor/cookie-consent): das Paket hat kein Deutsch
+    'alert_title' => 'Diese Website verwendet Cookies',
+    'alert_text' => 'Mit "Alle akzeptieren" stimmen Sie der Verwendung von Cookies zu, die uns helfen, Ihnen ein besseres Nutzungserlebnis zu bieten und die Nutzung der Website zu analysieren. Unter "Anpassen" können Sie wählen, welche Cookies Sie zulassen. Nur technisch notwendige Cookies sind für den Betrieb der Website erforderlich und können nicht abgelehnt werden.',
+    'alert_essentials_only' => 'Nur notwendige Cookies akzeptieren',
+    'alert_essential_only' => 'Nur notwendige Cookies akzeptieren',
+    'setting_functional' => 'Funktionale Cookies',
+    'setting_functional_text' => 'sind für bestimmte Funktionen der Website nötig. Ohne sie sind einige Funktionen möglicherweise nicht verfügbar.',
+    'settings_cancel' => 'Abbrechen',
+    'filament' => [
+        'settings_text' => 'Unsere Website speichert vier Arten von Cookies. Sie können jederzeit wählen, welche Sie akzeptieren und welche Sie ablehnen. Mehr über Cookies und welche wir speichern, lesen Sie in unserer <x-filament::link href=":policyUrl" target="_blank" rel="noopener noreferrer">Cookie-Richtlinie</x-filament::link>.',
+    ],
 ];

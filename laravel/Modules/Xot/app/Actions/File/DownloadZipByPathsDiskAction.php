@@ -9,6 +9,9 @@ use Illuminate\Support\Facades\Storage;
 use Spatie\QueueableAction\QueueableAction;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
+/**
+ * Crea uno ZIP temporaneo con i file indicati presi da un disco e lo restituisce come download.
+ */
 class DownloadZipByPathsDiskAction
 {
     use QueueableAction;

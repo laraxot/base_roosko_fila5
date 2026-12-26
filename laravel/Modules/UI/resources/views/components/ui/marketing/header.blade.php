@@ -28,11 +28,9 @@ declare(strict_types=1);
                 
                 <nav class="flex flex-col w-full p-6 space-y-2 bg-white md:p-0 md:flex-row md:space-x-2 md:space-y-0 md:w-auto md:bg-transparent md:flex">
                     <x-ui.nav-link href="/">{{ __('ui::auth.navigation.home') }}</x-ui.nav-link>
-                    <x-ui.nav-link href="/genesis/about">{{ __('ui::components.header.about.label') }}</x-ui.nav-link>
                     @if(view()->exists('pages.blog.index'))
                         <x-ui.nav-link href="/blog">{{ __('ui::components.header.blog.label') }}</x-ui.nav-link>
                     @endif
-                    <x-ui.nav-link href="/genesis/power-ups">{{ __('ui::components.header.power_ups.label') }}</x-ui.nav-link>
                 </nav>
             </div>
         </div>

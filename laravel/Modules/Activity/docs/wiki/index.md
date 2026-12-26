@@ -11,8 +11,8 @@ issues:
 discussions:
   - "https://github.com/laraxot/base_fixcity_fila5/discussions/273"
 related:
-  - ../../../../docs/wiki/concepts/hackernoon-ai-coding-tips-fixcity-map.md
-  - ../../../../docs/wiki/bmad/architecture.md
+  - ../../../../../bashscripts/ai/wiki/concepts/agents-harness-tooling.md#hackernoon-ai-coding-tips-fixcity-map
+  - ../../../../../docs/wiki/bmad/architecture.md
   - ../../../../docs/wiki/rules/wiki-markdown-frontmatter-mandatory.md
   - ../../docs/wiki/concepts/ai-harness-module-discipline.md
 ---
@@ -20,8 +20,8 @@ related:
 # Wiki Index — Activity
 ## AI / second brain
 
-- [hackernoon-ai-coding-tips-fixcity-map](../../../../docs/wiki/concepts/hackernoon-ai-coding-tips-fixcity-map.md)
-- [bmad/architecture](../../../../docs/wiki/bmad/architecture.md)
+- [hackernoon-ai-coding-tips-fixcity-map](../../../../../bashscripts/ai/wiki/concepts/agents-harness-tooling.md#hackernoon-ai-coding-tips-fixcity-map)
+- [bmad/architecture](../../../../../docs/wiki/bmad/architecture.md)
 - [frontmatter + GitHub](../../../../docs/wiki/rules/wiki-markdown-frontmatter-mandatory.md)
 - [ai-harness-module-discipline](../../docs/wiki/concepts/ai-harness-module-discipline.md)
 - [second-brain-local-discipline](./concepts/second-brain-local-discipline.md) → canon Xot
@@ -33,16 +33,17 @@ related:
 ## Completamento
 
 - [overviews/completion-status.md](./overviews/completion-status.md) — stato modulo post gate chef
-- [PROJECT-ROADMAP.md](./PROJECT-ROADMAP.md) — milestone Activity
+- [PROJECT-ROADMAP.md](./project-roadmap.md) — milestone Activity
+- [roadmap](../roadmap/README.md) — milestone Activity
 - [platform-completion-roadmap (Xot)](../../Xot/docs/wiki/overviews/platform-completion-roadmap.md)
 
 ## Concepts
 
 - [testcase-hierarchy-architecture](./concepts/testcase-hierarchy-architecture.md) — Activity TestCase -> XotBaseTestCase -> Laravel; nWidart Tests namespace non e' autoloadato nel package installato
-- [activity-domain-focus](./concepts/activity-domain-focus.md) — posizionamento del dominio Activity
-- [xotbase-resource-zen-pattern](./concepts/xotbase-resource-zen-pattern.md) — pattern corretto per resource XotBase senza override `form()`/`table()`
+- [activity-domain-focus](reference/raccolta-conoscenza.md#activity-domain-focus-38490dd38b) — posizionamento del dominio Activity
+- [xotbase-resource-zen-pattern](reference/raccolta-architettura.md#xotbase-resource-zen-pattern-a36b3b0bb7) — pattern corretto per resource XotBase senza override `form()`/`table()`
 - [schemas-tables-pattern](./concepts/schemas-tables-pattern.md) — separazione Schemas/Tables e auto-discovery di XotBase
-- [phpstan-pest-discipline](./concepts/phpstan-pest-discipline.md) — PHPStan su Activity mantenendo test Pest e `phpstan.neon` immutabile
+- [phpstan-pest-discipline](reference/raccolta-verifiche-parte-d.md#phpstan-pest-discipline-6fe2823c5f) — PHPStan su Activity mantenendo test Pest e `phpstan.neon` immutabile
 
 ## Entities
 
@@ -50,12 +51,12 @@ _No entities tracked yet._
 
 ## Sources
 
-- [activity-core-sources](./sources/activity-core-sources.md) — sorgenti core del modulo per ingest e retrieval
+- [activity-core-sources](reference/raccolta-conoscenza-parte-a.md#activity-core-sources-15768b03ff) — sorgenti core del modulo per ingest e retrieval
 
 ## On-Demand References
 
-- [rules-index](./rules/INDEX.md) — entrypoint locale per regole ricorrenti del modulo
-- [skills-index](./skills/INDEX.md) — skill on-demand, incluse skill condivise Xot
+- [rules-index](./rules/index.md) — entrypoint locale per regole ricorrenti del modulo
+- [skills-index](reference/raccolta-conoscenza-parte-a.md#index-2816e1273d) — skill on-demand, incluse skill condivise Xot
 
 ## Comparisons
 
@@ -75,4 +76,4 @@ _No comparisons synthesized yet._
 
 ## Composer / nwidart
 
-- [composer-root-minimal-nwidart](concepts/composer-root-minimal-nwidart.md) — root skeleton nwidart (modello fixcity)
+- [composer-root-minimal-nwidart](reference/raccolta-conoscenza-parte-a.md#composer-root-minimal-nwidart-c5951a656e) — root skeleton nwidart (modello fixcity)

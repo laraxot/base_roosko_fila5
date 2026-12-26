@@ -3,7 +3,7 @@ title: "qwen web design"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "qwen web design"
 issues: []
 discussions: []
@@ -132,9 +132,5 @@ discussions: []
 
 - [Indice QWEN](./qwen-split-index.md)
 - [website-checklist.md](./website-checklist.md) - Checklist completa
-<<<<<<< .merge_file_DnJHs0
-- [QWEN.md originale](../../QWEN.md)
-=======
-- [qwen.md originale](../../qwen.md)
->>>>>>> .merge_file_9J9D6w
+- [QWEN.md originale](../../qwen.md)
 - [Index principale](./index.md)

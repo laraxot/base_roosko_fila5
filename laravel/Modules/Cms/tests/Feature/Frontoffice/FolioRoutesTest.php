@@ -62,6 +62,13 @@ it('validates Folio routes basic accessibility and localization', function (): v
         $response = $this->get($path);
         $status = $response->getStatusCode();
 
+        // Public registration is intentionally unavailable by default in Quaeris.
+        if (str_ends_with($path, '/auth/register') && config('auth.registration_enabled') === false) {
+            $response->assertNotFound();
+
+            continue;
+        }
+
         // Skip Not Found (routing misalignment) and any server error with context
         if ($status === 404) {
             $this->markTestSkipped("Folio route not found (404): {$path}");

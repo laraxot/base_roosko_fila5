@@ -3,6 +3,20 @@
 declare(strict_types=1);
 
 return [
+    'commands' => [
+        'queue_clear' => 'Svuota la coda: cancella tutti i job in attesa',
+        'queue_failed' => 'Elenca i job falliti',
+        'queue_flush' => 'Cancella tutti i job falliti',
+        'queue_prune-batches' => 'Elimina i batch più vecchi di 24 ore',
+        'queue_prune-failed' => 'Elimina i job falliti più vecchi di 24 ore',
+        'queue_restart' => 'Riavvia i worker dopo il job in corso',
+        'queue_retry_all' => 'Rimetti in coda tutti i job falliti',
+        'worker_check' => 'Controlla il worker: se non risulta attivo lo avvia',
+        'route_list' => 'Elenca le rotte dell\'applicazione',
+    ],
+    'confirm' => 'Questo comando cancella dati e non si può annullare. Procedere?',
+    'output' => 'Risultato dell\'ultimo comando',
+    'commands_heading' => 'Comandi della coda',
     'navigation' => [
         'name' => 'Stato Jobs',
         'plural' => 'Stati Jobs',

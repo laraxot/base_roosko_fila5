@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Support\Facades\Route;
 use Modules\Xot\Actions\Route\BuildActionUrlAction;
 use Modules\Xot\Datas\RouteParamsData;
+use Modules\Xot\Tests\Support\CurrentRouteFixture;
 use Modules\Xot\Tests\TestCase;
 
 uses(TestCase::class);
@@ -24,7 +25,7 @@ it('builds the url of the action route starting from the current route name', fu
     Route::get('/xot-url-act/items/show', static fn (): string => 'ok')->name('xot_url_act.items.show');
 
     xotUrlActRefreshNames();
-    $this->get('/xot-url-act/items')->assertOk();
+    CurrentRouteFixture::bind('/xot-url-act/items');
 
     expect(app(BuildActionUrlAction::class)->execute(['act' => 'show']))->toEndWith('/xot-url-act/items/show');
 });
@@ -34,7 +35,7 @@ it('replaces only the last segment of the route name', function (): void {
     Route::get('/xot-url-act/profile', static fn (): string => 'ok')->name('xot_url_act.edit_profile.show');
 
     xotUrlActRefreshNames();
-    $this->get('/xot-url-act/profile/edit')->assertOk();
+    CurrentRouteFixture::bind('/xot-url-act/profile/edit');
 
     // 'edit' compare anche in 'edit_profile': una sostituzione sulla prima occorrenza darebbe 'xot_url_act.show'.
     expect(app(BuildActionUrlAction::class)->execute(['act' => 'show']))->toEndWith('/xot-url-act/profile');
@@ -45,7 +46,7 @@ it('replaces the whole name when the current route name has no dots', function (
     Route::get('/xot-url-act/flat', static fn (): string => 'ok')->name('show');
 
     xotUrlActRefreshNames();
-    $this->get('/xot-url-act/flat/edit')->assertOk();
+    CurrentRouteFixture::bind('/xot-url-act/flat/edit');
 
     expect(app(BuildActionUrlAction::class)->execute(['act' => 'show']))->toEndWith('/xot-url-act/flat');
 });
@@ -54,25 +55,25 @@ it('returns a marked anchor when the action route does not exist', function (): 
     Route::get('/xot-url-act/lonely', static fn (): string => 'ok')->name('xot_url_act.lonely.index');
 
     xotUrlActRefreshNames();
-    $this->get('/xot-url-act/lonely')->assertOk();
+    CurrentRouteFixture::bind('/xot-url-act/lonely');
 
     expect(app(BuildActionUrlAction::class)->execute(['act' => 'show']))->toBe('#xot_url_act.lonely.show');
-});
+})->group('ROUTE-ACTURL-INV-2');
 
 it('returns an anchor on the action when the current route has no name', function (): void {
     Route::get('/xot-url-act/anonymous', static fn (): string => 'ok');
 
-    $this->get('/xot-url-act/anonymous')->assertOk();
+    CurrentRouteFixture::bind('/xot-url-act/anonymous');
 
     expect(app(BuildActionUrlAction::class)->execute(['act' => 'edit']))->toBe('#edit');
-});
+})->group('ROUTE-ACTURL-INV-1');
 
 it('passes the optional row as positional route parameter', function (): void {
     Route::get('/xot-url-act/rows', static fn (): string => 'ok')->name('xot_url_act.rows.index');
     Route::get('/xot-url-act/rows/{row}', static fn (): string => 'ok')->name('xot_url_act.rows.show');
 
     xotUrlActRefreshNames();
-    $this->get('/xot-url-act/rows')->assertOk();
+    CurrentRouteFixture::bind('/xot-url-act/rows');
 
     expect(app(BuildActionUrlAction::class)->execute(['act' => 'show', 'row' => '42']))->toEndWith('/xot-url-act/rows/42');
 });
@@ -82,7 +83,7 @@ it('ignores the keys that RouteParamsData leaves null and appends the query', fu
     Route::get('/xot-url-act/pages/show', static fn (): string => 'ok')->name('xot_url_act.pages.show');
 
     xotUrlActRefreshNames();
-    $this->get('/xot-url-act/pages')->assertOk();
+    CurrentRouteFixture::bind('/xot-url-act/pages');
 
     /** @var array<string, mixed> $withoutRow */
     $withoutRow = RouteParamsData::from(['act' => 'show'])->toArray();

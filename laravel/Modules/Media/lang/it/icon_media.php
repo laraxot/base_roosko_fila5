@@ -32,6 +32,7 @@ return [
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
+            'label' => 'Open link',
         ],
     ],
     'label' => 'Icon Media',

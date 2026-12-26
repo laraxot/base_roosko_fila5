@@ -14,7 +14,7 @@ qmd: "audit UI design system vocabolario visivo dashboard fake data test modelli
 UI è il **vocabolario visivo condiviso**: la stessa cosa ha lo stesso aspetto e comportamento
 in tutti i moduli (colonne, widget, layout tabella, blocchi, icone). Non ha dominio HR e non
 ha Resource proprie: è una libreria consumata da Xot, User, Incentivi, Indennita*
-([purpose.md](../purpose.md)). Il rischio qui è la **deriva**: componenti demo, dati finti e
+([purpose.md](../../wiki/topics/purpose.md)). Il rischio qui è la **deriva**: componenti demo, dati finti e
 stringhe letterali che si propagano a tutti i consumatori.
 
 ## Metodo
@@ -96,4 +96,4 @@ php -d memory_limit=3G ./vendor/bin/phpstan analyse Modules/UI --no-progress   #
 
 ## Riferimenti
 
-- [audit.md](../audit.md) · [story](../stories/module-bmad-audit.story.md) · [ECC](../../ecc/ui-ecc-audit.md)
+- [audit.md](../audit.md) · [story](../../stories/0045-module-bmad-audit.story.md) · [ECC](../../ecc/ui-ecc-audit.md)

@@ -13,10 +13,11 @@ return [
      * |
      */
     'paths' => [
-        'base' => '/var/www/html/exa/base_orisbroker_fila5',
-        'laravel' => '/var/www/html/exa/base_orisbroker_fila5/laravel',
-        'modules' => '/var/www/html/exa/base_orisbroker_fila5/laravel/Modules',
-        'docs' => '/var/www/html/exa/base_orisbroker_fila5/docs',
+        // Dal progetto in cui gira, non i percorsi di un'installazione specifica (erano quelli di orisbroker)
+        'base' => dirname(base_path()),
+        'laravel' => base_path(),
+        'modules' => base_path('Modules'),
+        'docs' => dirname(base_path()).'/docs',
     ],
     /*
      * |--------------------------------------------------------------------------
@@ -28,7 +29,6 @@ return [
      * |
      */
     'module_paths' => [
-        'xot' => '/var/www/html/exa/base_orisbroker_fila5/laravel/Modules/Xot',
-        'broker' => '/var/www/html/exa/base_orisbroker_fila5/laravel/Modules/Broker',
+        'xot' => base_path('Modules/Xot'),
     ],
 ];

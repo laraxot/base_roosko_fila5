@@ -1,6 +1,7 @@
 ---
 title: "Contratto delle classi XotBase"
-type: contract
+type: base-contract
+contract: Modules\\Xot
 tags: [xot, xotbase, contratti, ereditarieta, filament, phpstan]
 created: 2026-11-19
 updated: 2026-11-19
@@ -207,4 +208,23 @@ Nel messaggio di commit va scritto **quali moduli consumatori** sono stati verif
 
 - [Contratti](README.md) — indice dei contratti del modulo
 - [ADR: Action invece di Service](../adr/0001-actions-over-services.md)
-- [ADR: test di architettura con Pest arch](../adr/architecture-tests-pest-arch.md)
+- [ADR: test di architettura con Pest arch](../adr/0020-architecture-tests-pest-arch.md)
+
+## Bootstrap provider registry contract
+
+```yaml
+type: framework-contract
+owner: bootstrap/providers.php
+input: Laravel application bootstrap
+output: framework provider registry containing AppServiceProvider
+```
+
+### Invariants
+
+- `BOOTSTRAP-PROVIDERS-001`: `bootstrap/providers.php` returns only `App\Providers\AppServiceProvider::class`, matching the Laravel 13 application skeleton.
+- `BOOTSTRAP-PROVIDERS-002`: module providers are discovered through Composer and module registration; they are not duplicated in the bootstrap registry.
+- `BOOTSTRAP-PROVIDERS-003`: application-specific Filament panel registration remains in `AppServiceProvider`.
+
+### Non-goals
+
+This registry is not a second module provider list and does not replace module service-provider discovery.

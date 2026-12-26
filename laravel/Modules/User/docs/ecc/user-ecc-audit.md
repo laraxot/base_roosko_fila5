@@ -2,7 +2,7 @@
 title: "ECC audit operativo — User"
 type: ecc-audit
 status: review
-updated: 2026-11-16
+updated: 2026-11-19
 module: User
 qmd: "ECC audit User security-review clean-code laravel-verification verification-loop tdd-workflow"
 ---
@@ -11,7 +11,7 @@ qmd: "ECC audit User security-review clean-code laravel-verification verificatio
 
 ## Contratto PTVX
 
-ECC non sostituisce `AGENTS.md`/BMAD: ogni finding diventa story in [epics.md](../bmad/epics.md), con lock,
+ECC non sostituisce `AGENTS.md`/BMAD: ogni finding diventa story in [epics.md](../wiki/reference/raccolta-storie-e-requisiti.md#epics-b7fd8ae987), con lock,
 fix alla causa, PHPStan + Pest, aggiornamento docs/QMD. Le abilità ECC sono scelte on-demand
 (`ecc-ptvx-workflow`); qui è registrato **l'esito**, non la checklist vuota.
 
@@ -24,8 +24,8 @@ fix alla causa, PHPStan + Pest, aggiornamento docs/QMD. Le abilità ECC sono sce
 | `laravel-verification` (route, policy, migration additive) | parziale | `canAccessPanel` testato (`SecurityCriticalPathsTest`, `AdminPanelAuthenticationTest`); `PermissionPolicy` non testata |
 | `verification-loop` (PHPStan max + Pest) | PHPStan ok, Pest skip | PHPStan 0 errori; Pest: skip documentato: DB di test `10.100.200.53:3306` irraggiungibile (TCP chiuso) e `Xot/tests/Support/TestDatabaseGuard.php:63` rifiuta DB non `*_test`; i test con DB restano appesi al connect MySQL (timeout 150 s osservato). Nessun test contro il MySQL locale (dati sacri). |
 | `tdd-workflow` (regressione sui P0) | aperto | scrivere prima il Pest rosso su `user::admin` → `RolePolicy::before` (null atteso) |
-| `documentation-sync` | fatto | pack aggiornato: [audit](../bmad/audits/user-audit.md), [epics](../bmad/epics.md), [decision-log](../bmad/decision-log.md) |
-| `context-engineering` | fatto | source-first; il perché in [purpose](../bmad/purpose.md) |
+| `documentation-sync` | fatto | pack aggiornato: [audit](../bmad/audits/user-audit.md), [epics](../wiki/reference/raccolta-storie-e-requisiti.md#epics-b7fd8ae987), [decision-log](../bmad/decision-log.md) |
+| `context-engineering` | fatto | source-first; il perché in [purpose](../wiki/reference/raccolta-storie-e-requisiti.md#purpose-700e645eb4) |
 
 ## Input misurato (2026-11-16)
 

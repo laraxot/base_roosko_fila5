@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Modules\Gdpr\Actions\Cookie\GetCookieInventoryAction;
+use Modules\Gdpr\Datas\CookieData;
 use Modules\Gdpr\Datas\GdprConfigData;
 use Modules\Gdpr\Filament\Pages\SettingPage;
 use Modules\Gdpr\Tests\TestCase;
@@ -70,7 +71,7 @@ test('the cookie inventory states the consent duration saved in the tenant file'
     Assert::string($consentName);
 
     $inventory = app(GetCookieInventoryAction::class)->execute();
-    $consent = collect($inventory->cookies)->first(static fn ($cookie): bool => $cookie->name === $consentName);
+    $consent = collect($inventory->cookies)->first(static fn (CookieData $cookie): bool => $cookie->name === $consentName);
 
     Assert::notNull($consent);
 

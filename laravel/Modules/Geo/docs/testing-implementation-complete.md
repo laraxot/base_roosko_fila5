@@ -3,7 +3,7 @@ title: "testing implementation complete"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "testing implementation complete"
 issues: []
 discussions: []
@@ -311,15 +311,9 @@ jobs:
 
 - [Strategia di Testing Moduli](testing-strategy-modules.md) - Strategia completa
 - [Test Autenticazione](../../../tests/Feature/Auth) - Pattern di riferimento esistenti
-<<<<<<< .merge_file_s2sIOz
-- [Documentazione <nome progetto>](../modules/<nome progetto>/docs/readme.md) - Funzionalità business
-- [Documentazione <nome progetto>](../modules/<nome progetto>/docs/readme.md) - Funzionalità business
-- [Documentazione User](../../User/docs/readme.md) - Modulo core
-=======
 - [Documentazione <nome progetto>](../modules/<nome progetto>/docs/README.md) - Funzionalità business
 - [Documentazione <nome progetto>](../modules/<nome progetto>/docs/README.md) - Funzionalità business
 - [Documentazione User](../../User/docs/README.md) - Modulo core
->>>>>>> .merge_file_Jlf9uP
 
 ## Stato Implementazione
 

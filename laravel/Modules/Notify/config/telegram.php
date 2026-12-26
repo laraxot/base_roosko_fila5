@@ -19,6 +19,7 @@ return [
             'webhook_url' => null,
             'polling' => false]],
 
+    // Come in config/sms.php: nessuna Action Telegram legge questa chiave (#800).
     'debug' => false,
     'queue' => 'default',
     'timeout' => 30,

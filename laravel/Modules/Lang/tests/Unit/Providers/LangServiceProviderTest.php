@@ -395,6 +395,8 @@ describe('LangServiceProvider Maintenance', function () {
         $provider->boot();
         $provider->boot();
 
+        // Un secondo boot non deve rompere il caricamento delle traduzioni del modulo.
+        expect(__('lang::auth.failed'))->toBeString()->not->toBe('lang::auth.failed');
     });
 
     it('maintains state consistency', function () {

@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Modules\Notify\Actions\SendRecordNotificationAction;
 use Modules\Notify\Actions\SendRecordsNotificationAction;
 use Modules\Notify\Tests\Fixtures\SendRecordNotificationFailStub;
+use Modules\Notify\Tests\Fixtures\SendRecordNotificationMailOnlyStub;
 use Modules\Notify\Tests\Fixtures\SendRecordNotificationNoopStub;
 use Modules\Notify\Tests\Fixtures\SendRecordNotificationThrowStub;
 use Modules\Notify\Tests\Fixtures\SendRecordsNotificationRecordDummy;
@@ -45,7 +46,7 @@ test('send records notification action counts successful sends', function (): vo
     Assert::assertSame(0, $result->errorCount);
     Assert::assertCount(0, $result->errors);
     Assert::assertSame(4, $result->totalProcessed);
-});
+})->group('NOTIFY-BULK-INV-3');
 
 test('send records notification action accumulates errors per channel', function (): void {
     app()->instance(SafeEloquentCastAction::class, new SendRecordsSafeEloquentCastStub);
@@ -66,7 +67,7 @@ test('send records notification action accumulates errors per channel', function
     Assert::assertCount(2, $result->errors);
     Assert::assertSame('Fail Record', $result->errors->first()['record'] ?? null);
     Assert::assertSame(4, $result->totalProcessed);
-});
+})->group('NOTIFY-BULK-INV-1', 'NOTIFY-BULK-INV-2');
 
 test('send records notification action falls back to record key when name is missing', function (): void {
     app()->instance(SafeEloquentCastAction::class, new SendRecordsSafeEloquentCastEmptyStub);
@@ -84,4 +85,25 @@ test('send records notification action falls back to record key when name is mis
     Assert::assertSame(0, $result->successCount);
     Assert::assertSame(1, $result->errorCount);
     Assert::assertSame('99', $result->errors->first()['record'] ?? null);
-});
+})->group('NOTIFY-BULK-INV-4');
+
+test('records without a recipient are counted as skipped per channel, not as sent', function (): void {
+    app()->instance(SafeEloquentCastAction::class, new SendRecordsSafeEloquentCastStub);
+    app()->instance(SendRecordNotificationAction::class, new SendRecordNotificationMailOnlyStub);
+
+    $records = new EloquentCollection([
+        makeDummyBulkNotifyRecord(['id' => 1, 'name' => 'Con email', 'email' => 'a@example.test']),
+        makeDummyBulkNotifyRecord(['id' => 2, 'name' => 'Senza recapiti', 'email' => '']),
+        makeDummyBulkNotifyRecord(['id' => 3, 'name' => 'Con email', 'email' => 'b@example.test'])]);
+
+    $result = app(SendRecordsNotificationAction::class)->execute(
+        records: $records,
+        templateSlug: 'welcome-template',
+        channels: ['mail', 'sms'],
+    );
+
+    Assert::assertSame(2, $result->successCount);
+    Assert::assertSame(2, $result->recordsReached);
+    Assert::assertSame(['sms' => 3, 'mail' => 1], $result->skippedByChannel);
+    Assert::assertSame(0, $result->errorCount);
+})->group('NOTIFY-BULK-INV-3');

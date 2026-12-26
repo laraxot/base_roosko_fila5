@@ -19,9 +19,9 @@ Secondo le regole di organizzazione della documentazione:
 ## Collegamenti ai Temi nel Modulo Cms
 
 - [Compilazione dei Temi](../../Cms/docs/theme_compilation.md) - Processo di compilazione e pubblicazione dei temi
-- [Processo di Build del Tema](../../Cms/docs/theme-build-process.md) - Dettagli sul processo di build
+- [Processo di Build del Tema](../../Cms/docs/wiki/reference/raccolta-interfaccia-parte-c.md#theme-build-process-492d34212d) - Dettagli sul processo di build
 - [Struttura dei Temi](../../Cms/docs/themes/structure.md) - Organizzazione dei file nei temi
-- [Frontoffice](../../Cms/docs/frontoffice.md) - Documentazione completa sul frontend
+- [Frontoffice](../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-c.md#frontoffice-7cbe5b69bf) - Documentazione completa sul frontend
 
 ## Implementazione dei Temi
 
@@ -38,6 +38,6 @@ I componenti UI definiti in questo modulo vengono utilizzati nei temi attraverso
 
 ## Collegamento Bidirezionale
 
-Questo documento è collegato bidirezionalmente con [themes-ui-link.md](../../Cms/docs/themes-ui-link.md) nel modulo Cms.
+Questo documento è collegato bidirezionalmente con [themes-ui-link-2.md](../../Cms/docs/wiki/reference/raccolta-interfaccia-parte-c.md#themes-ui-link-2507d84f3c) nel modulo Cms.
 
 > Aggiorna entrambi i riferimenti se modifichi la documentazione dei temi o aggiungi nuove sezioni.

@@ -27,7 +27,7 @@ Consolidated from **6** individual files.
 
 ## fixes-errori-sintassi
 
-*Consolidated from: `fixes-errori-sintassi.md`*
+*Consolidated from: `fixes-syntax-errors.md`*
 
 title: "Correzioni Errori Sintassi File Traduzione - Gennaio 2025"
 module: "Lang"
@@ -203,7 +203,7 @@ grep -r "'label' => '[a-z_]\+'" Modules/*/lang/it/ --include="*.php"
 
 ## Collegamenti Documentazione
 
-- [Errori comuni traduzione](./errori_comuni_traduzione.md)
+- [Errori comuni traduzione](../reference/raccolta-diagnostica.md#errori-comuni-traduzione-ec1d317150)
 - [Regole sintassi array breve](/.cursor/rules/translation_files_array_syntax.mdc)
 - [Best practices traduzioni](./translation_rules.md)
 
@@ -483,7 +483,7 @@ grep -r "'label' => '[a-z_]\+'" Modules/*/lang/it/ --include="*.php"
 
 ## Collegamenti Documentazione
 
-- [Errori comuni traduzione](./errori_comuni_traduzione.md)
+- [Errori comuni traduzione](../reference/raccolta-diagnostica.md#errori-comuni-traduzione-ec1d317150)
 - [Regole sintassi array breve](/.cursor/rules/translation_files_array_syntax.mdc)
 - [Best practices traduzioni](./translation_rules.md)
 
@@ -757,7 +757,7 @@ grep -r "'label' => '[a-z_]\+'" Modules/*/lang/it/ --include="*.php"
 
 ## Collegamenti Documentazione
 
-- [Errori comuni traduzione](./errori_comuni_traduzione.md)
+- [Errori comuni traduzione](../reference/raccolta-diagnostica.md#errori-comuni-traduzione-ec1d317150)
 - [Regole sintassi array breve](/.cursor/rules/translation_files_array_syntax.mdc)
 - [Best practices traduzioni](./translation_rules.md)
 
@@ -766,7 +766,7 @@ grep -r "'label' => '[a-z_]\+'" Modules/*/lang/it/ --include="*.php"
 
 ## fixesi-sintassi
 
-*Consolidated from: `fixesi-sintassi.md`*
+*Consolidated from: `fixes-syntaxs.md`*
 
 title: "Correzioni Errori Sintassi File Traduzione - Gennaio 2025"
 module: "Lang"
@@ -942,7 +942,7 @@ grep -r "'label' => '[a-z_]\+'" Modules/*/lang/it/ --include="*.php"
 
 ## Collegamenti Documentazione
 
-- [Errori comuni traduzione](./errori_comuni_traduzione.md)
+- [Errori comuni traduzione](../reference/raccolta-diagnostica.md#errori-comuni-traduzione-ec1d317150)
 - [Regole sintassi array breve](/.cursor/rules/translation_files_array_syntax.mdc)
 - [Best practices traduzioni](./translation_rules.md)
 

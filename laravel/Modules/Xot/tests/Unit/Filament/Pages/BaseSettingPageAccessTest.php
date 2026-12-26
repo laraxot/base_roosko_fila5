@@ -17,7 +17,10 @@ uses(TestCase::class);
  */
 function baseSettingPageTestClass(): string
 {
-    $page = new class extends BaseSettingPage {};
+    $page = new class extends BaseSettingPage
+    {
+        // ...
+    };
 
     return $page::class;
 }

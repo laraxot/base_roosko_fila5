@@ -61,5 +61,8 @@ return [
         'send_link' => [
             'description' => 'Send password reset link',
         ],
+        'send_failed' => [
+            'text' => 'We could not send the email. Please try again in a few minutes.',
+        ],
     ],
 ];

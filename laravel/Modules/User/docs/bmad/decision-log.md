@@ -28,8 +28,8 @@ qmd: "decision log   superadmin livewire → filament widget user"
 
 ## Hub (solo link)
 
-- Standing PHPStan: [phpstan-modules-zero-standing-order](../../../Xot/docs/wiki/memories/phpstan-modules-zero-standing-order.md)
-- `graphify-out/`: [graphify-out-gitignore](../../../Xot/docs/bmad/graphify-out-gitignore.md)
+- Standing PHPStan: [phpstan-modules-zero-standing-order](../../../Xot/docs/wiki/reference/raccolta-verifiche.md#phpstan-modules-zero-standing-order-470eb105ab)
+- `graphify-out/`: [graphify-out-gitignore](../../../Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md#graphify-out-gitignore-e95f5cad3b)
 - UI admin/FO auth: [filament-blueprint.md](./filament-blueprint.md)
 
 ## [2026-10-20] Gate PHPStan Modules zero; Filament blueprint SSoT UI admin
@@ -62,7 +62,7 @@ qmd: "decision log   superadmin livewire → filament widget user"
   rimossi i 4 fallback Folio.
 - **Non fare:** `abort()`/`redirect` al livello superiore di una vista Folio; ridefinire `GOOGLE_REDIRECT_URI` per lingua senza registrare ogni URI in Google Cloud Console.
 - **Aperto fuori dal codice:** credenziali Google reali in produzione (oggi `client_id` segnaposto). Story:
-  [dcp-269](./stories/dcp-269-login-google-localizzato-e-rientro-nella-lingua.story.md).
+  [dcp-269](../wiki/reference/raccolta-storie-e-requisiti.md#dcp-269-login-google-localizzato-e-rientro-nella-lingua-stor-b40ba0872a).
 
 ## [2026-10-20] Password login rivelabile = Filament `revealable()`
 
@@ -105,7 +105,7 @@ qmd: "decision log   superadmin livewire → filament widget user"
 - **Cosa:** `RecordAuthenticationLogAction` tipizza
   `UserContract&HasAuthentications`; listener Login/Failed/OtherDevice usano
   `instanceof UserContract` (+ `HasAuthentications`), mai `instanceof BaseUser`.
-- **Docs:** [`../wiki/concepts/usercontract-boundary.md`](../wiki/concepts/usercontract-boundary.md),
+- **Docs:** [`../wiki/concepts/usercontract-boundary.md`](../wiki/reference/raccolta-strumenti.md#usercontract-boundary-17f576fd0c),
   [`../bmad-second-brain.md`](../bmad-second-brain.md), Xot
   `user-contract-boundary`, Sixteen D18.
 - **Guardrail:** `RecordAuthenticationLogActionTest` (source contract).
@@ -170,7 +170,7 @@ catalogo `auth`.
 
 **Decision:** il toggle SuperAdmin nel user menu usa due SVG di dominio già nel modulo (`user-superadmin` corona / `user-negate-superadmin` corona barrata), colori Filament `warning` / `danger`. Si abbandona `fas-chess-king` + `rotate-180`.
 
-**Rationale:** lo stesso glifo ruotato è un rebus, non uno stato. Il re degli scacchi è un pezzo di gioco; il ruolo è privilegio elevato vs privilegio revocato. La corona è il metaforo giusto; la barra è il “no” universale. Le SVG esistevano già inutilizzate: DRY. Il marcatore di test passa da `rotate-180` a `data-super-admin-state`. FR-001 e [ux-design.md](./ux-design.md) aggiornati; trait e hook invariati.
+**Rationale:** lo stesso glifo ruotato è un rebus, non uno stato. Il re degli scacchi è un pezzo di gioco; il ruolo è privilegio elevato vs privilegio revocato. La corona è il metaforo giusto; la barra è il “no” universale. Le SVG esistevano già inutilizzate: DRY. Il marcatore di test passa da `rotate-180` a `data-super-admin-state`. FR-001 e [ux-design.md](../wiki/reference/raccolta-storie-e-requisiti.md#ux-design-e30e2dc4b5) aggiornati; trait e hook invariati.
 
 ## [2026-09-21] Track Quick Flow
 
@@ -266,10 +266,10 @@ catalogo `auth`.
 
 **Decision:** aperta una nuova campagna BMAD in `docs/bmad/` con prefisso
 `module-excellence-*` (product-brief, prd, architecture, brainstorming) e
-Epic 12/13/14 aggiunti in coda a [epics.md](./epics.md), invece di
+Epic 12/13/14 aggiunti in coda a [epics.md](../wiki/reference/raccolta-storie-e-requisiti.md#epics-b7fd8ae987), invece di
 riscrivere `prd.md`/`architecture.md`/`product-brief.md`/`brainstorming.md`
 esistenti (che restano scoped a Epic 9 SuperAdmin, come da
-[README.md](./README.md)).
+[README.md](../wiki/reference/raccolta-storie-e-requisiti.md#readme-5ed3023f34)).
 
 **Rationale:** i file senza prefisso sono gia' la SSoT di una campagna in
 corso (9.8 in-progress, 10.4 blocked) con lock attivi di altre sessioni.
@@ -305,7 +305,7 @@ azione DB. Le 24 nuove story sono tutte `status: backlog`.
 subagent_type: fork`), 2026-09-22 — dettaglio completo in
 
 subagent_type: fork`), 2026-09-22: dettaglio completo in
-[module-excellence-brainstorming.md](./module-excellence-brainstorming.md).
+[module-excellence-brainstorming.md](../wiki/reference/raccolta-storie-e-requisiti.md#module-excellence-brainstorming-4ebf3802b0).
 
 ## [2026-09-22] Riconciliazione numerazione con campagna gemella perfection
 
@@ -406,7 +406,7 @@ contro il gia'-superseded `11.1.team-change-widget.story.md`: entrambe
   assente → 500 su failed login.
 - **Fix:** migration owner esplicita; duplicato `.php.old`;
   `RecordAuthenticationLogAction` non fa crashare il login se la tabella manca.
-- **Artefatto:** [authentication-logs-connection-ownership.md](authentication-logs-connection-ownership.md)
+- **Artefatto:** [authentication-logs-connection-ownership.md](../wiki/reference/raccolta-storie-e-requisiti.md#authentication-logs-connection-ownership-713e1d9f61)
 
 ## [2026-10-18] permissions su connessione `user`
 
@@ -418,13 +418,13 @@ contro il gia'-superseded `11.1.team-change-widget.story.md`: entrambe
   `fixcity_data` + tabella assente → 500 in `BuildTicketTimelineAction`.
 - **Fix:** migration canoniche `create_*`; soft-guard timeline;
   fail-safe `DB_DATABASE_USER`; `config:clear` in deploy.
-- **Artefatto:** [permissions-connection-ownership.md](permissions-connection-ownership.md)
+- **Artefatto:** [permissions-connection-ownership.md](../wiki/reference/raccolta-storie-e-requisiti.md#permissions-connection-ownership-6d2e20097e)
 
 ## [2026-10-20] PHPStan swarm: ordine permanente e helper test
 
 - **Decisione:** ogni turn non banale con qualita' in scope esegue la catena PHPStan → fix sorgente → docs/prompt senza conferma; helper Pest solo su `Modules/User/tests/TestCase.php` (FQCN nei test), mai `scanFiles` sul neon.
 - **Perche:** User e' hub auth/OAuth/Livewire→Widget; errori qui moltiplicano falsi verdi su Lang/Cms se si zittisce. Vittoria = `totals` 0 + `[OK] No errors` sul run del coordinatore.
-- **Track:** [filament-blueprint](./filament-blueprint.md), memoria [phpstan-modules-zero-standing-order](../../../Xot/docs/wiki/memories/phpstan-modules-zero-standing-order.md), story [12.1.phpstan-docs-corruption-cleanup](../stories/12.1.phpstan-docs-corruption-cleanup.story.md).
+- **Track:** [filament-blueprint](./filament-blueprint.md), memoria [phpstan-modules-zero-standing-order](../../../Xot/docs/wiki/reference/raccolta-verifiche.md#phpstan-modules-zero-standing-order-470eb105ab), story [12.1.phpstan-docs-corruption-cleanup](../wiki/reference/raccolta-storie-e-requisiti.md#12-1-phpstan-docs-corruption-cleanup-story-8f78a0b7e4).
 
 ## [2026-10-20] Gate PHPStan Modules: rieseguito OK (audit docs)
 
@@ -434,7 +434,7 @@ contro il gia'-superseded `11.1.team-change-widget.story.md`: entrambe
 
 ## [2026-10-26] DCP-285 policy utenti, mail di reset, verify, revoca consensi
 
-- **Policy utenti:** amministra gli utenti solo chi ha `super-admin` (via `before()`), `admin` o `user::admin`; gli altri vedono e aggiornano solo se stessi; nessuno si cancella da solo, super-admin compreso; un amministratore di modulo non modifica ne' cancella un super-admin. Registrata con `Gate::policy(BaseUser::class, UserPolicy::class)` perche' la classe di autenticazione reale (`Modules\Fixcity\Models\User`) non aveva nessuna policy e Filament, senza policy, consente tutto. Le abilita' collettive e secondarie sono definite perche' Filament le concede quando il metodo manca. Story [dcp-285](../stories/dcp-285-correttezza-di-policy-utenti-reset-password-e-revoca-consensi.story.md).
+- **Policy utenti:** amministra gli utenti solo chi ha `super-admin` (via `before()`), `admin` o `user::admin`; gli altri vedono e aggiornano solo se stessi; nessuno si cancella da solo, super-admin compreso; un amministratore di modulo non modifica ne' cancella un super-admin. Registrata con `Gate::policy(BaseUser::class, UserPolicy::class)` perche' la classe di autenticazione reale (`Modules\Fixcity\Models\User`) non aveva nessuna policy e Filament, senza policy, consente tutto. Le abilita' collettive e secondarie sono definite perche' Filament le concede quando il metodo manca. Story [dcp-285](../wiki/reference/raccolta-storie-e-requisiti.md#dcp-285-correttezza-di-policy-utenti-reset-password-e-revoca-e83695fa35).
 - **Auto-cancellazione cittadino:** `DeleteAccountAction` (Gdpr) fa `Gate::authorize('delete', $user)` sul proprio utente e ora e' negata per costruzione: serve una capacita' dedicata (`deleteOwnAccount`) quando il titolare decide DEC-10/D-01.
 - **Mail di reset:** il testo di default lo possiede User (`EnsureResetPasswordMailTemplateAction`, `user::reset_password_email.*` in it/en/de/es), non Notify; mai sovrascrivere un testo personalizzato.
 - **Reinvio verifica email:** l'evento `Verified` si lancia solo dopo aver controllato id e hash, mai su un reinvio (`ResendEmailVerificationAction`).

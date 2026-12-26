@@ -6,10 +6,10 @@ namespace Modules\Cms\Filament\Resources\MenuResource\Schemas;
 
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\Repeater;
-use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Component as SchemaComponent;
 use Filament\Schemas\Components\Grid;
+use Modules\UI\Filament\Forms\Components\IconPicker;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceForm;
 
 class MenuForm extends XotBaseResourceForm
@@ -36,9 +36,8 @@ class MenuForm extends XotBaseResourceForm
                     '_blank' => 'New window',
                 ])
                 ->default('_self'),
-            SpatieMediaLibraryFileUpload::make('icon')
-                ->collection('cms-icons')
-                ->helperText('Upload an icon for the menu'),
+            // Menu non ha media (e' un file JSON del tenant): il caricamento file dava 500 su Modifica. Icona = nome.
+            IconPicker::make('icon'),
         ];
     }
 }

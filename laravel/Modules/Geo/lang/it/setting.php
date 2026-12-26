@@ -48,6 +48,9 @@ return [
             'helper_text' => '',
             'description' => '',
         ],
+        'enabled' => [
+            'label' => 'enabled',
+        ],
     ],
     'providers' => [
         'google' => 'Google Maps',
@@ -71,5 +74,9 @@ return [
         'delete' => [
             'label' => 'Elimina Setting',
         ],
+        'save' => [
+            'label' => 'save',
+        ],
     ],
+    'title' => 'setting',
 ];

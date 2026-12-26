@@ -131,7 +131,7 @@ return [
 ## Collegamenti
 
 - [Translation Rules](../Xot/docs/translation_rules.md)
-- [Translation Standards](./translation-standards.md)
+- [Translation Standards](../../reference/raccolta-funzionalita-parte-f.md#translation-standards-dce886a952)
 - [Best Practices](../Xot/docs/translations-best-practices.md)
 
 ## Prossimi Passi

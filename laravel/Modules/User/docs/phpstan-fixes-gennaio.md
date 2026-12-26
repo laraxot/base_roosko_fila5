@@ -232,9 +232,8 @@ $subject = Lang::get('user::email.password_reset_subject');
 
 ### **Documentazione Correlata**
 - [README.md Modulo User](./README.md)
-- [README.md Modulo User](./readme.md)
-- [Authentication Guide](./authentication.md)
-- [Best Practices](./best-practices.md)
+- [Authentication Guide](wiki/reference/raccolta-strumenti.md#authentication-f89a2e8f1e)
+- [Best Practices](wiki/reference/raccolta-conoscenza.md#best-practices-85c42c903f)
 
 ### **Risorse Esterne**
 - [Laravel Authentication](https://laravel.com/docs/authentication)

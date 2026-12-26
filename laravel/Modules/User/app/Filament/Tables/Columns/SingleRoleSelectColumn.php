@@ -19,11 +19,18 @@ use Modules\Xot\Filament\Tables\Columns\XotBaseSelectColumn;
  * 'role_id' => SingleRoleSelectColumn::make('role_id'),
  * ```
  *
- * @see Modules/User/docs/form-column-parity.md
+ * @see Modules/UI/docs/form-column-parity.md
  */
 class SingleRoleSelectColumn extends XotBaseSelectColumn
 {
     protected const string DEFAULT_NAME = 'role_id';
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->options(static fn (): array => static::roleOptions());
+    }
 
     public static function make(?string $name = null): static
     {
@@ -41,12 +48,5 @@ class SingleRoleSelectColumn extends XotBaseSelectColumn
         $options = Role::restrictAssignableBy(Role::query(), Auth::user())->pluck('name', 'id')->toArray();
 
         return $options;
-    }
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-
-        $this->options(static fn (): array => static::roleOptions());
     }
 }

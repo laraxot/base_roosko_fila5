@@ -58,8 +58,13 @@ test('il codice del picker non contiene coordinate fisse, servizi IP esterni, co
         'app/Filament/Forms/Components/Traits/HasCoordinatePicker.php',
         'config/config.php',
         'resources/views/filament/forms/components/coordinate-picker.blade.php',
-        '../Fixcity/resources/views/filament/forms/components/dc-place-autocomplete.blade.php',
     ];
+
+    // Il modulo Geo e' condiviso: il picker di Fixcity si verifica solo dove quel modulo esiste (altri progetti non lo hanno).
+    $fixcityPicker = '../Fixcity/resources/views/filament/forms/components/dc-place-autocomplete.blade.php';
+    if (is_file(GEO_PICKER_ROOT.'/'.$fixcityPicker)) {
+        $sources[] = $fixcityPicker;
+    }
 
     foreach ($sources as $source) {
         $code = geoPickerSource($source);
@@ -77,21 +82,24 @@ test('il codice del picker non contiene coordinate fisse, servizi IP esterni, co
 
 test('contratto JS: senza API di posizione non si chiama il GPS e si ricade sulla zona, senza rete e senza messaggi su HTTPS', function (): void {
     $geolocation = geoPickerSource('resources/js/components/map/controls/geolocation.js');
+    $strategy = geoPickerSource('resources/js/components/map/geolocation-strategy.js');
 
-    // Contesto non sicuro o API assente: prima uscita, PRIMA di getCurrentPosition.
+    // Contesto non sicuro o API assente: prima uscita, PRIMA di chiedere la posizione (`locateUser`).
     Assert::assertMatchesRegularExpression(
-        '/if \(!window\.isSecureContext \|\| !navigator\.geolocation\) \{\s*fallBackToApproximate\(ctx, !auto\);\s*return Promise\.resolve\(\);\s*\}/',
+        '/if \(!canUseGeolocation\(\)\) \{\s*fallBackToApproximate\(ctx, !auto\);\s*return;\s*\}/',
         $geolocation,
     );
     Assert::assertLessThan(
-        (int) strpos($geolocation, 'getCurrentPosition('),
-        (int) strpos($geolocation, 'window.isSecureContext'),
-        'Il controllo del contesto deve precedere getCurrentPosition.',
+        (int) strpos($geolocation, 'locateUser({'),
+        (int) strpos($geolocation, 'if (!canUseGeolocation())'),
+        'Il controllo del contesto deve precedere la richiesta di posizione.',
     );
+    // La regola vive nella strategia comune (provata anche dai test Node): API assente o origine non sicura.
+    Assert::assertMatchesRegularExpression('/export function canUseGeolocation\(.*?\{.*?isSecureContext/s', $strategy);
 
-    // Il callback d'errore (permesso negato, timeout) ricade sulla zona, non cerca altrove.
-    $errorCallback = substr($geolocation, (int) strpos($geolocation, '(error) =>'));
-    Assert::assertStringContainsString('fallBackToApproximate(ctx, !auto)', $errorCallback);
+    // Se la posizione non arriva (permesso negato, timeout) ricade sulla zona, non cerca altrove.
+    $noPosition = substr($geolocation, (int) strpos($geolocation, 'result.position === null'));
+    Assert::assertStringContainsString('fallBackToApproximate(ctx, !auto)', $noPosition);
     Assert::assertStringNotContainsString('fetch(', $geolocation);
 });
 

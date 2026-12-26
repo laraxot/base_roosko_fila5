@@ -3,14 +3,16 @@
 declare(strict_types=1);
 
 use Illuminate\Contracts\Auth\Authenticatable;
-use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Routing\Route as IlluminateRoute;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Illuminate\View\View;
 use Modules\Cms\Http\View\Composers\XotComposer;
-use Modules\Xot\Contracts\UserContract;
+use Modules\Cms\Tests\TestCase;
+use Modules\User\Models\User;
 use PHPUnit\Framework\Assert;
+
+uses(TestCase::class);
 
 test('compose returns early when no authenticated user', function (): void {
     Auth::shouldReceive('user')->once()->andReturn(null);
@@ -37,11 +39,10 @@ test('compose shares params lang and profile when user contract is authenticated
     $profile = (object) ['id' => 123];
     $testCase = cmsTest();
 
-    $profileRelation = $testCase->createPHPUnitMock(HasOne::class);
-    $profileRelation->method('first')->willReturn($profile);
-
-    $user = $testCase->createPHPUnitMock(UserContract::class);
-    $user->method('profile')->willReturn($profileRelation);
+    // Il composer legge la relazione come proprieta' ($user->profile): un utente vero con la relazione
+    // gia' caricata. Prima si mockava HasOne::first(), che passa da __call e non e' configurabile.
+    $user = new User;
+    $user->setRelation('profile', $profile);
 
     Auth::shouldReceive('user')->once()->andReturn($user);
 

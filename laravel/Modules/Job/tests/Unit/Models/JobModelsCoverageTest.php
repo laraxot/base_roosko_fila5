@@ -30,15 +30,15 @@ describe('Job Models Coverage', function () {
         });
 
         it('uses HasXotFactory trait', function () {
-            Assert::assertTrue(in_array('Modules\Xot\Models\Traits\HasXotFactory', class_uses(Task::class)));
+            Assert::assertTrue(in_array('Modules\Xot\Models\Traits\HasXotFactory', class_uses(Task::class), true));
         });
 
         it('uses FrontendSortable trait', function () {
-            Assert::assertTrue(in_array('Modules\Job\Models\Traits\FrontendSortable', class_uses(Task::class)));
+            Assert::assertTrue(in_array('Modules\Job\Models\Traits\FrontendSortable', class_uses(Task::class), true));
         });
 
         it('uses Notifiable trait', function () {
-            Assert::assertTrue(in_array('Illuminate\Notifications\Notifiable', class_uses(Task::class)));
+            Assert::assertTrue(in_array('Illuminate\Notifications\Notifiable', class_uses(Task::class), true));
         });
 
         it('has fillable fields defined', function () {

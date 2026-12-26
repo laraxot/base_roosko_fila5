@@ -46,4 +46,4 @@ Niente file piatti con il trattino (`events-my.json`) e niente varianti con il t
 convenzione. I vecchi indirizzi `/events-my` e `/events-past` reindirizzano (301) ai nuovi tramite gli alias in
 `config/local/laravelpizza/seo.php`.
 
-Perché questa regola è stata scritta: [lessons/flattened-cms-subpages-error-analysis.md](lessons/flattened-cms-subpages-error-analysis.md).
+Perché questa regola è stata scritta: [lessons/flattened-cms-subpages-error-analysis.md](wiki/reference/raccolta-diagnostica.md#flattened-cms-subpages-error-analysis-9e37e644b3).

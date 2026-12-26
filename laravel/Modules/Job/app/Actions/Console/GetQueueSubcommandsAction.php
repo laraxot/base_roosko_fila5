@@ -6,6 +6,9 @@ namespace Modules\Job\Actions\Console;
 
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Elenca i sottocomandi `queue:*` ammessi.
+ */
 final class GetQueueSubcommandsAction
 {
     use QueueableAction;

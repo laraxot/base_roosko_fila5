@@ -8,6 +8,7 @@ use Filament\Support\Assets\Css;
 use Filament\Support\Assets\Js;
 use Filament\Support\Facades\FilamentAsset;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Str;
 use Modules\Geo\Actions\CalculateDistanceAction;
 use Modules\Geo\Contracts\CalculateDistanceActionContract;
 use Modules\Xot\Providers\XotBaseServiceProvider;
@@ -22,6 +23,10 @@ class GeoServiceProvider extends XotBaseServiceProvider
     protected string $moduleName = 'Geo';
 
     protected string $namespace = 'geo';
+
+    // Senza questa riga la base usa __DIR__ di Xot: registra i comandi e le migrazioni di Xot
+    // invece di quelli di Geo, e `geo:territory:import` non esiste (#142). Ogni altro modulo la dichiara.
+    protected string $module_dir = __DIR__;
 
     public function register(): void
     {
@@ -53,12 +58,12 @@ class GeoServiceProvider extends XotBaseServiceProvider
             $assets[] = Css::make('leaflet-css', asset('themes/Geo/css/leaflet.css'));
         }
 
-        $sixteenBundleUrl = $this->getSixteenThemeAppBundleUrl();
+        $themeBundleUrl = $this->getActiveThemeAppBundleUrl();
 
-        if ($sixteenBundleUrl !== null) {
+        if ($themeBundleUrl !== null) {
             // Admin Filament non carica automaticamente il bundle frontoffice del tema,
             // ma il CoordinatePicker Lit e i suoi controlli sono definiti li'.
-            $assets[] = Js::make('sixteen-coordinate-picker-bundle', $sixteenBundleUrl)->module();
+            $assets[] = Js::make('theme-coordinate-picker-bundle', $themeBundleUrl)->module();
         }
 
         if ($assets !== []) {
@@ -66,26 +71,48 @@ class GeoServiceProvider extends XotBaseServiceProvider
         }
     }
 
-    protected function getSixteenThemeAppBundleUrl(): ?string
+    /**
+     * URL del bundle JS del tema attivo (poi Sixteen) letto dal suo manifest Vite; null se nessun tema ne ha uno.
+     *
+     * Il nome del tema e' ripulito dai caratteri fuori da [A-Za-z0-9_-] prima di entrare nel percorso.
+     *
+     * @see Modules/Xot/docs/stories/0193-phpstan-modules-zero-remediation.story.md perche' config()->string() e Str::replaceMatches()
+     */
+    protected function getActiveThemeAppBundleUrl(): ?string
     {
-        $manifestPath = public_path('themes/Sixteen/manifest.json');
+        // Il tema pubblicato e' configurabile per tenant (xra.pub_theme): il bundle
+        // del coordinate picker segue il tema attivo, con fallback a Sixteen.
+        $candidates = array_values(array_unique(array_filter([
+            config()->string('xra.pub_theme', 'Sixteen'),
+            'Sixteen',
+        ])));
 
-        if (! is_file($manifestPath)) {
-            return null;
+        foreach ($candidates as $theme) {
+            $theme = Str::of($theme)->replaceMatches('/[^A-Za-z0-9_-]/', '')->toString();
+
+            if ($theme === '') {
+                continue;
+            }
+
+            $manifestPath = public_path('themes/'.$theme.'/manifest.json');
+
+            if (! is_file($manifestPath)) {
+                continue;
+            }
+
+            $manifestRaw = file_get_contents($manifestPath);
+
+            /** @var array<string, array{file?: string}>|null $manifest */
+            $manifest = json_decode($manifestRaw, true);
+
+            $entry = $manifest['resources/js/app.js']['file'] ?? null;
+
+            if (is_string($entry) && $entry !== '') {
+                return asset('themes/'.$theme.'/'.$entry);
+            }
         }
 
-        $manifestRaw = file_get_contents($manifestPath);
-
-        /** @var array<string, array{file?: string}> $manifest */
-        $manifest = json_decode($manifestRaw, true);
-
-        $entry = $manifest['resources/js/app.js']['file'] ?? null;
-
-        if (! is_string($entry) || $entry === '') {
-            return null;
-        }
-
-        return asset('themes/Sixteen/'.$entry);
+        return null;
     }
 
     // REMOVED: public function register(): void

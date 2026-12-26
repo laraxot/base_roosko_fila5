@@ -4,19 +4,21 @@ declare(strict_types=1);
 
 namespace Modules\Media\Enums;
 
+use Filament\Support\Contracts\HasColor;
+use Filament\Support\Contracts\HasIcon;
 use Filament\Support\Contracts\HasLabel;
 use Illuminate\Support\Facades\Lang;
+use Modules\Xot\Traits\EnumTrait;
 
-enum AttachmentTypeEnum: string implements HasLabel
+enum AttachmentTypeEnum: string implements HasColor, HasIcon, HasLabel
 {
+    use EnumTrait;
+
     case IMAGE = 'image';
     case VIDEO = 'video';
     case DOCUMENT = 'document';
     case MANUAL = 'manual';
 
-    /**
-     * @return array<string, string>
-     */
     /**
      * @return array<string, string>
      */
@@ -54,14 +56,4 @@ enum AttachmentTypeEnum: string implements HasLabel
 
         return null;
     }
-
-    public function getLabel(): string
-    {
-        return Lang::string('media::attachments.types.'.$this->value);
-    }
-
-    // private static function translateBaseUniquePath(): string
-    // {
-    //    return 'media::attachments.types';
-    // }
 }

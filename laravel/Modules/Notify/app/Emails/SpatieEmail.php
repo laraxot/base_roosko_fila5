@@ -7,10 +7,12 @@ namespace Modules\Notify\Emails;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Mail\Mailables\Envelope;
+use Illuminate\Mail\Mailables\Headers;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Modules\Notify\Models\MailTemplate;
+use Modules\Notify\Notifications\RecordNotification;
 use Modules\Xot\Actions\Cast\SafeArrayByModelCastAction;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use Modules\Xot\Datas\MetatagData;
@@ -45,11 +47,18 @@ class SpatieEmail extends TemplateMailable
      */
     protected ?string $recipient = null;
 
+    /**
+     * Header testuali aggiuntivi del messaggio, gia' filtrati da RecordNotification::sanitizeMailHeaders().
+     *
+     * @var array<string, string>
+     */
+    protected array $mailHeaders = [];
+
     public function __construct(Model $record, string $slug)
     {
         $this->slug = Str::slug($slug);
 
-        $tpl = MailTemplate::firstOrCreate(
+        $tpl = MailTemplate::restoreOrCreate(
             [
                 'mailable' => self::class,
                 'slug' => $this->slug],
@@ -85,10 +94,19 @@ class SpatieEmail extends TemplateMailable
         $this->setAdditionalData($this->data);
 
         $logoPath = MetatagData::make()->getBrandLogoPath();
-        $this->embedLogo($logoPath, 'logo_header');
+        $this->embedLogo($logoPath);
     }
 
-    public function embedLogo(string $path, string $cid = 'logo_header'): self
+    /**
+     * Allega il logo come allegato normale, non inline.
+     *
+     * Il parametro $cid che c'era prima non veniva mai usato nel corpo del metodo e illudeva il
+     * chiamante: un Content-ID si assegna solo passando da withSymfonyMessage()/$message->embed(),
+     * che qui non c'e'. Nessun template del modulo usa `cid:` (grep 'cid:' resources/ -> 0), quindi
+     * oggi il riferimento inline non servirebbe a nessuno; i template che vogliono il logo nel
+     * corpo usano $data['logo_header_base64'].
+     */
+    public function embedLogo(string $path): self
     {
         if (! file_exists($path)) {
             return $this;
@@ -128,6 +146,31 @@ class SpatieEmail extends TemplateMailable
         $this->recipient = $email;
 
         return $this;
+    }
+
+    /**
+     * Header aggiuntivi del messaggio (es. `X-MJ-CustomID`, #607). Passano dallo
+     * stesso filtro di RecordNotification: solo `X-...` e valori di una riga.
+     *
+     * @param  array<array-key, mixed>  $headers
+     */
+    public function withMailHeaders(array $headers): self
+    {
+        $this->mailHeaders = array_merge(
+            $this->mailHeaders,
+            RecordNotification::sanitizeMailHeaders($headers),
+        );
+
+        return $this;
+    }
+
+    /**
+     * Letto dal Mailable di Laravel prima dell'invio: gli header finiscono sul messaggio Symfony,
+     * e il trasporto Mailjet API mappa `X-MJ-CustomID` / `X-MJ-EventPayload` sui campi omonimi.
+     */
+    public function headers(): Headers
+    {
+        return new Headers(text: $this->mailHeaders);
     }
 
     /**
@@ -298,7 +341,7 @@ class SpatieEmail extends TemplateMailable
     /**
      * Mittente dell'SMS per questo template.
      *
-     * Story <nome progetto>-send-invite-migrate-to-record-notification.md, Difetto 9:
+     * Story quaeris-send-invite-migrate-to-record-notification.md, Difetto 9:
      * prima `RecordNotification::toSms()` scriveva il letterale 'Xot'. Catena:
      * `MailTemplate.sms_from` (per-survey, es. "VIVASERVIZI") → `config('sms.from')`
      * (globale) → `null` (il gateway usa il default del suo account).

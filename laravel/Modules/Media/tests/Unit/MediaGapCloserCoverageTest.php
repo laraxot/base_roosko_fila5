@@ -8,14 +8,13 @@ use Illuminate\Contracts\Translation\Translator;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Translation\PotentiallyTranslatedString;
 use Mockery;
-use Modules\Media\Actions\Ffmpeg\ResolveMediaExporterAction;
+use Modules\Media\Actions\Ffmpeg\GetMediaExporterAction;
 use Modules\Media\Actions\GenerateTemporaryUploadPathAction;
 use Modules\Media\Filament\RelationManagers\MediaRelationManager;
 use Modules\Media\Filament\Resources\HasMediaResource\RelationManagers\MediaRelationManager as HasMediaRelationManager;
 use Modules\Media\Filament\Resources\MediaResource\Pages\ConvertMedia;
 use Modules\Media\Filament\Resources\MediaResource\Pages\EditMedia;
 use Modules\Media\Filament\Resources\TemporaryUploadResource\Pages\EditTemporaryUpload;
-use Modules\Media\Http\Controllers\ConvertController;
 use Modules\Media\Models\Media;
 use Modules\Media\Rules\FileExtensionRule;
 use Modules\Media\Tests\TestCase;
@@ -57,7 +56,7 @@ function mediaFileExtensionFailures(FileExtensionRule $rule, UploadedFile|string
 describe('Media gap closer — statement coverage', function (): void {
     test('TemporaryUploadPathGenerator builds paths from in-memory media', function (): void {
         $media = new Media;
-        $media->id = 7;
+        $media->id = '7';
         $media->uuid = '550e8400-e29b-41d4-a716-446655440000';
         $gen = app(GenerateTemporaryUploadPathAction::class);
         Assert::assertStringContainsString('tmp/', $gen->getPath($media));
@@ -78,16 +77,14 @@ describe('Media gap closer — statement coverage', function (): void {
         Assert::assertNotEmpty($notFileFailures);
     });
 
-    test('MediaExporterResolver and ConvertController instantiate', function (): void {
-        Assert::assertTrue(class_exists(ResolveMediaExporterAction::class));
+    test('MediaExporterResolver instantiate', function (): void {
+        Assert::assertTrue(class_exists(GetMediaExporterAction::class));
         try {
-            $resolver = app(ResolveMediaExporterAction::class);
-            Assert::assertInstanceOf(ResolveMediaExporterAction::class, $resolver);
+            $resolver = app(GetMediaExporterAction::class);
+            Assert::assertInstanceOf(GetMediaExporterAction::class, $resolver);
         } catch (\Throwable $e) {
             Assert::assertNotSame('', $e->getMessage());
         }
-
-        Assert::assertSame(ConvertController::class, (new ConvertController)::class);
     });
 
     test('filament pages and relation managers exist', function (): void {

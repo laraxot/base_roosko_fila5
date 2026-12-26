@@ -142,7 +142,7 @@ php artisan translations:export    # Esporta traduzioni
 php artisan translations:clean     # Pulisce le traduzioni non utilizzate
 ```
 
-- [Gestione console commands: filosofia e tecnica](./lang-service-provider.md)
+- [Gestione console commands: filosofia e tecnica](wiki/reference/raccolta-funzionalita-parte-a.md#lang-service-provider-f93d9299c5)
 - [Filosofia Xot: zen e automazione](philosophy.md)
 https://gist.github.com/milon/5173255b58564a0e50548cfbe879181e
 
@@ -279,5 +279,5 @@ php artisan translations:export    # Esporta traduzioni
 php artisan translations:clean     # Pulisce le traduzioni non utilizzate
 ```
 
-- [Gestione console commands: filosofia e tecnica](./lang-service-provider.md)
+- [Gestione console commands: filosofia e tecnica](wiki/reference/raccolta-funzionalita-parte-a.md#lang-service-provider-f93d9299c5)
 - [Filosofia Xot: zen e automazione](philosophy.md)

@@ -15,6 +15,7 @@ use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
+use Modules\User\Actions\Passport\ScopeOauthClientsToViewerAction;
 use Modules\User\Filament\Clusters\Passport;
 use Modules\User\Filament\Clusters\Passport\Resources\OauthPersonalAccessClientResource\Pages\CreateOauthPersonalAccessClient;
 use Modules\User\Filament\Clusters\Passport\Resources\OauthPersonalAccessClientResource\Pages\EditOauthPersonalAccessClient;
@@ -118,6 +119,6 @@ final class OauthPersonalAccessClientResource extends XotBaseResource
      */
     public static function getEloquentQuery(): Builder
     {
-        return parent::getEloquentQuery()->with(['client']);
+        return app(ScopeOauthClientsToViewerAction::class)->executeForPersonalAccessClients(parent::getEloquentQuery())->with(['client']);
     }
 }

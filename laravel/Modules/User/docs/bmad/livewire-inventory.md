@@ -93,8 +93,8 @@ Constitution: [Xot livewire-widget-project-context](../../Xot/docs/bmad/livewire
 
 | **UI** | DarkModeSwitcher, Toast | ritiro HTTP; widget già SSoT | [UI](../../../UI/docs/bmad/livewire-inventory.md) |
 | **Lang** | Change, Switcher | ritiro HTTP; `LanguageSwitcherWidget` | [Lang](../../../Lang/docs/bmad/livewire-inventory.md) |
-| **Notify** | nessuno HTTP; hook vendor | FQCN su `DatabaseNotifications`; non forkare | [Notify](../../../Notify/docs/bmad/livewire-inventory.md) |
-| **Job** | Status, Schedule/*, Broad (`dd`) | ritiro orfani P0 Broad | [Job](../../../Job/docs/bmad/livewire-inventory.md) |
+| **Notify** | nessuno HTTP; hook vendor | FQCN su `DatabaseNotifications`; non forkare | [Notify](../../../Notify/docs/wiki/reference/raccolta-storie-e-requisiti.md#livewire-inventory-2296922195) |
+| **Job** | Status, Schedule/*, Broad (`dd`) | ritiro orfani P0 Broad | [Job](../../../Job/docs/wiki/reference/raccolta-storie-e-requisiti.md#livewire-inventory-2296922195) |
 | **Geo** | Test, FormSearchAddressCategories | FO / test ≠ widget dashboard | [Geo](../../../Geo/docs/bmad/livewire-inventory.md) |
 | **Cms** | Page/Show | pagina FO, non KPI | [Cms](../../../Cms/docs/bmad/livewire-inventory.md) |
 | **Media** | Card/Video/Clip | FO video, non KPI | [Media](../../../Media/docs/bmad/livewire-inventory.md) |
@@ -112,7 +112,7 @@ Constitution: [Xot livewire-widget-project-context](../../Xot/docs/bmad/livewire
 `SocialLoginWidget::class`, `TeamChangeWidget::class`, `SuperAdminWidget::class` — mappa completa in
 
 `SocialLoginWidget::class`, `TeamChangeWidget::class`, `SuperAdminWidget::class`: mappa completa in
-[livewire-widget-admin-panel-provider.md](./livewire-widget-admin-panel-provider.md)).
+[livewire-widget-admin-panel-provider.md](../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-admin-panel-provider-071579a0cd)).
 
 ⚠️ **Residuo verificato 2026-09-21:** la cache `app/Http/Livewire/_components.json` (1 riga) elenca
 ancora **14 alias**, compresi quelli delle classi già eliminate (`auth.*`, `profile.super-admin`,
@@ -208,7 +208,7 @@ oggi **4 classi applicative + 1 test**. Le altre 11 classi HTTP (tutto `Auth\*`,
 
 | Meccanismo | Dove | Esito 2026-09-21 |
 |------------|------|------------------|
-| Render hook chrome | `app/Providers/Filament/AdminPanelProvider.php` (42 righe) | Solo FQCN: `SocialLoginWidget` (rr. 25-28), `TeamChangeWidget` (rr. 30-33), `SuperAdminWidget` (rr. 35-38). Zero alias. Mappa: [livewire-widget-admin-panel-provider.md](./livewire-widget-admin-panel-provider.md) |
+| Render hook chrome | `app/Providers/Filament/AdminPanelProvider.php` (42 righe) | Solo FQCN: `SocialLoginWidget` (rr. 25-28), `TeamChangeWidget` (rr. 30-33), `SuperAdminWidget` (rr. 35-38). Zero alias. Mappa: [livewire-widget-admin-panel-provider.md](../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-admin-panel-provider-071579a0cd) |
 | `@livewire('alias')` in Blade | grep repo-wide su `profile.super-admin`, `team.change`, `socialite.buttons`, `privacy-policy`, `terms-of-service`, `profile.delete-account`, `logout` | Unici hit residui: la cache `_components.json` e i nomi vista `user::livewire.*` interni alle classi stesse |
 | `<livewire:*>` tag | `resources/views` + `Themes` | Nessun tag verso le classi User residue |
 | Rotte | `routes/web.php` (carica `socialite.php`, r. 11; `LogoutController`, r. 14); `routes/auth.php` interamente commentato; `routes/web_tall.php` **mai caricato** da `XotBaseRouteServiceProvider` (carica solo `web.php` e `api.php`, `XotBaseRouteServiceProvider.php:59,73`) | Nessuna rotta viva verso classi Livewire HTTP |
@@ -249,7 +249,7 @@ Falso (scartato): “il widget evita il round-trip Livewire”. Falso: il widget
 (`CanBeLazy` incluso). Il guadagno è il contratto panel, non i millisecondi.
 
 Falso (scartato, 2026-08-25): “oggi `/admin` è rotto”. Le viste chrome sono già su `user::`
-([filament_errors.md](../filament_errors.md)). L’urgenza è la **classe di difetto**, non il 500 attuale.
+([filament_errors.md](../wiki/reference/raccolta-interfaccia.md#filament-errors-e897e180d3)). L’urgenza è la **classe di difetto**, non il 500 attuale.
 
 ## Perché è urgente
 

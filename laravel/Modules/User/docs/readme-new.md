@@ -968,7 +968,7 @@ test('user can switch teams', function () {
 
 ### Troubleshooting
 - [Common Issues](./troubleshooting/common-issues.md) - Frequently encountered problems
-- [Login Component Troubleshooting](./troubleshooting-login-component.md) - Login widget issues
+- [Login Component Troubleshooting](wiki/reference/raccolta-interfaccia.md#troubleshooting-login-component-2e6b8aa32d) - Login widget issues
 - [FAQ](./troubleshooting/faq.md) - Frequently asked questions
 
 ---
@@ -987,7 +987,7 @@ test('user can switch teams', function () {
 - **Fixed**: File locking pattern implementation
 - **Improved**: Security alert widgets
 
-See [CHANGELOG.md](./CHANGELOG.md) for full history.
+See [CHANGELOG.md](wiki/reference/raccolta-funzionalita.md#changelog-06572a96a5) for full history.
 
 ---
 
@@ -1013,8 +1013,8 @@ See [roadmap.md](./roadmap.md) for details.
 
 ### Internal Modules
 - [Xot Module](../../Xot/docs/README.md) - Core foundation
-- [Activity Module](../../Activity/docs/readme.md) - Activity tracking
-- [Lang Module](../../Lang/docs/readme.md) - Translations
+- [Activity Module](../../Activity/docs/README.md) - Activity tracking
+- [Lang Module](../../Lang/docs/README.md) - Translations
 - [Tenant Module](../../Tenant/docs/README.md) - Enhanced tenancy
 
 ### Project Documentation

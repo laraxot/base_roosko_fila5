@@ -17,7 +17,7 @@ discussions: []
 - [laraxot/module_xot_fila5](../xot/docs/packages.md) - Modulo base per funzionalità comuni
 - [laraxot/module_ui](../ui/docs/packages.md) - Componenti UI e temi
 - [laraxot/module_tenant_fila5](../../Tenant/docs/packages.md) - Gestione multi-tenant
-- [laraxot/module_user_fila5](../../User/docs/packages.md) - Gestione utenti e permessi
+- [laraxot/module_user_fila5](../../User/docs/wiki/reference/raccolta-funzionalita.md#packages-e143b3a947) - Gestione utenti e permessi
 - [laraxot/module_lang_fila5](../../Lang/docs/packages.md) - Gestione lingue e traduzioni
 
 ### Development
@@ -63,7 +63,7 @@ discussions: []
 
 ## Documentazione Collegata
 
-- [Gestione Contenuti](packages/content-management.md)
+- [Gestione Contenuti](wiki/reference/raccolta-funzionalita-parte-d.md#content-management-99f710c4b8)
 - [Performance](packages/performance.md)
-- [SEO](packages/seo.md)
-- [Analytics](packages/analytics.md)
+- [SEO](wiki/reference/raccolta-funzionalita-parte-d.md#seo-8761a3ae58)
+- [Analytics](wiki/reference/raccolta-funzionalita-parte-d.md#analytics-7468344231)

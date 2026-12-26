@@ -58,8 +58,8 @@ status: active
 | Rischio | Evidenza |
 |---|---|
 | Contratti impliciti Eloquent | `app/Models/Translation.php` relazioni via `@property` |
-| Drift docs / codice / stories | `docs/bmad/stories/` multipli |
-| WIP concorrente e marker merge | `stories/git-status-fleet-merge-markers-lang.story.md` |
+| Drift docs / codice / stories | `docs/stories/` multipli |
+| WIP concorrente e marker merge | `stories/0072-git-status-fleet-merge-markers-lang.story.md` |
 | Migrazioni duplicate | `database/migrations/` vs `database/Migrations/` |
 | Lingue sparse | `lang/de/`, `lang/en/`, `resources/lang/it/` — 3 source distinti |
 | Adapter estende Laravel core | `app/Adapters/TranslatorAdapter.php:22` può rompersi al upgrade |

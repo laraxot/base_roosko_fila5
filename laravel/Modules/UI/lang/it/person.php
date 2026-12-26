@@ -22,5 +22,8 @@ return [
         'language' => [
             'label' => 'language',
         ],
+        'x' => [
+            'label' => 'x',
+        ],
     ],
 ];

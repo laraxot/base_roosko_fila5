@@ -18,7 +18,7 @@ final class UiCoverageNamedState implements StateContract
 
     /** @param array<array-key, mixed>|Model|string|null $record */
     /**
-     * @param Model|array<string, mixed>|string|null $record
+     * @param  Model|array<string, mixed>|string|null  $record
      */
     public function __construct(
         public Model|array|string|null $record = null,

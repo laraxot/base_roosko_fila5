@@ -44,5 +44,7 @@ return new class extends XotBaseMigration
     /**
      * This compatibility migration must never drop the shared device registry.
      */
-    public function down(): void {}
+    public function down(): void
+    {
+    }
 };

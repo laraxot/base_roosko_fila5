@@ -5,7 +5,10 @@ declare(strict_types=1);
 namespace Modules\Cms\Tests\Unit\Actions\Head;
 
 use Modules\Cms\Actions\Head\ResolveRobotsPolicyAction;
+use Modules\Cms\Tests\TestCase;
 use PHPUnit\Framework\Assert;
+
+uses(TestCase::class);
 
 test('private areas stay noindex however the path is written', function (string $path): void {
     $policy = new ResolveRobotsPolicyAction;

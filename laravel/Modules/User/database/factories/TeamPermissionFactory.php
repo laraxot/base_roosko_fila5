@@ -25,6 +25,12 @@ class TeamPermissionFactory extends Factory
      */
     public function definition(): array
     {
-        return [];
+        $permission = $this->faker->randomElement(['view', 'create', 'update', 'delete']);
+
+        return [
+            'team_id' => TeamFactory::new(),
+            'permission' => $permission,
+            'name' => $permission,
+        ];
     }
 }

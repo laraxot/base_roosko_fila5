@@ -19,6 +19,7 @@ declare(strict_types=1);
  */
 
 use Illuminate\Support\Facades\Route;
+use Modules\Geo\Http\Controllers\GeolocationReportController;
 use Modules\Geo\Http\Controllers\NominatimController;
 use Modules\Geo\Http\Controllers\OsmTileController;
 
@@ -36,3 +37,11 @@ Route::get('geo/nominatim/{endpoint}', NominatimController::class)
     ->whereIn('endpoint', ['search', 'reverse'])
     ->middleware('throttle:30,1')
     ->name('geo.nominatim');
+
+/*
+ * Esito anonimo delle richieste di posizione (Geo ADR 0006): quali telefoni e browser falliscono davvero.
+ * Nessuna coordinata ne' IP; una richiesta di posizione e' un gesto dell'utente, quindi pochi invii per IP.
+ */
+Route::post('geo/location-reports', GeolocationReportController::class)
+    ->middleware('throttle:20,1')
+    ->name('geo.location-reports');

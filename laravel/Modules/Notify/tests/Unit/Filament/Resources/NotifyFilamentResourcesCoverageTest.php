@@ -50,7 +50,10 @@ function makePreviewMailTemplateTestProxy(): PreviewMailTemplateTestProxy
 
 function makePreviewNotificationTemplateTestProxy(): PreviewNotificationTemplate
 {
-    return new class extends PreviewNotificationTemplate {};
+    return new class extends PreviewNotificationTemplate
+    {
+        // ...
+    };
 }
 
 test('contact resource form schema exposes expected fields', function (): void {

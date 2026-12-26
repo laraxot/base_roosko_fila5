@@ -19,7 +19,6 @@ return [
     'login-failed' => 'Anmeldung fehlgeschlagen, versuchen Sie es erneut.',
     'user-not-allowed' => 'Ihre E-Mail ist nicht autorisiert.',
     'registration-not-enabled' => 'Neue Benutzerregistrierung ist nicht möglich.',
-    // OAuth-Anbieter ohne Zugangsdaten (DCP-271). Die Anleitung erscheint nur mit APP_DEBUG; die Öffentlichkeit sieht die freundliche Meldung.
     'provider-not-configured' => 'Die Anmeldung mit :provider ist derzeit nicht verfügbar. Sie können sich mit E-Mail und Passwort anmelden.',
     'provider-setup-guide' => 'Die Anmeldung mit :provider ist nicht konfiguriert: Es fehlen :missing. Wo erstellen: Öffnen Sie :console und erstellen Sie OAuth-Zugangsdaten für eine Webanwendung; tragen Sie :redirect als autorisierte Weiterleitungs-URI ein. Wo eintragen: Schreiben Sie die Werte (:missing) in die Datei .env und führen Sie "php artisan config:clear" aus, oder nutzen Sie die Backoffice-Seite :admin. :hint',
     'provider-setup-lan-hint' => 'Hinweis: :provider lehnt IP-Adressen und einfaches http als Weiterleitungs-URI ab (Ausnahme: localhost). Öffnen Sie die Seite über :localhost, zum Beispiel per SSH-Tunnel, oder verwenden Sie eine Domain mit HTTPS.',
@@ -32,10 +31,12 @@ return [
     'Remember' => 'Angemeldet bleiben',
     'Forgot your password?' => 'Passwort vergessen?',
     'Sign in' => 'Anmelden',
-    'login-in' => 'Anmelden',
-    'sign-up' => 'Registrati',
+    'login-in' => [
+        'text' => 'Anmelden',
+    ],
+    'sign-up' => 'Registrieren',
     'password_expired' => [
-        'title' => 'Password Scaduta, Reimposta Password',
+        'title' => 'Passwort abgelaufen. Bitte zurücksetzen.',
         'heading' => 'Crea una Nuova Password',
         'sub_heading' => 'La tua password è scaduta, per favore crea una nuova password',
         'fields' => [
@@ -90,11 +91,22 @@ return [
     'Verify Your Email Address' => 'Verifica la tua email',
     'A fresh verification link has been sent to your email address.' => 'Un nuovo link di verifica è stato inviato al tuo indirizzo email.',
     'login' => [
-        'title' => ['label' => 'Anmelden bei Ihrem Konto', 'text' => 'Anmelden bei Ihrem Konto'],
-        'subtitle' => ['text' => 'Geben Sie Ihre Anmeldedaten ein'],
-        'welcome_back' => ['text' => 'Willkommen zurück'],
-        'welcome_message' => ['text' => 'Geben Sie Ihre Zugangsdaten ein, um sich anzumelden.'],
-        'intro' => ['text' => 'Melden Sie sich an, um ein Problem zu melden und Ihre Anfragen zu verfolgen.'],
+        'title' => [
+            'label' => 'Anmelden bei Ihrem Konto',
+            'text' => 'Anmelden bei Ihrem Konto',
+        ],
+        'subtitle' => [
+            'text' => 'Geben Sie Ihre Anmeldedaten ein',
+        ],
+        'welcome_back' => [
+            'text' => 'Willkommen zurück',
+        ],
+        'welcome_message' => [
+            'text' => 'Geben Sie Ihre Zugangsdaten ein, um sich anzumelden.',
+        ],
+        'intro' => [
+            'text' => 'Melden Sie sich an, um ein Problem zu melden und Ihre Anfragen zu verfolgen.',
+        ],
         'email' => 'E-Mail-Adresse',
         'email_placeholder' => 'beispiel@email.com',
         'password' => 'Passwort',
@@ -111,16 +123,39 @@ return [
         'remember_structured' => [
             'label' => 'Angemeldet bleiben',
         ],
-        'submit' => ['text' => 'Anmelden'],
-        'forgot_password' => ['text' => 'Passwort vergessen?'],
-        'no_account' => ['text' => 'Haben Sie kein Konto?'],
-        'create_account' => ['text' => 'Konto erstellen'],
-        'logging_in' => ['text' => 'Anmeldung läuft…'],
-        'or_continue_with' => ['text' => 'oder'],
-        'google' => ['text' => 'Google', 'button' => ['text' => 'Mit Google anmelden']],
-        'microsoft' => ['text' => 'Microsoft'],
-        'github' => ['text' => 'GitHub'],
-        'register' => ['text' => 'Registrieren'],
+        'submit' => [
+            'text' => 'Anmelden',
+        ],
+        'forgot_password' => [
+            'text' => 'Passwort vergessen?',
+        ],
+        'no_account' => [
+            'text' => 'Haben Sie kein Konto?',
+        ],
+        'create_account' => [
+            'text' => 'Konto erstellen',
+        ],
+        'logging_in' => [
+            'text' => 'Anmeldung läuft…',
+        ],
+        'or_continue_with' => [
+            'text' => 'oder',
+        ],
+        'google' => [
+            'text' => 'Google',
+            'button' => [
+                'text' => 'Mit Google anmelden',
+            ],
+        ],
+        'microsoft' => [
+            'text' => 'Microsoft',
+        ],
+        'github' => [
+            'text' => 'GitHub',
+        ],
+        'register' => [
+            'text' => 'Registrieren',
+        ],
         'success' => 'Anmeldung erfolgreich.',
         'failed' => 'Ungültige Anmeldedaten.',
         'logout_success' => 'Abmeldung erfolgreich.',

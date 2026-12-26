@@ -16,7 +16,7 @@ use Modules\Xot\Database\Migrations\XotBaseMigration;
  * che e' idempotente (salta se la colonna non e' piu' bigint) e rifiuta
  * di procedere se esistono righe con valore legacy.
  *
- * @see Modules/Lang/docs/migrations.md
+ * @see Modules/Lang/docs/wiki/reference/raccolta-architettura.md#migrations-e1c370534d
  */
 return new class extends XotBaseMigration
 {

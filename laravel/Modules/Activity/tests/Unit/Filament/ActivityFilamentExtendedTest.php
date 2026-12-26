@@ -67,6 +67,7 @@ test('SnapshotsTable espone colonne attese', function (): void {
     $tabella = new SnapshotsTable;
 
     Assert::assertSame(
+        // id in coda e nascosto: la chiave utile per chi legge e' l'aggregate_uuid
         ['aggregate_uuid', 'aggregate_version', 'state', 'created_at', 'updated_at', 'id'],
         array_keys($tabella->getTableColumns()),
     );
@@ -75,7 +76,7 @@ test('SnapshotsTable espone colonne attese', function (): void {
 test('SnapshotForm e SnapshotInfolist espongono schema', function (): void {
     Assert::assertSame(['aggregate_uuid', 'aggregate_version', 'state'], array_keys(app(SnapshotForm::class)->getFormSchema()));
     Assert::assertSame(
-        ['id', 'model_type', 'model_id', 'created_by_type', 'created_by_id', 'created_at'],
+        ['id', 'aggregate_uuid', 'aggregate_version', 'state', 'created_at'],
         array_keys(app(SnapshotInfolist::class)->getInfolistSchema()),
     );
 });

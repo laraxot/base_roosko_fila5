@@ -37,16 +37,16 @@ status: draft
 ### Per Nuovi Arrivati
 1. [Zen of Documentation](./zen-of-documentation.md) - Filosofia e principi
 2. [Documentation Governance](./documentation-governance.md) - Regole e standard
-3. [Multi-Agent Collaboration](./multi-agent-collaboration.md) - Come lavorare con AI agents
+3. [Multi-Agent Collaboration](wiki/reference/raccolta-strumenti.md#multi-agent-collaboration-272b38cb0c) - Come lavorare con AI agents
 
 ### Per Sviluppatori
 - [Architecture Overview](./architecture/README.md)
-- [Getting Started](./GETTING_STARTED.md)
+- [Getting Started](./getting-started-2.md)
 - [Coding Standards](./conventions/README.md)
 
 ### Per AI Agents
 - [Project Context](./project/project.md)
-- [Agent Coordination](./multi-agent-collaboration.md)
+- [Agent Coordination](wiki/reference/raccolta-strumenti.md#multi-agent-collaboration-272b38cb0c)
 - [OpenViking Context](../bashscripts/ai/openviking.md)
 
 ---
@@ -72,7 +72,7 @@ status: draft
 - [Naming Conventions](./conventions/naming.md)
 
 ### 🤖 AI Tools
-- [Multi-Agent Guide](./multi-agent-collaboration.md)
+- [Multi-Agent Guide](wiki/reference/raccolta-strumenti.md#multi-agent-collaboration-272b38cb0c)
 - [BMAD Framework](./bmad/README.md)
 - [GSD Workflow](./gsd/README.md)
 - [NotebookLM](./notebooklm/README.md)
@@ -80,8 +80,8 @@ status: draft
 
 ### 📊 Reports
 - [Status Reports](./reports/README.md)
-- [Quality Reports](roadmap/quality.md)
-- [Quality Reports](./roadmap/quality.md)
+- [Quality Reports](wiki/reference/raccolta-storie-e-requisiti.md#quality-15f87b2da9)
+- [Quality Reports](wiki/reference/raccolta-storie-e-requisiti.md#quality-15f87b2da9)
 - [Performance Reports](./reports/performance.md)
 
 ---
@@ -199,7 +199,7 @@ openviking get-context --query="documentation"
 ### BMAD Threads
 - **Thread Principale**: `_bmad/threads/zen-documentation.md`
 - **PRD**: `_bmad/prd/documentation-system.md`
-- **Architecture**: `_bmad/architecture/documentation.md`
+- **Architecture**: `../../Activity/docs/documentation-2.md`
 
 ### GSD Phases
 - **Phase 1**: `.planning/phases/01-doc-audit/`

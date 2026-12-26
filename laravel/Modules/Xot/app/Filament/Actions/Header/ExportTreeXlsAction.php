@@ -10,7 +10,7 @@ namespace Modules\Xot\Filament\Actions\Header;
 // Header actions must be an instance of Filament\Actions\Action, or Filament\Actions\ActionGroup.
 // use Filament\Actions\Action;
 use Filament\Resources\Pages\Page;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use Modules\Xot\Actions\Export\ExportXlsByCollection;
@@ -47,7 +47,7 @@ class ExportTreeXlsAction extends XotBaseAction
                 /** @var Model&HasRecursiveRelationshipsContract<Model> $treeRecord */
                 $treeRecord = $record;
                 $rows = $treeRecord->descendantsAndSelf;
-                Assert::isInstanceOf($rows, Collection::class);
+                Assert::isInstanceOf($rows, EloquentCollection::class);
                 $resource = $livewire->getResource();
                 $fields = [];
                 if (method_exists($resource, 'getXlsFields')) {

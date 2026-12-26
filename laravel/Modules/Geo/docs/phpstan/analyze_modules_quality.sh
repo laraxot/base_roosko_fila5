@@ -284,7 +284,7 @@ EOF
 ## Automazione
 - Script di analisi: \`bashscripts/phpstan/analyze_modules_quality.sh\`
 - Configurazione: \`laravel/phpstan.neon\` (non modificare)
-- Documentazione: [PHPStan Guide](./../../bashscripts/prompts/phpstan.txt)
+- Documentazione: [PHPStan Guide](bashscripts/docs/prompts/11-phpstan.md)
 EOF
     
     log_success "Report globale generato: $global_report"

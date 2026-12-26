@@ -2,7 +2,7 @@
 title: "Mappa di migrazione della radice di docs"
 type: migration-map
 status: proposed
-updated: 2026-10-14
+updated: 2026-11-23
 tags: [docs, migration-map, geo, p4-docs-geo]
 qmd: "geo docs migration map root cleanup"
 ---
@@ -13,16 +13,16 @@ Fase BMAD: documentazione/qualita. Questa mappa e una **proposta**: nessun file 
 
 File lungo per costruzione (una riga per ognuno dei 622 file della radice): e una tabella di dati, non prosa.
 
-Punto d ingresso: [INDEX.md](./INDEX.md). Registro decisioni: [decision-log.md](./decision-log.md).
+Punto d ingresso: [index.md](./index.md). Registro decisioni: [decision-log.md](./decision-log.md).
 
 ## Misura di partenza
 
 - File nella radice di `docs/` (misurati prima di creare questo file): **622**, di cui **575** `.md` e **47** non documentazione (configurazione, tooling, file senza estensione).
 - Copie byte-identiche (stesso md5) di un altro file della radice: **62** (in **62** gruppi). Per ciascun gruppo e indicato un canonico; le altre copie sono proposte per `wiki/_archive/duplicates/`.
 - Destinazioni gia occupate da un file con lo stesso nome: **78** (**59** identici, **19** diversi). Per i diversi lo spostamento sovrascriverebbe contenuto: la nota della riga lo segnala e serve un confronto.
-- Indici concorrenti nella radice: `INDEX.md`, `00-INDEX.md`, `00-index.md`, `index.md` (indice PTVX generico, non di Geo), `indice-documentazione.md`, `indice_documentazione.md`, `indiceocumentazione.md`, `documentation-index.md`, `rules-index.md`, `start-here.md`, `modules-optimization-index.md`, `testing-supreme-index.md`.
+- Indici concorrenti nella radice: `INDEX.md`, `00-INDEX.md`, `00-index.md`, `index.md` (indice PTVX generico, non di Geo), `indice-documentazione.md`, `indice-documentazione.md`, `indiceocumentazione.md`, `documentation-index.md`, `rules-index.md`, `start-here.md`, `modules-optimization-index.md`, `testing-supreme-index.md`.
 - Link relativi (strumento `bashscripts/tools/docs/docs-organizer.py links`, escluse `raw/` e `stories/`): vedi `docs/decision-log.md`, voce del 2026-10-14, per i numeri prima e dopo.
-- Il filesystem di sviluppo distingue le maiuscole ma Windows/macOS no: molte coppie (`PRD.md`/`prd.md`, `BAD_PRACTICES.md`/`bad_practices.md`) collidono su un clone case-insensitive. Il file `case-conflicts.md` ne parla.
+- Il filesystem di sviluppo distingue le maiuscole ma Windows/macOS no: molte coppie (`PRD.md`/`prd.md`, `bad-practices.md`/`bad-practices.md`) collidono su un clone case-insensitive. Il file `case-conflicts.md` ne parla.
 
 ## Riepilogo per gruppo
 
@@ -74,7 +74,7 @@ Motivo del gruppo: punti d ingresso e registri da tenere in radice. Stato: `prop
 
 ## Gruppo A: Indici e navigazione (12)
 
-Motivo del gruppo: indice doppio: il punto d ingresso unico e INDEX.md. Stato di tutte le righe: `proposto`.
+Motivo del gruppo: indice doppio: il punto d ingresso unico e index.md. Stato di tutte le righe: `proposto`.
 
 | Vecchio | Nuovo proposto | Scopo | Nota | Stato |
 |---|---|---|---|---|
@@ -84,7 +84,7 @@ Motivo del gruppo: indice doppio: il punto d ingresso unico e INDEX.md. Stato di
 | `documentation-index.md` | `wiki/_archive/indexes/documentation-index.md` | Indice della Documentazione del Modulo Geo | link in ingresso: 0 | proposto |
 | `index.md` | `wiki/_archive/indexes/index.md` | PTVX - Documentazione Completa | omonimo con contenuto diverso: `INDEX.md`; link in ingresso: 1 | proposto |
 | `indice-documentazione.md` | `wiki/_archive/indexes/indice-documentazione.md` | Indice della Documentazione del Modulo Geo | canonico delle copie byte-identiche; link in ingresso: 0 | proposto |
-| `indice_documentazione.md` | `wiki/_archive/duplicates/indice_documentazione.md` | Indice della Documentazione del Modulo Geo | copia byte-identica di `indice-documentazione.md`; link in ingresso: 0 | proposto |
+| `indice-documentazione.md` | `wiki/_archive/duplicates/indice-documentazione.md` | Indice della Documentazione del Modulo Geo | copia byte-identica di `indice-documentazione.md`; link in ingresso: 0 | proposto |
 | `indiceocumentazione.md` | `wiki/_archive/indexes/indiceocumentazione.md` | indiceocumentazione | stub (<200 caratteri); nome corrotto o sospetto; link in ingresso: 0 | proposto |
 | `modules-optimization-index.md` | `wiki/_archive/indexes/modules-optimization-index.md` | Indice Completo - Analisi e Ottimizzazioni Moduli | link in ingresso: 0 | proposto |
 | `rules-index.md` | `wiki/_archive/indexes/rules-index.md` | rules index | stub (<200 caratteri); link in ingresso: 0 | proposto |
@@ -99,19 +99,19 @@ Motivo del gruppo: regola o convenzione normativa: casa naturale rules/. Stato d
 |---|---|---|---|---|
 | `anti-patterns.md` | `rules/anti-patterns.md` | Anti-Pattern Comuni in Laraxot | link in ingresso: 1 | proposto |
 | `bad-practices.md` | `rules/bad-practices.md` | Bad Practices - Geo Module | canonico delle copie byte-identiche; link in ingresso: 0 | proposto |
-| `BAD_PRACTICES.md` | `rules/BAD_PRACTICES.md` | Bad Practices - Geo Module | omonimo con contenuto diverso: `bad-practices.md`; link in ingresso: 0 | proposto |
-| `bad_practices.md` | `wiki/_archive/duplicates/bad_practices.md` | Bad Practices - Geo Module | copia byte-identica di `bad-practices.md`; link in ingresso: 0 | proposto |
+| `bad-practices.md` | `rules/bad-practices.md` | Bad Practices - Geo Module | omonimo con contenuto diverso: `bad-practices.md`; link in ingresso: 0 | proposto |
+| `bad-practices.md` | `wiki/_archive/duplicates/bad-practices.md` | Bad Practices - Geo Module | copia byte-identica di `bad-practices.md`; link in ingresso: 0 | proposto |
 | `best-practices.md` | `rules/best-practices.md` | Best Practices - Geo Module | canonico delle copie byte-identiche; link in ingresso: 9 | proposto |
 | `BEST_PRACTICES.md` | `rules/BEST_PRACTICES.md` | Best Practices - Geo Module | omonimo con contenuto diverso: `best-practices.md`; link in ingresso: 0 | proposto |
-| `best_practices.md` | `wiki/_archive/duplicates/best_practices.md` | Best Practices - Geo Module | copia byte-identica di `best-practices.md`; link in ingresso: 0 | proposto |
+| `best-practices.md` | `wiki/_archive/duplicates/best-practices.md` | Best Practices - Geo Module | copia byte-identica di `best-practices.md`; link in ingresso: 0 | proposto |
 | `boy-scout-rule.md` | `rules/boy-scout-rule.md` | Regola del Buon Boy Scout - Progetto nome progetto | link in ingresso: 0 | proposto |
 | `contracts-naming.md` | `rules/contracts-naming.md` | Contracts Naming & Placement in Geo | link in ingresso: 0 | proposto |
 | `dependabot-security-policy.md` | `rules/dependabot-security-policy.md` | Dependabot & Security Policy | link in ingresso: 0 | proposto |
 | `factory-best-practices.md` | `rules/factory-best-practices.md` | Factory Best Practices - Laraxot nome progetto | link in ingresso: 1 | proposto |
 | `factory-email-rule.md` | `rules/factory-email-rule.md` | Regola Critica: Email nelle Factory - Progetto nome progetto | link in ingresso: 0 | proposto |
 | `false-friends.md` | `rules/false-friends.md` | False Friends - Geo Module | canonico delle copie byte-identiche; link in ingresso: 0 | proposto |
-| `FALSE_FRIENDS.md` | `rules/FALSE_FRIENDS.md` | False Friends - Geo Module | omonimo con contenuto diverso: `false-friends.md`; link in ingresso: 0 | proposto |
-| `false_friends.md` | `wiki/_archive/duplicates/false_friends.md` | False Friends - Geo Module | copia byte-identica di `false-friends.md`; link in ingresso: 0 | proposto |
+| `false-friends.md` | `rules/false-friends.md` | False Friends - Geo Module | omonimo con contenuto diverso: `false-friends.md`; link in ingresso: 0 | proposto |
+| `false-friends.md` | `wiki/_archive/duplicates/false-friends.md` | False Friends - Geo Module | copia byte-identica di `false-friends.md`; link in ingresso: 0 | proposto |
 | `filament-extension-rules.md` | `rules/filament-extension-rules.md` | Filament Class Extension Rules | omonimo con contenuto diverso: `filament_extension_rules.md`; link in ingresso: 0 | proposto |
 | `filament_extension_rules.md` | `rules/filament_extension_rules.md` | filament extension rules | stub (<200 caratteri); omonimo con contenuto diverso: `filament-extension-rules.md`; link in ingresso: 4 | proposto |
 | `file-naming-rules.md` | `rules/file-naming-rules.md` | file naming rules | stub (<200 caratteri); link in ingresso: 0 | proposto |
@@ -120,19 +120,19 @@ Motivo del gruppo: regola o convenzione normativa: casa naturale rules/. Stato d
 | `inheritance-analysis-rule.md` | `rules/inheritance-analysis-rule.md` | Inheritance Analysis Rule - Critical Requirement | link in ingresso: 0 | proposto |
 | `laraxot-architecture-principles.md` | `rules/laraxot-architecture-principles.md` | Principi Architetturali Laraxot: DRY + KISS + SOLID + ROBUST + INTELLIGENT | link in ingresso: 1 | proposto |
 | `laraxot-migration-principles-uuid-polymorphism.md` | `rules/laraxot-migration-principles-uuid-polymorphism.md` | Principi Migrazioni Laraxot: UUID e Polimorfismo Context-Aware | link in ingresso: 0 | proposto |
-| `migration-naming-pattern-1.md` | `rules/migration-naming-pattern-1.md` | Convenzione di Naming e Gestione delle Migrazioni | nome corrotto o sospetto; link in ingresso: 0 | proposto |
-| `migration-naming-pattern.md` | `rules/migration-naming-pattern.md` | migration naming pattern | stub (<200 caratteri); omonimo con contenuto diverso: `migration_naming_pattern.md`; link in ingresso: 0 | proposto |
+| `migration-naming-pattern.md` | `rules/migration-naming-pattern.md` | Convenzione di Naming e Gestione delle Migrazioni | nome corrotto o sospetto; link in ingresso: 0 | proposto |
+| `migration-naming-pattern.md` | `rules/migration-naming-pattern.md` | migration naming pattern | stub (<200 caratteri); omonimo con contenuto diverso: `migration-naming-pattern.md`; link in ingresso: 0 | proposto |
 | `migration-naming.md` | `rules/migration-naming.md` | migration naming | stub (<200 caratteri); link in ingresso: 0 | proposto |
-| `migration_naming_pattern.md` | `rules/migration_naming_pattern.md` | Convenzione di Naming e Gestione delle Migrazioni | omonimo con contenuto diverso: `migration-naming-pattern.md`; link in ingresso: 0 | proposto |
+| `migration-naming-pattern.md` | `rules/migration-naming-pattern.md` | Convenzione di Naming e Gestione delle Migrazioni | omonimo con contenuto diverso: `migration-naming-pattern.md`; link in ingresso: 0 | proposto |
 | `naming-conventions.md` | `rules/naming-conventions.md` | Convenzioni di Naming nel Modulo Geo | canonico delle copie byte-identiche; link in ingresso: 0 | proposto |
-| `naming_conventions.md` | `wiki/_archive/duplicates/naming_conventions.md` | Convenzioni di Naming nel Modulo Geo | copia byte-identica di `naming-conventions.md`; link in ingresso: 0 | proposto |
+| `naming-conventions.md` | `wiki/_archive/duplicates/naming-conventions.md` | Convenzioni di Naming nel Modulo Geo | copia byte-identica di `naming-conventions.md`; link in ingresso: 0 | proposto |
 | `nestedset-migration-best-practices.md` | `rules/nestedset-migration-best-practices.md` | NestedSet Migration Best Practices - Geo Module | link in ingresso: 0 | proposto |
 | `no-ai-tool-scaffold-dirs.md` | `rules/no-ai-tool-scaffold-dirs.md` | Perché queste cartelle non devono esistere qui | link in ingresso: 0 | proposto |
 | `no-phpstan-probe-policy.md` | `rules/no-phpstan-probe-policy.md` | No PHPStan probe files in Geo | link in ingresso: 1 | proposto |
 | `rules-testing-no-migrate-fresh.md` | `rules/rules-testing-no-migrate-fresh.md` | rules testing no migrate fresh | stub (<200 caratteri); link in ingresso: 0 | proposto |
 | `script-organization.md` | `rules/script-organization.md` | Organizzazione Script - Regole Fondamentali | link in ingresso: 0 | proposto |
 | `scripts-location-convention.md` | `rules/scripts-location-convention.md` | Convenzione Posizione Script | canonico delle copie byte-identiche; link in ingresso: 0 | proposto |
-| `scripts_location_convention.md` | `wiki/_archive/duplicates/scripts_location_convention.md` | Convenzione Posizione Script | copia byte-identica di `scripts-location-convention.md`; link in ingresso: 0 | proposto |
+| `scripts-location-convention.md` | `wiki/_archive/duplicates/scripts-location-convention.md` | Convenzione Posizione Script | copia byte-identica di `scripts-location-convention.md`; link in ingresso: 0 | proposto |
 | `testing-best-practices.md` | `rules/testing-best-practices.md` | Best Practices Testing Globali - nome progetto | link in ingresso: 1 | proposto |
 | `testing-business-behavior-supreme-rule.md` | `rules/testing-business-behavior-supreme-rule.md` | REGOLA SUPREMA: TESTING BUSINESS BEHAVIOR ONLY | identico anche a `testing/testing-business-behavior-supreme-rule.md`; link in ingresso: 1 | proposto |
 | `testing-principles.md` | `rules/testing-principles.md` | Principi di Testing | identico anche a `testing/testing-principles.md`; link in ingresso: 0 | proposto |
@@ -149,33 +149,33 @@ Motivo del gruppo: piano/roadmap/sprint: casa naturale roadmap/ (prodotto in pro
 | `launch.md` | `roadmap/launch.md` | Product Launch Plan - Geo Module | stub (<200 caratteri); link in ingresso: 0 | proposto |
 | `PRD.md` | `roadmap/PRD.md` | Product Requirements Document (PRD) - Geo Module | omonimo con contenuto diverso: `prd.md`; collisione di maiuscole nella destinazione; link in ingresso: 0 | proposto |
 | `prd.md` | `roadmap/prd.md` | Geo - Product Requirements Document (PRD) | omonimo con contenuto diverso: `PRD.md`; collisione di maiuscole nella destinazione; link in ingresso: 1 | proposto |
-| `product-launch-plan.md` | `roadmap/product-launch-plan.md` | product launch plan | stub (<200 caratteri); omonimo con contenuto diverso: `PRODUCT_LAUNCH_PLAN.md`; link in ingresso: 0 | proposto |
-| `product-roadmap.md` | `roadmap/product-roadmap.md` | product roadmap | stub (<200 caratteri); omonimo con contenuto diverso: `PRODUCT_ROADMAP.md`; link in ingresso: 1 | proposto |
-| `product-strategy.md` | `roadmap/product-strategy.md` | Geo - Product Strategy | omonimo con contenuto diverso: `PRODUCT_STRATEGY.md`; link in ingresso: 0 | proposto |
-| `PRODUCT_LAUNCH_PLAN.md` | `roadmap/PRODUCT_LAUNCH_PLAN.md` | Geo Module - Product Launch Plan | omonimo con contenuto diverso: `product-launch-plan.md`; collisione di maiuscole nella destinazione; link in ingresso: 0 | proposto |
+| `product-launch-plan.md` | `roadmap/product-launch-plan.md` | product launch plan | stub (<200 caratteri); omonimo con contenuto diverso: `product_launch_plan.md`; link in ingresso: 0 | proposto |
+| `product-roadmap.md` | `roadmap/product-roadmap.md` | product roadmap | stub (<200 caratteri); omonimo con contenuto diverso: `product_roadmap.md`; link in ingresso: 1 | proposto |
+| `product-strategy.md` | `roadmap/product-strategy.md` | Geo - Product Strategy | omonimo con contenuto diverso: `product_strategy.md`; link in ingresso: 0 | proposto |
+| `product_launch_plan.md` | `roadmap/PRODUCT_LAUNCH_PLAN.md` | Geo Module - Product Launch Plan | omonimo con contenuto diverso: `product-launch-plan.md`; collisione di maiuscole nella destinazione; link in ingresso: 0 | proposto |
 | `product_launch_plan.md` | `roadmap/product_launch_plan.md` | product launch plan | stub (<200 caratteri); omonimo con contenuto diverso: `product-launch-plan.md`; collisione di maiuscole nella destinazione; link in ingresso: 0 | proposto |
-| `PRODUCT_ROADMAP.md` | `roadmap/PRODUCT_ROADMAP.md` | Geo Module - Product Roadmap | omonimo con contenuto diverso: `product-roadmap.md`; collisione di maiuscole nella destinazione; link in ingresso: 1 | proposto |
+| `product_roadmap.md` | `roadmap/PRODUCT_ROADMAP.md` | Geo Module - Product Roadmap | omonimo con contenuto diverso: `product-roadmap.md`; collisione di maiuscole nella destinazione; link in ingresso: 1 | proposto |
 | `product_roadmap.md` | `roadmap/product_roadmap.md` | product roadmap | stub (<200 caratteri); omonimo con contenuto diverso: `product-roadmap.md`; collisione di maiuscole nella destinazione; link in ingresso: 0 | proposto |
-| `PRODUCT_STRATEGY.md` | `roadmap/PRODUCT_STRATEGY.md` | Geo Module - Product Strategy | omonimo con contenuto diverso: `product-strategy.md`; collisione di maiuscole nella destinazione; link in ingresso: 1 | proposto |
+| `product_strategy.md` | `roadmap/PRODUCT_STRATEGY.md` | Geo Module - Product Strategy | omonimo con contenuto diverso: `product-strategy.md`; collisione di maiuscole nella destinazione; link in ingresso: 1 | proposto |
 | `product_strategy.md` | `roadmap/product_strategy.md` | product strategy | stub (<200 caratteri); omonimo con contenuto diverso: `product-strategy.md`; collisione di maiuscole nella destinazione; link in ingresso: 0 | proposto |
-| `project-backup.md` | `roadmap/project-backup.md` | project backup | stub (<200 caratteri); omonimo con contenuto diverso: `project_backup.md`; link in ingresso: 0 | proposto |
+| `project-backup.md` | `roadmap/project-backup.md` | project backup | stub (<200 caratteri); omonimo con contenuto diverso: `project.md`; link in ingresso: 0 | proposto |
 | `PROJECT.md` | `roadmap/PROJECT.md` | PROJECT | omonimo con contenuto diverso: `project.md`; collisione di maiuscole nella destinazione; link in ingresso: 1 | proposto |
 | `project.md` | `roadmap/project.md` | project | stub (<200 caratteri); omonimo con contenuto diverso: `PROJECT.md`; collisione di maiuscole nella destinazione; link in ingresso: 359 | proposto |
-| `project_backup.md` | `roadmap/project_backup.md` | project backup | omonimo con contenuto diverso: `project-backup.md`; link in ingresso: 0 | proposto |
+| `project.md` | `roadmap/PROJECT.md` | project backup | omonimo con contenuto diverso: `project-backup.md`; link in ingresso: 0 | proposto |
 | `research.md` | `roadmap/research.md` | User Research - Geo Module | stub (<200 caratteri); link in ingresso: 0 | proposto |
 | `roadmap-and-issues.md` | `roadmap/roadmap-and-issues.md` | Geo Module - Roadmap, Issues & Optimization | link in ingresso: 0 | proposto |
 | `roadmap-vision.md` | `roadmap/roadmap-vision.md` | Geo Module Roadmap 2026 | link in ingresso: 0 | proposto |
 | `ROADMAP.md` | `roadmap/ROADMAP.md` | ROADMAP - Modulo Geo | omonimo con contenuto diverso: `roadmap.md`; collisione di maiuscole nella destinazione; link in ingresso: 0 | proposto |
 | `roadmap.md` | `roadmap/roadmap.md` | Roadmap (Module Geo) | omonimo con contenuto diverso: `ROADMAP.md`; collisione di maiuscole nella destinazione; link in ingresso: 370 | proposto |
-| `sprint-planning.md` | `roadmap/sprint-planning.md` | sprint planning | stub (<200 caratteri); omonimo con contenuto diverso: `SPRINT_PLANNING.md`; link in ingresso: 0 | proposto |
+| `sprint-planning.md` | `roadmap/sprint-planning.md` | sprint planning | stub (<200 caratteri); omonimo con contenuto diverso: `sprint_planning.md`; link in ingresso: 0 | proposto |
 | `sprint.md` | `roadmap/sprint.md` | Sprint Planning Meeting - Geo Module | stub (<200 caratteri); link in ingresso: 0 | proposto |
-| `SPRINT_PLANNING.md` | `roadmap/SPRINT_PLANNING.md` | Geo Module - Sprint Planning | omonimo con contenuto diverso: `sprint-planning.md`; collisione di maiuscole nella destinazione; link in ingresso: 1 | proposto |
+| `sprint_planning.md` | `roadmap/SPRINT_PLANNING.md` | Geo Module - Sprint Planning | omonimo con contenuto diverso: `sprint-planning.md`; collisione di maiuscole nella destinazione; link in ingresso: 1 | proposto |
 | `sprint_planning.md` | `roadmap/sprint_planning.md` | sprint planning | stub (<200 caratteri); omonimo con contenuto diverso: `sprint-planning.md`; collisione di maiuscole nella destinazione; link in ingresso: 0 | proposto |
 | `stabilization-roadmap.md` | `roadmap/stabilization-roadmap.md` | Stabilization Roadmap - Geo Module | link in ingresso: 1 | proposto |
 | `strategy.md` | `roadmap/strategy.md` | Product Strategy Doc - Geo Module | link in ingresso: 0 | proposto |
 | `todo.md` | `roadmap/todo.md` | Geo Module - PHPStan Error Resolution Roadmap | link in ingresso: 0 | proposto |
-| `user-research.md` | `roadmap/user-research.md` | user research | stub (<200 caratteri); omonimo con contenuto diverso: `USER_RESEARCH.md`; link in ingresso: 0 | proposto |
-| `USER_RESEARCH.md` | `roadmap/USER_RESEARCH.md` | Geo Module - User Research | omonimo con contenuto diverso: `user-research.md`; collisione di maiuscole nella destinazione; link in ingresso: 2 | proposto |
+| `user-research.md` | `roadmap/user-research.md` | user research | stub (<200 caratteri); omonimo con contenuto diverso: `user_research.md`; link in ingresso: 0 | proposto |
+| `user_research.md` | `roadmap/USER_RESEARCH.md` | Geo Module - User Research | omonimo con contenuto diverso: `user-research.md`; collisione di maiuscole nella destinazione; link in ingresso: 2 | proposto |
 | `user_research.md` | `roadmap/user_research.md` | user research | stub (<200 caratteri); omonimo con contenuto diverso: `user-research.md`; collisione di maiuscole nella destinazione; link in ingresso: 0 | proposto |
 
 ## Gruppo D: Report PHPStan e qualita del codice (82)
@@ -193,8 +193,8 @@ Motivo del gruppo: report puntuale di una sessione di correzione: obsoleto, stor
 | `code-quality.md` | `phpstan/code-quality.md` | Geo Module - Code Quality Analysis Report | link in ingresso: 0 | proposto |
 | `codex-error-fix.md` | `phpstan/codex-error-fix.md` | codex error fix | stub (<200 caratteri); link in ingresso: 0 | proposto |
 | `complexity-refactoring-plan.md` | `phpstan/complexity-refactoring-plan.md` | Geo Module - Complexity Refactoring Plan | link in ingresso: 0 | proposto |
-| `correzioni-phpstan-multiple-completate.md` | `phpstan/correzioni-phpstan-multiple-completate.md` | correzioni phpstan multiple completate | stub (<200 caratteri); omonimo con contenuto diverso: `CORREZIONI_PHPSTAN_MULTIPLE_COMPLETATE.md`; link in ingresso: 0 | proposto |
-| `CORREZIONI_PHPSTAN_MULTIPLE_COMPLETATE.md` | `phpstan/CORREZIONI_PHPSTAN_MULTIPLE_COMPLETATE.md` | CORREZIONI PHPStan MULTIPLE COMPLETATE | omonimo con contenuto diverso: `correzioni-phpstan-multiple-completate.md`; collisione di maiuscole nella destinazione; link in ingresso: 0 | proposto |
+| `correzioni-phpstan-multiple-completate.md` | `phpstan/correzioni-phpstan-multiple-completate.md` | correzioni phpstan multiple completate | stub (<200 caratteri); omonimo con contenuto diverso: `correzioni_phpstan_multiple_completate.md`; link in ingresso: 0 | proposto |
+| `correzioni_phpstan_multiple_completate.md` | `phpstan/correzioni_phpstan_multiple_completate.md` | CORREZIONI PHPStan MULTIPLE COMPLETATE | omonimo con contenuto diverso: `correzioni-phpstan-multiple-completate.md`; collisione di maiuscole nella destinazione; link in ingresso: 0 | proposto |
 | `correzioni_phpstan_multiple_completate.md` | `phpstan/correzioni_phpstan_multiple_completate.md` | CORREZIONI PHPStan MULTIPLE COMPLETATE | omonimo con contenuto diverso: `correzioni-phpstan-multiple-completate.md`; collisione di maiuscole nella destinazione; link in ingresso: 0 | proposto |
 | `coverage-full.md` | `phpstan/coverage-full.md` | coverage full | omonimo con contenuto diverso: `coverage_full.md`; link in ingresso: 0 | proposto |
 | `coverage.md` | `phpstan/coverage.md` | Code Coverage: Geo | link in ingresso: 0 | proposto |
@@ -208,7 +208,7 @@ Motivo del gruppo: report puntuale di una sessione di correzione: obsoleto, stor
 | `google-maps-service-provider-error.md` | `phpstan/google-maps-service-provider-error.md` | Errore FilamentGoogleMapsServiceProvider - Risoluzione | link in ingresso: 0 | proposto |
 | `inheritance-violations-fixed.md` | `phpstan/inheritance-violations-fixed.md` | Violazioni Ereditarietà Corrette - Modulo Geo | canonico delle copie byte-identiche; link in ingresso: 0 | proposto |
 | `inheritance-violationsed.md` | `phpstan/inheritance-violationsed.md` | inheritance violationsed | stub (<200 caratteri); nome corrotto o sospetto; link in ingresso: 0 | proposto |
-| `inheritance_violations_fixed.md` | `wiki/_archive/duplicates/inheritance_violations_fixed.md` | Violazioni Ereditarietà Corrette - Modulo Geo | copia byte-identica di `inheritance-violations-fixed.md`; link in ingresso: 0 | proposto |
+| `inheritance-violations-fixed.md` | `wiki/_archive/duplicates/inheritance-violations-fixed.md` | Violazioni Ereditarietà Corrette - Modulo Geo | copia byte-identica di `inheritance-violations-fixed.md`; link in ingresso: 0 | proposto |
 | `model-casting-fix.md` | `phpstan/model-casting-fix.md` | Correzione Model Casting - Modulo Geo | identico anche a `models/model-casting-fix.md`; link in ingresso: 0 | proposto |
 | `phpstan-activity-fixes-complete.md` | `phpstan/phpstan-activity-fixes-complete.md` | Correzioni PHPStan Modulo Activity Completate | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `phpstan/phpstan-activity-fixes-complete.md`; link in ingresso: 0 | proposto |
 | `phpstan-activity-fixes-completed.md` | `phpstan/phpstan-activity-fixes-completed.md` | Correzioni PHPStan Modulo Activity Completate | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; canonico delle copie byte-identiche; identico anche a `phpstan/phpstan-activity-fixes-completed.md`; link in ingresso: 0 | proposto |
@@ -227,12 +227,13 @@ Motivo del gruppo: report puntuale di una sessione di correzione: obsoleto, stor
 | `phpstan-error-resolution.md` | `phpstan/phpstan-error-resolution.md` | Risoluzione Errori PHPStan - 8 Gennaio 2025 | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `phpstan/phpstan-error-resolution.md`; link in ingresso: 0 | proposto |
 | `phpstan-errors-resolution-roadmap.md` | `phpstan/phpstan-errors-resolution-roadmap.md` | Geo Module - PHPStan Level 10 Errors Resolution Roadmap | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `phpstan/phpstan-errors-resolution-roadmap.md`; link in ingresso: 1 | proposto |
 | `phpstan-errors-roadmap-.md` | `phpstan/phpstan-errors-roadmap-.md` | PHPStan Level Max Errors Roadmap - Geo Module | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `phpstan/phpstan-errors-roadmap-.md`; omonimo con contenuto diverso: `phpstan-errors-roadmap.md`; link in ingresso: 0 | proposto |
-| `phpstan-errors-roadmap-2026-01-12.md` | `phpstan/phpstan-errors-roadmap-2026-01-12.md` | PHPStan Level Max Errors Roadmap - Geo Module | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `phpstan/phpstan-errors-roadmap-2026-01-12.md`; link in ingresso: 1 | proposto |
+| `phpstan-errors-roadmap-2026-01-12.md` | `phpstan/phpstan-errors-roadmap-2026-01-12.md` | PHPStan Level Max Errors Roadmap - Geo Module | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `phpstan/phpstan-errors-roadmap-2026-01-12.md`; link in ingresso: 1 | fatto: entrambe le copie datate tolte, resta `phpstan-errors-roadmap.md` |
 | `phpstan-errors-roadmap.md` | `phpstan/phpstan-errors-roadmap.md` | PHPStan Level Max Errors Roadmap - Geo Module | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `phpstan/phpstan-errors-roadmap.md`; omonimo con contenuto diverso: `phpstan-errors-roadmap-.md`; link in ingresso: 1 | proposto |
 | `phpstan-errors.md` | `phpstan/phpstan-errors.md` | PHPStan Errors - Geo Module | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `phpstan/phpstan-errors.md`; link in ingresso: 0 | proposto |
 | `phpstan-fixes-.md` | `phpstan/phpstan-fixes-.md` | Correzioni PHPStan Modulo Geo - 2025-01-27 | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `phpstan/phpstan-fixes-.md`; omonimo con contenuto diverso: `phpstan-fixes.md`; link in ingresso: 0 | proposto |
 | `phpstan-fixes-2.md` | `phpstan/phpstan-fixes-2.md` | PHPStan Fixes for Geo Module | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `phpstan/phpstan-fixes-2.md`; link in ingresso: 0 | proposto |
 | `phpstan-fixes-3.md` | `phpstan/phpstan-fixes-3.md` | Correzioni PHPStan Modulo Geo - (DATE) | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `phpstan/phpstan-fixes-3.md`; link in ingresso: 0 | proposto |
+| `phpstan-fixes-gennaio.md` | `phpstan/phpstan-fixes-gennaio.md` | PHPStan Fixes - Modulo Geo - Gennaio 2025 | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `phpstan/phpstan-fixes-gennaio.md`; link in ingresso: 1 | proposto |
 | `phpstan-fixes-gennaio-2025.md` | `phpstan/phpstan-fixes-gennaio-2025.md` | PHPStan Fixes - Modulo Geo - Gennaio 2025 | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `phpstan/phpstan-fixes-gennaio-2025.md`; link in ingresso: 1 | proposto |
 | `phpstan-fixes-gennaio.md` | `phpstan/phpstan-fixes-gennaio.md` | PHPStan Fixes - Modulo Geo - Gennaio 2025 | DESTINAZIONE GIA OCCUPATA da un file diverso: confrontare prima di spostare; link in ingresso: 0 | proposto |
 | `phpstan-fixes-january.md` | `phpstan/phpstan-fixes-january.md` | PHPStan Fixes - Modulo Geo - Gennaio 2025 | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `phpstan/phpstan-fixes-january.md`; link in ingresso: 0 | proposto |
@@ -240,7 +241,7 @@ Motivo del gruppo: report puntuale di una sessione di correzione: obsoleto, stor
 | `phpstan-fixes-renamed.md` | `phpstan/phpstan-fixes-renamed.md` | PHPStan Fixes - Modulo Geo - Gennaio 2025 | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `phpstan/phpstan-fixes-renamed.md`; link in ingresso: 0 | proposto |
 | `phpstan-fixes-roadmap.md` | `phpstan/phpstan-fixes-roadmap.md` | PHPStan Level 10 Fixes Roadmap - Modulo Geo | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `phpstan/phpstan-fixes-roadmap.md`; link in ingresso: 1 | proposto |
 | `phpstan-fixes-saluteora.md` | `phpstan/phpstan-fixes-saluteora.md` | Correzioni PHPStan nome progetto - Uso Azioni Cast Xot | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `phpstan/phpstan-fixes-saluteora.md`; link in ingresso: 0 | proposto |
-| `phpstan-fixes-uppercase.md` | `phpstan/phpstan-fixes-uppercase.md` | phpstan fixes uppercase | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `phpstan/phpstan-fixes-uppercase.md`; stub (<200 caratteri); omonimo con contenuto diverso: `phpstan_fixes_uppercase.md`; link in ingresso: 0 | proposto |
+| `phpstan-fixes-uppercase.md` | `phpstan/phpstan-fixes-uppercase.md` | phpstan fixes uppercase | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `phpstan/phpstan-fixes-uppercase.md`; stub (<200 caratteri); omonimo con contenuto diverso: `phpstanes.md`; link in ingresso: 0 | proposto |
 | `phpstan-fixes.md` | `phpstan/phpstan-fixes.md` | Correzioni PHPStan Modulo Geo - 2025-01-27 | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `phpstan/phpstan-fixes.md`; omonimo con contenuto diverso: `phpstan-fixes-.md`; link in ingresso: 0 | proposto |
 | `phpstan-immediate-fixes.md` | `phpstan/phpstan-immediate-fixes.md` | Geo Module - Immediate PHPStan Fixes | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `phpstan/phpstan-immediate-fixes.md`; link in ingresso: 0 | proposto |
 | `phpstan-multiple-corrections-complete.md` | `phpstan/phpstan-multiple-corrections-complete.md` | CORREZIONI PHPStan MULTIPLE COMPLETATE | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `phpstan/phpstan-multiple-corrections-complete.md`; link in ingresso: 0 | proposto |
@@ -253,11 +254,11 @@ Motivo del gruppo: report puntuale di una sessione di correzione: obsoleto, stor
 | `phpstan-standards.md` | `phpstan/phpstan-standards.md` | PHPStan Level 10 Standards - Geo Module | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `phpstan/phpstan-standards.md`; link in ingresso: 0 | proposto |
 | `phpstan-sushitojson-contract.md` | `phpstan/phpstan-sushitojson-contract.md` | PHPStan: SushiToJsonContract per Comune | DESTINAZIONE GIA OCCUPATA da un file diverso: confrontare prima di spostare; link in ingresso: 0 | proposto |
 | `phpstan.md` | `phpstan/phpstan.md` | PHPStan Level 10 Roadmap - Geo Module | link in ingresso: 0 | proposto |
-| `phpstan_activity_fixes_completed.md` | `wiki/_archive/duplicates/phpstan_activity_fixes_completed.md` | Correzioni PHPStan Modulo Activity Completate | copia byte-identica di `phpstan-activity-fixes-completed.md`; identico anche a `phpstan/phpstan-activity-fixes-completed.md`; link in ingresso: 0 | proposto |
-| `PHPSTAN_FIXES.md` | `phpstan/PHPSTAN_FIXES.md` | PHPStan Fixes for Geo Module | omonimo con contenuto diverso: `phpstan-fixes-.md`; collisione di maiuscole nella destinazione; link in ingresso: 2 | proposto |
-| `phpstan_fixes.md` | `phpstan/phpstan_fixes.md` | PHPStan Fixes for Geo Module | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `phpstan/phpstan_fixes.md`; omonimo con contenuto diverso: `phpstan-fixes-.md`; collisione di maiuscole nella destinazione; link in ingresso: 2 | proposto |
-| `phpstan_fixes_uppercase.md` | `phpstan/phpstan_fixes_uppercase.md` | PHPStan Fixes for Geo Module | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `phpstan/phpstan_fixes_uppercase.md`; omonimo con contenuto diverso: `phpstan-fixes-uppercase.md`; link in ingresso: 0 | proposto |
-| `phpstan_return_type_errors.md` | `wiki/_archive/duplicates/phpstan_return_type_errors.md` | PHPStan Return Type Mismatch Errors | copia byte-identica di `phpstan-return-type-errors.md`; identico anche a `phpstan/phpstan-return-type-errors.md`; link in ingresso: 0 | proposto |
+| `phpstan-activity-fixes-completed.md` | `wiki/_archive/duplicates/phpstan-activity-fixes-completed.md` | Correzioni PHPStan Modulo Activity Completate | copia byte-identica di `phpstan-activity-fixes-completed.md`; identico anche a `phpstan/phpstan-activity-fixes-completed.md`; link in ingresso: 0 | proposto |
+| `phpstanes.md` | `phpstan/phpstanes.md` | PHPStan Fixes for Geo Module | omonimo con contenuto diverso: `phpstan-fixes-.md`; collisione di maiuscole nella destinazione; link in ingresso: 2 | proposto |
+| `phpstanes.md` | `phpstan/phpstanes.md` | PHPStan Fixes for Geo Module | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `phpstan/phpstanes.md`; omonimo con contenuto diverso: `phpstan-fixes-.md`; collisione di maiuscole nella destinazione; link in ingresso: 2 | proposto |
+| `phpstanes.md` | `phpstan/phpstanes.md` | PHPStan Fixes for Geo Module | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `phpstan/phpstanes.md`; omonimo con contenuto diverso: `phpstan-fixes-uppercase.md`; link in ingresso: 0 | proposto |
+| `phpstan-return-type-errors.md` | `wiki/_archive/duplicates/phpstan-return-type-errors.md` | PHPStan Return Type Mismatch Errors | copia byte-identica di `phpstan-return-type-errors.md`; identico anche a `phpstan/phpstan-return-type-errors.md`; link in ingresso: 0 | proposto |
 | `phpstanes-uppercase.md` | `phpstan/phpstanes-uppercase.md` | phpstanes uppercase | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `phpstan/phpstanes-uppercase.md`; stub (<200 caratteri); nome corrotto o sospetto; link in ingresso: 0 | proposto |
 | `phpstanes.md` | `phpstan/phpstanes.md` | PHPStan Fixes for Geo Module | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `phpstan/phpstanes.md`; nome corrotto o sospetto; link in ingresso: 0 | proposto |
 | `quality-improvements.md` | `phpstan/quality-improvements.md` | Quality Improvements - Geo Module | link in ingresso: 0 | proposto |
@@ -277,7 +278,7 @@ Motivo del gruppo: report di risoluzione conflitti: casa naturale merge-conflict
 | `conflict-resolution-1.md` | `merge-conflicts/conflict-resolution-1.md` | Risoluzione Conflitti Git - Modulo Geo | nome corrotto o sospetto; link in ingresso: 0 | proposto |
 | `conflict-resolution-fixes.md` | `merge-conflicts/conflict-resolution-fixes.md` | Risoluzione Conflitti Git - Modulo Geo | canonico delle copie byte-identiche; link in ingresso: 0 | proposto |
 | `conflict-resolution.md` | `merge-conflicts/conflict-resolution.md` | Risoluzione Conflitti Git - Modulo Geo | omonimo con contenuto diverso: `conflict_resolution.md`; link in ingresso: 0 | proposto |
-| `conflict-resolutiones.md` | `merge-conflicts/conflict-resolutiones.md` | Risoluzione Conflitti Git - Modulo Geo | nome corrotto o sospetto; link in ingresso: 0 | proposto |
+| `conflict-resolution-fixes.md` | `merge-conflicts/conflict-resolution-fixes.md` | Risoluzione Conflitti Git - Modulo Geo | nome corrotto o sospetto; link in ingresso: 0 | proposto |
 | `conflict_resolution.md` | `merge-conflicts/conflict_resolution.md` | Risoluzione Conflitti Git - Modulo Geo | omonimo con contenuto diverso: `conflict-resolution.md`; link in ingresso: 1 | proposto |
 | `conflict_resolution_fixes.md` | `wiki/_archive/duplicates/conflict_resolution_fixes.md` | Risoluzione Conflitti Git - Modulo Geo | copia byte-identica di `conflict-resolution-fixes.md`; link in ingresso: 0 | proposto |
 | `git-conflict-resolution.md` | `merge-conflicts/git-conflict-resolution.md` | Audit collisioni Git committate in bashscripts | link in ingresso: 1 | proposto |
@@ -285,10 +286,10 @@ Motivo del gruppo: report di risoluzione conflitti: casa naturale merge-conflict
 | `git-conflicts-resolution-guide.md` | `merge-conflicts/git-conflicts-resolution-guide.md` | Guida alla Risoluzione Conflitti Git - nome progetto | link in ingresso: 1 | proposto |
 | `merge-conflict-files-list.md` | `merge-conflicts/merge-conflict-files-list.md` | merge conflict files list | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `merge-conflicts/merge-conflict-files-list.md`; stub (<200 caratteri); link in ingresso: 0 | proposto |
 | `merge-conflict-marker-cleanup.md` | `merge-conflicts/merge-conflict-marker-cleanup.md` | Merge Conflict Marker Cleanup | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `merge-conflicts/merge-conflict-marker-cleanup.md`; link in ingresso: 0 | proposto |
-| `merge-conflicts-analysis.md` | `merge-conflicts/merge-conflicts-analysis.md` | Analisi Conflitti di Merge - Modulo Geo | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; canonico delle copie byte-identiche; identico anche a `merge-conflicts/merge_conflicts_analysis.md`; link in ingresso: 0 | proposto |
+| `merge-conflicts-analysis.md` | `merge-conflicts/merge-conflicts-analysis.md` | Analisi Conflitti di Merge - Modulo Geo | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; canonico delle copie byte-identiche; identico anche a `merge-conflicts/merge-conflicts-analysis.md`; link in ingresso: 0 | proposto |
 | `merge-conflicts-list.md` | `merge-conflicts/merge-conflicts-list.md` | merge conflicts list | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `merge-conflicts/merge-conflicts-list.md`; stub (<200 caratteri); link in ingresso: 0 | proposto |
 | `merge-conflicts-resolution.md` | `merge-conflicts/merge-conflicts-resolution.md` | Risoluzione Conflitti di Merge - Modulo Geo | DESTINAZIONE GIA OCCUPATA da un file diverso: confrontare prima di spostare; omonimo con contenuto diverso: `merge_conflicts_resolution.md`; link in ingresso: 0 | proposto |
-| `merge_conflicts_analysis.md` | `wiki/_archive/duplicates/merge_conflicts_analysis.md` | Analisi Conflitti di Merge - Modulo Geo | copia byte-identica di `merge-conflicts-analysis.md`; identico anche a `merge-conflicts/merge_conflicts_analysis.md`; link in ingresso: 0 | proposto |
+| `merge-conflicts-analysis.md` | `wiki/_archive/duplicates/merge-conflicts-analysis.md` | Analisi Conflitti di Merge - Modulo Geo | copia byte-identica di `merge-conflicts-analysis.md`; identico anche a `merge-conflicts/merge-conflicts-analysis.md`; link in ingresso: 0 | proposto |
 | `merge_conflicts_resolution.md` | `merge-conflicts/merge_conflicts_resolution.md` | Risoluzione Conflitti di Merge - Modulo Geo | DESTINAZIONE GIA OCCUPATA da un file diverso: confrontare prima di spostare; omonimo con contenuto diverso: `merge-conflicts-resolution.md`; link in ingresso: 0 | proposto |
 | `merges-resolution.md` | `merge-conflicts/merges-resolution.md` | merges resolution | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `merge-conflicts/merges-resolution.md`; stub (<200 caratteri); link in ingresso: 0 | proposto |
 | `merges.md` | `merge-conflicts/merges.md` | merges | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `merge-conflicts/merges.md`; stub (<200 caratteri); link in ingresso: 0 | proposto |
@@ -310,19 +311,19 @@ Motivo del gruppo: analisi di duplicati e ridondanza: casa naturale analysis/. S
 | `business-logic-overview.md` | `analysis/business-logic-overview.md` | Geo Module - Business Logic Overview | link in ingresso: 0 | proposto |
 | `copilot-redundancy-audit.md` | `analysis/copilot-redundancy-audit-2026-05-25.md` | copilot redundancy audit 2026 05 25 | link in ingresso: 0 | proposto |
 | `copilot-redundancy-audit.md` | `analysis/copilot-redundancy-audit.md` | copilot redundancy audit | link in ingresso: 0 | proposto |
-| `DATA-CONSOLIDATION.md` | `analysis/DATA-CONSOLIDATION-2026-06-30.md` | Geo Module - Data Consolidation Report | link in ingresso: 0 | proposto |
-| `DATA-CONSOLIDATION.md` | `analysis/DATA-CONSOLIDATION.md` | Geo Module - Data Consolidation Report | omonimo con contenuto diverso: `data-consolidation.md`; collisione di maiuscole nella destinazione; link in ingresso: 0 | proposto |
-| `data-consolidation.md` | `analysis/data-consolidation.md` | Geo Module - Data Consolidation Report | omonimo con contenuto diverso: `DATA-CONSOLIDATION.md`; collisione di maiuscole nella destinazione; link in ingresso: 0 | proposto |
+| `data-consolidation.md` | `analysis/DATA-CONSOLIDATION-2026-06-30.md` | Geo Module - Data Consolidation Report | link in ingresso: 0 | proposto |
+| `data-consolidation.md` | `analysis/data-consolidation.md` | Geo Module - Data Consolidation Report | omonimo con contenuto diverso: `data-consolidation.md`; collisione di maiuscole nella destinazione; link in ingresso: 0 | proposto |
+| `data-consolidation.md` | `analysis/data-consolidation.md` | Geo Module - Data Consolidation Report | omonimo con contenuto diverso: `data-consolidation.md`; collisione di maiuscole nella destinazione; link in ingresso: 0 | proposto |
 | `duplicate-analysis.md` | `analysis/duplicate-analysis.md` | Geo Models Duplicate Analysis | link in ingresso: 0 | proposto |
 | `duplicate-methods-analysis.md` | `analysis/duplicate-methods-analysis.md` | ANALISI METODI DUPLICATI - SUPER MUCCA EDITION | link in ingresso: 0 | proposto |
 | `duplicate-relationship-methods.md` | `analysis/duplicate-relationship-methods.md` | Censimento Metodi Relazione Duplicati | link in ingresso: 0 | proposto |
 | `duplicate_methods_report.md` | `analysis/duplicate_methods_report.md` | Report: Metodi con nome duplicato nei moduli e nei temi | link in ingresso: 0 | proposto |
 | `elenco-relazioni-metodi-duplicate.md` | `analysis/elenco-relazioni-metodi-duplicate.md` | Elenco metodi che restituiscono relazioni duplicate | link in ingresso: 0 | proposto |
 | `geo-models-domain-analysis.md` | `analysis/geo-models-domain-analysis.md` | Analisi dominio modelli Geo (app/Models) | link in ingresso: 3 | proposto |
-| `metodi-duplicati-analisi.md` | `analysis/metodi-duplicati-analisi.md` | metodi duplicati analisi | stub (<200 caratteri); omonimo con contenuto diverso: `METODI_DUPLICATI_ANALISI.md`; link in ingresso: 0 | proposto |
+| `metodi-duplicati-analisi.md` | `analysis/metodi-duplicati-analisi.md` | metodi duplicati analisi | stub (<200 caratteri); omonimo con contenuto diverso: `metodi_duplicati_analisi.md`; link in ingresso: 0 | proposto |
 | `metodi-duplicati-report.md` | `analysis/metodi-duplicati-report.md` | Analisi Metodi Duplicati | link in ingresso: 0 | proposto |
 | `metodi-relazione-duplicati.md` | `analysis/metodi-relazione-duplicati.md` | Metodi Relazione Duplicati | link in ingresso: 0 | proposto |
-| `METODI_DUPLICATI_ANALISI.md` | `analysis/METODI_DUPLICATI_ANALISI.md` | METODI DUPLICATI ANALISI | stub (<200 caratteri); omonimo con contenuto diverso: `metodi-duplicati-analisi.md`; collisione di maiuscole nella destinazione; link in ingresso: 0 | proposto |
+| `metodi_duplicati_analisi.md` | `analysis/METODI_DUPLICATI_ANALISI.md` | METODI DUPLICATI ANALISI | stub (<200 caratteri); omonimo con contenuto diverso: `metodi-duplicati-analisi.md`; collisione di maiuscole nella destinazione; link in ingresso: 0 | proposto |
 | `metodi_duplicati_analisi.md` | `analysis/metodi_duplicati_analisi.md` | ANALISI METODI DUPLICATI - SUPER MUCCA EDITION | omonimo con contenuto diverso: `metodi-duplicati-analisi.md`; collisione di maiuscole nella destinazione; link in ingresso: 0 | proposto |
 | `metodiuplicati-analisi.md` | `analysis/metodiuplicati-analisi.md` | metodiuplicati analisi | stub (<200 caratteri); nome corrotto o sospetto; link in ingresso: 0 | proposto |
 | `model-analysis.md` | `analysis/model-analysis.md` | Geo Models Analysis: Address vs Place | identico anche a `models/model-analysis.md`; link in ingresso: 0 | proposto |
@@ -338,10 +339,10 @@ Motivo del gruppo: analisi di duplicati e ridondanza: casa naturale analysis/. S
 | `modules-optimization-summary.md` | `analysis/modules-optimization-summary.md` | Riepilogo Analisi Ottimizzazione - Tutti i Moduli nome progetto | link in ingresso: 0 | proposto |
 | `modules-optimization-sumy.md` | `analysis/modules-optimization-sumy.md` | Riepilogo Analisi Ottimizzazione - Tutti i Moduli nome progetto | nome corrotto o sospetto; link in ingresso: 0 | proposto |
 | `optimization-analysis.md` | `analysis/optimization-analysis.md` | Analisi di Ottimizzazione - Modulo Geo | link in ingresso: 2 | proposto |
-| `optimization-recommendations.md` | `wiki/_archive/duplicates/optimization-recommendations.md` | Raccomandazioni di Ottimizzazione - Modulo Geo | copia byte-identica di `optimization_recommendations.md`; link in ingresso: 0 | proposto |
-| `optimization-summary-report.md` | `analysis/optimization-summary-report.md` | Report di Sintesi - Analisi e Ottimizzazioni Moduli | link in ingresso: 0 | proposto |
+| `optimization-recommendations.md` | `wiki/_archive/duplicates/optimization-recommendations.md` | Raccomandazioni di Ottimizzazione - Modulo Geo | copia byte-identica di `optimization-recommendations.md`; link in ingresso: 0 | proposto |
+| `optimization-sumy-report.md` | `analysis/optimization-sumy-report.md` | Report di Sintesi - Analisi e Ottimizzazioni Moduli | link in ingresso: 0 | proposto |
 | `optimization-sumy-report.md` | `analysis/optimization-sumy-report.md` | Report di Sintesi - Analisi e Ottimizzazioni Moduli | nome corrotto o sospetto; link in ingresso: 0 | proposto |
-| `optimization_recommendations.md` | `analysis/optimization_recommendations.md` | Raccomandazioni di Ottimizzazione - Modulo Geo | canonico delle copie byte-identiche; link in ingresso: 1 | proposto |
+| `optimization-recommendations.md` | `analysis/optimization-recommendations.md` | Raccomandazioni di Ottimizzazione - Modulo Geo | canonico delle copie byte-identiche; link in ingresso: 1 | proposto |
 | `PERFORMANCE-OPTIMIZATION.md` | `analysis/PERFORMANCE-OPTIMIZATION.md` | Performance Optimization - Module Geo | omonimo con contenuto diverso: `performance-optimization.md`; collisione di maiuscole nella destinazione; link in ingresso: 0 | proposto |
 | `performance-optimization.md` | `analysis/performance-optimization.md` | Performance Optimization - Module Geo | omonimo con contenuto diverso: `PERFORMANCE-OPTIMIZATION.md`; collisione di maiuscole nella destinazione; link in ingresso: 3 | proposto |
 | `ponytail-audit.md` | `analysis/ponytail-audit-2026-07-02.md` | Ponytail-audit 2026-07-02: Geo module findings | link in ingresso: 0 | proposto |
@@ -353,16 +354,16 @@ Motivo del gruppo: analisi di duplicati e ridondanza: casa naturale analysis/. S
 | `redundancy-audit.md` | `analysis/redundancy-audit-2026-05-21.md` | Geo redundancy audit 2026-05-21 | link in ingresso: 0 | proposto |
 | `redundancy-audit.md` | `analysis/redundancy-audit.md` | Geo redundancy audit 2026-05-21 | link in ingresso: 0 | proposto |
 | `redundancy-report.md` | `analysis/redundancy-report.md` | Redundancy Report - Geo Module | omonimo con contenuto diverso: `redundancy_report.md`; link in ingresso: 0 | proposto |
-| `REDUNDANCY_ANALYSIS.md` | `analysis/REDUNDANCY_ANALYSIS.md` | REDUNDANCY ANALYSIS | stub (<200 caratteri); omonimo con contenuto diverso: `redundancy-analysis.md`; link in ingresso: 0 | proposto |
+| `redundancy_analysis.md` | `analysis/REDUNDANCY_ANALYSIS.md` | REDUNDANCY ANALYSIS | stub (<200 caratteri); omonimo con contenuto diverso: `redundancy-analysis.md`; link in ingresso: 0 | proposto |
 | `redundancy_analysis.md` | `wiki/_archive/duplicates/redundancy_analysis.md` | redundancy analysis | copia byte-identica di `redundancy-analysis.md`; stub (<200 caratteri); link in ingresso: 0 | proposto |
 | `redundancy_report.md` | `analysis/redundancy_report.md` | Analisi di Codice Ridondante | omonimo con contenuto diverso: `redundancy-report.md`; link in ingresso: 0 | proposto |
 | `relationship-methods-duplicate-list.md` | `analysis/relationship-methods-duplicate-list.md` | Elenco metodi relazione duplicate | canonico delle copie byte-identiche; link in ingresso: 0 | proposto |
-| `RELATIONSHIP_METHODS_DUPLICATE_LIST.md` | `analysis/RELATIONSHIP_METHODS_DUPLICATE_LIST.md` | Elenco metodi relazione duplicate | omonimo con contenuto diverso: `relationship-methods-duplicate-list.md`; link in ingresso: 0 | proposto |
-| `relationship_methods_duplicate_list.md` | `wiki/_archive/duplicates/relationship_methods_duplicate_list.md` | Elenco metodi relazione duplicate | copia byte-identica di `relationship-methods-duplicate-list.md`; link in ingresso: 0 | proposto |
+| `relationship-methods-duplicate-list.md` | `analysis/relationship-methods-duplicate-list.md` | Elenco metodi relazione duplicate | omonimo con contenuto diverso: `relationship-methods-duplicate-list.md`; link in ingresso: 0 | proposto |
+| `relationship-methods-duplicate-list.md` | `wiki/_archive/duplicates/relationship-methods-duplicate-list.md` | Elenco metodi relazione duplicate | copia byte-identica di `relationship-methods-duplicate-list.md`; link in ingresso: 0 | proposto |
 | `relazioni-duplicati.md` | `analysis/relazioni-duplicati.md` | Elenco Metodi di Relazione Duplicati | link in ingresso: 0 | proposto |
 | `unified-comune-model-analysis.md` | `analysis/unified-comune-model-analysis.md` | Analisi: Unificazione Modelli Geografici in Comune | canonico delle copie byte-identiche; link in ingresso: 3 | proposto |
 | `unified-comune-model.md` | `analysis/unified-comune-model.md` | unified comune model | stub (<200 caratteri); link in ingresso: 0 | proposto |
-| `unified_comune_model_analysis.md` | `wiki/_archive/duplicates/unified_comune_model_analysis.md` | Analisi: Unificazione Modelli Geografici in Comune | copia byte-identica di `unified-comune-model-analysis.md`; link in ingresso: 0 | proposto |
+| `unified-comune-model-analysis.md` | `wiki/_archive/duplicates/unified-comune-model-analysis.md` | Analisi: Unificazione Modelli Geografici in Comune | copia byte-identica di `unified-comune-model-analysis.md`; link in ingresso: 0 | proposto |
 
 ## Gruppo G: Provider geocoding e integrazioni (23)
 
@@ -387,7 +388,7 @@ Motivo del gruppo: integrazione con servizio esterno: casa naturale integrations
 | `research-farmshops-architecture.md` | `integrations/research-farmshops-architecture.md` | Research: farmshops.eu Architecture Study | link in ingresso: 0 | proposto |
 | `squire-integration.md` | `integrations/squire-integration-1.md` | Integrazione con Squire per dati geografici | nome corrotto o sospetto; link in ingresso: 0 | proposto |
 | `squire-integration.md` | `integrations/squire-integration.md` | Integrazione con Squire per dati geografici | canonico delle copie byte-identiche; link in ingresso: 12 | proposto |
-| `squire_integration.md` | `wiki/_archive/duplicates/squire_integration.md` | Integrazione con Squire per dati geografici | copia byte-identica di `squire-integration.md`; link in ingresso: 0 | proposto |
+| `squire-integration.md` | `wiki/_archive/duplicates/squire-integration.md` | Integrazione con Squire per dati geografici | copia byte-identica di `squire-integration.md`; link in ingresso: 0 | proposto |
 | `tips-and-links-integration.md` | `integrations/tips-and-links-integration.md` | tips_and_links | link in ingresso: 0 | proposto |
 | `tips-and-links.md` | `integrations/tips-and-links.md` | tips and links | stub (<200 caratteri); omonimo con contenuto diverso: `tips_and_links.md`; link in ingresso: 0 | proposto |
 | `tips_and_links.md` | `integrations/tips_and_links.md` | tips and links | omonimo con contenuto diverso: `tips-and-links.md`; link in ingresso: 3 | proposto |
@@ -403,13 +404,13 @@ Motivo del gruppo: strumenti agente: casa naturale ai/ (mcp/ per MCP). Stato di 
 | `AGENT_GUIDE.md` | `ai/AGENT_GUIDE.md` | AGENT GUIDE | stub (<200 caratteri); omonimo con contenuto diverso: `agent_guide.md`; collisione di maiuscole nella destinazione; link in ingresso: 0 | proposto |
 | `agent_guide.md` | `ai/agent_guide.md` | agent guide | identico anche a `raw/root-import/agent-guide.md`; stub (<200 caratteri); omonimo con contenuto diverso: `AGENT_GUIDE.md`; collisione di maiuscole nella destinazione; link in ingresso: 0 | proposto |
 | `ai-methodologies.md` | `ai/ai-methodologies.md` | ai methodologies | stub (<200 caratteri); link in ingresso: 0 | proposto |
-| `mcp-server-recommended-uppercase.md` | `ai/mcp-server-recommended-uppercase.md` | mcp server recommended uppercase | stub (<200 caratteri); omonimo con contenuto diverso: `mcp_server_recommended_uppercase.md`; link in ingresso: 0 | proposto |
-| `mcp-server-recommended.md` | `ai/mcp-server-recommended.md` | mcp server recommended | stub (<200 caratteri); omonimo con contenuto diverso: `MCP_SERVER_RECOMMENDED.md`; link in ingresso: 0 | proposto |
+| `mcp-server-recommended-uppercase.md` | `ai/mcp-server-recommended-uppercase.md` | mcp server recommended uppercase | stub (<200 caratteri); omonimo con contenuto diverso: `mcp_server_recommended.md`; link in ingresso: 0 | proposto |
+| `mcp-server-recommended.md` | `ai/mcp-server-recommended.md` | mcp server recommended | stub (<200 caratteri); omonimo con contenuto diverso: `mcp_server_recommended.md`; link in ingresso: 0 | proposto |
 | `mcp-tools-integration.md` | `ai/mcp-tools-integration.md` | MCP Tools Integration - Geo Module | canonico delle copie byte-identiche; link in ingresso: 0 | proposto |
-| `MCP_SERVER_RECOMMENDED.md` | `ai/MCP_SERVER_RECOMMENDED.md` | MCP Server Consigliati per il Modulo Geo | omonimo con contenuto diverso: `mcp-server-recommended.md`; collisione di maiuscole nella destinazione; link in ingresso: 1 | proposto |
+| `mcp_server_recommended.md` | `ai/mcp_server_recommended.md` | MCP Server Consigliati per il Modulo Geo | omonimo con contenuto diverso: `mcp-server-recommended.md`; collisione di maiuscole nella destinazione; link in ingresso: 1 | proposto |
 | `mcp_server_recommended.md` | `ai/mcp_server_recommended.md` | MCP Server Consigliati per il Modulo Geo | omonimo con contenuto diverso: `mcp-server-recommended.md`; collisione di maiuscole nella destinazione; link in ingresso: 0 | proposto |
-| `mcp_server_recommended_uppercase.md` | `ai/mcp_server_recommended_uppercase.md` | MCP Server Consigliati per il Modulo Geo | omonimo con contenuto diverso: `mcp-server-recommended-uppercase.md`; link in ingresso: 0 | proposto |
-| `MCP_TOOLS_INTEGRATION.md` | `ai/MCP_TOOLS_INTEGRATION.md` | MCP Tools Integration - Geo Module | omonimo con contenuto diverso: `mcp-tools-integration.md`; link in ingresso: 0 | proposto |
+| `mcp_server_recommended.md` | `ai/mcp_server_recommended.md` | MCP Server Consigliati per il Modulo Geo | omonimo con contenuto diverso: `mcp-server-recommended-uppercase.md`; link in ingresso: 0 | proposto |
+| `mcp_tools_integration.md` | `ai/mcp_tools_integration.md` | MCP Tools Integration - Geo Module | omonimo con contenuto diverso: `mcp-tools-integration.md`; link in ingresso: 0 | proposto |
 | `mcp_tools_integration.md` | `wiki/_archive/duplicates/mcp_tools_integration.md` | MCP Tools Integration - Geo Module | copia byte-identica di `mcp-tools-integration.md`; link in ingresso: 0 | proposto |
 | `ON-DEMAND-PATTERN.md` | `ai/ON-DEMAND-PATTERN.md` | On-Demand Pattern - Module Geo | omonimo con contenuto diverso: `on-demand-pattern.md`; collisione di maiuscole nella destinazione; link in ingresso: 2 | proposto |
 | `on-demand-pattern.md` | `ai/on-demand-pattern.md` | On-Demand Pattern - Module Geo | omonimo con contenuto diverso: `ON-DEMAND-PATTERN.md`; collisione di maiuscole nella destinazione; link in ingresso: 0 | proposto |
@@ -428,7 +429,7 @@ Motivo del gruppo: Actions/cast: casa naturale actions/. Stato di tutte le righe
 | `bulk-coordinate-updates.md` | `actions/bulk-coordinate-updates.md` | Bulk Coordinate Updates | link in ingresso: 1 | proposto |
 | `cast-actions-centralized.md` | `actions/cast-actions-centralized.md` | Azioni Cast Centralizzate - Regola di Progetto | link in ingresso: 0 | proposto |
 | `casting-actions-usage.md` | `actions/casting-actions-usage.md` | Uso delle Azioni di Cast Xot | link in ingresso: 1 | proposto |
-| `geo-actions-summary.md` | `actions/geo-actions-summary.md` | Geo Actions Summary | link in ingresso: 0 | proposto |
+| `geo-actions-sumy.md` | `actions/geo-actions-sumy.md` | Geo Actions Summary | link in ingresso: 0 | proposto |
 | `geo-actions-sumy.md` | `actions/geo-actions-sumy.md` | Geo Actions Summary | nome corrotto o sospetto; link in ingresso: 0 | proposto |
 | `geo-actions.md` | `actions/geo-actions.md` | Geo Actions Architecture | link in ingresso: 0 | proposto |
 | `queueable-action-testing.md` | `actions/queueable-action-testing.md` | Testare le QueueableAction: convenzione di chiamata | link in ingresso: 0 | proposto |
@@ -446,18 +447,19 @@ Motivo del gruppo: modello dati geografico: casa naturale models/. Stato di tutt
 | `address-column-implementation.md` | `models/address-column-implementation.md` | AddressColumn Implementation Plan | link in ingresso: 1 | proposto |
 | `address-implementation.md` | `models/address-implementation.md` | Implementazione del Modello Address | canonico delle copie byte-identiche; link in ingresso: 14 | proposto |
 | `address-item-enum-guide.md` | `models/address-item-enum-guide.md` | AddressItemEnum - Comprehensive Guide | link in ingresso: 0 | proposto |
-| `address-migration-guide.md` | `wiki/_archive/duplicates/address-migration-guide.md` | Guida alla Migrazione del Modello Address | copia byte-identica di `address_migration_guide.md`; link in ingresso: 0 | proposto |
+| `address-migration-guide.md` | `wiki/_archive/duplicates/address-migration-guide.md` | Guida alla Migrazione del Modello Address | copia byte-identica di `address-migration-guide.md`; link in ingresso: 0 | proposto |
 | `address-migration.md` | `models/address-migration.md` | address migration | stub (<200 caratteri); link in ingresso: 0 | proposto |
 | `address-model-italian.md` | `models/address-model-italian.md` | Modello Address per Indirizzi Italiani | canonico delle copie byte-identiche; link in ingresso: 3 | proposto |
 | `address-relationships.md` | `models/address-relationships.md` | Relazioni del Modello Address | canonico delle copie byte-identiche; link in ingresso: 0 | proposto |
 | `address-translation-fixes-.md` | `models/address-translation-fixes-.md` | Correzioni Traduzioni Address - Gennaio 2025 | omonimo con contenuto diverso: `address-translation-fixes.md`; link in ingresso: 0 | proposto |
+| `address-translation-fixes.md` | `models/address-translation-fixes.md` | Correzioni Traduzioni Address - Gennaio 2025 | nome corrotto o sospetto; link in ingresso: 0 | proposto |
 | `address-translation-fixes-1.md` | `models/address-translation-fixes-1.md` | Correzioni Traduzioni Address - Gennaio 2025 | nome corrotto o sospetto; link in ingresso: 0 | proposto |
 | `address-translation-fixes.md` | `models/address-translation-fixes.md` | Correzioni Traduzioni Address - Gennaio 2025 | omonimo con contenuto diverso: `address-translation-fixes-.md`; link in ingresso: 1 | proposto |
 | `address-translationes.md` | `models/address-translationes.md` | Correzioni Traduzioni Address - Gennaio 2025 | nome corrotto o sospetto; link in ingresso: 0 | proposto |
-| `address_implementation.md` | `wiki/_archive/duplicates/address_implementation.md` | Implementazione del Modello Address | copia byte-identica di `address-implementation.md`; link in ingresso: 0 | proposto |
-| `address_migration_guide.md` | `models/address_migration_guide.md` | Guida alla Migrazione del Modello Address | canonico delle copie byte-identiche; link in ingresso: 1 | proposto |
-| `address_model_italian.md` | `wiki/_archive/duplicates/address_model_italian.md` | Modello Address per Indirizzi Italiani | copia byte-identica di `address-model-italian.md`; link in ingresso: 0 | proposto |
-| `address_relationships.md` | `wiki/_archive/duplicates/address_relationships.md` | Relazioni del Modello Address | copia byte-identica di `address-relationships.md`; link in ingresso: 0 | proposto |
+| `address-implementation.md` | `wiki/_archive/duplicates/address-implementation.md` | Implementazione del Modello Address | copia byte-identica di `address-implementation.md`; link in ingresso: 0 | proposto |
+| `address-migration-guide.md` | `models/address-migration-guide.md` | Guida alla Migrazione del Modello Address | canonico delle copie byte-identiche; link in ingresso: 1 | proposto |
+| `address-model-italian.md` | `wiki/_archive/duplicates/address-model-italian.md` | Modello Address per Indirizzi Italiani | copia byte-identica di `address-model-italian.md`; link in ingresso: 0 | proposto |
+| `address-relationships.md` | `wiki/_archive/duplicates/address-relationships.md` | Relazioni del Modello Address | copia byte-identica di `address-relationships.md`; link in ingresso: 0 | proposto |
 | `addressitemenum-translations-complete.md` | `models/addressitemenum-translations-complete.md` | AddressItemEnum Translations - Complete Implementation | link in ingresso: 0 | proposto |
 | `complete-models-factory-seeder.md` | `models/complete-models-factory-seeder.md` | complete models factory seeder | stub (<200 caratteri); link in ingresso: 0 | proposto |
 | `comune-implementation.md` | `models/comune-implementation.md` | Implementazione del Modello Comune | canonico delle copie byte-identiche; link in ingresso: 0 | proposto |
@@ -465,85 +467,86 @@ Motivo del gruppo: modello dati geografico: casa naturale models/. Stato di tutt
 | `comune-sushi-analisi.md` | `models/comune-sushi-analisi.md` | Analisi: Comune.php come modello Laravel Sushi | canonico delle copie byte-identiche; link in ingresso: 11 | proposto |
 | `comune-sushi-analysis.md` | `models/comune-sushi-analysis.md` | Analisi: Comune.php come modello Laravel Sushi | link in ingresso: 1 | proposto |
 | `comune-sushi-conversion.md` | `models/comune-sushi-conversion.md` | Analisi: Conversione del Modello Comune a Laravel Sushi | canonico delle copie byte-identiche; link in ingresso: 9 | proposto |
-| `comune-sushi-implementation-1.md` | `models/comune-sushi-implementation-1.md` | Implementazione Sushi per il Modello Comune | nome corrotto o sospetto; link in ingresso: 0 | proposto |
-| `comune-sushi-implementation.md` | `models/comune-sushi-implementation.md` | comune sushi implementation | stub (<200 caratteri); omonimo con contenuto diverso: `comune_sushi_implementation.md`; link in ingresso: 3 | proposto |
+| `comune-sushi-implementation.md` | `models/comune-sushi-implementation.md` | Implementazione Sushi per il Modello Comune | nome corrotto o sospetto; link in ingresso: 0 | proposto |
+| `comune-sushi-implementation.md` | `models/comune-sushi-implementation.md` | comune sushi implementation | stub (<200 caratteri); omonimo con contenuto diverso: `comune-sushi-implementation.md`; link in ingresso: 3 | proposto |
 | `comune-sushi-implementazione.md` | `models/comune-sushi-implementazione.md` | Implementazione di Comune.php con Laravel Sushi | canonico delle copie byte-identiche; link in ingresso: 12 | proposto |
 | `comune-unification-analysis.md` | `models/comune-unification-analysis.md` | Analisi: Unificazione dei modelli geografici in Comune.php | link in ingresso: 0 | proposto |
 | `comune-unificazione-analisi.md` | `models/comune-unificazione-analisi.md` | Analisi: Unificazione dei modelli geografici in Comune.php | canonico delle copie byte-identiche; link in ingresso: 14 | proposto |
 | `comune-unificazione-analysis.md` | `models/comune-unificazione-analysis.md` | comune unificazione analysis | stub (<200 caratteri); link in ingresso: 0 | proposto |
-| `comune_implementation.md` | `wiki/_archive/duplicates/comune_implementation.md` | Implementazione del Modello Comune | copia byte-identica di `comune-implementation.md`; link in ingresso: 0 | proposto |
-| `comune_model.md` | `wiki/_archive/duplicates/comune_model.md` | Modello Comune | copia byte-identica di `comune-model.md`; link in ingresso: 0 | proposto |
-| `comune_sushi_analisi.md` | `wiki/_archive/duplicates/comune_sushi_analisi.md` | Analisi: Comune.php come modello Laravel Sushi | copia byte-identica di `comune-sushi-analisi.md`; link in ingresso: 0 | proposto |
-| `comune_sushi_conversion.md` | `wiki/_archive/duplicates/comune_sushi_conversion.md` | Analisi: Conversione del Modello Comune a Laravel Sushi | copia byte-identica di `comune-sushi-conversion.md`; link in ingresso: 0 | proposto |
-| `comune_sushi_implementation.md` | `models/comune_sushi_implementation.md` | Implementazione Sushi per il Modello Comune | omonimo con contenuto diverso: `comune-sushi-implementation.md`; link in ingresso: 0 | proposto |
-| `comune_sushi_implementazione.md` | `wiki/_archive/duplicates/comune_sushi_implementazione.md` | Implementazione di Comune.php con Laravel Sushi | copia byte-identica di `comune-sushi-implementazione.md`; link in ingresso: 0 | proposto |
-| `comune_unificazione_analisi.md` | `wiki/_archive/duplicates/comune_unificazione_analisi.md` | Analisi: Unificazione dei modelli geografici in Comune.php | copia byte-identica di `comune-unificazione-analisi.md`; link in ingresso: 3 | proposto |
+| `comune-implementation.md` | `wiki/_archive/duplicates/comune-implementation.md` | Implementazione del Modello Comune | copia byte-identica di `comune-implementation.md`; link in ingresso: 0 | proposto |
+| `comune-model.md` | `wiki/_archive/duplicates/comune-model.md` | Modello Comune | copia byte-identica di `comune-model.md`; link in ingresso: 0 | proposto |
+| `comune-sushi-analisi.md` | `wiki/_archive/duplicates/comune-sushi-analisi.md` | Analisi: Comune.php come modello Laravel Sushi | copia byte-identica di `comune-sushi-analisi.md`; link in ingresso: 0 | proposto |
+| `comune-sushi-conversion.md` | `wiki/_archive/duplicates/comune-sushi-conversion.md` | Analisi: Conversione del Modello Comune a Laravel Sushi | copia byte-identica di `comune-sushi-conversion.md`; link in ingresso: 0 | proposto |
+| `comune-sushi-implementation.md` | `models/comune-sushi-implementation.md` | Implementazione Sushi per il Modello Comune | omonimo con contenuto diverso: `comune-sushi-implementation.md`; link in ingresso: 0 | proposto |
+| `comune-sushi-implementazione.md` | `wiki/_archive/duplicates/comune-sushi-implementazione.md` | Implementazione di Comune.php con Laravel Sushi | copia byte-identica di `comune-sushi-implementazione.md`; link in ingresso: 0 | proposto |
+| `comune-unificazione-analisi.md` | `wiki/_archive/duplicates/comune-unificazione-analisi.md` | Analisi: Unificazione dei modelli geografici in Comune.php | copia byte-identica di `comune-unificazione-analisi.md`; link in ingresso: 3 | proposto |
 | `comuni-json-usage.md` | `models/comuni-json-usage.md` | Using comuni.json for Location Data | canonico delle copie byte-identiche; link in ingresso: 6 | proposto |
-| `comuni_json_usage.md` | `wiki/_archive/duplicates/comuni_json_usage.md` | Using comuni.json for Location Data | copia byte-identica di `comuni-json-usage.md`; link in ingresso: 0 | proposto |
+| `comuni-json-usage.md` | `wiki/_archive/duplicates/comuni-json-usage.md` | Using comuni.json for Location Data | copia byte-identica di `comuni-json-usage.md`; link in ingresso: 0 | proposto |
 | `consolidamento-modelli-geografici.md` | `models/consolidamento-modelli-geografici.md` | Analisi del Consolidamento dei Modelli Geografici | canonico delle copie byte-identiche; link in ingresso: 12 | proposto |
-| `consolidamento_modelli_geografici.md` | `wiki/_archive/duplicates/consolidamento_modelli_geografici.md` | Analisi del Consolidamento dei Modelli Geografici | copia byte-identica di `consolidamento-modelli-geografici.md`; link in ingresso: 3 | proposto |
+| `consolidamento-modelli-geografici.md` | `wiki/_archive/duplicates/consolidamento-modelli-geografici.md` | Analisi del Consolidamento dei Modelli Geografici | copia byte-identica di `consolidamento-modelli-geografici.md`; link in ingresso: 3 | proposto |
 | `database-population-guide.md` | `models/database-population-guide.md` | Guida al Popolamento Database - Laraxot nome progetto | link in ingresso: 0 | proposto |
 | `database-seeding.md` | `models/database-seeding.md` | Database Seeding - Moduli nome modulo e nome progetto | link in ingresso: 1 | proposto |
 | `databases.md` | `models/databases.md` | databases | stub (<200 caratteri); link in ingresso: 3 | proposto |
 | `enums-implementation.md` | `models/enums-implementation.md` | Implementazione degli Enum nel Modulo Geo | canonico delle copie byte-identiche; link in ingresso: 1 | proposto |
 | `enums.md` | `models/enums.md` | Regole per gli Enum nel Modulo Geo | link in ingresso: 0 | proposto |
-| `enums_implementation.md` | `wiki/_archive/duplicates/enums_implementation.md` | Implementazione degli Enum nel Modulo Geo | copia byte-identica di `enums-implementation.md`; link in ingresso: 0 | proposto |
+| `enums-implementation.md` | `wiki/_archive/duplicates/enums-implementation.md` | Implementazione degli Enum nel Modulo Geo | copia byte-identica di `enums-implementation.md`; link in ingresso: 0 | proposto |
 | `factory-creation-geo-module.md` | `models/factory-creation-geo-module.md` | Factory Creation - Geo Module | link in ingresso: 1 | proposto |
 | `factory-seeder-consolidated.md` | `models/factory-seeder-consolidated.md` | Factory e Seeder Consolidati - Progetto nome progetto | link in ingresso: 0 | proposto |
-| `geo-entities.md` | `wiki/_archive/duplicates/geo-entities.md` | Entità Geografiche | copia byte-identica di `geo_entities.md`; link in ingresso: 2 | proposto |
+| `geo-entities.md` | `wiki/_archive/duplicates/geo-entities.md` | Entità Geografiche | copia byte-identica di `geo-entities.md`; link in ingresso: 2 | proposto |
+| `geo-json-model.md` | `models/geo-json-model.md` | Modello GeoJsonModel (ispirato a Squire) per Laravel | nome corrotto o sospetto; link in ingresso: 0 | proposto |
 | `geo-json-model-1.md` | `models/geo-json-model-1.md` | Modello GeoJsonModel (ispirato a Squire) per Laravel | nome corrotto o sospetto; link in ingresso: 0 | proposto |
-| `geo-json-model.md` | `models/geo-json-model.md` | geo json model | stub (<200 caratteri); omonimo con contenuto diverso: `geo_json_model.md`; link in ingresso: 33 | proposto |
+| `geo-json-model.md` | `models/geo-json-model.md` | geo json model | stub (<200 caratteri); omonimo con contenuto diverso: `geo-json-model.md`; link in ingresso: 33 | proposto |
 | `geo-json-vs-sushi-comparison.md` | `models/geo-json-vs-sushi-comparison.md` | GeoJsonModel vs Laravel Sushi: Analisi e Confronto | canonico delle copie byte-identiche; link in ingresso: 9 | proposto |
 | `geo-sushi-comparison-1.md` | `models/geo-sushi-comparison-1.md` | Confronto: GeoJsonModel (readonly JSON) vs Laravel Sushi | nome corrotto o sospetto; link in ingresso: 0 | proposto |
 | `geo-sushi-comparison.md` | `models/geo-sushi-comparison.md` | Confronto: GeoJsonModel (readonly JSON) vs Laravel Sushi | canonico delle copie byte-identiche; link in ingresso: 19 | proposto |
-| `geo_entities.md` | `models/geo_entities.md` | Entità Geografiche | canonico delle copie byte-identiche; link in ingresso: 16 | proposto |
-| `geo_json_model.md` | `models/geo_json_model.md` | Modello GeoJsonModel (ispirato a Squire) per Laravel | omonimo con contenuto diverso: `geo-json-model.md`; link in ingresso: 3 | proposto |
-| `geo_json_vs_sushi_comparison.md` | `wiki/_archive/duplicates/geo_json_vs_sushi_comparison.md` | GeoJsonModel vs Laravel Sushi: Analisi e Confronto | copia byte-identica di `geo-json-vs-sushi-comparison.md`; link in ingresso: 0 | proposto |
-| `geo_sushi_comparison.md` | `wiki/_archive/duplicates/geo_sushi_comparison.md` | Confronto: GeoJsonModel (readonly JSON) vs Laravel Sushi | copia byte-identica di `geo-sushi-comparison.md`; link in ingresso: 0 | proposto |
+| `geo-entities.md` | `models/geo-entities.md` | Entità Geografiche | canonico delle copie byte-identiche; link in ingresso: 16 | proposto |
+| `geo-json-model.md` | `models/geo-json-model.md` | Modello GeoJsonModel (ispirato a Squire) per Laravel | omonimo con contenuto diverso: `geo-json-model.md`; link in ingresso: 3 | proposto |
+| `geo-json-vs-sushi-comparison.md` | `wiki/_archive/duplicates/geo-json-vs-sushi-comparison.md` | GeoJsonModel vs Laravel Sushi: Analisi e Confronto | copia byte-identica di `geo-json-vs-sushi-comparison.md`; link in ingresso: 0 | proposto |
+| `geo-sushi-comparison.md` | `wiki/_archive/duplicates/geo-sushi-comparison.md` | Confronto: GeoJsonModel (readonly JSON) vs Laravel Sushi | copia byte-identica di `geo-sushi-comparison.md`; link in ingresso: 0 | proposto |
 | `geographic-data-management-compendium.md` | `models/geographic-data-management-compendium.md` | Compendio sulla Gestione dei Dati Geografici in main module | link in ingresso: 0 | proposto |
 | `geographic-models-consolidation.md` | `models/geographic-models-consolidation.md` | Analisi del Consolidamento dei Modelli Geografici | link in ingresso: 0 | proposto |
 | `geojson-model-vs-sushi.md` | `models/geojson-model-vs-sushi.md` | Analisi Comparativa: GeoJsonModel vs Laravel Sushi | omonimo con contenuto diverso: `geojsonmodel-vs-sushi.md`; link in ingresso: 0 | proposto |
 | `geojson-vs-sushi-comparison.md` | `models/geojson-vs-sushi-comparison.md` | GeoJsonModel vs Laravel Sushi: Analisi e Confronto | omonimo con contenuto diverso: `geo-json-vs-sushi-comparison.md`; link in ingresso: 0 | proposto |
 | `geojsonmodel-vs-sushi.md` | `models/geojsonmodel-vs-sushi.md` | Analisi Comparativa: GeoJsonModel vs Laravel Sushi | canonico delle copie byte-identiche; link in ingresso: 9 | proposto |
-| `geojsonmodel_vs_sushi.md` | `wiki/_archive/duplicates/geojsonmodel_vs_sushi.md` | Analisi Comparativa: GeoJsonModel vs Laravel Sushi | copia byte-identica di `geojsonmodel-vs-sushi.md`; link in ingresso: 0 | proposto |
+| `geojsonmodel-vs-sushi.md` | `wiki/_archive/duplicates/geojsonmodel-vs-sushi.md` | Analisi Comparativa: GeoJsonModel vs Laravel Sushi | copia byte-identica di `geojsonmodel-vs-sushi.md`; link in ingresso: 0 | proposto |
 | `gestione-dati-geografici-compendio.md` | `models/gestione-dati-geografici-compendio.md` | Compendio sulla Gestione dei Dati Geografici in main module | canonico delle copie byte-identiche; link in ingresso: 3 | proposto |
-| `gestione_dati_geografici_compendio.md` | `wiki/_archive/duplicates/gestione_dati_geografici_compendio.md` | Compendio sulla Gestione dei Dati Geografici in main module | copia byte-identica di `gestione-dati-geografici-compendio.md`; link in ingresso: 0 | proposto |
+| `gestione-dati-geografici-compendio.md` | `wiki/_archive/duplicates/gestione-dati-geografici-compendio.md` | Compendio sulla Gestione dei Dati Geografici in main module | copia byte-identica di `gestione-dati-geografici-compendio.md`; link in ingresso: 0 | proposto |
 | `gestioneati-geografici-compendio.md` | `models/gestioneati-geografici-compendio.md` | gestioneati geografici compendio | stub (<200 caratteri); nome corrotto o sospetto; link in ingresso: 0 | proposto |
 | `has-address-trait.md` | `models/has-address-trait.md` | Trait HasAddress | canonico delle copie byte-identiche; link in ingresso: 3 | proposto |
-| `has_address_trait.md` | `wiki/_archive/duplicates/has_address_trait.md` | Trait HasAddress | copia byte-identica di `has-address-trait.md`; link in ingresso: 0 | proposto |
+| `has-address-trait.md` | `wiki/_archive/duplicates/has-address-trait.md` | Trait HasAddress | copia byte-identica di `has-address-trait.md`; link in ingresso: 0 | proposto |
 | `json-database.md` | `models/json-database.md` | JSON come Database per Dati Geografici | canonico delle copie byte-identiche; link in ingresso: 11 | proposto |
 | `json-usage.md` | `models/json-usage-1.md` | Utilizzo del file JSON dei comuni | nome corrotto o sospetto; link in ingresso: 0 | proposto |
 | `json-usage.md` | `models/json-usage.md` | Utilizzo del file JSON dei comuni | canonico delle copie byte-identiche; link in ingresso: 3 | proposto |
-| `json_database.md` | `wiki/_archive/duplicates/json_database.md` | JSON come Database per Dati Geografici | copia byte-identica di `json-database.md`; link in ingresso: 0 | proposto |
-| `json_usage.md` | `wiki/_archive/duplicates/json_usage.md` | Utilizzo del file JSON dei comuni | copia byte-identica di `json-usage.md`; link in ingresso: 0 | proposto |
+| `json-database.md` | `wiki/_archive/duplicates/json-database.md` | JSON come Database per Dati Geografici | copia byte-identica di `json-database.md`; link in ingresso: 0 | proposto |
+| `json-usage.md` | `wiki/_archive/duplicates/json-usage.md` | Utilizzo del file JSON dei comuni | copia byte-identica di `json-usage.md`; link in ingresso: 0 | proposto |
 | `jsonatabase.md` | `models/jsonatabase.md` | jsonatabase | stub (<200 caratteri); nome corrotto o sospetto; link in ingresso: 0 | proposto |
 | `laravel-sushi-analysis.md` | `models/laravel-sushi-analysis.md` | Laravel Sushi: Analisi Approfondita | canonico delle copie byte-identiche; link in ingresso: 11 | proposto |
 | `laravel-sushi-guide.md` | `models/laravel-sushi-guide.md` | Laravel Sushi: Guida Completa | canonico delle copie byte-identiche; link in ingresso: 0 | proposto |
 | `laravel-sushi.md` | `models/laravel-sushi.md` | laravel sushi | stub (<200 caratteri); link in ingresso: 0 | proposto |
-| `laravel_sushi_analysis.md` | `wiki/_archive/duplicates/laravel_sushi_analysis.md` | Laravel Sushi: Analisi Approfondita | copia byte-identica di `laravel-sushi-analysis.md`; link in ingresso: 0 | proposto |
-| `laravel_sushi_guide.md` | `wiki/_archive/duplicates/laravel_sushi_guide.md` | Laravel Sushi: Guida Completa | copia byte-identica di `laravel-sushi-guide.md`; link in ingresso: 0 | proposto |
+| `laravel-sushi-analysis.md` | `wiki/_archive/duplicates/laravel-sushi-analysis.md` | Laravel Sushi: Analisi Approfondita | copia byte-identica di `laravel-sushi-analysis.md`; link in ingresso: 0 | proposto |
+| `laravel-sushi-guide.md` | `wiki/_archive/duplicates/laravel-sushi-guide.md` | Laravel Sushi: Guida Completa | copia byte-identica di `laravel-sushi-guide.md`; link in ingresso: 0 | proposto |
 | `migration-guide.md` | `models/migration-guide.md` | Migration Guide: Moving from main module to Geo Module | canonico delle copie byte-identiche; link in ingresso: 7 | proposto |
 | `migration-morphs-strategy.md` | `models/migration-morphs-strategy.md` | Strategia Migrazioni e Morphs Polymorphic - nome progetto | link in ingresso: 0 | proposto |
 | `migration.md` | `models/migration.md` | migration | stub (<200 caratteri); link in ingresso: 0 | proposto |
-| `migration_guide.md` | `wiki/_archive/duplicates/migration_guide.md` | Migration Guide: Moving from main module to Geo Module | copia byte-identica di `migration-guide.md`; link in ingresso: 0 | proposto |
+| `migration-guide.md` | `wiki/_archive/duplicates/migration-guide.md` | Migration Guide: Moving from main module to Geo Module | copia byte-identica di `migration-guide.md`; link in ingresso: 0 | proposto |
 | `missing-factories-audit.md` | `models/missing-factories-audit.md` | Factory Mancanti - Modulo Geo | link in ingresso: 0 | proposto |
 | `model-classification.md` | `models/model-classification.md` | Geo Module - Model Classification | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `models/model-classification.md`; link in ingresso: 0 | proposto |
 | `model-factory-seeder-audit.md` | `models/model-factory-seeder-audit.md` | Model/Factory/Seeder Audit | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `models/model-factory-seeder-audit.md`; link in ingresso: 0 | proposto |
-| `model-inheritance-pattern.md` | `models/model-inheritance-pattern.md` | Principio di Ereditarietà nei Modelli | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; canonico delle copie byte-identiche; identico anche a `models/model_inheritance_pattern.md`; link in ingresso: 0 | proposto |
+| `model-inheritance-pattern.md` | `models/model-inheritance-pattern.md` | Principio di Ereditarietà nei Modelli | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; canonico delle copie byte-identiche; identico anche a `models/model-inheritance-pattern.md`; link in ingresso: 0 | proposto |
 | `model-inheritance.md` | `models/model-inheritance.md` | model inheritance | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `models/model-inheritance.md`; stub (<200 caratteri); link in ingresso: 0 | proposto |
 | `model-testing-philosophy.md` | `models/model-testing-philosophy.md` | Filosofia dei Test: Modelli "Slim" - NO Test Inutili | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `models/model-testing-philosophy.md`; link in ingresso: 3 | proposto |
-| `model_inheritance_pattern.md` | `wiki/_archive/duplicates/model_inheritance_pattern.md` | Principio di Ereditarietà nei Modelli | copia byte-identica di `model-inheritance-pattern.md`; identico anche a `models/model_inheritance_pattern.md`; link in ingresso: 0 | proposto |
-| `modelli-factory-seeder-analisi.md` | `wiki/_archive/duplicates/modelli-factory-seeder-analisi.md` | Analisi Modelli, Factory e Seeder - Modulo Geo | copia byte-identica di `modelli_factory_seeder_analisi.md`; link in ingresso: 0 | proposto |
-| `modelli_factory_seeder_analisi.md` | `models/modelli_factory_seeder_analisi.md` | Analisi Modelli, Factory e Seeder - Modulo Geo | canonico delle copie byte-identiche; link in ingresso: 1 | proposto |
+| `model-inheritance-pattern.md` | `wiki/_archive/duplicates/model-inheritance-pattern.md` | Principio di Ereditarietà nei Modelli | copia byte-identica di `model-inheritance-pattern.md`; identico anche a `models/model-inheritance-pattern.md`; link in ingresso: 0 | proposto |
+| `modelli-factory-seeder-analisi.md` | `wiki/_archive/duplicates/modelli-factory-seeder-analisi.md` | Analisi Modelli, Factory e Seeder - Modulo Geo | copia byte-identica di `modelli-factory-seeder-analisi.md`; link in ingresso: 0 | proposto |
+| `modelli-factory-seeder-analisi.md` | `models/modelli-factory-seeder-analisi.md` | Analisi Modelli, Factory e Seeder - Modulo Geo | canonico delle copie byte-identiche; link in ingresso: 1 | proposto |
 | `models-factory-seeder-analysis.md` | `models/models-factory-seeder-analysis.md` | Analisi Modelli, Factory e Seeder - Modulo Geo | DESTINAZIONE GIA OCCUPATA da un file diverso: confrontare prima di spostare; link in ingresso: 0 | proposto |
 | `models-migrations-status.md` | `models/models-migrations-status.md` | Geo - Stato Modelli / Migration / Seeder / Factory | destinazione gia occupata da un file IDENTICO: la copia in radice e superflua; identico anche a `models/models-migrations-status.md`; link in ingresso: 0 | proposto |
 | `modules-factory-seeder-analysis.md` | `models/modules-factory-seeder-analysis.md` | Complete Modules Factory & Seeder Analysis | link in ingresso: 0 | proposto |
 | `modules-factory-seeder.md` | `models/modules-factory-seeder.md` | Analisi Completa Modelli, Factory e Seeder - Sistema nome progetto | link in ingresso: 0 | proposto |
 | `morphs-relationship-patterns.md` | `models/morphs-relationship-patterns.md` | Pattern di Relazioni Polimorfiche nell'Ecosistema main module | canonico delle copie byte-identiche; link in ingresso: 5 | proposto |
 | `morphs-relationships.md` | `models/morphs-relationships.md` | morphs relationships | stub (<200 caratteri); link in ingresso: 0 | proposto |
-| `morphs_relationship_patterns.md` | `wiki/_archive/duplicates/morphs_relationship_patterns.md` | Pattern di Relazioni Polimorfiche nell'Ecosistema main module | copia byte-identica di `morphs-relationship-patterns.md`; link in ingresso: 0 | proposto |
+| `morphs-relationship-patterns.md` | `wiki/_archive/duplicates/morphs-relationship-patterns.md` | Pattern di Relazioni Polimorfiche nell'Ecosistema main module | copia byte-identica di `morphs-relationship-patterns.md`; link in ingresso: 0 | proposto |
 | `place-address-schemaorg.md` | `models/place-address-schemaorg.md` | Place, Address e la separazione Regione/Provincia negli indirizzi italiani | canonico delle copie byte-identiche; link in ingresso: 3 | proposto |
-| `place_address_schemaorg.md` | `wiki/_archive/duplicates/place_address_schemaorg.md` | Place, Address e la separazione Regione/Provincia negli indirizzi italiani | copia byte-identica di `place-address-schemaorg.md`; link in ingresso: 0 | proposto |
+| `place-address-schemaorg.md` | `wiki/_archive/duplicates/place-address-schemaorg.md` | Place, Address e la separazione Regione/Provincia negli indirizzi italiani | copia byte-identica di `place-address-schemaorg.md`; link in ingresso: 0 | proposto |
 | `poligon.md` | `models/poligon.md` | poligon | stub (<200 caratteri); link in ingresso: 3 | proposto |
 | `polygon-integration.md` | `models/polygon-integration.md` | poligon | link in ingresso: 1 | proposto |
 | `polygon-mysql-integration.md` | `models/polygon-mysql-integration.md` | polygon_mysql | link in ingresso: 0 | proposto |
@@ -563,12 +566,12 @@ Motivo del gruppo: modello dati geografico: casa naturale models/. Stato di tutt
 | `sushi-to-jsons-analysis.md` | `models/sushi-to-jsons-analysis.md` | Analisi di SushiToJsons per il Modello Comune | canonico delle copie byte-identiche; link in ingresso: 14 | proposto |
 | `sushi-to-jsons.md` | `models/sushi-to-jsons.md` | sushi to jsons | stub (<200 caratteri); link in ingresso: 0 | proposto |
 | `sushi_command.md` | `wiki/_archive/duplicates/sushi_command.md` | sushi command | copia byte-identica di `sushi-command.md`; stub (<200 caratteri); link in ingresso: 0 | proposto |
-| `sushi_configuration.md` | `wiki/_archive/duplicates/sushi_configuration.md` | Configurazione Sushi | copia byte-identica di `sushi-configuration.md`; link in ingresso: 0 | proposto |
+| `sushi-configuration.md` | `wiki/_archive/duplicates/sushi-configuration.md` | Configurazione Sushi | copia byte-identica di `sushi-configuration.md`; link in ingresso: 0 | proposto |
 | `sushi_implementation.md` | `models/sushi_implementation.md` | Implementazione di Sushi nel Modulo Geo | omonimo con contenuto diverso: `sushi-implementation.md`; link in ingresso: 0 | proposto |
-| `sushi_implementation_analysis.md` | `wiki/_archive/duplicates/sushi_implementation_analysis.md` | Analisi Implementazione Comune con Laravel Sushi | copia byte-identica di `sushi-implementation-analysis.md`; link in ingresso: 0 | proposto |
-| `sushi_implementation_guide.md` | `wiki/_archive/duplicates/sushi_implementation_guide.md` | Sushi Implementation for Comune Model | copia byte-identica di `sushi-implementation-guide.md`; link in ingresso: 0 | proposto |
-| `sushi_models_dependency_cycle_fix.md` | `wiki/_archive/duplicates/sushi_models_dependency_cycle_fix.md` | Sushi Models - Dependency Cycle Fix | copia byte-identica di `sushi-models-dependency-cycle-fix.md`; link in ingresso: 0 | proposto |
-| `sushi_to_jsons_analysis.md` | `wiki/_archive/duplicates/sushi_to_jsons_analysis.md` | Analisi di SushiToJsons per il Modello Comune | copia byte-identica di `sushi-to-jsons-analysis.md`; link in ingresso: 0 | proposto |
+| `sushi-implementation-analysis.md` | `wiki/_archive/duplicates/sushi-implementation-analysis.md` | Analisi Implementazione Comune con Laravel Sushi | copia byte-identica di `sushi-implementation-analysis.md`; link in ingresso: 0 | proposto |
+| `sushi-implementation-guide.md` | `wiki/_archive/duplicates/sushi-implementation-guide.md` | Sushi Implementation for Comune Model | copia byte-identica di `sushi-implementation-guide.md`; link in ingresso: 0 | proposto |
+| `sushi-models-dependency-cycle-fix.md` | `wiki/_archive/duplicates/sushi-models-dependency-cycle-fix.md` | Sushi Models - Dependency Cycle Fix | copia byte-identica di `sushi-models-dependency-cycle-fix.md`; link in ingresso: 0 | proposto |
+| `sushi-to-jsons-analysis.md` | `wiki/_archive/duplicates/sushi-to-jsons-analysis.md` | Analisi di SushiToJsons per il Modello Comune | copia byte-identica di `sushi-to-jsons-analysis.md`; link in ingresso: 0 | proposto |
 
 ## Gruppo K: Componenti Filament, indirizzo e mappa (65)
 
@@ -577,19 +580,20 @@ Motivo del gruppo: componente/risorsa Filament, picker, mappa: casa naturale fil
 | Vecchio | Nuovo proposto | Scopo | Nota | Stato |
 |---|---|---|---|---|
 | `address-autocomplete-integration.md` | `filament/address-autocomplete-integration.md` | address_autocomplete | link in ingresso: 0 | proposto |
-| `address-autocomplete.md` | `wiki/_archive/duplicates/address-autocomplete.md` | address autocomplete | copia byte-identica di `address_autocomplete.md`; link in ingresso: 1 | proposto |
+| `address-autocomplete.md` | `wiki/_archive/duplicates/address-autocomplete.md` | address autocomplete | copia byte-identica di `address-autocomplete.md`; link in ingresso: 1 | proposto |
 | `address-field-component.md` | `filament/address-field-component.md` | Geo Module - AddressInput Component | link in ingresso: 2 | proposto |
 | `address-field.md` | `filament/address-field.md` | Address Field Component - Geolocalizzazione con Reverse Geocoding | link in ingresso: 1 | proposto |
 | `address-input-component.md` | `filament/address-input-component.md` | AddressInput Component - Filament Field con Geolocalizzazione | link in ingresso: 3 | proposto |
 | `address-input-implementation-summary.md` | `filament/address-input-implementation-summary.md` | AddressInput Component Implementation Summary | link in ingresso: 0 | proposto |
-| `address-resource-1.md` | `filament/address-resource-1.md` | Risorsa Filament per il Modello Address | nome corrotto o sospetto; link in ingresso: 0 | proposto |
+| `address-resource.md` | `filament/address-resource.md` | Risorsa Filament per il Modello Address | nome corrotto o sospetto; link in ingresso: 0 | proposto |
+| `address-resource.md` | `filament/address-resource.md` | Risorsa Filament per il Modello Address | nome corrotto o sospetto; link in ingresso: 0 | proposto |
 | `address-resource-analysis.md` | `filament/address-resource-analysis.md` | Analisi AddressResource.php | omonimo con contenuto diverso: `addressresource-analysis.md`; link in ingresso: 0 | proposto |
 | `address-resource-improvements.md` | `filament/address-resource-improvements.md` | Suggerimenti di Miglioramento per AddressResource.php | omonimo con contenuto diverso: `addressresource-improvements.md`; link in ingresso: 0 | proposto |
 | `address-resource-summary.md` | `filament/address-resource-summary.md` | Sintesi Analisi AddressResource - Modulo Geo | omonimo con contenuto diverso: `addressresource-summary.md`; link in ingresso: 0 | proposto |
 | `address-resource-sumy.md` | `filament/address-resource-sumy.md` | Sintesi Analisi AddressResource - Modulo Geo | nome corrotto o sospetto; omonimo con contenuto diverso: `addressresource-sumy.md`; link in ingresso: 0 | proposto |
-| `address-resource.md` | `filament/address-resource.md` | address resource | DESTINAZIONE GIA OCCUPATA da un file diverso: confrontare prima di spostare; stub (<200 caratteri); omonimo con contenuto diverso: `address_resource.md`; link in ingresso: 4 | proposto |
-| `address_autocomplete.md` | `filament/address_autocomplete.md` | address autocomplete | canonico delle copie byte-identiche; link in ingresso: 3 | proposto |
-| `address_resource.md` | `filament/address_resource.md` | Risorsa Filament per il Modello Address | omonimo con contenuto diverso: `address-resource.md`; link in ingresso: 0 | proposto |
+| `address-resource.md` | `filament/address-resource.md` | address resource | DESTINAZIONE GIA OCCUPATA da un file diverso: confrontare prima di spostare; stub (<200 caratteri); omonimo con contenuto diverso: `address-resource.md`; link in ingresso: 4 | proposto |
+| `address-autocomplete.md` | `filament/address-autocomplete.md` | address autocomplete | canonico delle copie byte-identiche; link in ingresso: 3 | proposto |
+| `address-resource.md` | `filament/address-resource.md` | Risorsa Filament per il Modello Address | omonimo con contenuto diverso: `address-resource.md`; link in ingresso: 0 | proposto |
 | `addressresource-analysis.md` | `filament/addressresource-analysis.md` | Analisi AddressResource.php | omonimo con contenuto diverso: `address-resource-analysis.md`; link in ingresso: 0 | proposto |
 | `addressresource-improvements.md` | `filament/addressresource-improvements.md` | Suggerimenti di Miglioramento per AddressResource.php | omonimo con contenuto diverso: `address-resource-improvements.md`; link in ingresso: 0 | proposto |
 | `addressresource-summary.md` | `filament/addressresource-summary.md` | addressresource summary | stub (<200 caratteri); omonimo con contenuto diverso: `address-resource-summary.md`; link in ingresso: 0 | proposto |
@@ -614,9 +618,9 @@ Motivo del gruppo: componente/risorsa Filament, picker, mappa: casa naturale fil
 | `filament-view-record-implementation.md` | `filament/filament-view-record-implementation.md` | Filament ViewRecord Implementation - Geo Module | link in ingresso: 0 | proposto |
 | `filament.md` | `filament/filament.md` | filament | link in ingresso: 9 | proposto |
 | `filament_4x_compatibility.md` | `filament/filament_4x_compatibility.md` | Compatibilità Filament 4.x - Modulo Geo | omonimo con contenuto diverso: `filament-4x-compatibility.md`; link in ingresso: 3 | proposto |
-| `filament_integration.md` | `wiki/_archive/duplicates/filament_integration.md` | Integrazione con Filament | copia byte-identica di `filament-integration.md`; link in ingresso: 0 | proposto |
+| `filament-integration.md` | `wiki/_archive/duplicates/filament-integration.md` | Integrazione con Filament | copia byte-identica di `filament-integration.md`; link in ingresso: 0 | proposto |
 | `form-schema-reuse.md` | `filament/form-schema-reuse.md` | Riutilizzo degli Schemi Form tra Moduli | canonico delle copie byte-identiche; link in ingresso: 6 | proposto |
-| `form_schema_reuse.md` | `wiki/_archive/duplicates/form_schema_reuse.md` | Riutilizzo degli Schemi Form tra Moduli | copia byte-identica di `form-schema-reuse.md`; link in ingresso: 0 | proposto |
+| `form-schema-reuse.md` | `wiki/_archive/duplicates/form-schema-reuse.md` | Riutilizzo degli Schemi Form tra Moduli | copia byte-identica di `form-schema-reuse.md`; link in ingresso: 0 | proposto |
 | `geo-map-widget.md` | `filament/geo-map-widget.md` | GeoMapWidget | link in ingresso: 0 | proposto |
 | `helper-text-normalization-fix-.md` | `filament/helper-text-normalization-fix-.md` | Helper Text Normalization Fix - Modulo Geo | omonimo con contenuto diverso: `helper-text-normalization-fix.md`; link in ingresso: 0 | proposto |
 | `helper-text-normalization-fix.md` | `filament/helper-text-normalization-fix.md` | Helper Text Normalization Fix - Modulo Geo | omonimo con contenuto diverso: `helper-text-normalization-fix-.md`; link in ingresso: 0 | proposto |
@@ -626,7 +630,7 @@ Motivo del gruppo: componente/risorsa Filament, picker, mappa: casa naturale fil
 | `leaflet-marker-map-input.md` | `filament/leaflet-marker-map-input.md` | LeafletMarkerMapInput Componente Filament | link in ingresso: 1 | proposto |
 | `location-select.md` | `filament/location-select.md` | Location Select Component | canonico delle copie byte-identiche; link in ingresso: 10 | proposto |
 | `location-spinner-ux.md` | `filament/location-spinner-ux.md` | Location Spinner UX Pattern | link in ingresso: 1 | proposto |
-| `location_select.md` | `wiki/_archive/duplicates/location_select.md` | Location Select Component | copia byte-identica di `location-select.md`; link in ingresso: 0 | proposto |
+| `location-select.md` | `wiki/_archive/duplicates/location-select.md` | Location Select Component | copia byte-identica di `location-select.md`; link in ingresso: 0 | proposto |
 | `map-lit-lessons-learned.md` | `filament/map-lit-lessons-learned.md` | Map-Lit: Lessons Learned & Error Resolution | link in ingresso: 1 | proposto |
 | `map-picker-lit.md` | `filament/map-picker-lit.md` | CoordinatePickerLit Component Implementation | link in ingresso: 0 | proposto |
 | `map-positioner.md` | `filament/map-positioner.md` | MapPositioner (Filament v5) | link in ingresso: 0 | proposto |
@@ -669,23 +673,23 @@ Motivo del gruppo: architettura/guida concettuale: casa naturale architecture/. 
 | Vecchio | Nuovo proposto | Scopo | Nota | Stato |
 |---|---|---|---|---|
 | `about.md` | `architecture/about.md` | BashScripts Fila3 | link in ingresso: 0 | proposto |
-| `advanced-features-backup.md` | `architecture/advanced-features-backup.md` | advanced features backup | stub (<200 caratteri); omonimo con contenuto diverso: `advanced_features_backup.md`; link in ingresso: 0 | proposto |
-| `advanced-features.md` | `architecture/advanced-features.md` | advanced features | stub (<200 caratteri); omonimo con contenuto diverso: `ADVANCED_FEATURES.md`; link in ingresso: 0 | proposto |
-| `ADVANCED_FEATURES.md` | `architecture/ADVANCED_FEATURES.md` | Funzionalità Avanzate del Modulo Geo | omonimo con contenuto diverso: `advanced-features.md`; collisione di maiuscole nella destinazione; link in ingresso: 1 | proposto |
+| `advanced-features-backup.md` | `architecture/advanced-features-backup.md` | advanced features backup | stub (<200 caratteri); omonimo con contenuto diverso: `advanced_features.md`; link in ingresso: 0 | proposto |
+| `advanced-features.md` | `architecture/advanced-features.md` | advanced features | stub (<200 caratteri); omonimo con contenuto diverso: `advanced_features.md`; link in ingresso: 0 | proposto |
+| `advanced_features.md` | `architecture/advanced_features.md` | Funzionalità Avanzate del Modulo Geo | omonimo con contenuto diverso: `advanced-features.md`; collisione di maiuscole nella destinazione; link in ingresso: 1 | proposto |
 | `advanced_features.md` | `architecture/advanced_features.md` | Funzionalità Avanzate del Modulo Geo | omonimo con contenuto diverso: `advanced-features.md`; collisione di maiuscole nella destinazione; link in ingresso: 3 | proposto |
-| `advanced_features_backup.md` | `architecture/advanced_features_backup.md` | Funzionalità Avanzate del Modulo Geo | omonimo con contenuto diverso: `advanced-features-backup.md`; link in ingresso: 0 | proposto |
+| `advanced_features.md` | `architecture/advanced_features.md` | Funzionalità Avanzate del Modulo Geo | omonimo con contenuto diverso: `advanced-features-backup.md`; link in ingresso: 0 | proposto |
 | `app-integration.md` | `architecture/app-integration.md` | app | link in ingresso: 3 | proposto |
 | `app.md` | `architecture/app.md` | app | stub (<200 caratteri); link in ingresso: 3 | proposto |
 | `architectural-philosophy.md` | `architecture/architectural-philosophy.md` | Architectural Philosophy - Geo Module | link in ingresso: 1 | proposto |
 | `architectural-violation-fix-plan.md` | `architecture/architectural-violation-fix-plan.md` | PIANO DI CORREZIONE: Violazione Architetturale Critica | link in ingresso: 0 | proposto |
 | `architecture.md` | `architecture/architecture.md` | Geo Module Architecture | link in ingresso: 29 | proposto |
 | `comprehensive-backup.md` | `architecture/comprehensive-backup.md` | comprehensive backup | stub (<200 caratteri); link in ingresso: 0 | proposto |
-| `comprehensive-guide-backup.md` | `architecture/comprehensive-guide-backup.md` | comprehensive guide backup | stub (<200 caratteri); omonimo con contenuto diverso: `comprehensive_guide_backup.md`; link in ingresso: 0 | proposto |
-| `comprehensive-guide.md` | `architecture/comprehensive-guide.md` | comprehensive guide | stub (<200 caratteri); omonimo con contenuto diverso: `COMPREHENSIVE_GUIDE.md`; link in ingresso: 0 | proposto |
+| `comprehensive-guide-backup.md` | `architecture/comprehensive-guide-backup.md` | comprehensive guide backup | stub (<200 caratteri); omonimo con contenuto diverso: `comprehensive_guide.md`; link in ingresso: 0 | proposto |
+| `comprehensive-guide.md` | `architecture/comprehensive-guide.md` | comprehensive guide | stub (<200 caratteri); omonimo con contenuto diverso: `comprehensive_guide.md`; link in ingresso: 0 | proposto |
 | `comprehensive.md` | `architecture/comprehensive.md` | comprehensive | stub (<200 caratteri); link in ingresso: 0 | proposto |
-| `COMPREHENSIVE_GUIDE.md` | `architecture/COMPREHENSIVE_GUIDE.md` | Comprehensive Guide for Geo Module | omonimo con contenuto diverso: `comprehensive-guide.md`; collisione di maiuscole nella destinazione; link in ingresso: 0 | proposto |
+| `comprehensive_guide.md` | `architecture/comprehensive_guide.md` | Comprehensive Guide for Geo Module | omonimo con contenuto diverso: `comprehensive-guide.md`; collisione di maiuscole nella destinazione; link in ingresso: 0 | proposto |
 | `comprehensive_guide.md` | `architecture/comprehensive_guide.md` | Comprehensive Guide for Geo Module | omonimo con contenuto diverso: `comprehensive-guide.md`; collisione di maiuscole nella destinazione; link in ingresso: 3 | proposto |
-| `comprehensive_guide_backup.md` | `architecture/comprehensive_guide_backup.md` | Comprehensive Guide for Geo Module | omonimo con contenuto diverso: `comprehensive-guide-backup.md`; link in ingresso: 0 | proposto |
+| `comprehensive_guide.md` | `architecture/comprehensive_guide.md` | Comprehensive Guide for Geo Module | omonimo con contenuto diverso: `comprehensive-guide-backup.md`; link in ingresso: 0 | proposto |
 | `dependencies.md` | `architecture/dependencies.md` | Dependencies (Module Geo) | link in ingresso: 1 | proposto |
 | `dependency-intelligence.md` | `architecture/dependency-intelligence.md` | Dependency Intelligence - Module Geo | link in ingresso: 1 | proposto |
 | `eloquent-integration.md` | `architecture/eloquent-integration.md` | __eloquent | link in ingresso: 0 | proposto |
@@ -695,17 +699,17 @@ Motivo del gruppo: architettura/guida concettuale: casa naturale architecture/. 
 | `implementation-sumy.md` | `architecture/implementation-sumy.md` | Riepilogo Implementazione AddressesField | canonico delle copie byte-identiche; nome corrotto o sospetto; link in ingresso: 0 | proposto |
 | `implementation.md` | `architecture/implementation.md` | implementation | stub (<200 caratteri); link in ingresso: 0 | proposto |
 | `implementation_summary.md` | `architecture/implementation_summary.md` | Riepilogo Implementazione AddressesField | omonimo con contenuto diverso: `implementation-summary.md`; link in ingresso: 0 | proposto |
-| `implementation_sumy.md` | `wiki/_archive/duplicates/implementation_sumy.md` | Riepilogo Implementazione AddressesField | copia byte-identica di `implementation-sumy.md`; nome corrotto o sospetto; link in ingresso: 0 | proposto |
+| `implementation-sumy.md` | `wiki/_archive/duplicates/implementation-sumy.md` | Riepilogo Implementazione AddressesField | copia byte-identica di `implementation-sumy.md`; nome corrotto o sospetto; link in ingresso: 0 | proposto |
 | `laravel-packages-integration.md` | `architecture/laravel-packages-integration.md` | laravel_packages | link in ingresso: 0 | proposto |
-| `laravel-packages.md` | `wiki/_archive/duplicates/laravel-packages.md` | laravel packages | copia byte-identica di `laravel_packages.md`; link in ingresso: 0 | proposto |
-| `laravel_packages.md` | `architecture/laravel_packages.md` | laravel packages | canonico delle copie byte-identiche; link in ingresso: 3 | proposto |
+| `laravel-packages.md` | `wiki/_archive/duplicates/laravel-packages.md` | laravel packages | copia byte-identica di `laravel-packages.md`; link in ingresso: 0 | proposto |
+| `laravel-packages.md` | `architecture/laravel-packages.md` | laravel packages | canonico delle copie byte-identiche; link in ingresso: 3 | proposto |
 | `logging-performance.md` | `architecture/logging-performance.md` | Logging Performance Optimization | link in ingresso: 0 | proposto |
 | `module-geo-1.md` | `architecture/module-geo-1.md` | Modulo Geo | nome corrotto o sospetto; link in ingresso: 0 | proposto |
-| `module-geo.md` | `wiki/_archive/duplicates/module-geo.md` | Modulo Geo | copia byte-identica di `module_geo.md`; link in ingresso: 0 | proposto |
+| `module-geo.md` | `wiki/_archive/duplicates/module-geo.md` | Modulo Geo | copia byte-identica di `module-geo.md`; link in ingresso: 0 | proposto |
 | `module-reusability-guidelines.md` | `architecture/module-reusability-guidelines.md` | Linee Guida per la Riusabilità dei Moduli Laraxot | link in ingresso: 0 | proposto |
 | `module-reusability-implementation-plan.md` | `architecture/module-reusability-implementation-plan.md` | Piano di Implementazione Riusabilità Moduli | link in ingresso: 0 | proposto |
 | `module.md` | `architecture/module.md` | module | stub (<200 caratteri); link in ingresso: 0 | proposto |
-| `module_geo.md` | `architecture/module_geo.md` | Modulo Geo | canonico delle copie byte-identiche; link in ingresso: 16 | proposto |
+| `module-geo.md` | `architecture/module-geo.md` | Modulo Geo | canonico delle copie byte-identiche; link in ingresso: 16 | proposto |
 | `PHILOSOPHY.md` | `architecture/PHILOSOPHY.md` | Geo Module Philosophy | omonimo con contenuto diverso: `philosophy.md`; collisione di maiuscole nella destinazione; link in ingresso: 0 | proposto |
 | `philosophy.md` | `architecture/philosophy.md` | philosophy | stub (<200 caratteri); omonimo con contenuto diverso: `PHILOSOPHY.md`; collisione di maiuscole nella destinazione; link in ingresso: 1 | proposto |
 | `PROJECT-STRUCTURE.md` | `architecture/PROJECT-STRUCTURE.md` | Project Structure - Module Geo | omonimo con contenuto diverso: `project-structure.md`; collisione di maiuscole nella destinazione; link in ingresso: 0 | proposto |
@@ -726,11 +730,11 @@ Motivo del gruppo: riepilogo di lavoro passato: storico, da archiviare. Stato di
 | `changelog.md` | `wiki/_archive/reports/changelog.md` | Changelog | identico anche a `raw/root-import/changelog.md`; stub (<200 caratteri); omonimo con contenuto diverso: `CHANGELOG.md`; link in ingresso: 0 | proposto |
 | `github-actions-setup.md` | `wiki/_archive/reports/github-actions-setup.md` | GitHub Actions Setup - Semantic Versioning & Auto-Release | link in ingresso: 0 | proposto |
 | `github-interaction-log.md` | `wiki/_archive/reports/github-interaction-log.md` | GitHub Interaction Log - Module Geo | canonico delle copie byte-identiche; link in ingresso: 0 | proposto |
-| `GITHUB_INTERACTION_LOG.md` | `wiki/_archive/reports/GITHUB_INTERACTION_LOG.md` | GitHub Interaction Log - Module Geo | omonimo con contenuto diverso: `github-interaction-log.md`; link in ingresso: 0 | proposto |
+| `github_interaction_log.md` | `wiki/_archive/reports/github_interaction_log.md` | GitHub Interaction Log - Module Geo | omonimo con contenuto diverso: `github-interaction-log.md`; link in ingresso: 0 | proposto |
 | `github_interaction_log.md` | `wiki/_archive/duplicates/github_interaction_log.md` | GitHub Interaction Log - Module Geo | copia byte-identica di `github-interaction-log.md`; link in ingresso: 0 | proposto |
 | `session-summary-refactoring.md` | `wiki/_archive/reports/session-summary-refactoring.md` | SESSION SUMMARY - Refactoring Module Inheritance | canonico delle copie byte-identiche; link in ingresso: 0 | proposto |
 | `SESSION_SUMMARY_REFACTORING.md` | `wiki/_archive/reports/SESSION_SUMMARY_REFACTORING.md` | SESSION SUMMARY - Refactoring Module Inheritance | omonimo con contenuto diverso: `session-summary-refactoring.md`; link in ingresso: 0 | proposto |
-| `session_summary_refactoring.md` | `wiki/_archive/duplicates/session_summary_refactoring.md` | SESSION SUMMARY - Refactoring Module Inheritance | copia byte-identica di `session-summary-refactoring.md`; link in ingresso: 0 | proposto |
+| `session-summary-refactoring.md` | `wiki/_archive/duplicates/session-summary-refactoring.md` | SESSION SUMMARY - Refactoring Module Inheritance | copia byte-identica di `session-summary-refactoring.md`; link in ingresso: 0 | proposto |
 
 ## Gruppo Z: File di configurazione e tooling copiati nella radice (50)
 
@@ -754,10 +758,10 @@ Motivo del gruppo: non e documentazione: copia di tooling del modulo. Stato di t
 | `cursor.mdc` | `config/cursor.mdc` | Cursor - Regole, Best Practice e Integrazione MCP | assente nella radice del modulo; link in ingresso: 0 | proposto |
 | `enums.mdc` | `config/enums.mdc` | (senza titolo, 172 byte) | assente nella radice del modulo; link in ingresso: 0 | proposto |
 | `index.html` | `config/index.html` | (senza titolo, 126 byte) | assente nella radice del modulo; link in ingresso: 0 | proposto |
-| `LICENSE` | `config/LICENSE` | (senza titolo, 1063 byte) | omonimo con contenuto diverso: `LICENSE.md`; collisione di maiuscole nella destinazione; assente nella radice del modulo; link in ingresso: 4 | proposto |
-| `license` | `config/license` | (senza titolo, 1063 byte) | omonimo con contenuto diverso: `LICENSE.md`; collisione di maiuscole nella destinazione; assente nella radice del modulo; link in ingresso: 0 | proposto |
-| `LICENSE.md` | `config/LICENSE.md` | LICENSE | omonimo con contenuto diverso: `license.md`; collisione di maiuscole nella destinazione; assente nella radice del modulo; link in ingresso: 0 | proposto |
-| `license.md` | `config/license.md` | license | identico anche a `raw/history/license.md`; omonimo con contenuto diverso: `LICENSE.md`; collisione di maiuscole nella destinazione; assente nella radice del modulo; link in ingresso: 0 | proposto |
+| `LICENSE` | `config/LICENSE` | (senza titolo, 1063 byte) | omonimo con contenuto diverso: `license.md`; collisione di maiuscole nella destinazione; assente nella radice del modulo; link in ingresso: 4 | proposto |
+| `LICENSE` | `config/license` | (senza titolo, 1063 byte) | omonimo con contenuto diverso: `license.md`; collisione di maiuscole nella destinazione; assente nella radice del modulo; link in ingresso: 0 | proposto |
+| `license.md` | `config/license.md` | LICENSE | omonimo con contenuto diverso: `license.md`; collisione di maiuscole nella destinazione; assente nella radice del modulo; link in ingresso: 0 | proposto |
+| `license.md` | `config/license.md` | LICENSE | identico anche a `raw/history/license.md`; omonimo con contenuto diverso: `license.md`; collisione di maiuscole nella destinazione; assente nella radice del modulo; link in ingresso: 0 | proposto |
 | `location-select.mdc` | `config/location-select.mdc` | Regola: Path LocationForm | assente nella radice del modulo; link in ingresso: 0 | proposto |
 | `mcp-config.json` | `config/mcp-config.json` | (senza titolo, 943 byte) | assente nella radice del modulo; link in ingresso: 0 | proposto |
 | `module.json` | `config/module.json` | (senza titolo, 6629 byte) | diverso dal file di pari nome nella radice del modulo; link in ingresso: 0 | proposto |
@@ -795,8 +799,9 @@ Motivo del gruppo: scratch di prova (file di test vuoti o quasi) o nome malforma
 
 | Vecchio | Nuovo proposto | Scopo | Nota | Stato |
 |---|---|---|---|---|
-| `--eloquent.md` | `wiki/_archive/duplicates/--eloquent.md` | eloquent | copia byte-identica di `__eloquent.md`; nome corrotto o sospetto; link in ingresso: 0 | proposto |
-| `__eloquent.md` | `_integration/__eloquent.md` | eloquent | DESTINAZIONE GIA OCCUPATA da un file diverso: confrontare prima di spostare; canonico delle copie byte-identiche; nome corrotto o sospetto; link in ingresso: 3 | proposto |
+| `--eloquent.md` | `wiki/_archive/duplicates/--eloquent.md` | eloquent | copia byte-identica di `--eloquent.md`; nome corrotto o sospetto; link in ingresso: 0 | proposto |
+| `--eloquent.md` | `_integration/--eloquent.md` | eloquent | DESTINAZIONE GIA OCCUPATA da un file diverso: confrontare prima di spostare; canonico delle copie byte-identiche; nome corrotto o sospetto; link in ingresso: 3 | proposto |
+| `test.md` | `wiki/_archive/unclassified/test-27.md` | test 27 02 2024 | identico anche a `raw/root-import/test-27.md`; stub (<200 caratteri); link in ingresso: 0 | proposto |
 | `test.md` | `wiki/_archive/unclassified/test-27-02.md` | test 27 02 2024 | identico anche a `raw/root-import/test-27-02.md`; stub (<200 caratteri); link in ingresso: 0 | proposto |
 | `test.md` | `wiki/_archive/unclassified/test.md` | test | identico anche a `raw/root-import/test.md`; stub (<200 caratteri); link in ingresso: 0 | proposto |
 | `test1.md` | `wiki/_archive/unclassified/test1.md` | test1 | identico anche a `raw/root-import/test1.md`; stub (<200 caratteri); link in ingresso: 0 | proposto |
@@ -807,4 +812,4 @@ Motivo del gruppo: scratch di prova (file di test vuoti o quasi) o nome malforma
 1. Una persona approva i gruppi uno alla volta e cambia lo stato in `approvato` nella riga o nel `decision-log.md`.
 2. Per ogni gruppo approvato: `git mv` file per file (nessun comando che cancelli), poi `docs-organizer.py links ... --fix`.
 3. Rimisurare: `docs-organizer.py links laravel/Modules/Geo/docs` deve restituire zero eventi `fixed`; gli `unresolved` residui puntano a file inesistenti e vanno annotati (`--annotate`) o riscritti, mai inventando bersagli.
-4. Aggiornare `INDEX.md` e `wiki/log.md` con la voce dello spostamento.
+4. Aggiornare `index.md` e `wiki/log.md` con la voce dello spostamento.

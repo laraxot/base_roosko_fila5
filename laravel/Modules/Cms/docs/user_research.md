@@ -1,18 +1,10 @@
 ---
-<<<<<<< .merge_file_KVCdSc
-title: "user research"
-=======
 title: "User Research"
->>>>>>> .merge_file_qFcdW1
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
-<<<<<<< .merge_file_KVCdSc
+updated: 2026-12-24
 qmd: "user research"
-=======
-qmd: "User Research"
->>>>>>> .merge_file_qFcdW1
 issues: []
 discussions: []
 ---
@@ -23,24 +15,6 @@ discussions: []
 **Version:** 1.0.0  
 **Owner:** Product Team
 
----
-
-<<<<<<< .merge_file_KVCdSc
-title: "user research"
-=======
-title: "USER RESEARCH"
->>>>>>> .merge_file_qFcdW1
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-<<<<<<< .merge_file_KVCdSc
-qmd: "user research"
-=======
-qmd: "USER RESEARCH"
->>>>>>> .merge_file_qFcdW1
-issues: []
-discussions: []
 ## Research Goals
 
 1. Understand content creator workflows
@@ -118,4 +92,3 @@ Non-technical users need onboarding.
 - Add content analytics
 
 ---
-

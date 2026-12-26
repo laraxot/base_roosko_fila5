@@ -14,7 +14,7 @@ related:
   - ./index-legacy-2.md
   - ../blocks/index.md
   - ../README.md
-  - ../INDEX.md
+  - ../index.md
   - ../roadmap/README.md
 ---
 <!-- ponytail: variante legacy con contenuto duplicato/divergente dal canonico index.md, conservata per non perdere link storici. Consolidare manualmente e poi rimuovere. -->
@@ -24,8 +24,8 @@ related:
 ## Collegamenti Correlati
 - [Indice CMS](../index.md)
 - [README CMS](../README.md)
-- [Sezioni](../sections.md)
-- [Gestione Sezioni](../section-management.md)
+- [Sezioni](../wiki/reference/raccolta-funzionalita-parte-f.md#sections-2212cf9680)
+- [Gestione Sezioni](../wiki/reference/raccolta-funzionalita-parte-f.md#section-management-4eb0750391)
 - [Documentazione Generale](../../../../../docs/README.md)
 - [Collegamenti Documentazione](../../../../../../docs/collegamenti-documentazione.md)
 - [Implementazione nell'UI](../../../ui/docs/sections/index.md)
@@ -37,14 +37,14 @@ Le sezioni sono componenti strutturali che compongono le pagine del sito. Ogni s
 ## Sezioni Principali
 
 ### Header
-- [Header](./header.md) - Documentazione generale dell'header
-- [Header Section](./header-section.md) - Struttura e implementazione della sezione header
-- [Header con Lingua e Dropdown Utente](./header_language_user_dropdown.md) - Implementazione completa del dropdown utente e selettore lingua
-- [Header con Lingua e Avatar](./header_language_avatar_implementation.md) - Implementazione dell'avatar utente e selettore lingua
-- [Selettore Lingua con Bandiere](./header_language_selector_with_flags.md) - Implementazione del selettore lingua con bandiere
+- [Header](../wiki/reference/raccolta-funzionalita-parte-f.md#header-e64e0f0caa) - Documentazione generale dell'header
+- [Header Section](../wiki/reference/raccolta-funzionalita-parte-f.md#header-section-9a6deec4be) - Struttura e implementazione della sezione header
+- [Header con Lingua e Dropdown Utente](../wiki/reference/raccolta-funzionalita-parte-f.md#header-language-user-dropdown-188a4e413d) - Implementazione completa del dropdown utente e selettore lingua
+- [Header con Lingua e Avatar](../wiki/reference/raccolta-funzionalita-parte-f.md#header-language-avatar-implementation-4006c5ac62) - Implementazione dell'avatar utente e selettore lingua
+- [Selettore Lingua con Bandiere](../wiki/reference/raccolta-funzionalita-parte-f.md#header-language-selector-with-flags-544351e321) - Implementazione del selettore lingua con bandiere
 
 ### Footer
-- [Footer Section](./footer-section.md) - Struttura e implementazione della sezione footer
+- [Footer Section](../wiki/reference/raccolta-funzionalita-parte-f.md#footer-section-76dc63648b) - Struttura e implementazione della sezione footer
 
 ## Struttura delle Sezioni
 

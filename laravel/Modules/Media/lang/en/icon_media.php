@@ -28,6 +28,12 @@ return [
             'helper_text' => '',
             'tooltip' => '',
         ],
+        'open_link' => [
+            'tooltip' => '',
+            'helper_text' => '',
+            'description' => '',
+            'label' => 'Open link',
+        ],
     ],
     'navigation' => [
         'label' => 'Missing Navigation Label',
@@ -35,7 +41,20 @@ return [
         'group' => 'Missing Group',
         'icon' => 'heroicon-o-puzzle-piece',
         'sort' => 100,
+        'name' => 'Icon media',
+        'plural' => 'Icon media',
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'actions' => [
+        'create' => [
+            'label' => 'Create icon media',
+        ],
+        'edit' => [
+            'label' => 'Edit icon media',
+        ],
+        'delete' => [
+            'label' => 'Delete icon media',
+        ],
+    ],
 ];

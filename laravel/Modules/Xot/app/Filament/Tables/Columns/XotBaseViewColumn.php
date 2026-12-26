@@ -14,8 +14,8 @@ use Modules\Xot\Actions\View\GetViewByClassAction;
  * This class wraps Filament's ViewColumn to provide a XotBase layer.
  *
  * NOTE: Filament\Tables\Columns\Column::__construct() is final — do not
- * override it here. Subclasses set their own `protected string $view` as
- * usual (see Modules\Notify\Filament\Tables\Columns\ContactColumn).
+ * override it here. Subclasses do not redeclare the view; the base resolves
+ * the conventional view from the concrete class.
  *
  * @method static static make(string $name) Create a new instance of the column
  */

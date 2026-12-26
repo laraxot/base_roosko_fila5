@@ -11,6 +11,9 @@ use Nwidart\Modules\Facades\Module;
 use Nwidart\Modules\Laravel\Module as LaravelModule;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Raccoglie i modelli di tutti i moduli, delegando per modulo a `GetAllModelsByModuleNameAction`.
+ */
 class GetAllModelsAction
 {
     use QueueableAction;

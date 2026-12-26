@@ -6,6 +6,9 @@ namespace Modules\Xot\Actions\Route;
 
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Costruisce il nome di una route annidata: `[admin.]container0...containerN.azione`.
+ */
 class BuildNestedRouteNameAction
 {
     use QueueableAction;

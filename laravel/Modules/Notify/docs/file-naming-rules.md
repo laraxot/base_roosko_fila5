@@ -3,7 +3,8 @@ title: "file naming rules"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
+updated: 2026-11-23
 qmd: "file naming rules"
 issues: []
 discussions: []
@@ -49,7 +50,7 @@ Su filesystem case-insensitive (Windows, macOS default), file con nomi che diffe
 - roadmap.md (maiuscolo - convenzione universale)
 - CHANGELOG.md (maiuscolo - convenzione universale)
 - LICENSE.md (maiuscolo - convenzione universale)
-- CONTRIBUTING.md (maiuscolo - convenzione universale)
+- contributing-2.md (maiuscolo - convenzione universale)
 - SECURITY.md (maiuscolo - convenzione universale)
 
 - Tutti gli altri: kebab-case minuscolo

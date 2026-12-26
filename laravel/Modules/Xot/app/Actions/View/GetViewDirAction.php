@@ -7,6 +7,9 @@ namespace Modules\Xot\Actions\View;
 use Illuminate\Support\Str;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Converte un nome di vista `ns::a.b` nella cartella che la contiene su disco.
+ */
 class GetViewDirAction
 {
     use QueueableAction;

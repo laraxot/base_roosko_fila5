@@ -3,7 +3,7 @@ title: "sms configuration access pattern"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "sms configuration access pattern"
 issues: []
 discussions: []
@@ -51,11 +51,7 @@ $timeout = (int) config('sms.timeout', 30);
 1. **Coerenza**: Tutte le configurazioni relative agli SMS devono provenire dal file `config/sms.php`
 2. **Modularità**: Ogni modulo gestisce le proprie configurazioni
 3. **Manutenibilità**: Facilita la manutenzione avendo un'unica fonte di verità per le configurazioni
-<<<<<<< .merge_file_8ODtnC
-4. **Standardizzazione**: Segue la struttura standardizzata documentata in [SMS_CONFIG_STRUCTURE.md](./SMS_CONFIG_STRUCTURE.md)
-=======
-4. **Standardizzazione**: Segue la struttura standardizzata documentata in [SMS_CONFIG_STRUCTURE.md](./sms_config_structure.md)
->>>>>>> .merge_file_YIWvDe
+4. **Standardizzazione**: Segue la struttura standardizzata documentata in [sms-config-structure-2.md](./sms-config-structure-2.md)
 
 ## Checklist di Verifica
 
@@ -69,12 +65,6 @@ Per ogni azione SMS, verificare che:
 
 ## Collegamenti
 
-<<<<<<< .merge_file_8ODtnC
-- [Struttura della Configurazione SMS](./SMS_CONFIG_STRUCTURE.md)
-- [Requisiti di Configurazione Netfun](./NETFUN_CONFIG_REQUIREMENTS.md)
-- [Pattern Factory per SMS](./SMS_ACTION_FACTORY_ANALYSIS.md)
-=======
-- [Struttura della Configurazione SMS](./sms_config_structure.md)
-- [Requisiti di Configurazione Netfun](./netfun_config_requirements.md)
-- [Pattern Factory per SMS](./sms_action_factory_analysis.md)
->>>>>>> .merge_file_YIWvDe
+- [Struttura della Configurazione SMS](./sms-config-structure-2.md)
+- [Requisiti di Configurazione Netfun](./netfun-config-requirements-2.md)
+- [Pattern Factory per SMS](./sms-action-factory-analysis-2.md)

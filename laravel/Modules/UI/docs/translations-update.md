@@ -3,6 +3,7 @@ title: "Aggiornamento Traduzioni Modulo UI - Gennaio 2026"
 qmd: "ui translations update january 2026 md"
 type: note
 tags: [documentation]
+created: 2026
 ---
 
 # Aggiornamento Traduzioni Modulo UI - Gennaio 2026
@@ -148,7 +149,7 @@ Tutte le traduzioni seguono la struttura espansa:
 ## Collegamenti
 
 - [Laraxot Translation Philosophy](../../Xot/docs/translation-philosophy.md)
-- [Translation Standards](../../Xot/docs/translation-standards.md)
+- [Translation Standards](../../Xot/docs/wiki/reference/raccolta-funzionalita.md#translation-standards-dce886a952)
 - [UI Module Documentation](../README.md)
 
 *Intervento completato il: 2026-01-22*

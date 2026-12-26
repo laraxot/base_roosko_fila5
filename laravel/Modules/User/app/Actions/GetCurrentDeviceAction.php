@@ -11,6 +11,11 @@ use Jenssegers\Agent\Agent;
 use Modules\User\Models\Device;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * @see docs/contracts/registro-accessi.md
+ *
+ * @contract docs/contracts/registro-accessi.md
+ */
 class GetCurrentDeviceAction
 {
     use QueueableAction;
@@ -18,7 +23,8 @@ class GetCurrentDeviceAction
     public function __construct(
         private readonly Agent $agent,
         private readonly Device $deviceModel,
-    ) {}
+    ) {
+    }
 
     /**
      * Execute the action.

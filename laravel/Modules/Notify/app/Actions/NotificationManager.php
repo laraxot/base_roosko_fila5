@@ -4,13 +4,18 @@ declare(strict_types=1);
 
 namespace Modules\Notify\Actions;
 
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Notify\Exceptions\NotificationTemplateNotFoundException;
 use Modules\Notify\Models\Notification;
 use Modules\Notify\Models\NotificationTemplate;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * @see docs/contracts/notification-manager.md
+ *
+ * @contract docs/contracts/notification-manager.md
+ */
 class NotificationManager
 {
     use QueueableAction;
@@ -118,9 +123,9 @@ class NotificationManager
      * Recupera i template per categoria.
      *
      * @param  string  $category  La categoria dei template
-     * @return Collection<int, NotificationTemplate>
+     * @return EloquentCollection<int, NotificationTemplate>
      */
-    public function getTemplatesByCategory(string $category): Collection
+    public function getTemplatesByCategory(string $category): EloquentCollection
     {
         return NotificationTemplate::where('category', $category)->where('is_active', true)->get();
     }
@@ -129,9 +134,9 @@ class NotificationManager
      * Recupera i template per canale.
      *
      * @param  string  $channel  Il canale di notifica
-     * @return Collection<int, NotificationTemplate>
+     * @return EloquentCollection<int, NotificationTemplate>
      */
-    public function getTemplatesByChannel(string $channel): Collection
+    public function getTemplatesByChannel(string $channel): EloquentCollection
     {
         return NotificationTemplate::forChannel($channel)->where('is_active', true)->get();
     }

@@ -123,7 +123,7 @@ The 49 actions fall into clear clusters. Understanding this taxonomy prevents du
 - **S3 Testing (6):** `TestS3ConnectionAction`, `TestS3PermissionsAction`, `TestS3FileOperationsAction`, `TestBucketPermissionsAction`, `TestFileUploadDownloadAction`, `TestConnectionDetailsAction`
 - **CloudFront (4):** `TestCloudFrontConfigAction`, `TestCloudFrontConnectionAction`, `TestCloudFrontSignedUrlsAction`, `GetCloudFrontSignedUrlAction`
 - **IAM (2):** `TestIamCredentialsAction`, `TestIamPoliciesAction`
-- **Diagnostics & Resolution (5):** `RunFullAwsDiagnosticAction`, `RunS3SaveTestAction`, `ResolveAwsS3ErrorSolutionAction`, `BuildConfigDebugDataAction`, `FormatDebugOutputAction`
+- **Diagnostics & Resolution (5):** `RunFullAwsDiagnosticAction`, `RunS3SaveTestAction`, `GetAwsS3ErrorSolutionAction`, `BuildConfigDebugDataAction`, `FormatDebugOutputAction`
 - **AWS Config (1):** `GetAwsConfigSnapshotAction`
 
 **Why:** Cloud storage is the single largest source of silent failures. A diagnostic action for every configuration vector pays for itself immediately.

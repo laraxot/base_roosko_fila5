@@ -5,6 +5,8 @@ declare(strict_types=1);
 return [
     'navigation' => [
         'group' => 'Impostazioni provider socialite',
+        'label' => 'Accesso con i social',
+        'icon' => 'socialite provider settings.navigation',
     ],
     'fields' => [
         'google' => [
@@ -104,4 +106,25 @@ return [
             ],
         ],
     ],
+    'actions' => [
+        'showPassword' => [
+            'label' => 'Mostra password',
+        ],
+        'hidePassword' => [
+            'label' => 'Nascondi password',
+        ],
+        'copy' => [
+            'label' => 'Copia',
+        ],
+        'save' => [
+            'label' => 'Salva',
+        ],
+        'profile' => [
+            'label' => 'Profilo',
+        ],
+        'logout' => [
+            'label' => 'Esci',
+        ],
+    ],
+    'title' => 'Accesso con i social',
 ];

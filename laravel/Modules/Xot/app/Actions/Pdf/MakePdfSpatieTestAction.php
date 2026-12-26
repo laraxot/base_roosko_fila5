@@ -11,6 +11,9 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 use function Safe\base64_decode;
 
+/**
+ * Costruisce una risposta di download PDF di prova con `spatie/laravel-pdf` (Browsershot) da una vista di test.
+ */
 class MakePdfSpatieTestAction
 {
     use QueueableAction;

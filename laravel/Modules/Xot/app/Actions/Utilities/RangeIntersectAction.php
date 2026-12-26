@@ -6,6 +6,9 @@ namespace Modules\Xot\Actions\Utilities;
 
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Calcola l'intersezione tra due intervalli interi `[a0, b0]` e `[a1, b1]`.
+ */
 class RangeIntersectAction
 {
     use QueueableAction;

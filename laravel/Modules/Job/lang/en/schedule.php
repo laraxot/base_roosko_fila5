@@ -262,10 +262,10 @@ return [
         ],
     ],
     'model' => [
-        'label' => 'schedule.model',
+        'label' => 'Scheduled task',
     ],
-    'label' => 'Missing Label',
-    'plural_label' => 'Missing Plural label',
+    'label' => 'Scheduled task',
+    'plural_label' => 'Scheduled tasks',
     'crud_widget' => [
         'heading' => 'Schedule tasks',
         'new_task' => 'New task',
@@ -282,4 +282,7 @@ return [
     'status_widget' => [
         'heading' => 'Schedule status',
     ],
+    'title' => 'New scheduled task',
+    'heading' => 'New scheduled task',
+    'sub_heading' => 'Command run on a fixed schedule',
 ];

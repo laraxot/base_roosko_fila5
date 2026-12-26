@@ -12,6 +12,7 @@ use Illuminate\Support\Str;
 use Modules\Notify\Models\InboundEmail;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use Symfony\Component\Mime\Address;
+use ZBateson\MailMimeParser\Header\IHeader;
 use ZBateson\MailMimeParser\IMessage;
 use ZBateson\MailMimeParser\MailMimeParser;
 
@@ -29,6 +30,10 @@ use function Safe\preg_match;
  * - Mailgun form: sender, recipient, subject, body-plain, body-html, body-mime
  * - Raw MIME: request content-type message/rfc822 o body che inizia con "From:"
  *
+ * @see docs/contracts/process-inbound-mail-action.md
+ *
+ * @contract docs/contracts/process-inbound-mail-action.md
+ *
  * @phpstan-type InboundMailData array{
  *     message_id: string|null,
  *     from_email: string|null,
@@ -40,6 +45,10 @@ use function Safe\preg_match;
  *     headers: array<array-key, mixed>|null,
  *     payload: array<array-key, mixed>|null
  * }
+ *
+ * @see docs/contracts/process-inbound-mail-action.md
+ *
+ * @contract docs/contracts/process-inbound-mail-action.md
  */
 class ProcessInboundMailAction
 {
@@ -64,25 +73,36 @@ class ProcessInboundMailAction
 
         $rawPath = $this->storeRaw($provider, $request);
 
-        InboundEmail::updateOrCreate(
-            [
+        $values = [
+            'from_email' => $email['from_email'],
+            'from_name' => $email['from_name'],
+            'to_email' => $email['to_email'],
+            'subject' => $email['subject'],
+            'text_body' => $email['text_body'],
+            'html_body' => $email['html_body'],
+            'headers' => $email['headers'],
+            'raw_path' => $rawPath,
+            'payload' => $email['payload'],
+            'received_at' => now(),
+            'status' => 'received',
+        ];
+
+        // Senza Message-ID non c'e' chiave di dedup: `updateOrCreate` con `message_id` null troverebbe un'altra email
+        // priva di id dello stesso provider e la sovrascriverebbe. Meglio una riga in piu' che un messaggio perso.
+        if ($email['message_id'] === null) {
+            InboundEmail::create([
                 'provider' => $provider,
-                'message_id' => $email['message_id'],
-            ],
-            [
-                'from_email' => $email['from_email'],
-                'from_name' => $email['from_name'],
-                'to_email' => $email['to_email'],
-                'subject' => $email['subject'],
-                'text_body' => $email['text_body'],
-                'html_body' => $email['html_body'],
-                'headers' => $email['headers'],
-                'raw_path' => $rawPath,
-                'payload' => $email['payload'],
-                'received_at' => now(),
-                'status' => 'received',
-            ]
-        );
+                ...$values,
+            ]);
+        } else {
+            InboundEmail::updateOrCreate(
+                [
+                    'provider' => $provider,
+                    'message_id' => $email['message_id'],
+                ],
+                $values,
+            );
+        }
 
         return response()->json(['ok' => true], 200);
     }
@@ -182,9 +202,18 @@ class ProcessInboundMailAction
         $subject = $message->getHeaderValue('subject');
         [$fromEmail, $fromName] = $this->splitAddress(is_string($from) ? $from : '');
 
+        /** @var array<string, string> $headers */
         $headers = [];
         foreach ($message->getAllHeaders() as $header) {
-            $headers[$header->getName()] = $header->getValue();
+            if (! $header instanceof IHeader) {
+                continue;
+            }
+            $name = $header->getName();
+            $value = $header->getValue();
+            if ($name === '' || ! is_string($value)) {
+                continue;
+            }
+            $headers[$name] = $value;
         }
 
         return [
@@ -196,7 +225,10 @@ class ProcessInboundMailAction
             'text_body' => $message->getTextContent(),
             'html_body' => $message->getHtmlContent(),
             'headers' => $headers !== [] ? $headers : null,
-            'payload' => ['provider' => $provider, 'mime_length' => strlen($raw)],
+            'payload' => [
+                'provider' => $provider,
+                'mime_length' => strlen($raw),
+            ],
         ];
     }
 

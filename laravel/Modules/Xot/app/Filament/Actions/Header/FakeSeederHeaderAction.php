@@ -43,7 +43,9 @@ class FakeSeederHeaderAction extends XotBaseAction
                 $qty = max(1, (int) $qtyRaw);
                 Assert::greaterThanEq($qty, 1, 'Quantity must be greater than 0');
 
-                app(FakeSeederAction::class)->onQueue()->execute($modelClass, $qty);
+                /** @var FakeSeederAction $action */
+                $action = app(FakeSeederAction::class)->onQueue();
+                $action->execute($modelClass, $qty);
 
                 $title = 'On Queue '.$qty.' '.$modelClass;
                 Notification::make()

@@ -61,9 +61,6 @@ return [
             'label' => 'Elimina Team User',
             'icon' => 'delete',
         ],
-        'logout' => [
-            'icon' => 'logout',
-        ],
         'createAnother' => [
             'icon' => 'createAnother',
         ],
@@ -90,9 +87,6 @@ return [
         ],
         'reorderRecords' => [
             'icon' => 'reorderRecords',
-        ],
-        'profile' => [
-            'icon' => 'profile',
         ],
     ],
     'sections' => [

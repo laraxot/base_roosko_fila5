@@ -18,6 +18,6 @@ qmd: "indice BMAD Media audit purpose piano stories"
 - [Brainstorming](./brainstorming.md)
 - [Piano di miglioramento](./piano-miglioramento.md)
 - [ECC audit](../ecc/media-ecc-audit.md)
-- [Story audit modulo](./stories/module-bmad-audit.story.md)
+- [Story audit modulo](../stories/0069-module-bmad-audit.story.md)
 - [ECC](../ecc/00-index.md)
 - [Purpose root](../purpose.md)

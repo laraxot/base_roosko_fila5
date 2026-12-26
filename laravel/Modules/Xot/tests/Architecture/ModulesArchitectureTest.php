@@ -47,8 +47,7 @@ function archKnownModuleCycles(): array
     return [
         'Activity<->User',
         'Lang<->Xot',
-        'Limesurvey<-><nome progetto>',
-        'Media<->User',
+        'Limesurvey<->Quaeris',
         'Media<->Xot',
         'Notify<->User',
         'Notify<->Xot',
@@ -206,7 +205,15 @@ it('introduces no new module dependency cycles and drops the fixed ones from the
     sort($found);
 
     expect(array_values(array_diff($found, archKnownModuleCycles())))->toBe([], 'nuovi cicli tra moduli')
-        ->and(array_values(array_diff(archKnownModuleCycles(), $found)))
+        // Solo i cicli tra moduli presenti in questo progetto (Limesurvey e Quaeris stanno in un altro)
+        ->and(array_values(array_diff(array_filter(
+            archKnownModuleCycles(),
+            static fn (string $cycle): bool => array_reduce(
+                explode('<->', $cycle),
+                static fn (bool $all, string $module): bool => $all && is_dir(dirname(__DIR__, 3).'/'.$module),
+                true,
+            ),
+        ), $found)))
         ->toBe([], 'cicli risolti: toglili dalla baseline');
 });
 

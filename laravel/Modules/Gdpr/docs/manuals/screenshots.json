@@ -1,0 +1,144 @@
+{
+  "shots": [
+    {
+      "name": "gdpr-login",
+      "path": "gdpr/admin/login",
+      "auth": false,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:25:14.355Z",
+        "status": 200,
+        "url": "http://trade.local/gdpr/admin/login",
+        "bytes": 9306,
+        "sha256": "32c02e107e32648f1d6af58df2f0ce2cc06fa519fde90a7b36be206f8b2f9cd5"
+      }
+    },
+    {
+      "name": "gdpr-dashboard",
+      "path": "gdpr/admin",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:25:21.498Z",
+        "status": 200,
+        "url": "http://trade.local/gdpr/admin",
+        "bytes": 15174,
+        "sha256": "51a08f180edc748c6980949f4d78749ee060aff1327bd1ee091bd735bfa86faa"
+      }
+    },
+    {
+      "name": "gdpr-consents-list",
+      "path": "gdpr/admin/consents",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:25:25.979Z",
+        "status": 200,
+        "url": "http://trade.local/gdpr/admin/consents",
+        "bytes": 24232,
+        "sha256": "7ddc78bb1ba9bcdad059e1d64030908342c1f2f3ff48d8c43c154d4bd8f97525"
+      }
+    },
+    {
+      "name": "gdpr-consents-create",
+      "path": "gdpr/admin/consents/create",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:25:30.485Z",
+        "status": 200,
+        "url": "http://trade.local/gdpr/admin/consents/create",
+        "bytes": 21268,
+        "sha256": "c59c84da399909cb2d16a6f41c75e0054f955c25cb9241caba66d23a21e0c6ce"
+      }
+    },
+    {
+      "name": "gdpr-treatments-list",
+      "path": "gdpr/admin/treatments",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:25:35.393Z",
+        "status": 200,
+        "url": "http://trade.local/gdpr/admin/treatments",
+        "bytes": 25104,
+        "sha256": "82d792177f93ea962064133b78b859eba811f5aafb16b1216515cb78845fb716"
+      }
+    },
+    {
+      "name": "gdpr-treatments-create",
+      "path": "gdpr/admin/treatments/create",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:25:39.378Z",
+        "status": 200,
+        "url": "http://trade.local/gdpr/admin/treatments/create",
+        "bytes": 24274,
+        "sha256": "99c02dc64c8d273eea933dd1fff8197a3cc93c406c3d110deae1959c7411b52b"
+      }
+    },
+    {
+      "name": "gdpr-events-list",
+      "path": "gdpr/admin/events",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:25:43.434Z",
+        "status": 200,
+        "url": "http://trade.local/gdpr/admin/events",
+        "bytes": 24000,
+        "sha256": "98c636222fd44fdc4997c62d474975b71d778ac92ef6bf0f75a2f991472ae41d"
+      }
+    },
+    {
+      "name": "gdpr-profiles-list",
+      "path": "gdpr/admin/profiles",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-11-25T22:30:43.328Z",
+        "status": 200,
+        "url": "http://laravelpizza.local/gdpr/admin/profiles",
+        "bytes": 26982,
+        "sha256": "a7f10947248cd384041c6ab77b3a24d41b3977db3c54d4ec0331639baea9bc98"
+      }
+    },
+    {
+      "name": "gdpr-setting",
+      "path": "gdpr/admin/setting",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:25:55.210Z",
+        "status": 200,
+        "url": "http://trade.local/gdpr/admin/setting",
+        "bytes": 38500,
+        "sha256": "4a158ccce65ce5efd79dabbf28215aa0727a582e23d4b8f72e1d96631089dc96"
+      }
+    },
+    {
+      "name": "gdpr-profile",
+      "path": "gdpr/admin/profile/profiles",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-11-25T22:30:49.725Z",
+        "status": 200,
+        "url": "http://laravelpizza.local/gdpr/admin/profile/profiles",
+        "bytes": 26060,
+        "sha256": "91e532d00cf4738c677a4d8f14e22129b133a573a75446ad53f267cae1f4c595"
+      }
+    }
+  ]
+}

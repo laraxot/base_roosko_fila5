@@ -1,83 +1,44 @@
 ---
-issues: []
-discussions: []
-title: "notifications — schema Notify, runtime User"
+title: "Destinatari delle notifiche del pannello e degli utenti"
 type: concept
-tags: [notify, notifications, migration, database, user-connection, xotbasemigration]
-created: 2026-06-10
-updated: 2026-06-10
-qmd: notifications database notify owner xotbasemigration user forbidden
+module: Notify
+created: 2026-12-22
+updated: 2026-12-22
+tags: [notify, database, tenancy]
+qmd: "notifications notifiable_id uuid pannello xot user"
+issues:
+  - "https://github.com/laraxot/module_quaeris_fila5/issues/163"
+  - "https://github.com/laraxot/module_quaeris_fila5/issues/72"
+discussions:
+  - "https://github.com/laraxot/module_notify_fila5/discussions/57"
 ---
 
-# notifications — schema Notify, runtime User
+# Destinatari delle notifiche
 
-## Religione (boundary)
+Il modulo Notify mantiene due migrazioni per due modelli che leggono
+`notifications` su connessioni distinte nel progetto Quaeris.
 
-| Ruolo | Modulo | Artefatto |
-|-------|--------|-----------|
-| **Schema owner** | **Notify** | unica `create_notifications_table` (`XotBaseMigration`) |
-| **Runtime Eloquent** | **User** | `Modules\User\Models\Notification` |
-| **Connessione** | `user` | `fixcity_user` |
-| **Connessione** | `user` | `app_user` |
+| Uso | Modello | Connessione | Migrazione |
+|---|---|---|---|
+| Pannello Notify | [Notify Notification](../../../app/Models/Notification.php) | `xot` | [Schema pannello](../../../database/migrations/2026_12_22_221100_create_notifications_table.php) |
+| Notifiche utente | [User Notification](../../../../User/app/Models/Notification.php) | `user` | [Schema utente](../../../database/migrations/2026_06_10_134000_create_notifications_table.php) |
 
-Notify **persiste** il canale DB; User **è** il notifiable. La migrazione **non** va in User.
+## Contratto
 
-## Anti-pattern esplicito (vietato)
+[NotificationResource](../../../app/Filament/Resources/NotificationResource.php)
+filtra per `notifiable_id`. L'identificativo deve conservare l'intero UUID.
+In MariaDB, una colonna intera può troncarlo e far coincidere destinatari
+di gestori diversi. Il [test di segregazione](../../../../Quaeris/tests/Feature/Gara/Issue16372ServicePanelSegregationTest.php)
+verifica il valore riletto e la visibilità per due gestori.
 
-```
-❌ laravel/Modules/User/database/migrations/2026_07_02_000000_create_notifications_table.php
-❌ return new class extends Migration
-❌ Schema::create manuale senza tableCreate/tableUpdate
-```
+## Contraddizioni e aggiornamento
 
-## Fonte di verità (unica)
+La nota sulla migrazione unica del 10 giugno riguarda la connessione `user`.
+La precedente migrazione del pannello del 2022 generava un intero con
+`morphs`. La migrazione del pannello ora crea `uuidMorphs` e converte
+in stringhe le colonne intere esistenti, preservando il valore registrato.
+Un UUID già troncato resta irrecuperabile dalla sola colonna. Prima di
+riattribuire dati storici serve una fonte attendibile del destinatario.
 
-`laravel/Modules/Notify/database/migrations/2026_06_10_134000_create_notifications_table.php`
-
-- `protected ?string $model_class = Modules\User\Models\Notification::class`
-- `tableCreate` + `tableUpdate` idempotente
-- `updateTimestamps()` in `tableUpdate`
-
-## Regola operativa
-
-| Azione | Consentito |
-|--------|------------|
-| Manca colonna | Edit owner Notify → bump timestamp → `php artisan migrate` |
-| `create_notifications` in User/ | **Vietato** |
-| `extends Migration` | **Vietato** |
-| `migrate --force` | **Vietato** |
-
-## Bump timestamp
-
-```bash
-cd laravel/Modules/Notify/database/migrations
-mv 2026_06_10_134000_create_notifications_table.php \
-   2026_06_10_135000_create_notifications_table.php
-cd ../../../..
-php artisan migrate
-```
-
-## Runtime guard
-
-`Modules\User\Support\NotificationSchema::isReadable()` — header FO e widget non queryano pre-migrate.
-
-## Collegamenti
-
-- [no-notifications-migration-in-user-module](../../User/docs/wiki/rules/no-notifications-migration-in-user-module.md)
-- [notifications-runtime-model](../../User/docs/wiki/concepts/notifications-runtime-model.md)
-- [one-migration-per-model](../../../../../docs/wiki/memories/one-migration-per-model-bump-timestamp.md)
-
-
-## Pagina FO collegata (User + Sixteen)
-
-La migrazione Notify abilita il DB; la **pagina** e il **link header** sono altrove:
-
-| Pezzo | Owner |
-|-------|-------|
-| Tabella `notifications` | Notify (questo modulo) |
-| Model `Notification` / unread | User |
-| Folio `name('notifications')` | User `pages/notifications/` |
-| `route('notifications')` header | Sixteen |
-
-- [notifications-folio-page.md](../../User/docs/wiki/concepts/notifications-folio-page.md)
-- [folio-list-vs-route-list.md](../../Cms/docs/wiki/concepts/folio-list-vs-route-list.md)
+Verifica su [MariaDB sintetico](../../../../../../docs/rules/eseguire-i-test-rule.md#3-mariadb)
+con schema nuovo e con aggiornamento di una riga numerica preesistente.

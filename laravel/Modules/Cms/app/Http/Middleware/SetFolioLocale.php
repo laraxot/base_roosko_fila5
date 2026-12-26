@@ -13,8 +13,8 @@ use Webmozart\Assert\Assert;
  * Middleware to set locale from URL for Folio pages.
  *
  * Priority:
- * 1. If user is logged in and has a saved lang, use that
- * 2. If URL has locale prefix, use that
+ * 1. If the URL has a supported locale prefix, use that (the URL overrides the user preference)
+ * 2. If user is logged in and has a saved lang among the supported ones, use that
  * 3. Use default locale
  */
 class SetFolioLocale

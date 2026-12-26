@@ -3,11 +3,11 @@ title: "RegisterWidget: cosa possiede il modulo e cosa il tema"
 type: note
 tags: [registrazione, traduzioni, test, project-agnostic]
 created: 2026-11-19
-updated: 2026-11-19
+updated: 2026-12-23
 qmd: "register widget copy ownership"
 related:
   - "register-widget.md"
-  - "stories/register-copy-project-agnostic.story.md"
+  - "stories/0021-register-copy-project-agnostic.story.md"
 ---
 
 # RegisterWidget: cosa possiede il modulo e cosa il tema
@@ -64,3 +64,11 @@ Rimosse il 2026-11-19 perche' descrivevano un altro prodotto e nessun codice le 
   nessuna parola di un progetto nei file di lingua.
 
 Guardia: `Modules/Gdpr/tests/Feature/RegisterWidgetContractTest.php`.
+
+## Interruttore della registrazione pubblica
+
+Il modulo User e' owner della decisione `IsPublicRegistrationEnabledAction` (`auth.registration_enabled`): il middleware Folio e i widget User/Gdpr la consultano. Il controllo si ripete in `submit()` **prima** di throttling, validazione, creazione account e consensi: nascondere il form o negare il GET non basta se il browser ha gia' caricato il componente. Un utente autenticato non puo' inviare nuovamente la registrazione pubblica.
+
+Quaeris imposta `registration_enabled => false` nella configurazione radice per VIV-NT-A06-01 (REQ-01); la creazione autorizzata da parte del fornitore/amministratore e la decisione SSO restano indipendenti. La semantica condivisa esplicita `true` o assente/null rimane compatibile. Le fixture dedicate alla registrazione aperta la abilitano esplicitamente, mai nell'intero TestCase. La prova di regressione in `tests/Feature/RegisterPageTest.php` carica il form con switch aperto, chiude lo switch e controlla HTTP 404 e assenza dell'utente sintetico. La verifica runtime e' ancora da eseguire.
+
+Vedi [checkpoint di verifica](../../../../docs/stories/phpstan-toolchain-verification.story.md#registrazione-pubblica-viv-nt-a06-01).

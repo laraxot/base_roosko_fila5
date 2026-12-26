@@ -4,52 +4,31 @@ declare(strict_types=1);
 
 namespace Modules\Cms\Tests\Feature\Auth;
 
-use Livewire\Volt\Volt as LivewireVolt;
 use Modules\Cms\Tests\TestCase;
 
+use function Pest\Laravel\actingAs;
+use function Pest\Laravel\assertAuthenticatedAs;
+use function Pest\Laravel\assertGuest;
 use function Pest\Laravel\get;
+use function Pest\Laravel\post;
 
 uses(TestCase::class);
 
-test('login screen can be rendered', function (): void {
-    $lang = app()->getLocale();
-    get('/'.$lang.'/auth/login')->assertStatus(200);
+test('guests cannot access logout confirmation', function (): void {
+    get('/it/auth/logout')->assertRedirect();
+    assertGuest();
 });
 
-test('users can authenticate using the login screen', function (): void {
-    $user = $this->createTestUser();
+test('viewing logout keeps the current session until a POST confirms it', function (): void {
+    $user = cmsCreateTestUser();
+    actingAs($user);
 
-    $response = LivewireVolt::test('auth.login')
-        ->set('email', $user->email)
-        ->set('password', 'password')
-        ->call('authenticate');
+    get('/it/auth/logout')
+        ->assertOk()
+        ->assertSee('method="POST" action="'.route('logout').'"', false)
+        ->assertSee('name="_token"', false);
+    assertAuthenticatedAs($user);
 
-    $response->assertHasNoErrors(); // ->assertRedirect(route('dashboard', absolute: false))
-
-    // expect(Auth::user())->not->toBeNull();
+    post(route('logout'), ['_token' => csrf_token()])->assertRedirect();
+    assertGuest();
 });
-
-/*
- * test('users cannot authenticate with invalid password', function (): void {
- * $user = $this->createTestUser();
- *
- * $response = LivewireVolt::test('auth.login')
- * ->set('email', $user->email)
- * ->set('password', 'wrong-password')
- * ->call('login');
- *
- * $response->assertHasErrors('email');
- *
- * expect(Auth::guest())->toBeTrue();
- * });
- *
- * test('users can logout', function (): void {
- * $user = $this->createTestUser();
- *
- * $response = actingAs($user)->post('/logout');
- *
- * $response->assertRedirect('/');
- *
- * expect(Auth::guest())->toBeTrue();
- * });
- */

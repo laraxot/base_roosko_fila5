@@ -26,15 +26,6 @@ declare(strict_types=1);
                     @foreach($_theme->getMenu('headernav_right') as $item)
                         <x-ui.nav-link href="{{ $_theme->getMenuUrl($item) }}">{{ $item['title'] }}</x-ui.nav-link>
                     @endforeach
-
-                    {{-- 
-                    <x-ui.nav-link href="/">Home</x-ui.nav-link>
-                    <x-ui.nav-link href="/genesis/about">About</x-ui.nav-link>
-                    @if(view()->exists('pages.blog.index'))
-                        <x-ui.nav-link href="/blog">Blog</x-ui.nav-link>
-                    @endif
-                    <x-ui.nav-link href="/genesis/power-ups">Power-ups</x-ui.nav-link> 
-                    --}}
                 </nav>
             </div>
            

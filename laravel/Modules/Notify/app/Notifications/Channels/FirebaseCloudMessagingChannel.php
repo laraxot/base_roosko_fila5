@@ -32,7 +32,7 @@ final class FirebaseCloudMessagingChannel
     public function __construct(
         private readonly Messaging $firebaseCloudMessaging,
     ) {
-        self::$logger = Log::driver('firebase') ?? Log::getDefaultDriver();
+        self::$logger = Log::channel(is_array(config('logging.channels.firebase')) ? 'firebase' : null);
     }
 
     public function send(Model&CanReceivePushNotifications $notifiable, MobilePushNotification $notification): void

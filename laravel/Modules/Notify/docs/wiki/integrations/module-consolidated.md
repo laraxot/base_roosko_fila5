@@ -7,7 +7,7 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
-updated: 2026-08-24
+updated: 2026-11-23
 status: draft
 ---
 
@@ -408,7 +408,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -460,7 +460,7 @@ Notify Fila5 Documentation
 │   │   └── BMAD-WORKFLOW-COMPLETE.md
 │   │
 │   └── Design Comuni Italia Project:
-│       ├── design_comuni_index.md - Index for all Design Comuni docs
+│       ├── design-comuni-index-3.md - Index for all Design Comuni docs
 │       ├── design-comuni-prd.md - Product Requirements Document
 │       ├── design-comuni-architecture.md - Architecture Design
 │       ├── design-comuni-ui-spec.md - UI Specification
@@ -508,7 +508,7 @@ Notify Fila5 Documentation
 ├── 📁 Planning (.planning/)
 │   ├── project.md - Project overview and history
 │   ├── roadmap.md - 12-week implementation plan (6 phases)
-│   ├── state.md - Current state tracking
+│   ├── state-2.md - Current state tracking
 │   └── research/
 │       └── design-comuni-pages.md - Complete page analysis (674 lines)
 │
@@ -580,8 +580,8 @@ Notify Fila5 Documentation
 | Module | Files | Index | Key Topics |
 |--------|-------|-------|------------|
 | **Blog** | XXX | [index.md](Modules/Blog/docs/README.md) | Articles, categories |
-| **Geo** | XXX | [index.md](Modules/Geo/docs/README.md) | Maps, locations |
-| **Media** | XXX | [index.md](Modules/Media/docs/README.md) | Files, uploads |
+| **Geo** | XXX | [index-2.md](Modules/Geo/docs/README.md) | Maps, locations |
+| **Media** | XXX | [index-2.md](Modules/Media/docs/README.md) | Files, uploads |
 | **Notify** | XXX | [index.md](Modules/Notify/docs/README.md) | Notifications |
 | **Comment** | XXX | [index.md](Modules/Comment/docs/README.md) | Comments, reactions |
 | **Rating** | XXX | [index.md](Modules/Rating/docs/README.md) | Reviews, ratings |
@@ -665,7 +665,7 @@ Notify Fila5 Documentation
 
 | Document | File | Lines | Purpose |
 |----------|------|-------|---------|
-| **Index** | `_bmad-output/design_comuni_index.md` | 300+ | Central navigation for Design Comuni docs |
+| **Index** | `_bmad-output/design-comuni-index-3.md` | 300+ | Central navigation for Design Comuni docs |
 | **PRD** | `_bmad-output/design-comuni-prd.md` | 800+ | Product requirements (38 pages, WCAG 2.1 AA) |
 | **Architecture** | `_bmad-output/design-comuni-architecture.md` | 900+ | System architecture, data flow, security |
 | **UI Spec** | `_bmad-output/design-comuni-ui-spec.md` | 700+ | Component specs, design tokens, accessibility |
@@ -693,7 +693,7 @@ Notify Fila5 Documentation
 | **Sprint 6** | Week 11-12 | QA & Documentation | 9 |
 
 **Cross-References:**
-- → [Design Comuni Index](_bmad-output/design_comuni_index.md) - Central navigation
+- → [Design Comuni Index](_bmad-output/design-comuni-index-3.md) - Central navigation
 - → [PRD](_bmad-output/design-comuni-prd.md) - Requirements
 - → [Architecture](_bmad-output/design-comuni-architecture.md) - System design
 - → [UI Spec](_bmad-output/design-comuni-ui-spec.md) - Component specs

@@ -62,6 +62,8 @@ return [
         'group' => 'Missing Group',
         'icon' => 'heroicon-o-puzzle-piece',
         'sort' => 100,
+        'name' => 'Snapshot resource',
+        'plural' => 'Snapshot resource',
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',

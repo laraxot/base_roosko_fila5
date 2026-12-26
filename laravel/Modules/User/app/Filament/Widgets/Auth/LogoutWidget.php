@@ -25,11 +25,6 @@ use Modules\Xot\Filament\Widgets\XotBaseSchemaWidget;
 class LogoutWidget extends XotBaseSchemaWidget
 {
     /**
-     * The view for this widget.
-     */
-    protected string $view = 'user::filament.widgets.auth.logout';
-
-    /**
      * Mount the widget and initialize the form.
      */
     public function mount(): void

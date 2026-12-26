@@ -5,8 +5,9 @@ declare(strict_types=1);
 namespace Modules\Activity\Actions;
 
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use InvalidArgumentException;
@@ -18,6 +19,10 @@ use Spatie\QueueableAction\QueueableAction;
  * Activity Logger Action.
  *
  * Logs user activities and system events using Queueable Actions
+ *
+ * @see docs/contracts/activity-logger.md
+ *
+ * @contract docs/contracts/activity-logger.md
  */
 class ActivityLogger
 {
@@ -47,12 +52,11 @@ class ActivityLogger
         }
         if ($userId === null) {
             $authId = Auth::id();
-            // Auth::id() e' int|string|null; un mock o un driver buggato puo' restituire altro.
+            // Un guard personalizzato puo' restituire un oggetto: non e' un id da salvare in causer_id
             $userId = is_int($authId) || is_string($authId) ? $authId : null;
         }
 
-        /** @var Activity $activity */
-        $activity = Activity::create([
+        $activity = Activity::typedQuery()->create([
             'log_name' => 'default',
             'description' => $description ?? $type,
             'subject_type' => $subject ? $subject::class : null,
@@ -128,9 +132,9 @@ class ActivityLogger
     /**
      * Get activities for user.
      *
-     * @return Collection<int, Activity>
+     * @return EloquentCollection<int, Activity>
      */
-    public function getUserActivities(UserContract $user, int $limit = 50): Collection
+    public function getUserActivities(UserContract $user, int $limit = 50): EloquentCollection
     {
         if ($limit <= 0) {
             throw new InvalidArgumentException('Limit must be positive');
@@ -155,9 +159,9 @@ class ActivityLogger
     /**
      * Get activities for model.
      *
-     * @return Collection<int, Activity>
+     * @return EloquentCollection<int, Activity>
      */
-    public function getModelActivities(Model $model, int $limit = 50): Collection
+    public function getModelActivities(Model $model, int $limit = 50): EloquentCollection
     {
         $query = Activity::typedQuery()
             ->with('causer')
@@ -172,9 +176,9 @@ class ActivityLogger
     /**
      * Get activities by type.
      *
-     * @return Collection<int, Activity>
+     * @return EloquentCollection<int, Activity>
      */
-    public function getByType(string $type, int $limit = 50): Collection
+    public function getByType(string $type, int $limit = 50): EloquentCollection
     {
         if ($type === '') {
             throw new InvalidArgumentException('Type cannot be empty');
@@ -195,9 +199,9 @@ class ActivityLogger
     /**
      * Get recent activities.
      *
-     * @return Collection<int, Activity>
+     * @return EloquentCollection<int, Activity>
      */
-    public function getRecent(int $limit = 50): Collection
+    public function getRecent(int $limit = 50): EloquentCollection
     {
         if ($limit <= 0) {
             throw new InvalidArgumentException('Limit must be positive');
@@ -253,7 +257,7 @@ class ActivityLogger
                 /** @var Builder<Activity> $clonedQuery */
                 $clonedQuery = $query->clone();
 
-                /** @var \Illuminate\Support\Collection<int, object{event: string, count: int}> $results */
+                /** @var Collection<int, object{event: string, count: int}> $results */
                 $results = $clonedQuery
                     ->selectRaw('event, COUNT(*) as count')
                     ->groupBy('event')
@@ -261,7 +265,7 @@ class ActivityLogger
 
                 // Explicitly map and cast to ensure types
                 /** @var array<string, int> $byType */
-                $byType = $results->mapWithKeys(function (object $item, int $_key): array {
+                $byType = $results->mapWithKeys(function (object $item): array {
                     // PHPStan L10: isset() per magic attributes invece di property_exists()
                     if (! isset($item->event, $item->count)) {
                         return [];

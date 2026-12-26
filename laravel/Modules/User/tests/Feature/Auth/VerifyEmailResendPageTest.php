@@ -24,7 +24,8 @@ it('only redirects an already verified user and sends nothing', function (): voi
     Event::fake([Verified::class]);
     $user = UserFactory::new()->createOne(['email_verified_at' => now()]);
 
-    Volt::actingAs($user)->test('auth.verify')->call('resend')->assertRedirect('/');
+    // dove si torna (home o home della lingua) lo decide il tema
+    Volt::actingAs($user)->test('auth.verify')->call('resend')->assertRedirect();
 
     Notification::assertNothingSent();
     Event::assertNotDispatched(Verified::class);

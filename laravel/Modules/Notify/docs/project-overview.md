@@ -557,7 +557,7 @@ php artisan serve
 - GitHub Discussions (features)
 
 ### Contributing
-See `CONTRIBUTING.md`
+See `contributing-2.md`
 
 ### License
 MIT (to be confirmed)

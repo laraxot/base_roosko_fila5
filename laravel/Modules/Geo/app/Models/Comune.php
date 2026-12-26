@@ -6,76 +6,49 @@ namespace Modules\Geo\Models;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
+use Modules\Geo\Actions\GeoData\GetItalianMunicipalitiesPathAction;
 use Modules\Geo\Database\Factories\ComuneFactory;
+use Modules\Geo\Rules\ComuneIstatCode;
 use Modules\Tenant\Models\Traits\SushiToJson;
 use Modules\Xot\Contracts\ProfileContract;
+use Webmozart\Assert\Assert;
+
+use function Safe\preg_match;
+use function Safe\preg_split;
 
 /**
  * Modello per i comuni italiani con Sushi.
  *
- * Implementa il pattern Facade per fornire un'interfaccia unificata a tutti i dati geografici:
- * regioni, province, città, CAP, codici ISTAT, ecc.
- * Tutti i dati sono estratti da file JSON e gestiti tramite Sushi.
+ * Catalogo default: `comuni-istat.json` (chiavi camelCase / sigla). In `getRows()`
+ * le chiavi vengono normalizzate a snake_case allineato a `$fillable` / `$schema`
+ * (module_quaeris_fila5#139).
  *
  * @property string|null $nome
- * @property float|null $codice
+ * @property string|null $codice
  * @property array<array-key, mixed>|null $zona
  * @property array<array-key, mixed>|null $regione
  * @property array<array-key, mixed>|null $provincia
- * @property string|null $sigla
- * @property string|null $codiceCatastale
+ * @property string|null $sigla_provincia
+ * @property string|null $codice_catastale
  * @property array<array-key, mixed>|null $cap
  * @property int|null $popolazione
  * @property int|null $id
- * @property string|null $title
- * @property string|null $slug
- * @property string|null $content
  * @property string|null $created_at
  * @property string|null $updated_at
  * @property string|null $created_by
  * @property string|null $updated_by
  * @property ProfileContract|null $creator
  * @property ProfileContract|null $updater
+ * @property ProfileContract|null $deleter
  *
  * @method static Builder<static>|Comune newModelQuery()
  * @method static Builder<static>|Comune newQuery()
  * @method static Builder<static>|Comune query()
- * @method static Builder<static>|Comune whereCap($value)
- * @method static Builder<static>|Comune whereCodice($value)
- * @method static Builder<static>|Comune whereCodiceCatastale($value)
- * @method static Builder<static>|Comune whereContent($value)
- * @method static Builder<static>|Comune whereCreatedAt($value)
- * @method static Builder<static>|Comune whereCreatedBy($value)
- * @method static Builder<static>|Comune whereId($value)
- * @method static Builder<static>|Comune whereNome($value)
- * @method static Builder<static>|Comune wherePopolazione($value)
- * @method static Builder<static>|Comune whereProvincia($value)
- * @method static Builder<static>|Comune whereRegione($value)
- * @method static Builder<static>|Comune whereSigla($value)
- * @method static Builder<static>|Comune whereSlug($value)
- * @method static Builder<static>|Comune whereTitle($value)
- * @method static Builder<static>|Comune whereUpdatedAt($value)
- * @method static Builder<static>|Comune whereUpdatedBy($value)
- * @method static Builder<static>|Comune whereZona($value)
- *
- * @property ProfileContract|null $deleter
- *
  * @method static ComuneFactory factory($count = null, $state = [])
  *
- * @property int|null $altitudine
- * @property string|null $codice_catastale
- * @property float|null $lat
- * @property float|null $lng
- * @property string|null $sigla_provincia
- * @property float|null $superficie
- * @property string|null $zona_altimetrica
- *
- * @method static Builder<static>|Comune whereAltitudine($value)
- * @method static Builder<static>|Comune whereLat($value)
- * @method static Builder<static>|Comune whereLng($value)
- * @method static Builder<static>|Comune whereSiglaProvincia($value)
- * @method static Builder<static>|Comune whereSuperficie($value)
- * @method static Builder<static>|Comune whereZonaAltimetrica($value)
+ * @property string|null $sigla
+ * @property string|null $codiceCatastale
+ * @property int|null $popolazione
  *
  * @mixin \Eloquent
  */
@@ -88,53 +61,57 @@ class Comune extends BaseModel
     /** @var array<int, string> */
     public $translatable = [];
 
-    /** @var list<string> */
+    /**
+     * Campi del catalogo normalizzato. Coordinate/altimetria solo se presenti nel JSON
+     * legacy; sul file ISTAT restano null.
+     *
+     * @var list<string>
+     */
     protected $fillable = [
         'id',
         'codice',
         'nome',
+        'zona',
         'regione',
         'provincia',
-        'sigla_provincia',
+        'sigla',
+        'codiceCatastale',
         'cap',
-        'codice_catastale',
         'popolazione',
-        'zona_altimetrica',
-        'altitudine',
-        'superficie',
-        'lat',
-        'lng',
     ];
 
-    /** @var array<string, string> */
+    /**
+     * Schema Sushi esplicito per ogni colonna usata dopo normalizzazione (#139).
+     *
+     * @var array<string, string>
+     */
     protected array $schema = [
         'id' => 'integer',
-        'title' => 'json',
-        'slug' => 'string',
-        'content' => 'string',
+        'codice' => 'string',
+        'nome' => 'string',
         'zona' => 'json',
         'provincia' => 'json',
         'regione' => 'json',
         'cap' => 'json',
+        'sigla_provincia' => 'string',
+        'codice_catastale' => 'string',
+        'popolazione' => 'integer',
+        'zona_altimetrica' => 'string',
+        'altitudine' => 'integer',
+        'superficie' => 'float',
+        'lat' => 'float',
+        'lng' => 'float',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
         'created_by' => 'string',
         'updated_by' => 'string',
     ];
 
-    /**
-     * Percorso del JSON dei comuni.
-     *
-     * `geo.comuni_json_path` permette di puntare a un altro file (es. un fixture nei test,
-     * così create/update/delete non riscrivono il JSON versionato del modulo).
-     */
     public function getJsonFile(): string
     {
-        $path = config('geo.comuni_json_path');
-
-        return \is_string($path) && '' !== $path
-            ? $path
-            : module_path('Geo', 'resources/json/comuni.json');
+        // Unico resolver del catalogo (#146): override `geo.config.comuni_json_path`
+        // e default ISTAT vivono in GetItalianMunicipalitiesPathAction.
+        return app(GetItalianMunicipalitiesPathAction::class)->execute();
     }
 
     /**
@@ -142,11 +119,66 @@ class Comune extends BaseModel
      */
     public function getRows(): array
     {
-        return $this->getSushiRows();
+        $rows = $this->getSushiRows();
+        $normalized = [];
+
+        foreach ($rows as $index => $row) {
+            if (! is_array($row)) {
+                continue;
+            }
+
+            $normalized[] = self::normalizeCatalogRow($row, $index);
+        }
+
+        return $normalized;
     }
 
     /**
-     * Get all regions.
+     * @param  array<array-key, mixed>  $row
+     * @return array<string, mixed>
+     */
+    private static function normalizeCatalogRow(array $row, int $index): array
+    {
+        if (! array_key_exists('codice_catastale', $row) && array_key_exists('codiceCatastale', $row)) {
+            $row['codice_catastale'] = $row['codiceCatastale'];
+        }
+
+        if (! array_key_exists('sigla_provincia', $row) && array_key_exists('sigla', $row)) {
+            $row['sigla_provincia'] = $row['sigla'];
+        }
+
+        if (! array_key_exists('id', $row) || $row['id'] === null || $row['id'] === '') {
+            $codice = $row['codice'] ?? null;
+            if (is_numeric($codice)) {
+                $row['id'] = (int) $codice;
+            } else {
+                $row['id'] = $index + 1;
+            }
+        }
+
+        // Il codice ISTAT resta una stringa: Sushi perderebbe lo zero iniziale in 7.534 comuni
+        // su 7.904. `$row` arriva da un JSON esterno, quindi il valore e' `mixed` e si restringe
+        // prima di convertirlo: un oggetto o un array qui sarebbe un catalogo malformato, e
+        // `(string)` su quelli lancerebbe invece di dirlo.
+        $codiceGrezzo = $row['codice'] ?? null;
+        if ($codiceGrezzo !== null && ! is_string($codiceGrezzo)) {
+            Assert::scalar($codiceGrezzo, 'Il catalogo dei comuni ha un `codice` non scalare.');
+            $row['codice'] = (string) $codiceGrezzo;
+        }
+
+        $out = [];
+        foreach ($row as $key => $value) {
+            if (is_string($key)) {
+                $out[$key] = $value;
+            }
+        }
+
+        return $out;
+    }
+
+    /**
+     * Le regioni come oggetti `{codice, nome}`: il `codice` e' l'argomento di
+     * `getProvinceByRegione()`.
      *
      * @return Collection<int, array<array-key, mixed>>
      */
@@ -173,15 +205,19 @@ class Comune extends BaseModel
     }
 
     /**
-     * Get all provinces for a region.
+     * Le province di una regione, per codice ISTAT della regione (`"05"`).
+     *
+     * Nel catalogo `regione` e' un oggetto `{codice, nome}`: si confronta il codice con il
+     * percorso JSON, come fa `LocationSelector`. Prima si confrontava la colonna con una
+     * stringa e non si trovava niente (module_quaeris_fila5#140).
      *
      * @return Collection<int, array<array-key, mixed>>
      */
-    public static function getProvinceByRegione(string $regione): Collection
+    public static function getProvinceByRegione(string $codiceRegione): Collection
     {
         $province = [];
 
-        foreach (static::where('regione', $regione)->get() as $comune) {
+        foreach (static::where('regione->codice', $codiceRegione)->get() as $comune) {
             $provincia = $comune->provincia;
             if (! is_array($provincia)) {
                 continue;
@@ -200,24 +236,18 @@ class Comune extends BaseModel
     }
 
     /**
-     * Get all comuni for a province.
+     * I comuni di una provincia, per codice ISTAT della provincia (`"028"`).
      *
      * @return Collection<int, static>
      */
-    public static function getComuniByProvincia(string $provincia): Collection
+    public static function getComuniByProvincia(string $codiceProvincia): Collection
     {
         /** @var Collection<int, static> $comuni */
-        $comuni = static::where('provincia', $provincia)->orderBy('nome')->get();
+        $comuni = static::where('provincia->codice', $codiceProvincia)->orderBy('nome')->get();
 
         return $comuni;
     }
 
-    /**
-     * Find a comune by name (case insensitive).
-     *
-     * @param  string  $nome  The name of the comune to find (case insensitive)
-     * @return static|null The found comune or null if not found
-     */
     public static function findByNome(string $nome): ?static
     {
         /** @var static|null $comune */
@@ -228,22 +258,70 @@ class Comune extends BaseModel
     }
 
     /**
-     * Find comuni by CAP code (partial match supported).
-     *
-     * @param  string  $cap  The CAP code to search for
-     * @return Collection<int, static> Collection of matching comuni
+     * @return Collection<int, Comune>
      */
     public static function findByCap(string $cap): Collection
     {
-        /** @var Collection<int, static> $comuni */
-        $comuni = static::where('cap', 'like', "%{$cap}%")->get();
+        // Confronto esatto sul singolo CAP (module_quaeris_fila5#144, quarto
+        // giro): il LIKE precedente trovava comuni per frammento ('0091'),
+        // per wildcard ('%') e a cavallo fra CAP concatenati, cioe' la
+        // stessa assegnazione a caso che GetComuneByCapAction vieta.
+        // Quindicesimo giro (#138): CAP fullwidth/NBSP in ingresso,
+        // stessa canonizzazione dell'Action e del catalogo.
+        $cap = ComuneIstatCode::canonicalDigits($cap);
+        if (preg_match('/\A\d{5}\z/', $cap) !== 1) {
+            return collect();
+        }
 
-        return $comuni;
+        /** @var list<Comune> $found */
+        $found = [];
+        foreach (static::all() as $comune) {
+            $matches = (static function (self $comune) use ($cap): bool {
+                $rawCaps = $comune->cap;
+                if (is_string($rawCaps)) {
+                    $rawCaps = [$rawCaps];
+                }
+                if (! is_array($rawCaps)) {
+                    return false;
+                }
+                foreach ($rawCaps as $value) {
+                    if (! is_string($value) && ! is_int($value)) {
+                        continue;
+                    }
+                    // Tredicesimo giro (#138): stessa regola di
+                    // GetComuneByCapAction, piu' CAP in un solo elemento
+                    // separati da spazio o slash (`20998 20999/20997`)
+                    // non si trovavano, e i frammenti di «2 0094» non
+                    // sono due CAP.
+                    /** @var list<string> $tokens */
+                    // Quindicesimo giro (#138): separatori underscore/
+                    // punto/colon/bullet/trattino lungo, stessa regola.
+                    // Quattordicesimo giro (#138): stessa regola di
+                    // GetComuneByCapAction, trattino/NBSP/fullwidth.
+                    $tokens = array_values(array_filter(
+                        preg_split('/[,;|\s\/\-_.:\x{2022}\x{2013}\x{2014}]+/u', trim(ComuneIstatCode::canonicalDigits((string) $value))) ?: [],
+                        static fn (mixed $token): bool => \is_string($token) && $token !== '',
+                    ));
+                    foreach ($tokens as $candidate) {
+                        if (preg_match('/\A\d{1,5}\z/', $candidate) === 1
+                            && (\count($tokens) === 1 || \strlen($candidate) === 5)
+                            && str_pad($candidate, 5, '0', STR_PAD_LEFT) === $cap) {
+                            return true;
+                        }
+                    }
+                }
+
+                return false;
+            })($comune);
+            if ($matches) {
+                $found[] = $comune;
+            }
+        }
+
+        return collect($found);
     }
 
     /**
-     * Find a city by ID.
-     *
      * @return array<string, mixed>|null
      */
     public static function findComune(int $id): ?array
@@ -267,23 +345,17 @@ class Comune extends BaseModel
         return $data;
     }
 
-    /**
-     * Get the directory where Comune JSON files are stored.
-     */
     public function getJsonDirectory(): string
     {
         return $this->jsonDirectory;
     }
 
-    /**
-     * Set the directory where Comune JSON files are stored.
-     */
     public function setJsonDirectory(string $directory): void
     {
         $this->jsonDirectory = $directory;
     }
 
-    /** @return array<string, string>     */
+    /** @return array<string, string> */
     #[\Override]
     protected function casts(): array
     {

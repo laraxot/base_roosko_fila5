@@ -10,6 +10,9 @@ use Illuminate\Database\Eloquent\Model as EloquentModel;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
+/**
+ * Ottiene lo schema manager Doctrine per la connessione di un modello.
+ */
 class GetSchemaManagerByModelClassAction
 {
     use QueueableAction;

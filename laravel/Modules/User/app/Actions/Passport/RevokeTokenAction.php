@@ -12,6 +12,10 @@ use Spatie\QueueableAction\QueueableAction;
  *
  * Questa action revoca un token di accesso OAuth2, rendendolo immediatamente non valido.
  * Revoca anche il refresh token associato se presente.
+ *
+ * @see docs/contracts/oauth-client-e-token.md
+ *
+ * @contract docs/contracts/oauth-client-e-token.md
  */
 class RevokeTokenAction
 {
@@ -19,7 +23,8 @@ class RevokeTokenAction
 
     public function __construct(
         private readonly OauthToken $oauthTokenModel,
-    ) {}
+    ) {
+    }
 
     /**
      * Revoca un token OAuth2.

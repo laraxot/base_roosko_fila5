@@ -39,7 +39,7 @@ php artisan module_lang:install
 ```
 
 ## Documentazione collegata
-- [Composer merge plugin](composer-merge-plugin.md)
+- [Composer merge plugin](wiki/reference/raccolta-funzionalita.md#composer-merge-plugin-47f88d56b1)
 
 ---
 ---

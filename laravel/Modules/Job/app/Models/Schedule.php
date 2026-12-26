@@ -7,7 +7,6 @@ namespace Modules\Job\Models;
 use Exception;
 use Illuminate\Console\Scheduling\ManagesFrequencies;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use InvalidArgumentException;
@@ -142,12 +141,6 @@ class Schedule extends BaseModel
     }
 
     /**
-     * Get the related histories.
-     *
-     * @return HasMany<ScheduleHistory, $this>
-     */
-
-    /**
      * Scope a query to only include inactive schedules.
      *
      * @param  Builder<static>  $query
@@ -239,7 +232,11 @@ class Schedule extends BaseModel
                 continue;
             }
 
-            $result[$normalizedKey] = '--'.(string) $value;
+            // Le opzioni senza valore sono flag: la chiave e' il nome dell'opzione
+            // ('verbose' => '--verbose'), cosi' il chiamante puo' verificare la
+            // presenza del flag invece di dipendere dalla posizione numerica.
+            $optionName = is_string($key) ? $key : (string) $value;
+            $result[$optionName] = '--'.$optionName;
         }
 
         return $result;

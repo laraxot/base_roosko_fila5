@@ -14,7 +14,7 @@ uses(LightTestCase::class);
 it('throws exception when api key is not configured', function (): void {
     $action = new GetAddressFromGoogleMapsAction;
 
-    config(['services.google.maps_api_key' => null]);
+    config(['geo.config.api_keys.google_maps' => null]);
 
     try {
         $action->execute('Milano, Italia');
@@ -23,12 +23,12 @@ it('throws exception when api key is not configured', function (): void {
     } catch (GoogleMapsApiException $exception) {
         Assert::assertSame('API key di Google Maps non configurata', $exception->getMessage());
     }
-});
+})->group('GEO-GOOGLEADDR-INV-1');
 
 it('throws exception when api key is empty', function (): void {
     $action = new GetAddressFromGoogleMapsAction;
 
-    config(['services.google.maps_api_key' => '']);
+    config(['geo.config.api_keys.google_maps' => '']);
 
     try {
         $action->execute('Milano, Italia');
@@ -36,12 +36,12 @@ it('throws exception when api key is empty', function (): void {
         Assert::fail('Expected GoogleMapsApiException was not thrown');
     } catch (GoogleMapsApiException) {
     }
-});
+})->group('GEO-GOOGLEADDR-INV-1');
 
 it('throws exception when api response is not successful', function (): void {
     $action = new GetAddressFromGoogleMapsAction;
 
-    config(['services.google.maps_api_key' => 'test_key']);
+    config(['geo.config.api_keys.google_maps' => 'test_key']);
 
     Http::fake([
         '*' => Http::response(['statusCode' => 500], 500),
@@ -54,12 +54,12 @@ it('throws exception when api response is not successful', function (): void {
     } catch (GoogleMapsApiException $exception) {
         Assert::assertSame('Richiesta a Google Maps fallita: HTTP 500', $exception->getMessage());
     }
-});
+})->group('GEO-GOOGLEADDR-INV-2');
 
 it('throws exception when no results found', function (): void {
     $action = new GetAddressFromGoogleMapsAction;
 
-    config(['services.google.maps_api_key' => 'test_key']);
+    config(['geo.config.api_keys.google_maps' => 'test_key']);
 
     Http::fake([
         '*' => Http::response([
@@ -75,12 +75,12 @@ it('throws exception when no results found', function (): void {
     } catch (GoogleMapsApiException $exception) {
         Assert::assertSame('Nessun risultato trovato', $exception->getMessage());
     }
-});
+})->group('GEO-GOOGLEADDR-INV-3');
 
 it('returns address data for valid address', function (): void {
     $action = new GetAddressFromGoogleMapsAction;
 
-    config(['services.google.maps_api_key' => 'test_key']);
+    config(['geo.config.api_keys.google_maps' => 'test_key']);
 
     Http::fake([
         '*' => Http::response([
@@ -132,12 +132,12 @@ it('returns address data for valid address', function (): void {
     Assert::assertSame('Milano', $result->county);
 
     Assert::assertSame('Lombardia', $result->state);
-});
+})->group('GEO-GOOGLEADDR-INV-4');
 
 it('handles missing optional address components', function (): void {
     $action = new GetAddressFromGoogleMapsAction;
 
-    config(['services.google.maps_api_key' => 'test_key']);
+    config(['geo.config.api_keys.google_maps' => 'test_key']);
 
     Http::fake([
         '*' => Http::response([
@@ -167,4 +167,4 @@ it('handles missing optional address components', function (): void {
     Assert::assertSame('Italia', $result->country);
 
     Assert::assertSame('', $result->street);
-});
+})->group('GEO-GOOGLEADDR-INV-5');

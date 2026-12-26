@@ -17,6 +17,10 @@ use Spatie\QueueableAction\QueueableAction;
  * SendOtpByUserAction.
  *
  * Handles the creation and dispatch of a One-Time Password (OTP) for secure user authentication.
+ *
+ * @see docs/contracts/send-otp-by-user-action.md
+ *
+ * @contract docs/contracts/send-otp-by-user-action.md
  */
 class SendOtpByUserAction
 {
@@ -26,7 +30,8 @@ class SendOtpByUserAction
         private readonly PasswordData $passwordData,
         private readonly Str $stringHelper,
         private readonly Hasher $hasher,
-    ) {}
+    ) {
+    }
 
     /**
      * Execute the action: Generate and send an OTP to the specified user.
@@ -64,7 +69,11 @@ class SendOtpByUserAction
     }
 
     /**
-     * Update user's password with a hashed temporary OTP and set expiration properties.
+     * Update user's password with a hashed temporary OTP and set the OTP expiration.
+     *
+     * La scadenza va in `otp_expires_at`, non in `password_expires_at`: quella colonna e' la
+     * scadenza della credenziale e `BaseUser` la usa per imporre il cambio password. Scriverci
+     * i 5 minuti dell'OTP chiudeva fuori l'utente subito dopo (module_quaeris_fila5#119).
      *
      * @param  UserContract  $user  user to update
      * @param  string  $temporaryPassword  generated temporary password
@@ -75,7 +84,7 @@ class SendOtpByUserAction
         $user->update([
             'password' => $this->hasher->make($temporaryPassword),
             'is_otp' => true,
-            'password_expires_at' => $expirationTime,
+            'otp_expires_at' => $expirationTime,
         ]);
     }
 

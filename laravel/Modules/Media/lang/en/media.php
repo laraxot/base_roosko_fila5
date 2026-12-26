@@ -98,6 +98,30 @@ return [
             'helper_text' => '',
             'description' => '',
         ],
+        'id' => [
+            'label' => 'ID',
+        ],
+        'file_name' => [
+            'label' => 'File name',
+        ],
+        'disk' => [
+            'label' => 'Disk',
+        ],
+        'size' => [
+            'label' => 'Size',
+        ],
+        'order_column' => [
+            'label' => 'Order',
+        ],
+        'model_type' => [
+            'label' => 'Object type',
+        ],
+        'model_id' => [
+            'label' => 'Object',
+        ],
+        'created_at' => [
+            'label' => 'Created on',
+        ],
     ],
     'actions' => [
         'import' => [
@@ -112,7 +136,14 @@ return [
                 'parent_name' => 'Parent area name',
             ],
         ],
+        'delete' => [
+            'tooltip' => '',
+            'icon' => 'delete',
+        ],
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'model' => [
+        'label' => 'Model',
+    ],
 ];

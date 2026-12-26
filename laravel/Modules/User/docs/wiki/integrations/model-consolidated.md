@@ -66,8 +66,8 @@ tags: [model, inheritance, analysis]
 created: 2026-07-14
 updated: 2026-07-14
 qmd: "model-inheritance-analysis-3 analisi ereditarietà modelli - modulo user"
-issues: ["https://github.com/provtv/<nome repository>/issues/124"]
-discussions: ["https://github.com/provtv/<nome repository>/discussions/1"]
+issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
+discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
 related:
   - "./00-index-indice-documentazione-modulo-user.md"
   - "./00-index.md"
@@ -242,8 +242,8 @@ tags: [model, inheritance, analysis]
 created: 2026-07-14
 updated: 2026-07-14
 qmd: "model-inheritance-analysis-4 analisi ereditarietà modelli - modulo user"
-issues: ["https://github.com/provtv/<nome repository>/issues/124"]
-discussions: ["https://github.com/provtv/<nome repository>/discussions/1"]
+issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
+discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
 related:
   - "./00-index-indice-documentazione-modulo-user.md"
   - "./00-index.md"
@@ -418,8 +418,8 @@ tags: [model, inheritance, analysis]
 created: 2026-07-14
 updated: 2026-07-14
 qmd: "model-inheritance-analysis-5 analisi ereditarietà modelli - modulo user"
-issues: ["https://github.com/provtv/<nome repository>/issues/124"]
-discussions: ["https://github.com/provtv/<nome repository>/discussions/1"]
+issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
+discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
 related:
   - "./00-index-indice-documentazione-modulo-user.md"
   - "./00-index.md"
@@ -594,8 +594,8 @@ tags: [model, inheritance, analysis]
 created: 2026-07-14
 updated: 2026-07-14
 qmd: "model-inheritance-analysis analisi ereditarietà modelli - modulo user"
-issues: ["https://github.com/provtv/<nome repository>/issues/124"]
-discussions: ["https://github.com/provtv/<nome repository>/discussions/1"]
+issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
+discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
 related:
   - "./00-index-indice-documentazione-modulo-user.md"
   - "./00-index.md"
@@ -770,8 +770,8 @@ tags: [model, inheritance, fixes]
 created: 2026-07-14
 updated: 2026-07-14
 qmd: "model-inheritance-fixes-3 correzioni ereditarietà modelli - modulo user"
-issues: ["https://github.com/provtv/<nome repository>/issues/124"]
-discussions: ["https://github.com/provtv/<nome repository>/discussions/1"]
+issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
+discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
 related:
   - "./00-index-indice-documentazione-modulo-user.md"
   - "./00-index.md"
@@ -950,7 +950,7 @@ Illuminate\Database\Eloquent\Relations\MorphPivot
 Per verificare che non ci siano più modelli che estendono direttamente `Model`:
 
 ```bash
-cd /var/www/_bases/base_<nome progetto>_fila4_mono/laravel/Modules/User
+cd /var/www/_bases/base_quaeris_fila5/laravel/Modules/User
 grep -r "extends Model" app/Models/ --include="*.php" | grep -v "BaseModel\|BasePivot\|BaseMorphPivot"
 ```
 
@@ -959,7 +959,7 @@ grep -r "extends Model" app/Models/ --include="*.php" | grep -v "BaseModel\|Base
 Dopo le modifiche, eseguire:
 
 ```bash
-cd /var/www/_bases/base_<nome progetto>_fila4_mono/laravel/Modules/User
+cd /var/www/_bases/base_quaeris_fila5/laravel/Modules/User
 ./vendor/bin/phpstan analyse --memory-limit=2G
 ```
 
@@ -990,8 +990,8 @@ tags: [model, inheritance, fixes]
 created: 2026-07-14
 updated: 2026-07-14
 qmd: "model-inheritance-fixes-4 correzioni ereditarietà modelli - modulo user"
-issues: ["https://github.com/provtv/<nome repository>/issues/124"]
-discussions: ["https://github.com/provtv/<nome repository>/discussions/1"]
+issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
+discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
 related:
   - "./00-index-indice-documentazione-modulo-user.md"
   - "./00-index.md"
@@ -1210,8 +1210,8 @@ tags: [model, inheritance, fixes]
 created: 2026-07-14
 updated: 2026-07-14
 qmd: "model-inheritance-fixes-5 model inheritance fixes 5"
-issues: ["https://github.com/provtv/<nome repository>/issues/124"]
-discussions: ["https://github.com/provtv/<nome repository>/discussions/1"]
+issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
+discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
 related:
   - "./00-index-indice-documentazione-modulo-user.md"
   - "./00-index.md"
@@ -1269,8 +1269,8 @@ tags: [model, inheritance, rules]
 created: 2026-07-14
 updated: 2026-07-14
 qmd: "model-inheritance-rules regole di ereditarietà dei modelli - modulo user"
-issues: ["https://github.com/provtv/<nome repository>/issues/124"]
-discussions: ["https://github.com/provtv/<nome repository>/discussions/1"]
+issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
+discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
 related:
   - "./00-index-indice-documentazione-modulo-user.md"
   - "./00-index.md"
@@ -1485,7 +1485,7 @@ Prima di creare un nuovo modello, verifica:
 ## Link Correlati
 
 - [Documentazione Xot BaseModel](../../xot/docs/model-inheritance-rules.md)
-- [Documentazione Geo Model Pattern](../../../../Geo/docs/model-inheritance-pattern.md)
+- [Documentazione Geo Model Pattern](../../../../Geo/docs/models/model-inheritance-pattern.md)
 - [Laravel Eloquent Documentation](https://laravel.com/docs/eloquent)
 
 ## Note Tecniche
@@ -1560,8 +1560,8 @@ tags: [model, inheritance]
 created: 2026-07-14
 updated: 2026-07-14
 qmd: "model-inheritance analisi ereditarietà modelli - modulo user"
-issues: ["https://github.com/provtv/<nome repository>/issues/124"]
-discussions: ["https://github.com/provtv/<nome repository>/discussions/1"]
+issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
+discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
 related:
   - "./00-index-indice-documentazione-modulo-user.md"
   - "./00-index.md"
@@ -1736,8 +1736,8 @@ tags: [model, inheritancees]
 created: 2026-07-14
 updated: 2026-07-14
 qmd: "model-inheritancees correzioni ereditarietà modelli - modulo user"
-issues: ["https://github.com/provtv/<nome repository>/issues/124"]
-discussions: ["https://github.com/provtv/<nome repository>/discussions/1"]
+issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
+discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
 related:
   - "./00-index-indice-documentazione-modulo-user.md"
   - "./00-index.md"
@@ -2682,7 +2682,7 @@ cd /var/www/_bases/base_quaeris_fila4_mono/laravel/Modules/User
 
 ## Collegamenti
 
-- [Analisi Completa](./MODEL_INHERITANCE_ANALYSIS.md)
+- [Analisi Completa](../reference/raccolta-strumenti.md#model-inheritance-analysis-1592a7ce20)
 - [Regole Qualità Codice](../../../.windsurf/rules/code-quality.md)
 - [BaseModel](../../../app/Models/BaseModel.php)
 - [BasePivot](../../../app/Models/BasePivot.php)
@@ -2901,7 +2901,7 @@ Tutti i file factory devono essere validati con PHPStan livello 9:
 ### Moduli Collegati
 - [SaluteOra Module](../../SaluteOra/docs/modelli_factory_seeder_analisi.md)
 - [Tenant Module](../../Tenant/docs/modelli_factory_seeder_analisi.md)
-- [Notify Module](../../../../Notify/docs/modelli_factory_seeder_analisi.md)
+- [Notify Module](../../../../Notify/docs/wiki/reference/raccolta-architettura.md#modelli-factory-seeder-analisi-c46c4fa77f)
 
 *Ultimo aggiornamento: Gennaio 2025*
 *Analisi completa di 35+ modelli attivi, sistema completo authentication/authorization*
@@ -2918,8 +2918,8 @@ tags: [models, analysis]
 created: 2026-07-14
 updated: 2026-07-14
 qmd: "models-analysis models analysis - user module"
-issues: ["https://github.com/provtv/<nome repository>/issues/124"]
-discussions: ["https://github.com/provtv/<nome repository>/discussions/1"]
+issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
+discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
 related:
   - "./00-index-indice-documentazione-modulo-user.md"
   - "./00-index.md"

@@ -27,10 +27,11 @@ class FieldRefreshAction extends XotBaseAction
     {
         parent::setUp();
 
-        $this->translateLabel();
         $this->icon('heroicon-o-arrow-path')
-            ->label('')
-            ->tooltip('Ricalcola valore')
+            // Il pulsante mostra solo l'icona: l'etichetta diventa l'`aria-label` letto dagli screen reader.
+            ->iconButton()
+            ->label(__('xot::field_refresh_action.tooltip.label'))
+            ->tooltip(__('xot::field_refresh_action.tooltip.label'))
             ->action(function (mixed $record, Set $set): void {
                 $name = $this->getName();
                 if (! is_string($name) || $name === '' || ! is_object($record)) {

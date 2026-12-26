@@ -3,17 +3,17 @@ title: "ROADMAP: Notify Platform"
 type: concept
 tags: [roadmap]
 created: 2026-07-14
-updated: 2026-07-14
+updated: 2026-11-23
 qmd: "roadmap roadmap: laraxot platform"
 issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
 discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
 related:
-  - "./2-1-1-plan.md"
-  - "./2-1-context.md"
-  - "./AGENTS.md"
+  - "../wiki/reference/raccolta-funzionalita.md#2-1-1-plan-329ae1a49a"
+  - "../wiki/reference/raccolta-funzionalita.md#2-1-context-bffb7f4435"
+  - "./agents-2.md"
   - "./ai-agent-lessons-learned.md"
   - "./ai-skills-and-plugins-complete.md"
-  - "./commit-message.md"
+  - "../wiki/reference/raccolta-funzionalita.md#commit-message-efed4e9bba"
   - "./configuration.md"
   - "./design-comuni-bmad-master-plan.md"
 ---

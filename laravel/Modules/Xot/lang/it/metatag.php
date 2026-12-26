@@ -229,11 +229,13 @@ return [
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
+            'label' => 'Colore',
         ],
         'hex' => [
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
+            'label' => 'Esadecimale',
         ],
         'timezone' => [
             'label' => 'Fuso orario',
@@ -324,6 +326,46 @@ return [
         ],
         'save' => [
             'icon' => 'save',
+            'label' => 'Salva',
+        ],
+        'add' => [
+            'label' => 'Aggiungi',
+        ],
+        'addBetween' => [
+            'label' => 'Inserisci qui',
+        ],
+        'clone' => [
+            'label' => 'Duplica',
+        ],
+        'collapse' => [
+            'label' => 'Comprimi',
+        ],
+        'collapseAll' => [
+            'label' => 'Comprimi tutto',
+        ],
+        'delete' => [
+            'label' => 'Elimina',
+        ],
+        'expand' => [
+            'label' => 'Espandi',
+        ],
+        'expandAll' => [
+            'label' => 'Espandi tutto',
+        ],
+        'moveDown' => [
+            'label' => 'Sposta giù',
+        ],
+        'moveUp' => [
+            'label' => 'Sposta su',
+        ],
+        'reorder' => [
+            'label' => 'Riordina',
+        ],
+        'profile' => [
+            'label' => 'Profilo',
+        ],
+        'logout' => [
+            'label' => 'Esci',
         ],
     ],
     'label' => 'Metatag',

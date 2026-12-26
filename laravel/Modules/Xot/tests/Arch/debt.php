@@ -7,7 +7,7 @@ declare(strict_types=1);
  * Misurato il 2026-11-18. Solo in discesa: chi corregge una classe la toglie, chi aggiunge una voce lo spiega nella PR.
  * Ogni voce deve stare nel namespace di questo pacchetto (lo verifica ArchitectureTest).
 
- * ADR: Modules/Xot/docs/adr/architecture-tests-pest-arch.md
+ * ADR: Modules/Xot/docs/adr/0020-architecture-tests-pest-arch.md
  */
 
 return [
@@ -27,9 +27,6 @@ return [
         'Modules\Xot\Actions\Filament\GetNavigationItemByModulename',
         'Modules\Xot\Actions\File\DownloadZipByPathsDiskAction',
         'Modules\Xot\Filament\Traits\NavigationLabelTrait',
-<<<<<<< .merge_file_ULBf3i
-=======
-<<<<<<< .merge_file_HXvU1Y
     ],
     // classi in un namespace Services (regola No Services, DCP-270); NoServicesTest le vede come cartelle
     //
@@ -40,21 +37,9 @@ return [
     // l'Action omonima: cancellato l'alias, anche quella restava a zero
     // riferimenti, quindi sono andate via entrambe. Il comportamento
     // `module:list/disable/enable` vive in `Actions/Artisan/HandleArtisanActRequestAction`
-    // con `ArtisanActEnum`.
+    // con `ArtisanActEnum`. RouteService e l'alias ModuleCommandHandler erano risorti da
+    // merge: ricancellati il 2026-12-23 (#1286), con l'Action omonima a zero chiamanti.
     'services' => [],
-=======
->>>>>>> .merge_file_S8cYMQ
-        'Modules\Xot\Services\RouteService',
-    ],
-    // classi in un namespace Services (regola No Services, DCP-270); NoServicesTest le vede come cartelle
-    'services' => [
-        'Modules\Xot\Services\Artisan\Handlers\ModuleCommandHandler',
-        'Modules\Xot\Services\RouteService',
-    ],
-<<<<<<< .merge_file_ULBf3i
-=======
->>>>>>> .merge_file_YpIdeE
->>>>>>> .merge_file_S8cYMQ
     // classi che estendono Filament direttamente invece della base Xot (e una seconda XotBaseRelationManager duplicata)
     'xotbase' => [
         'Modules\Xot\Filament\Resources\XotBaseResource\RelationManager\XotBaseRelationManager',

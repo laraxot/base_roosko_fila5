@@ -23,7 +23,10 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
  * - `smtp`: in-v3.mailjet.com:587, per hosting che bloccano le chiamate HTTP in uscita.
  * - `sandbox`: Mailjet valida il messaggio e risponde come per un invio, ma non consegna nulla.
  *
- * @see Modules/Notify/docs/email/mailjet.md
+ * @see Modules/Notify/docs/wiki/reference/raccolta-funzionalita.md#mailjet-5fa4c65a6d
+ * @see docs/contracts/create-mailjet-transport-action.md
+ *
+ * @contract docs/contracts/create-mailjet-transport-action.md
  */
 final class CreateMailjetTransportAction
 {
@@ -37,16 +40,26 @@ final class CreateMailjetTransportAction
         ?HttpClientInterface $client = null,
     ): TransportInterface {
         if (\trim($key) === '' || \trim($secret) === '') {
-            throw new InvalidArgumentException('Mailjet: mancano MAILJET_APIKEY_PUBLIC e MAILJET_APIKEY_PRIVATE (services.mailjet.key / secret).');
+            throw new InvalidArgumentException('Mailjet: mancano MJ_APIKEY_PUBLIC e MJ_APIKEY_PRIVATE (services.mailjet.key / secret).');
         }
 
         if (! \in_array($scheme, ['api', 'smtp'], true)) {
             throw new InvalidArgumentException(\sprintf('Mailjet: schema "%s" non valido, usare "api" o "smtp".', $scheme));
         }
 
-        $options = $scheme === 'api' ? ['sandbox' => $sandbox ? 'true' : 'false'] : [];
+        $options = $scheme === 'api' ? [
+            'sandbox' => $sandbox ? 'true' : 'false',
+        ] : [];
 
-        return (new MailjetTransportFactory(null, $client ?? HttpClient::create()))
-            ->create(new Dsn('mailjet+'.$scheme, 'default', $key, $secret, null, $options));
+        $factory = new MailjetTransportFactory(null, $client ?? HttpClient::create());
+
+        return $factory->create(new Dsn(
+            'mailjet+'.$scheme,
+            'default',
+            $key,
+            $secret,
+            null,
+            $options,
+        ));
     }
 }

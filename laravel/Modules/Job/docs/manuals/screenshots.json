@@ -1,0 +1,144 @@
+{
+  "shots": [
+    {
+      "name": "job-admin-login",
+      "path": "/job/admin/login",
+      "auth": false,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:26:06.793Z",
+        "status": 200,
+        "url": "http://trade.local/job/admin/login",
+        "bytes": 9306,
+        "sha256": "32c02e107e32648f1d6af58df2f0ce2cc06fa519fde90a7b36be206f8b2f9cd5"
+      }
+    },
+    {
+      "name": "job-admin-dashboard",
+      "path": "/job/admin",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:26:13.761Z",
+        "status": 200,
+        "url": "http://trade.local/job/admin",
+        "bytes": 17524,
+        "sha256": "1bd28949f67d24eaa140991468ac73862d81dae581372387dca9ac39cbc39389"
+      }
+    },
+    {
+      "name": "job-admin-jobs",
+      "path": "/job/admin/jobs",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:26:18.320Z",
+        "status": 200,
+        "url": "http://trade.local/job/admin/jobs",
+        "bytes": 24306,
+        "sha256": "eb31fee16efe5177aab8e88db5fc7e298bf261697d7d9c15b9ef0411af006e98"
+      }
+    },
+    {
+      "name": "job-admin-failed-jobs",
+      "path": "/job/admin/failed-jobs",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:26:22.304Z",
+        "status": 200,
+        "url": "http://trade.local/job/admin/failed-jobs",
+        "bytes": 24064,
+        "sha256": "0deb3bef3ee33d7d628c98fef6e1717e8d9df4dca0e2278d3836391f1a73a6d7"
+      }
+    },
+    {
+      "name": "job-admin-job-batches",
+      "path": "/job/admin/job-batches",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:26:26.434Z",
+        "status": 200,
+        "url": "http://trade.local/job/admin/job-batches",
+        "bytes": 24326,
+        "sha256": "1946cadd9fd98fef87e3edff7e7b524ac36ad2530270bd0086526820259230d2"
+      }
+    },
+    {
+      "name": "job-admin-job-managers",
+      "path": "/job/admin/job-managers",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:26:30.521Z",
+        "status": 200,
+        "url": "http://trade.local/job/admin/job-managers",
+        "bytes": 23656,
+        "sha256": "d809497d694a68b9081b905cbdfd22393210fc43c7b3d0ad9c6484849eeb6811"
+      }
+    },
+    {
+      "name": "job-admin-schedules",
+      "path": "/job/admin/schedules",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:26:35.581Z",
+        "status": 200,
+        "url": "http://trade.local/job/admin/schedules",
+        "bytes": 24466,
+        "sha256": "5380959c9d984a95995d03c9e0850ab857c4428bc7fe437a83af068555250191"
+      }
+    },
+    {
+      "name": "job-admin-schedules-create",
+      "path": "/job/admin/schedules/create",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:26:40.317Z",
+        "status": 200,
+        "url": "http://trade.local/job/admin/schedules/create",
+        "bytes": 34858,
+        "sha256": "219f76c6672f4d13ecdd66aeb17566b95b62f101a9f7dcdf3b0dfb624803072b"
+      }
+    },
+    {
+      "name": "job-admin-job-monitor",
+      "path": "/job/admin/job-monitor",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:26:44.919Z",
+        "status": 200,
+        "url": "http://trade.local/job/admin/job-monitor",
+        "bytes": 75658,
+        "sha256": "577d9ae43d132fa69671d0752bcca6bc290b3e84f81b63593c408a84dba837f4"
+      }
+    },
+    {
+      "name": "job-admin-setting",
+      "path": "/job/admin/setting",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:26:49.043Z",
+        "status": 200,
+        "url": "http://trade.local/job/admin/setting",
+        "bytes": 38418,
+        "sha256": "bac7d13694c49113a00a25566cddb1715a32de264ec0ff053a4b9cd85729a150"
+      }
+    }
+  ]
+}

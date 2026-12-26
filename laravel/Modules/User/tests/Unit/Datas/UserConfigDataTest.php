@@ -39,19 +39,22 @@ test('defaults equal what the readers did before the settings existed', function
     $data = UserConfigData::make();
 
     expect($data->create_personal_team)->toBeFalse()
-        ->and($data->passport_enable_password_grant)->toBeTrue();
+        ->and($data->passport_enable_password_grant)->toBeTrue()
+        ->and($data->sso_require_single_tenant)->toBeFalse();
 });
 
 test('a tenant array overrides the defaults', function (): void {
     FakeTenantUserConfig::bind([
         'create_personal_team' => true,
         'passport_enable_password_grant' => false,
+        'sso_require_single_tenant' => true,
     ]);
 
     $data = UserConfigData::make();
 
     expect($data->create_personal_team)->toBeTrue()
-        ->and($data->passport_enable_password_grant)->toBeFalse();
+        ->and($data->passport_enable_password_grant)->toBeFalse()
+        ->and($data->sso_require_single_tenant)->toBeTrue();
 });
 
 test('a missing tenant file gives the defaults', function (): void {

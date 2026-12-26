@@ -3,7 +3,7 @@ title: "case conflicts"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "case conflicts"
 issues: []
 discussions: []
@@ -13,15 +13,9 @@ discussions: []
 
 Elenco dei file nel modulo `Geo` che presentano duplicati differenziati solo dalla capitalizzazione. Va mantenuta una singola variante conforme agli standard Laraxot, aggiornando successivamente i riferimenti.
 
-<<<<<<< .merge_file_17DZtj
-- `Modules/Geo`: `CHANGELOG.md`, `changelog.md`
-- `Modules/Geo`: `LICENSE.md`, `license.md`
-- `Modules/Geo/.github`: `CONTRIBUTING.md`, `contributing.md`
-=======
 - `Modules/Geo`: `CHANGELOG.md`, `CHANGELOG.md`
-- `Modules/Geo`: `LICENSE.md`, `LICENSE.md`
+- `Modules/Geo`: `license.md`, `license.md`
 - `Modules/Geo/.github`: `CONTRIBUTING.md`, `CONTRIBUTING.md`
->>>>>>> .merge_file_xhTsl0
 - `Modules/Geo/.github`: `FUNDING.yml`, `funding.yml`
 - `Modules/Geo/.github`: `SECURITY.md`, `SECURITY.md`
 - `Modules/Geo/app/Actions`: `ClusterLocationsAction.wip`, `clusterlocationsaction.wip`
@@ -29,19 +23,21 @@ Elenco dei file nel modulo `Geo` che presentano duplicati differenziati solo dal
 - `Modules/Geo/app/Filament/Widgets`: `ImprovedLocationMapWidget.wip`, `improvedlocationmapwidget.wip`
 - `Modules/Geo/app/Http/Livewire`: `Test.test`, `test.test`
 - `Modules/Geo/app/View/Components/Card`: `Place.json`, `place.json`
-<<<<<<< .merge_file_17DZtj
-- `Modules/Geo/docs`: `PHPSTAN_FIXES.md`, `phpstan_fixes.md`
-- `Modules/Geo/docs`: `PROJECT.md`, `project.md`
-- `Modules/Geo/docs`: `ADVANCED_FEATURES.md`, `advanced_features.md`
-- `Modules/Geo/docs`: `MCP_SERVER_RECOMMENDED.md`, `mcp_server_recommended.md`
-- `Modules/Geo/docs`: `COMPREHENSIVE_GUIDE.md`, `comprehensive_guide.md`
-=======
-- `Modules/Geo/docs`: `phpstan_fixes.md`, `phpstan_fixes.md`
+- `Modules/Geo/docs`: `phpstanes.md`, `phpstanes.md`
 - `Modules/Geo/docs`: `PROJECT.md`, `project.md`
 - `Modules/Geo/docs`: `advanced_features.md`, `advanced_features.md`
 - `Modules/Geo/docs`: `mcp_server_recommended.md`, `mcp_server_recommended.md`
 - `Modules/Geo/docs`: `comprehensive_guide.md`, `comprehensive_guide.md`
->>>>>>> .merge_file_xhTsl0
+- `Modules/Geo/docs`: `phpstanes.md`, `phpstanes.md`
+- `Modules/Geo/docs`: `PROJECT.md`, `project.md`
+- `Modules/Geo/docs`: `advanced_features.md`, `advanced_features.md`
+- `Modules/Geo/docs`: `mcp_server_recommended.md`, `mcp_server_recommended.md`
+- `Modules/Geo/docs`: `comprehensive_guide.md`, `comprehensive_guide.md`
+- `Modules/Geo/docs`: `phpstanes.md`, `phpstanes.md`
+- `Modules/Geo/docs`: `PROJECT.md`, `project.md`
+- `Modules/Geo/docs`: `advanced_features.md`, `advanced_features.md`
+- `Modules/Geo/docs`: `mcp_server_recommended.md`, `mcp_server_recommended.md`
+- `Modules/Geo/docs`: `comprehensive_guide.md`, `comprehensive_guide.md`
 - `Modules/Geo/docs`: `TECHNICAL.md`, `technical.md`
 - `Modules/Geo/resources/css`: `MarkerCluster.Default.css`, `markercluster.default.css`
 - `Modules/Geo/resources/css`: `MarkerCluster.css`, `markercluster.css`

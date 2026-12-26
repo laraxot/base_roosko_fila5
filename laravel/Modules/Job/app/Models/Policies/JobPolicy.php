@@ -37,4 +37,14 @@ class JobPolicy extends JobBasePolicy
     {
         return false;
     }
+
+    public function restore(UserContract $_user, Job $_job): bool
+    {
+        return false;
+    }
+
+    public function forceDelete(UserContract $_user, Job $_job): bool
+    {
+        return false;
+    }
 }

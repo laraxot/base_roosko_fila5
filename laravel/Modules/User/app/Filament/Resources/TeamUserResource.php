@@ -6,6 +6,7 @@ namespace Modules\User\Filament\Resources;
 
 use Illuminate\Database\Eloquent\Builder;
 use Modules\User\Models\TeamUser;
+use Modules\Xot\Actions\User\ScopeRecordsToViewerAction;
 use Modules\Xot\Filament\Resources\XotBaseResource;
 
 /**
@@ -21,6 +22,6 @@ final class TeamUserResource extends XotBaseResource
      */
     public static function getEloquentQuery(): Builder
     {
-        return parent::getEloquentQuery()->with(['team', 'user']);
+        return app(ScopeRecordsToViewerAction::class)->execute(parent::getEloquentQuery(), userIdColumns: ['user_id'])->with(['team', 'user']);
     }
 }

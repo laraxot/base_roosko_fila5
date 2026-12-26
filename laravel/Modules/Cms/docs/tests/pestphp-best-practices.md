@@ -335,7 +335,7 @@ Applicando questi pattern abbiamo ottenuto:
 - [RegisterTypeWidgetTest.php](../Feature/Auth/RegisterTypeWidgetTest.php) - Widget testing
 
 ### **Strategy Documents**
-- [Register Type Test Implementation](./register-type-test-implementation.md)
+- [Register Type Test Implementation](../wiki/reference/raccolta-verifiche-parte-a.md#register-type-test-implementation-92918e9f93)
 - [Registration Widget Test Strategy](./registration-widget-test-strategy.md)
 
 ### **Root Documentation**

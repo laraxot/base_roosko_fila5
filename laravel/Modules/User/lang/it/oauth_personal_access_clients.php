@@ -21,9 +21,6 @@ return [
         ],
     ],
     'fields' => [
-        'id' => [
-            'label' => 'ID',
-        ],
         'client_id' => [
             'label' => 'Client ID',
         ],
@@ -32,6 +29,9 @@ return [
         ],
         'updated_at' => [
             'label' => 'Modificato il',
+        ],
+        'id' => [
+            'label' => 'ID',
         ],
     ],
 ];

@@ -8,6 +8,9 @@ use Illuminate\Support\Str;
 use Modules\Xot\Actions\File\FixPathAction;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Risolve il nome della vista Blade da un file o dal chiamante, con priorità al tema pubblico.
+ */
 class GetViewAction
 {
     use QueueableAction;

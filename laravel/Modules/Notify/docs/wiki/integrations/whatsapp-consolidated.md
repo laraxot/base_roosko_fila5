@@ -7,7 +7,7 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
-updated: 2026-08-24
+updated: 2026-11-23
 status: draft
 ---
 
@@ -27,7 +27,8 @@ Consolidated from **12** individual files.
 - [Standard per Invio Messaggi WhatsApp nel Modulo Notify](#whatsapp-sending-standard)
 - [https://levelup.gitconnected.com/how-to-send-whatsapp-messages-with-laravel-ed6426b4be96](#whatsapp)
 - [Implementazione Canale WhatsApp](#whatsapp_channel)
-- [<<<<<<< HEAD](#whatsapp_integration)
+- [whatsapp integration](#whatsapp_integration)
+- [Whatsapp Integration](#whatsapp_integration)
 - [Standard per Invio Messaggi WhatsApp nel Modulo Notify](#whatsapp_sending_standard)
 
 ---
@@ -124,7 +125,7 @@ La logica di selezione del provider WhatsApp è implementata in `WhatsAppProvide
 
 ## whatsapp-channel-2
 
-*Consolidated from: `whatsapp-channel.md`*
+*Consolidated from: `whatsapp-channel-2.md`*
 
 title: "Implementazione Canale WhatsApp"
 type: concept
@@ -139,7 +140,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -496,7 +497,7 @@ class WhatsAppTest extends TestCase
 
 ## whatsapp-channel
 
-*Consolidated from: `whatsapp-channel.md`*
+*Consolidated from: `whatsapp-channel-2.md`*
 
 
 ## 1. Struttura Base
@@ -843,7 +844,7 @@ class WhatsAppTest extends TestCase
 
 ## whatsapp-integration-1
 
-*Consolidated from: `whatsapp-integration.md`*
+*Consolidated from: `whatsapp-integration-2.md`*
 
 
 ## Panoramica
@@ -1388,7 +1389,7 @@ Seguendo questa architettura, l'integrazione WhatsApp si inserisce perfettamente
 
 ## whatsapp-integration-2
 
-*Consolidated from: `whatsapp-integration.md`*
+*Consolidated from: `whatsapp-integration-2.md`*
 
 title: "Integrazione WhatsApp"
 type: concept
@@ -1403,7 +1404,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -1958,7 +1959,7 @@ Seguendo questa architettura, l'integrazione WhatsApp si inserisce perfettamente
 
 ## whatsapp-integration
 
-*Consolidated from: `whatsapp-integration.md`*
+*Consolidated from: `whatsapp-integration-2.md`*
 
 
 ## Panoramica
@@ -2502,7 +2503,7 @@ Seguendo questa architettura, l'integrazione WhatsApp si inserisce perfettamente
 
 ## whatsapp-sending-standard-1
 
-*Consolidated from: `whatsapp-sending-standard.md`*
+*Consolidated from: `whatsapp-sending-standard-2.md`*
 
 title: "Standard per Invio Messaggi WhatsApp nel Modulo Notify"
 type: rule
@@ -2517,7 +2518,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -2754,7 +2755,7 @@ $action->onQueue('whatsapp')->execute($data);
 
 ## whatsapp-sending-standard
 
-*Consolidated from: `whatsapp-sending-standard.md`*
+*Consolidated from: `whatsapp-sending-standard-2.md`*
 
 
 ## Introduzione
@@ -2988,6 +2989,7 @@ tutorial
 https://medium.com/@snomanali1996/whatsapp-integration-with-laravel-using-twilio-api-9bd8ecd06dbf#id_token=eyJhbGciOiJSUzI1NiIsImtpZCI6ImEzYjc2MmY4NzFjZGIzYmFlMDA0NGM2NDk2MjJmYzEzOTZlZGEzZTMiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2FjY291bnRzLmdvb2dsZS5jb20iLCJhenAiOiIyMTYyOTYwMzU4MzQtazFrNnFlMDYwczJ0cDJhMmphbTRsamRjbXMwMHN0dGcuYXBwcy5nb29nbGV1c2VyY29udGVudC5jb20iLCJhdWQiOiIyMTYyOTYwMzU4MzQtazFrNnFlMDYwczJ0cDJhMmphbTRsamRjbXMwMHN0dGcuYXBwcy5nb29nbGV1c2VyY29udGVudC5jb20iLCJzdWIiOiIxMTU5MDIwMjQzMjQ3MDkwMzIyMDkiLCJlbWFpbCI6Im1hcmNvLnNvdHRhbmFAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsIm5iZiI6MTcxNTg0MzUyMSwibmFtZSI6Ik1hcmNvIFNvdHRhbmEiLCJwaWN0dXJlIjoiaHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSUYxbWNZSmp0S0lfazl5TUlfMFlTVlprMmxlWTdJMlBwV3ljNk1MR0I5N2h2MHA1dzI9czk2LWMiLCJnaXZlbl9uYW1lIjoiTWFyY28iLCJmYW1pbHlfbmFtZSI6IlNvdHRhbmEiLCJpYXQiOjE3MTU4NDM4MjEsImV4cCI6MTcxNTg0NzQyMSwianRpIjoiZjdiYjEwNDhhNTkwMWYzMWIwY2E4NDhmY2Q2Zjk1ZjhhY2FmZmUxMiJ9.KKOALFgLe1bPDydIwVMMKxm13eUptiYbadyytOc0bV2bdahDDsc-LUROZR3mIYvbheUcYChJNWkgK7ulHWnp4H36-FdNhKMrLuGIqU79jwEUwgJITYW9s7HJ6OxrTY5ieFJ3b8ituoAOHz8cSxmLOJt_XnnHpTSan_JUXe61In7nz72fX6dMBBv90KzNSZuTge2NqN3kply8qAFO7cDgxcMd11uy0-fVPBXNXIZGdj9wJhL2E0DOv9VjYcj1NHZov906NpyOB4c7siz0SaQHyD2IFUEi5Z5RGoEcsAqU7uhxylKv82rELgr7LHCSuuubtp-7a7eMMIfgJQDNrYoO9A
 
 
+
 twilio - vonage
 https://www.twilio.com/blog/create-laravel-php-notification-channel-whatsapp-twilio
 
@@ -2999,7 +3001,7 @@ https://developers.facebook.com/docs/whatsapp/cloud-api/get-started
 
 ## whatsapp_channel
 
-*Consolidated from: `whatsapp_channel.md`*
+*Consolidated from: `whatsapp-channel-2.md`*
 
 
 ## 1. Struttura Base
@@ -3346,7 +3348,7 @@ class WhatsAppTest extends TestCase
 
 ## whatsapp_integration
 
-*Consolidated from: `whatsapp_integration.md`*
+*Consolidated from: `whatsapp-integration-2.md`*
 
 # Integrazione WhatsApp
 
@@ -3929,7 +3931,7 @@ Seguendo questa architettura, l'integrazione WhatsApp si inserisce perfettamente
 
 ## whatsapp_sending_standard
 
-*Consolidated from: `whatsapp_sending_standard.md`*
+*Consolidated from: `whatsapp-sending-standard-2.md`*
 
 
 ## Introduzione

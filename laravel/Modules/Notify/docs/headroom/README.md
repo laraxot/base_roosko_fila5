@@ -4,7 +4,7 @@ type: how-to
 tags: [headroom, module, notify, codex, mcp]
 module: Notify
 created: 2026-08-02
-updated: 2026-08-02
+updated: 2026-11-23
 qmd: "headroom modulo Notify proxy codex mcp context compression"
 issues:
   - "https://github.com/provtv/base_ptv_fila5/issues/218"

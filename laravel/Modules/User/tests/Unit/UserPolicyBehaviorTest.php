@@ -5,10 +5,14 @@ declare(strict_types=1);
 namespace Modules\User\Tests\Unit;
 
 use Mockery;
+use Modules\User\Models\Permission;
+use Modules\User\Models\Policies\PermissionPolicy;
 use Modules\User\Models\Policies\RolePolicy;
+use Modules\User\Models\Policies\TeamPermissionPolicy;
 use Modules\User\Models\Policies\TeamPolicy;
 use Modules\User\Models\Role;
 use Modules\User\Models\Team;
+use Modules\User\Models\TeamPermission;
 use Modules\User\Tests\TestCase;
 use Modules\Xot\Contracts\UserContract;
 use PHPUnit\Framework\Assert;
@@ -56,6 +60,39 @@ test('RolePolicy: view true, viewAny/create/update/delete/addTeamMember false (s
     Assert::assertFalse($policy->update($user, $role));
     Assert::assertFalse($policy->delete($user, $role));
     Assert::assertFalse($policy->addTeamMember($user, $role));
+});
+
+test('PermissionPolicy: mutazioni negate a chi non e super-admin ne user::admin (#104)', function (): void {
+    // Il catalogo e dichiarato (PermissionSeeder): creare/rinominare/cancellare un permesso
+    // fuori matrice riapre l'autocreazione chiusa da #104 e puo concedere o togliere accessi.
+    // Super-admin e user::admin passano da XotBasePolicy::before(), come per RolePolicy.
+    $policy = new PermissionPolicy;
+    $permission = new Permission;
+    $user = userBehaviorUser();
+
+    Assert::assertFalse($policy->viewAny($user));
+    Assert::assertFalse($policy->create($user));
+    Assert::assertFalse($policy->update($user, $permission));
+    Assert::assertFalse($policy->delete($user, $permission));
+    Assert::assertFalse($policy->restore($user, $permission));
+    Assert::assertFalse($policy->forceDelete($user, $permission));
+    Assert::assertTrue($policy->before(userBehaviorUser(['super-admin']), 'create'));
+    Assert::assertTrue($policy->before(userBehaviorUser(['user::admin']), 'delete'));
+});
+
+test('TeamPermissionPolicy: assegnazioni negate a chi non e super-admin ne user::admin (#104)', function (): void {
+    // Policy vuota = metodi mancanti: Filament li considera consentiti. Assegnare un
+    // permesso a un utente nel team e' una concessione, va riservata come i ruoli.
+    $policy = new TeamPermissionPolicy;
+    $record = new TeamPermission;
+    $user = userBehaviorUser();
+
+    Assert::assertFalse($policy->viewAny($user));
+    Assert::assertFalse($policy->view($user, $record));
+    Assert::assertFalse($policy->create($user));
+    Assert::assertFalse($policy->update($user, $record));
+    Assert::assertFalse($policy->delete($user, $record));
+    Assert::assertTrue($policy->before(userBehaviorUser(['user::admin']), 'create'));
 });
 
 test('TeamPolicy: view legato a belongsToTeam, mutazioni a ownsTeam', function (): void {

@@ -10,6 +10,7 @@ use Modules\User\Filament\Clusters\Socialite;
 use Modules\User\Filament\Clusters\Socialite\Resources\SocialiteUserResource\Pages\EditSocialiteUser;
 use Modules\User\Filament\Clusters\Socialite\Resources\SocialiteUserResource\Pages\ListSocialiteUsers;
 use Modules\User\Models\SocialiteUser;
+use Modules\Xot\Actions\User\ScopeRecordsToViewerAction;
 use Modules\Xot\Filament\Resources\XotBaseResource;
 
 /**
@@ -41,6 +42,6 @@ class SocialiteUserResource extends XotBaseResource
     #[\Override]
     public static function getEloquentQuery(): Builder
     {
-        return parent::getEloquentQuery()->with(['user']);
+        return app(ScopeRecordsToViewerAction::class)->execute(parent::getEloquentQuery(), userIdColumns: ['user_id'])->with(['user']);
     }
 }

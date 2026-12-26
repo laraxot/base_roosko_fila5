@@ -11,11 +11,11 @@ related:
   - "./architecture-rules.md"
   - "./architecture.md"
   - "./auth-blade-structure.md"
-  - "./component-registration.md"
-  - "./readme.md"
-  - "./testing-structure.md"
-  - "./user-gdpr-decoupling.md"
-  - "./user-gdpr-oupling.md"
+  - "../wiki/reference/raccolta-interfaccia.md#component-registration-1cce033f7f"
+  - "./README.md"
+  - "../wiki/reference/raccolta-verifiche.md#testing-structure-1b52fe3671"
+  - "../wiki/reference/raccolta-strumenti.md#user-gdpr-decoupling-ee07f8444a"
+  - "../wiki/reference/raccolta-strumenti.md#user-gdpr-oupling-ca9c0ade92"
 ---
 
 # Modulo User

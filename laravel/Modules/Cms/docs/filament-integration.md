@@ -137,17 +137,17 @@ public function test_filament_components_rendering()
 ## Collegamenti
 
 - [Documentazione CMS](../README.md)
-- [Best Practices](../best_practices/theme-reusability.md)
+- [Best Practices](wiki/reference/raccolta-interfaccia.md#theme-reusability-d5d68d62dc)
 - [Configurazione](../config.md)
 - [Testing](../testing.md)
 
 ## Collegamenti Bidirezionali
 - [README](README.md) - Documentazione principale del modulo
 - [Architettura](architecture.md) - Architettura del sistema CMS
-- [Componenti](filament-components.md) - Componenti Filament
-- [Form](filament-forms.md) - Sistema di form
-- [Resources](filament-resources.md) - Gestione risorse
-- [Widget](filament-widgets-in-blade.md) - Widget in Blade
+- [Componenti](wiki/reference/raccolta-interfaccia-parte-b.md#filament-components-2eb98a4284) - Componenti Filament
+- [Form](wiki/reference/raccolta-interfaccia-parte-b.md#filament-forms-ba84d9ab89) - Sistema di form
+- [Resources](wiki/reference/raccolta-interfaccia-parte-b.md#filament-resources-6175c283df) - Gestione risorse
+- [Widget](wiki/reference/raccolta-interfaccia-parte-b.md#filament-widgets-in-blade-a5311f3e6e) - Widget in Blade
 - [Personalizzazioni](filament-personalizzazioni-avanzate.md) - Personalizzazioni avanzate
 
 ## Vedi Anche

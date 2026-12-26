@@ -10,6 +10,9 @@ use Modules\Job\Models\Schedule;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
+/**
+ * Restituisce gli schedule attivi, con cache opzionale.
+ */
 class GetActiveSchedulesAction
 {
     use QueueableAction;

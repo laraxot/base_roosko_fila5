@@ -313,8 +313,8 @@ public function getTableColumns(): array
 
 ## 📚 Related Documentation
 
-- [AUTHENTICATION_PERFORMANCE_OPTIMIZATION.md](./performance/AUTHENTICATION_PERFORMANCE_OPTIMIZATION.md)
+- [AUTHENTICATION-PERFORMANCE-OPTIMIZATION.md](../../performance/AUTHENTICATION-PERFORMANCE-OPTIMIZATION.md)
 - [optimization-analysis.md](./optimization-analysis.md)
-- [phpstan-compliance.md](./phpstan-compliance.md)
+- [phpstan-compliance.md](../../phpstan-compliance.md)
 
 This analysis provides a comprehensive roadmap for improving code quality in the User module while maintaining security and functionality.

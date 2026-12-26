@@ -113,9 +113,9 @@ Durante l'audit delle traduzioni del modulo User, sono state identificate traduz
 ## Collegamenti
 
 - [Documentazione Modulo User](../README.md)
-- [Best Practices Traduzioni](../../Lang/docs/translation_standards.md)
+- [Best Practices Traduzioni](../../Lang/docs/wiki/reference/raccolta-funzionalita-parte-f.md#translation-standards-507085b83e)
 - [Documentazione Modulo User](../README.md)
-- [Best Practices Traduzioni](../../Lang/docs/translation_standards.md)
+- [Best Practices Traduzioni](../../Lang/docs/wiki/reference/raccolta-funzionalita-parte-f.md#translation-standards-507085b83e)
 - [Sicurezza Password](../security/password_policies.md)
 
 ## Note per il Futuro

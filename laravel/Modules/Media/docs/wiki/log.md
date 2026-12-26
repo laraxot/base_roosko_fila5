@@ -16,7 +16,7 @@ module: "Media"
 
 - Gate Media: 27 errori (soprattutto `class.notFound` su `Intervention\Image\*`) → 0.
 - Causa: mismatch layout vendor v2 vs autoload v4.4.1; azioni Image allineate ad API v4.
-- Story: [intervention-image-phpstan.md](../stories/intervention-image-phpstan.md).
+- Story: [0059-intervention-image-phpstan.md](../stories/0059-intervention-image-phpstan.md).
 
 ## [2026-05-27] lint | phpstan zero
 
@@ -25,7 +25,7 @@ module: "Media"
 
 ## [2026-05-21] governance | owner html2pdf canonico
 
-- Documentazione Html2Pdf completa solo in `docs/html2pdf/` (+ `README.md`).
+- Documentazione Html2Pdf completa solo in `docs/html2pdf/` (+ `readme.md`).
 - Altri moduli: stub DRY verso Media. Campagna: `bashscripts/tools/dedup_module_docs.py`.
 - How-to: [module-docs-deduplication](../../../../../docs/wiki/how-to/module-docs-deduplication.md).
 
@@ -41,3 +41,9 @@ module: "Media"
 - I test Media invocano i metodi di `Tests\TestCase` come helper globali; usare `$this->` per gli helper d'istanza e `TestCase::` per quelli statici.
 - Le firme PHPDoc dei builder payload preservano `array<string, mixed>` e l'inferenza dei dati passati a Eloquent `create()`.
 - Verifica eseguita: `php -l` sui due file di test aggiornati. Analisi PHPStan e test non eseguiti in questa correzione.
+
+## [2026-12-01] phpstan | funzioni Safe dipendenti dalla versione
+
+- `StripImageMetadataActionTest` usava due funzioni che esistono solo da thecodingmachine/safe 3.5.0: con la 3.4.0 sono errori PHPStan
+  e un errore fatale a runtime. Il modulo e' condiviso fra progetti: usare solo funzioni presenti in tutte le versioni ammesse.
+- Dettagli e verifica: `../stories/0049-phpstan-cleanup-media.story.md`, sezione «Seguito 2026-12-01».

@@ -10,15 +10,33 @@ use InvalidArgumentException;
 use Modules\Job\Actions\Console\AssertAllowedArtisanCommandAction;
 use Modules\Job\Filament\Widgets\ClockWidget;
 use Modules\Xot\Filament\Pages\XotBasePage;
+use Modules\Xot\Filament\Traits\NavigationLabelTrait;
 use Modules\Xot\Filament\Traits\SuperAdminOnlyTrait;
 
 class JobStatus extends XotBasePage
 {
+    // Etichetta, gruppo, icona e ordine nel menu dal file di lingua della pagina.
+    use NavigationLabelTrait;
     use SuperAdminOnlyTrait;
 
-    public string $out = '';
+    /**
+     * Comando => cancella dati (chiede conferma). Verificati sul server, story Job 0031.
+     *
+     * @var array<string, bool>
+     */
+    private const array COMMANDS = [
+        'queue:clear' => true,
+        'queue:failed' => false,
+        'queue:flush' => true,
+        'queue:prune-batches' => true,
+        'queue:prune-failed' => true,
+        'queue:restart' => false,
+        'queue:retry all' => false,
+        'worker:check' => false,
+        'route:list' => false,
+    ];
 
-    protected string $view = 'job::filament.pages.job-status';
+    public string $out = '';
 
     public function getHeaderWidgets(): array
     {
@@ -54,11 +72,13 @@ class JobStatus extends XotBasePage
     }
 
     /**
+     * Allowlist a match esatto (ADR 0001): i nomi dei pulsanti, senza passare dalle traduzioni.
+     *
      * @return list<string>
      */
     public function getAllowedCommands(): array
     {
-        return array_values(array_map(static fn (object $act): string => $act->name, $this->getActs()));
+        return array_keys(self::COMMANDS);
     }
 
     public function getViewData(): array
@@ -69,91 +89,20 @@ class JobStatus extends XotBasePage
     }
 
     /**
-     * @return array<int, object{name: string, label: string}>
+     * Pulsanti della pagina: comandi verificati sul server (story Job 0031). L'etichetta e' la descrizione in italiano;
+     * `danger` = cancella dati, chiede conferma. Esclusi perche' non utilizzabili da un pulsante: `queue:forget` e
+     * `queue:retry-batch` (vogliono un ID), `queue:listen`/`queue:work` (restano appesi), `queue:monitor` (vuole le code).
+     *
+     * @return list<object{name: string, label: string, danger: bool}>
      */
     public function getActs(): array
     {
-        return [
-            /*
-             * (object) [
-             * 'name' => 'batches-table',
-             * 'label' => 'Create a migration for the batches database table',
-             * ],
-             * (object) [
-             * 'name' => 'failed-table',
-             * 'label' => ' Create a migration for the failed queue jobs database table',
-             * ],
-             * (object) [
-             * 'name' => 'table',
-             * 'label' => 'Create a migration for the queue jobs database table',
-             * ],
-             */
-            (object) [
-                'name' => 'queue:clear',
-                'label' => 'Delete all of the jobs from the specified queue',
-            ],
-            (object) [
-                'name' => 'queue:failed',
-                'label' => 'List all of the failed queue jobs',
-            ],
-            (object) [
-                'name' => 'queue:flush',
-                'label' => 'Flush all of the failed queue jobs',
-            ],
-            /* -- VUOLE ID
-             * (object) [
-             * 'name' => 'forget',
-             * 'label' => 'Delete a failed queue job',
-             * ],
-             */
-            /* --- RIMANE APPESO
-             * (object) [
-             * 'name' => 'listen',
-             * 'label' => 'Listen to a given queue',
-             * ],
-             */
-            /*manca parametro
-             * (object) [
-             * 'name' => 'monitor',
-             * 'label' => 'Monitor the size of the specified queues',
-             * ],
-             */
-            (object) [
-                'name' => 'queue:prune-batches',
-                'label' => 'Prune stale entries from the batches database',
-            ],
-            (object) [
-                'name' => 'queue:prune-failed',
-                'label' => ' Prune stale entries from the failed jobs table',
-            ],
-            (object) [
-                'name' => 'queue:restart',
-                'label' => 'Restart queue worker daemons after their current job',
-            ],
-            (object) [
-                'name' => 'queue:retry',
-                'label' => 'Retry a failed queue job',
-            ],
-            /*-- vuole parametro
-             * (object) [
-             * 'name' => 'retry-batch',
-             * 'label' => 'Retry the failed jobs for a batch',
-             * ],
-             */
-            /*-- rimane appeso
-             * (object) [
-             * 'name' => 'work',
-             * 'label' => 'Start processing jobs on the queue as a daemon',
-             * ],
-             */
-            (object) [
-                'name' => 'worker:check',
-                'label' => 'Ensure that the queue listener is running.',
-            ],
-            (object) [
-                'name' => 'route:list',
-                'label' => 'Route list',
-            ],
-        ];
+        $out = [];
+        foreach (self::COMMANDS as $name => $danger) {
+            $label = __('job::job_status.commands.'.str_replace([':', ' '], '_', $name));
+            $out[] = (object) ['name' => $name, 'label' => is_string($label) ? $label : $name, 'danger' => $danger];
+        }
+
+        return $out;
     }
 }

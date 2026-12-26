@@ -100,24 +100,55 @@ export const mapStyles = css`
         pointer-events: auto !important;
     }
 
+    /* In basso, largo quanto la mappa e scorrevole: le istruzioni (fino a ~40 parole) restano leggibili anche a 320 px. */
     .map-control-status {
-        pointer-events: none;
-        max-width: 15rem;
+        position: absolute;
+        left: .5rem;
+        right: .5rem;
+        bottom: .5rem;
+        z-index: 3001;
+        max-width: 34rem;
+        max-height: min(62%, 20rem);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        pointer-events: auto;
         margin: 0;
-        padding: .5rem .65rem;
+        padding: .6rem .75rem;
         border-radius: .5rem;
         background: #fff;
         color: #17324d;
-        font-size: .8rem;
-        line-height: 1.25;
-        box-shadow: 0 4px 14px rgba(23, 50, 77, .16);
+        /* Il font della pagina (Titillium Web, criterio Comuni C.SE.1.3 / C.SI.1.1), non quello di sistema. */
+        font-family: inherit;
+        font-size: .875rem;
+        font-weight: 400;
+        line-height: 1.4;
+        box-shadow: 0 4px 14px rgba(23, 50, 77, .2);
+        display: flex;
+        align-items: flex-start;
+        gap: .5rem;
+    }
+
+    .map-control-status__close {
+        flex: none;
+        width: 2.75rem;
+        height: 2.75rem;
+        margin: -.5rem -.6rem -.5rem 0;
+        border: 0;
+        border-radius: .5rem;
+        background: transparent;
+        color: #17324d;
+        font-size: 1.5rem;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    .map-control-status__close:focus-visible {
+        outline: 3px solid #ffbf47;
     }
 
     /* Area aria-live sempre nel DOM (gli screen reader annunciano solo il testo che cambia in un'area gia' presente): vuota non si vede. */
     .map-control-status:empty {
-        padding: 0;
-        box-shadow: none;
-        background: transparent;
+        display: none;
     }
 
     .ctrl-btn {

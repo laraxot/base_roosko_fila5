@@ -8,6 +8,9 @@ use Illuminate\Support\Str;
 use Modules\Xot\Actions\Module\GetModuleNameByModelClassAction;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Costruisce la chiave di traduzione `modulo::modello{suffisso}` per una classe modello.
+ */
 class GetTransKeyByModelClassAction
 {
     use QueueableAction;

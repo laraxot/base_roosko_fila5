@@ -13,7 +13,7 @@ use Modules\User\Models\Role;
 use Modules\User\Models\User;
 use Modules\User\Tests\TestCase;
 
-uses(\Modules\User\Tests\TestCase::class);
+uses(TestCase::class);
 
 class UserManagementBusinessLogicTest extends TestCase
 {
@@ -82,7 +82,7 @@ class UserManagementBusinessLogicTest extends TestCase
         $role2 = Role::factory()->create(['name' => 'admin']);
 
         // Act
-        $user->assignRole([$role1, $role2]);
+        $user->assignRole($role1, $role2);
 
         // Assert
         $this->assertTrue($user->hasRole('doctor'));
@@ -118,10 +118,10 @@ class UserManagementBusinessLogicTest extends TestCase
         $role2 = Role::factory()->create(['name' => 'admin']);
         $role3 = Role::factory()->create(['name' => 'nurse']);
 
-        $user->assignRole([$role1, $role2]);
+        $user->assignRole($role1, $role2);
 
         // Act
-        $user->syncRoles([$role2, $role3]);
+        $user->syncRoles($role2, $role3);
 
         // Assert
         $this->assertFalse($user->hasRole('doctor'));
@@ -204,7 +204,7 @@ class UserManagementBusinessLogicTest extends TestCase
         $role1 = Role::factory()->create(['name' => 'doctor']);
         $role2 = Role::factory()->create(['name' => 'admin']);
 
-        $user->assignRole([$role1, $role2]);
+        $user->assignRole($role1, $role2);
 
         // Act & Assert
         $this->assertTrue($user->hasAllRoles(['doctor', 'admin']));
@@ -240,7 +240,7 @@ class UserManagementBusinessLogicTest extends TestCase
         $role1 = Role::factory()->create(['name' => 'doctor']);
         $role2 = Role::factory()->create(['name' => 'admin']);
 
-        $user->assignRole([$role1, $role2]);
+        $user->assignRole($role1, $role2);
 
         // Act
         $roles = $user->getRoleNames();

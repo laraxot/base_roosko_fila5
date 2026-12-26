@@ -29,5 +29,23 @@ return [
             'icon' => 'heroicon-o-cube',
             'description' => 'Pacchetto laravel-telegram',
         ],
+        'official' => [
+            'label' => 'Telegram Bot API (ufficiale)',
+            'color' => 'info',
+            'icon' => 'heroicon-o-paper-airplane',
+            'description' => 'API ufficiale di Telegram per i bot',
+        ],
+        'nutgram' => [
+            'label' => 'Nutgram',
+            'color' => 'success',
+            'icon' => 'heroicon-o-cube',
+            'description' => 'Invio tramite la libreria Nutgram',
+        ],
+        'botman' => [
+            'label' => 'BotMan',
+            'color' => 'gray',
+            'icon' => 'heroicon-o-cpu-chip',
+            'description' => 'Invio tramite la libreria BotMan',
+        ],
     ],
 ];

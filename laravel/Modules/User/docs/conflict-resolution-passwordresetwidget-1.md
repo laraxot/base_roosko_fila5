@@ -1,4 +1,5 @@
 ---
+status: active
 title: "Risoluzione Conflitti PasswordResetWidget.php"
 type: concept
 tags: [conflict, resolution, passwordresetwidget]
@@ -109,12 +110,4 @@ Verificare che:
 - Altri widget di autenticazione abbiano componenti simili per coerenza
 
 ## Collegamenti
-<<<<<<< .merge_file_2XLnVI
-- [User Module Documentation](readme.md)
-=======
 - [User Module Documentation](README.md)
->>>>>>> .merge_file_jGQA5I
-- [Authentication Widgets Guide](auth_widgets.md)
-- [Filament Form Components](filament_form_components.md)
-- [Root Conflict Resolution Guidelines](../../../../docs/conflict-resolution-guidelines.md)
-

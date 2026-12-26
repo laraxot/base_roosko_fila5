@@ -8,6 +8,8 @@ use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Component;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceInfolist;
 
+use function Safe\json_encode;
+
 /**
  * SnapshotInfolist Schema.
  */
@@ -20,10 +22,13 @@ class SnapshotInfolist extends XotBaseResourceInfolist
     {
         return [
             'id' => TextEntry::make('id'),
-            'model_type' => TextEntry::make('model_type'),
-            'model_id' => TextEntry::make('model_id'),
-            'created_by_type' => TextEntry::make('created_by_type'),
-            'created_by_id' => TextEntry::make('created_by_id'),
+            // La tabella snapshots (spatie/laravel-event-sourcing) non ha model_type/model_id/created_by_type:
+            // quelle voci restavano sempre vuote.
+            'aggregate_uuid' => TextEntry::make('aggregate_uuid')
+                ->copyable(),
+            'aggregate_version' => TextEntry::make('aggregate_version'),
+            'state' => TextEntry::make('state')
+                ->formatStateUsing(static fn (mixed $state): string => is_string($state) ? $state : json_encode($state, JSON_PRETTY_PRINT)),
             'created_at' => TextEntry::make('created_at')
                 ->dateTime(),
         ];

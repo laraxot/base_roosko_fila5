@@ -6,10 +6,10 @@ status: active
 qmd: "filament 5 filamentStyles filamentScripts cms head foot layout notifications vite"
 related:
   - ./head-component-adoption-plan.md
-  - ../wiki/rules/frontend-stack-canonical.md
-  - ../stories/head-sixteen-layout-migration.story.md
-  - ../frontoffice-flow.md
-  - ../prompts/02.md
+  - ../wiki/reference/raccolta-interfaccia-parte-c.md#frontend-stack-canonical-09be8bfc2b
+  - ../stories/0024-head-sixteen-layout-migration.story.md
+  - ../wiki/reference/raccolta-funzionalita-parte-c.md#frontoffice-flow-925fd2c3e3
+  - ../wiki/reference/raccolta-strumenti.md#02-d7a6c3b25b
 ---
 
 # Contratto Filament layout (Cms head / foot)
@@ -33,7 +33,7 @@ Questo documento **non** sostituisce [head-component-adoption-plan.md](./head-co
 |---|---|---|
 | Head FO | `resources/views/components/head.blade.php` | `@filamentStyles` |
 | Foot FO | `resources/views/components/foot.blade.php` | `@filamentScripts` |
-| Componenti | `app/View/Components/Head.php`, `Foot.php` | renderano le view sopra |
+| Componenti | `app/View/Components/Head.php`, `Foot.php` | renderano sempre le view sopra |
 | Temi | es. Trattoria `layouts/main` | usano `<x-cms::head />` + `<x-cms::foot />` — **non** duplicare né omettere |
 
 ## Ordine canonico (KISS)
@@ -57,6 +57,7 @@ Questo documento **non** sostituisce [head-component-adoption-plan.md](./head-co
 - Rimuovere `@filamentStyles` / `@filamentScripts` “per alleggerire” il FO
 - Mettere notifications solo per utenti autenticati
 - Duplicare le direttive nei temi che già includono `x-cms::head` / `x-cms::foot`
+- Aggiungere una prop `panelAssets` che non viene valorizzata dai caller
 - Aggiungere `@filamentStyles` in `metatags` **e** in `head` sulla stessa pagina (una sola fonte)
 
 ## Verifica

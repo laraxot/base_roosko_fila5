@@ -1,45 +1,65 @@
 ---
-title: "Editor dei file di traduzione nel pannello"
-type: guideline
+
+title: "Editor dei file di traduzione (pannello Lang)"
+type: reference
 module: Lang
 tags: [documentation, filament, translation-file, sushi]
 created: 2026-11-19
-updated: 2026-11-19
-qmd: "TranslationFileForm getFormSchema fieldsFromArray file content traduttore Sushi TranslationFile name key"
+updated: 2026-11-25
+qmd: "TranslationFileResource editor traduzioni Sushi TranslationFile LangConfigData SettingPage LocaleSwitcherRefresh TranslationEditor policy translation_file permessi lingue editor TranslationFileForm getFormSchema fieldsFromArray file content traduttore name key"
 issues: []
 discussions: []
 related:
-  - ./filament-table-architecture.md
-  - ./stories/7.4.phpstan-canonical-schemas-static-call-fix.story.md
+  - ./translation-files.md
+  - ./language-switcher-and-flags.md
+  - ./adr/0007-missing-translations-written-only-in-local.md
+  - wiki/reference/raccolta-interfaccia.md#filament-table-architecture-6fd8db3506
 ---
+# Editor dei file di traduzione
 
-# Editor dei file di traduzione nel pannello
+Il pannello Lang elenca i file `lang/<locale>/*.php` di tutti i moduli e permette a un traduttore di modificarne i testi dal browser.
 
-`TranslationFile` e' un model Sushi: ogni riga e' un file `lang/<locale>/<nome>.php` di un modulo,
-letto da `getRows()`; la colonna `content` (cast `array`) contiene l'array del file.
+## Pezzi
 
-## Il form (`Schemas/TranslationFileForm`)
+| Pezzo | Classe | Note |
+|---|---|---|
+| Pannello | `Providers\Filament\AdminPanelProvider` (`XotBasePanelProvider`, modulo `Lang`) | plugin `SpatieTranslatablePlugin` con `defaultLocales(['en', 'it'])`; il percorso del pannello e' quello standard di `XotBasePanelProvider` |
+| Modello | `Models\TranslationFile` (trait **Sushi**, nessuna tabella) | `getRows()` costruisce le righe da `GetAllTranslationAction` (`id` = chiave `modulo::file`, `name` = nome file, `content` = contenuto); se la lettura fallisce logga un warning e restituisce `[]` |
+| Risorsa | `Filament\Resources\TranslationFileResource` (`XotBaseResource`) | pagine `index`, `create`, `edit`; niente `view` |
+| Lista | `Pages\ListTranslationFiles`, `Tables\TranslationFilesTable` | colonne `name`, `key` ricercabili e ordinabili, `path` nascosta di default; in testata il selettore `LocaleSwitcherRefresh` |
+| Form | `Schemas\TranslationFileForm` | sezione `file` (`name`, `key` in sola lettura) e sezione `content`: una `Section` collassabile per ogni sotto-array, un `TextInput` per ogni testo (un `Textarea` se supera 80 caratteri); la chiave del campo e' il percorso con i punti |
+| Modifica | `Pages\EditTranslationFile` | `mutateFormDataBeforeSave` chiama `SaveTransAction::persist($record->key, $data['content'])`: la scrittura da pannello e' voluta anche in produzione; `afterSave` ricarica il record |
+| Campo | `Forms\Components\TranslationEditor` (`XotBaseField`) | editor ricorsivo chiave-valore (`lang::filament.forms.components.translation-editor`) |
+| Policy | `Models\Policies\TranslationFilePolicy` su `LangBasePolicy` | permessi `translation_file.viewAny|view|create|update|delete|restore|forceDelete`; `super-admin` e `lang::admin` passano sempre (`before()`) |
 
-`getFormSchema()` restituisce due sezioni, con queste chiavi:
+La modifica scrive nel file della **lingua corrente dell'app** (`GetTransPathAction` usa `app()->getLocale()`): per tradurre in un'altra lingua si cambia lingua con il selettore
+in testata, poi si apre il file.
 
-| Chiave | Contenuto |
-|---|---|
-| `file` | `name` e `key` del file, in sola lettura (`disabled()->dehydrated(false)`) |
-| `content` | una casella per ogni testo del file, costruite da `fieldsFromArray($record->content, 'content')` |
+## Lingue dell'editor
 
-`fieldsFromArray()` scende negli array annidati: un sotto-array diventa una `Section` richiudibile,
-un testo diventa un `TextInput` (o una `Textarea` sopra gli 80 caratteri). Il nome del campo e' il
-percorso con i punti (`content.meta.description`), cosi' lo stato del form ha la stessa forma
-dell'array del file.
+Sono le lingue in cui si **modificano** le traduzioni, distinte dalle lingue del sito ([laravel-localization-mcamara-reference.md](laravel-localization-mcamara-reference.md)).
 
-## Perche' cosi'
+- `Datas\LangConfigData` legge `config/{tenant}/lang.php` (trait `MakesFromTenantConfig`, file letto direttamente, non `config()`, per restare valido con `config:cache`):
+  `supported_locales` (default `['it', 'en']`) e `default_locale` (default `null`, cioe' `app.locale`).
+- `GetTranslatableLocalesAction` filtra le voci non stringa; una lista vuota (file del tenant rovinato) torna al default della Data.
+  `GetDefaultTranslatableLocaleAction` restituisce `default_locale` solo se e' fra le lingue scelte, altrimenti il fallback del chiamante.
+- `Filament\Pages\SettingPage` (`BaseSettingPage`, solo super-admin) scrive quel file: `default_locale` (select) e `supported_locales` (almeno una), con le opzioni di
+  `ListLocaleOptionsAction` (lingue note a `laravellocalization`). Se il file del tenant non esiste valgono i default.
+- Le lingue erano scritte a mano in quattro punti (`TranslationFileResource`, `LangBaseResource`, `EditTranslationFile`, `LocaleSwitcherRefresh`); ora passano tutte da qui.
+  `LangBaseResource` (base per le risorse di altri moduli) espone gli stessi due metodi statici.
+- Le chiavi `default_locale` e `available_locales` che `config/lang.php` del modulo dichiarava non le leggeva nessuno e sono state tolte.
 
-Fino a novembre 2026 il form aveva il solo campo `name`: dal pannello non si poteva tradurre nulla.
-Un test che cerca ancora `name` al primo livello dello schema misura il form vecchio: la chiave
-`name` sta dentro la sezione `file`.
+## Sicurezza e limiti
+
+- Il salvataggio da pannello non fa backup: scrive con `SaveTransAction::persist()` (serializzazione di `SaveArrayAction`). Backup e controllo `php -l` sono di `WriteTranslationFileAction`, oggi non collegata al pannello ([translation-files.md](wiki/topics/translation-files.md)). Prima di modifiche massive conviene un commit o una copia dei file.
+- Un file che non e' "dati puri" (chiama funzioni, usa variabili) si puo' leggere ma la sua riscrittura perde quelle espressioni: non salvarlo dal pannello.
+
+## Il form e perche' ha due sezioni
+
+`TranslationFileForm::getFormSchema()` restituisce le sezioni `file` (`name` e `key` in sola lettura, `disabled()->dehydrated(false)`) e `content` (costruita da `fieldsFromArray($record->content, 'content')`). Il nome del campo e' il percorso con i punti (`content.meta.description`), cosi' lo stato del form ha la stessa forma dell'array del file.
+
+Fino a novembre 2026 il form aveva il solo campo `name`: dal pannello non si poteva tradurre nulla. Un test che cerca ancora `name` al primo livello dello schema misura il form vecchio: la chiave `name` sta dentro la sezione `file`.
 
 ## Guardia
 
-`Modules/Lang/tests/Unit/LangCoverageBoostTest.php` («translation file schemas and pages build
-executable structures»): chiavi `file` e `content`, e un campo `content.title` costruito da
-`fieldsFromArray()`.
+`Modules/Lang/tests/Unit/LangCoverageBoostTest.php` («translation file schemas and pages build executable structures»): chiavi `file` e `content`, e un campo `content.title` costruito da `fieldsFromArray()`.

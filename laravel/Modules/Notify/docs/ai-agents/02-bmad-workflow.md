@@ -3,7 +3,7 @@ title: "02 BMAD Workflow"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "02 BMAD Workflow"
 issues: []
 discussions: []
@@ -11,30 +11,23 @@ discussions: []
 
 # 🎨 BMAD Workflow (Breakthrough Method for Agile AI-Driven Development)
 
-<<<<<<< .merge_file_RBul4R
-**Part of**: [00-INDEX.md](00-INDEX.md) — AI Agents Coordination  
-**Related**: [01-GSD-WORKFLOW.md](01-GSD-WORKFLOW.md) — GSD Method
+**Part of**: [00-INDEX.md](00-index.md) — AI Agents Coordination  
+**Related**: [01-gsd-workflow-2.md](01-gsd-workflow.md) — GSD Method
 
 ---
 
 title: "02 bmad workflow"
-=======
 **Part of**: [00-index.md](00-index.md) — AI Agents Coordination  
 **Related**: [01-gsd-workflow.md](01-gsd-workflow.md) — GSD Method
 
 ---
 
 title: "02 BMAD WORKFLOW"
->>>>>>> .merge_file_5BRNSq
 type: note
 tags: [documentation]
 created: 2026-09-26
 updated: 2026-09-26
-<<<<<<< .merge_file_RBul4R
 qmd: "02 bmad workflow"
-=======
-qmd: "02 BMAD WORKFLOW"
->>>>>>> .merge_file_5BRNSq
 issues: []
 discussions: []
 ## 📋 Overview
@@ -140,7 +133,7 @@ Agents discuss together and reach consensus.
 ### DO
 - ✅ Use specialized agents for their domain
 - ✅ Engage in structured discussions
-- ✅ Document decisions in STATE.md
+- ✅ document decisions in state.md
 - ✅ Update requirements as you learn
 
 ### DON'T

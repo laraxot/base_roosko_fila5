@@ -9,4 +9,7 @@ use Modules\Notify\Models\Policies\NotifyBasePolicy;
 /**
  * Concrete policy stub for testing NotifyBasePolicy behavior.
  */
-final class NotifyPolicyBehaviorConcretePolicy extends NotifyBasePolicy {}
+final class NotifyPolicyBehaviorConcretePolicy extends NotifyBasePolicy
+{
+    // ...
+}

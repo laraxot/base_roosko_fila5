@@ -2,7 +2,7 @@
 qmd: "ui philosophy md"
 module: UI
 topic: PHILOSOPHY
-canonical: ./PHILOSOPHY.md
+canonical: ../../Lang/docs/philosophy-3.md
 status: living-document
 updated: "2026-09-06"
 maintenance: Marco Sottana
@@ -248,15 +248,13 @@ Modules/UI/
 └── CHANGELOG.md
 ```
 
-<<<<<<< .merge_file_NcJZXS
 (`ARCHITECTURE.md`, `TESTING.md`, `GETTING_STARTED.md` and `PHILOSOPHY.md` were moved from the module root into `docs/root-md-files/` and `docs/` proper; they are inside the collapsed `docs/` entry above.)
 
 ├── ARCHITECTURE.md
-=======
+
 (`architecture.md`, `testing.md`, `GETTING_STARTED.md` and `PHILOSOPHY.md` were moved from the module root into `docs/root-md-files/` and `docs/` proper; they are inside the collapsed `docs/` entry above.)
 
 ├── architecture.md
->>>>>>> .merge_file_SxuuIJ
 └── CHANGELOG.md
 ```
 
@@ -1283,19 +1281,16 @@ Core functionality tests pass:
 ### Core Documentation
 
 - [README.md](./README.md) — Module overview
-<<<<<<< .merge_file_NcJZXS
 - [ARCHITECTURE.md](./ARCHITECTURE.md) — System architecture
 - [ARCHITECTURE.md](./ARCHITECTURE.md) — System architecture
 - [architecture.md](./architecture.md) — System architecture
 - [ARCHITECTURE.md](./ARCHITECTURE.md) — System architecture
 - [ARCHITECTURE.md](./ARCHITECTURE.md) — System architecture
-=======
 - [architecture.md](./architecture.md) — System architecture
 - [architecture.md](./architecture.md) — System architecture
 - [architecture.md](./architecture.md) — System architecture
 - [architecture.md](./architecture.md) — System architecture
 - [architecture.md](./architecture.md) — System architecture
->>>>>>> .merge_file_SxuuIJ
 - [patterns.md](./patterns.md) — Design patterns and workflows
 - [icon-system.md](icons/icon-system.md) — Icon system details
 
@@ -1303,7 +1298,7 @@ Core functionality tests pass:
 
 - [best-practices-1.md](./best-practices-1.md) — Development best practices
 - [naming-conventions-1.md](./naming-conventions-1.md) — Naming rules
-- [module-icons-design-system.md](./module-icons-design-system.md) — Icon design system
+- [module-icons-design-system.md](wiki/reference/raccolta-interfaccia-parte-e.md#module-icons-design-system-9c1c64f095) — Icon design system
 
 ### Related Modules
 

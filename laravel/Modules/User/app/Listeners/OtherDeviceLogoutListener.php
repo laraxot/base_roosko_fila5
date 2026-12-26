@@ -9,7 +9,7 @@ use Illuminate\Auth\Events\OtherDeviceLogout;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
-use Modules\User\Actions\Authentication\GetAuthenticationLogQueryForAuthenticatableAction;
+use Modules\User\Actions\Activity\AuthenticationLogQueryAction;
 use Modules\User\Contracts\HasAuthentications;
 use Modules\User\Contracts\UserContract;
 use Modules\User\Models\AuthenticationLog;
@@ -35,7 +35,7 @@ class OtherDeviceLogoutListener
             $ip = $this->request->ip();
             $userAgent = $this->request->userAgent();
 
-            $logQuery = app(GetAuthenticationLogQueryForAuthenticatableAction::class)->execute($user);
+            $logQuery = app(AuthenticationLogQueryAction::class)->execute($user);
 
             $authenticationLog = $logQuery
                 ->where('ip_address', $ip)
@@ -79,7 +79,7 @@ class OtherDeviceLogoutListener
             return;
         }
 
-        $loginQuery = app(GetAuthenticationLogQueryForAuthenticatableAction::class)->execute($user);
+        $loginQuery = app(AuthenticationLogQueryAction::class)->execute($user);
 
         $loginQuery
             ->orderByDesc('login_at')

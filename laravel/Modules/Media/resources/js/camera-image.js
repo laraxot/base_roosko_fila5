@@ -2,7 +2,7 @@
  * Browser-side normalisation of photos taken with a mobile camera, before Livewire uploads them.
  *
  * A camera photo weighs 3-8 MB and the production server accepts 2 MB per request (nginx + PHP, see
- * Modules/Media/docs/stories/media-mobile-camera-upload.story.md). Images over 1 MB are re-encoded as JPEG with
+ * Modules/Media/docs/stories/0053-media-mobile-camera-upload.story.md). Images over 1 MB are re-encoded as JPEG with
  * the long side at `CameraPhotoUpload::MAX_SIDE` (1920 px, passed by the caller); HEIC/HEIF (desktop, Android) becomes JPEG first. The server strips EXIF/GPS anyway,
  * so nothing it keeps is lost here.
  *

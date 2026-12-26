@@ -15,14 +15,9 @@ discussions: []
 - [Indice CMS](../index.md)
 - [README CMS](../README.md)
 - [Blocchi](../blocks.md)
-- [Componenti Blocchi Contenuto](../componenti-blocchi-contenuto.md)
-- [Namespace Componenti Blocchi](../namespace-componenti-blocchi.md)
+- [Componenti Blocchi Contenuto](../wiki/reference/raccolta-interfaccia.md#componenti-blocchi-contenuto-11f605e99c)
+- [Namespace Componenti Blocchi](../wiki/reference/raccolta-interfaccia-parte-c.md#namespace-componenti-blocchi-8ec82bf836)
 - [Documentazione Generale](../../../../../docs/README.md)
-- [Collegamenti Documentazione](../../../../../../docs/collegamenti-documentazione.md)
-
-## Panoramica
-I blocchi sono componenti riutilizzabili che compongono le sezioni del sito. Ogni blocco ha uno scopo specifico e può essere inserito in diverse sezioni tramite i file JSON di configurazione.
-- [Documentazione Generale <nome progetto>](../../../../../docs/README.md)
 - [Collegamenti Documentazione](../../../../../../docs/collegamenti-documentazione.md)
 
 ## Panoramica
@@ -32,14 +27,14 @@ I blocchi sono componenti riutilizzabili che compongono le sezioni del sito <nom
 
 ### Navigazione e Layout
 - [Header](./header.md) - Blocco header con logo, navigazione e dropdown utente
-- [Footer](./footer.md) - Blocco footer con copyright, link e contatti
-- [Navigation](./navigation.md) - Blocco di navigazione personalizzabile
+- [Footer](../wiki/reference/raccolta-funzionalita.md#footer-1c262f5ef2) - Blocco footer con copyright, link e contatti
+- [Navigation](../wiki/reference/raccolta-funzionalita-parte-a.md#navigation-7de0798b0d) - Blocco di navigazione personalizzabile
 - [Container](./container.md) - Blocco container per strutturare il layout
 
 ### Contenuti
-- [Hero](./hero.md) - Blocco hero per sezioni in evidenza
+- [Hero](../wiki/reference/raccolta-funzionalita.md#hero-8989d2e759) - Blocco hero per sezioni in evidenza
 - [Text](./text.md) - Blocco testo per contenuti testuali
-- [CTA](./cta.md) - Blocco call-to-action per conversioni
+- [CTA](../wiki/reference/raccolta-funzionalita.md#cta-e5e44504f0) - Blocco call-to-action per conversioni
 - [Features](./features.md) - Blocco per elencare caratteristiche/servizi
 - [Testimonials](./testimonials.md) - Blocco per testimonianze
 - [Team](./team.md) - Blocco per presentare il team
@@ -55,7 +50,7 @@ I blocchi sono componenti riutilizzabili che compongono le sezioni del sito <nom
 ### Interattivi
 - [Form](./form.md) - Blocco per form di contatto
 - [Map](./map.md) - Blocco per mappe
-- [Social](./social.md) - Blocco per link social
+- [Social](../wiki/reference/raccolta-funzionalita-parte-a.md#social-20c0f6f204) - Blocco per link social
 - [Search](./search.md) - Blocco per ricerca
 
 ## Struttura dei Blocchi

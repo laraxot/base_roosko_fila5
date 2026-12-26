@@ -10,6 +10,9 @@ use Modules\Xot\Datas\RelationData as RelationDTO;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
+/**
+ * Crea un figlio della relazione `hasMany`.
+ */
 class HasManyAction
 {
     use QueueableAction;

@@ -9,6 +9,10 @@ use Illuminate\Routing\Router;
 use Illuminate\Support\Str;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Costruisce l'URL di un'azione sulla route corrente, sostituendo l'ultimo segmento del nome route con l'azione
+ * richiesta.
+ */
 class BuildActionUrlAction
 {
     use QueueableAction;

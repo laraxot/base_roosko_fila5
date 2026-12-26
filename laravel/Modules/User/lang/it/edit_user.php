@@ -16,28 +16,25 @@ return [
         'logout' => [
             'icon' => 'ui-logout',
         ],
-        'profile' => [
-            'icon' => 'profile',
-        ],
     ],
     'fields' => [
         'password' => [
+            'label' => 'Password',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
-            'label' => 'Password',
         ],
         'email' => [
+            'label' => 'E-mail',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
-            'label' => 'E-mail',
         ],
         'name' => [
+            'label' => 'Nome',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
-            'label' => 'Nome',
         ],
     ],
     'navigation' => [

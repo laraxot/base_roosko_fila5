@@ -9,6 +9,9 @@ use Spatie\QueueableAction\QueueableAction;
 use function Safe\file_get_contents;
 use function Safe\preg_match;
 
+/**
+ * Ricava il FQCN di una classe leggendo il file PHP con regex (namespace e prima dichiarazione `class`).
+ */
 class GetClassNameByPathAction
 {
     use QueueableAction;

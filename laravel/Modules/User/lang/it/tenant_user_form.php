@@ -3,12 +3,6 @@
 declare(strict_types=1);
 
 return [
-    'sections' => [
-        'Tenant User Information' => [
-            'label' => 'Tenant User Information',
-            'heading' => 'Tenant User Information',
-        ],
-    ],
     'fields' => [
         'tenant_id' => [
             'label' => 'Tenant',
@@ -27,6 +21,12 @@ return [
             'placeholder' => 'role',
             'helper_text' => 'role',
             'description' => 'role',
+        ],
+    ],
+    'sections' => [
+        'Tenant User Information' => [
+            'label' => 'Tenant User Information',
+            'heading' => 'Tenant User Information',
         ],
     ],
 ];

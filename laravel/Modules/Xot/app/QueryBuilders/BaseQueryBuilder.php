@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\Xot\QueryBuilders;
 
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Pagination\LengthAwarePaginator;
 
@@ -220,11 +220,11 @@ abstract class BaseQueryBuilder
     /**
      * Get all results from the query.
      *
-     * @return Collection<int, T>
+     * @return EloquentCollection<int, T>
      */
-    public function get(): Collection
+    public function get(): EloquentCollection
     {
-        /** @var Collection<int, T> $results */
+        /** @var EloquentCollection<int, T> $results */
         $results = $this->query->get();
 
         return $results;

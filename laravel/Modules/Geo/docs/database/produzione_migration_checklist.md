@@ -3,7 +3,7 @@ title: "Produzione Migration Checklist"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "Produzione Migration Checklist"
 issues: []
 discussions: []
@@ -27,20 +27,12 @@ discussions: []
 
 ---
 
-<<<<<<< .merge_file_TQvoAR
-title: "produzione migration checklist"
-=======
 title: "PRODUZIONE MIGRATION CHECKLIST"
->>>>>>> .merge_file_9xmhZj
 type: note
 tags: [documentation]
 created: 2026-09-26
 updated: 2026-09-26
-<<<<<<< .merge_file_TQvoAR
-qmd: "produzione migration checklist"
-=======
 qmd: "PRODUZIONE MIGRATION CHECKLIST"
->>>>>>> .merge_file_9xmhZj
 issues: []
 discussions: []
 ## Procedura Step-by-Step

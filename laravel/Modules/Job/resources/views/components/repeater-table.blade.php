@@ -72,7 +72,7 @@ declare(strict_types=1);
 
                                     @if ($isCloneable)
                                         <div class="w-8"></div>
-                                    @endunless
+                                    @endif
 
                                     @unless ($isItemDeletionDisabled)
                                         <div class="w-8"></div>
@@ -145,7 +145,7 @@ declare(strict_types=1);
 
                                                 <x-heroicon-o-document-duplicate class="w-5 h-5 md:!w-4 md:!h-4" />
                                             </button>
-                                        @endunless
+                                        @endif
 
                                         @unless ($isItemDeletionDisabled)
                                             <button

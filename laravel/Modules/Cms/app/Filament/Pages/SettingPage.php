@@ -20,6 +20,24 @@ use Modules\Xot\Filament\Pages\BaseSettingPage;
 class SettingPage extends BaseSettingPage
 {
     /**
+     * Senza questa riga vale il difetto di `BaseSettingPage::getConfigName()`,
+     * `Str::lower(static::getModuleName())` = `'cms'`, e la pagina scriveva in
+     * `config/{tenant}/cms.php` — un file che **nessuno legge**: `XotData` e
+     * `CmsConfigData::tenantConfigName()` puntano entrambi a `xra`. Misurato:
+     * `config('xra.pub_theme')` = `'Zero'`, `config('cms.pub_theme')` = `null`.
+     * Il cambio di tema dalla pagina non aveva quindi alcun effetto, e lo stesso
+     * nome sbagliato valeva anche in lettura, quindi il form si ripresentava
+     * sempre coi valori di difetto (#239).
+     *
+     * Il docblock di questa classe dichiarava `xra.php` da prima: era il codice a
+     * non farlo.
+     */
+    public static function getConfigName(): string
+    {
+        return CmsConfigData::tenantConfigName();
+    }
+
+    /**
      * @return array<string, Select|Toggle>
      */
     protected function getFormSchema(): array

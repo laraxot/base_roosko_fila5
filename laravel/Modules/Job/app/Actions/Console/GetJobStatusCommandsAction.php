@@ -6,6 +6,9 @@ namespace Modules\Job\Actions\Console;
 
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Lista fissa dei comandi Artisan che il pannello di stato dei job puo' eseguire.
+ */
 final class GetJobStatusCommandsAction
 {
     use QueueableAction;

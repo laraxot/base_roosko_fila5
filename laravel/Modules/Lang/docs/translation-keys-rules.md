@@ -16,28 +16,18 @@ related:
 ## Collegamenti correlati
 - [Documentazione centrale](README.md)
 - [Collegamenti documentazione](./collegamenti-documentazione.md)
-<<<<<<< .merge_file_R8WhNw
-- [Implementazione Auth Pages](../../user/docs/auth_pages_implementation.md)
-- [Regole Traduzioni User](../../user/docs/translation_keys_rules.md)
+- [Implementazione Auth Pages](../../User/docs/wiki/reference/raccolta-strumenti.md#auth-pages-implementation-0f789ca464)
+- [Regole Traduzioni User](../../User/docs/wiki/reference/raccolta-funzionalita.md#translation-keys-rules-e159120be0)
 - [Documentazione Lang](README.md)
 - [Documentazione centrale](./README.md)
 - [Collegamenti documentazione](./collegamenti-documentazione.md)
-- [Implementazione Auth Pages](../../user/docs/auth_pages_implementation.md)
-- [Regole Traduzioni User](../../user/docs/translation_keys_rules.md)
-=======
-- [Implementazione Auth Pages](../../User/docs/auth_pages_implementation.md)
-- [Regole Traduzioni User](../../User/docs/translation_keys_rules.md)
-- [Documentazione Lang](README.md)
-- [Documentazione centrale](./README.md)
-- [Collegamenti documentazione](./collegamenti-documentazione.md)
-- [Implementazione Auth Pages](../../User/docs/auth_pages_implementation.md)
-- [Regole Traduzioni User](../../User/docs/translation_keys_rules.md)
->>>>>>> .merge_file_W3MdTN
+- [Implementazione Auth Pages](../../User/docs/wiki/reference/raccolta-strumenti.md#auth-pages-implementation-0f789ca464)
+- [Regole Traduzioni User](../../User/docs/wiki/reference/raccolta-funzionalita.md#translation-keys-rules-e159120be0)
 - [Documentazione Lang](README.md)
 - [Documentazione centrale](./README.md)
 - [Collegamenti documentazione](./collegamenti-documentazione.md)
 - [Implementazione Auth Pages](auth_pages_implementation.md)
-- [Regole Traduzioni User](translation_keys_rules.md)
+- [Regole Traduzioni User](wiki/reference/raccolta-funzionalita-parte-f.md#translation-keys-rules-e159120be0)
 - [Documentazione Lang](./README.md)
 
 ## Regole Fondamentali per le Traduzioni
@@ -262,18 +252,16 @@ Seguire queste regole per le chiavi di traduzione è fondamentale per garantire 
 ## Collegamenti correlati
 - [Documentazione centrale](README.md)
 - [Collegamenti documentazione](./collegamenti-documentazione.md)
-<<<<<<< .merge_file_R8WhNw
 - [Implementazione Auth Pages](../../user/docs/auth_pages_implementation.md)
 - [Regole Traduzioni User](../../user/docs/translation_keys_rules.md)
-=======
-- [Implementazione Auth Pages](../../User/docs/auth_pages_implementation.md)
-- [Regole Traduzioni User](../../User/docs/translation_keys_rules.md)
->>>>>>> .merge_file_W3MdTN
+
+- [Implementazione Auth Pages](../../User/docs/wiki/reference/raccolta-strumenti.md#auth-pages-implementation-0f789ca464)
+- [Regole Traduzioni User](../../User/docs/wiki/reference/raccolta-funzionalita.md#translation-keys-rules-e159120be0)
 - [Documentazione Lang](README.md)
 - [Documentazione centrale](./README.md)
 - [Collegamenti documentazione](./collegamenti-documentazione.md)
 - [Implementazione Auth Pages](auth_pages_implementation.md)
-- [Regole Traduzioni User](translation_keys_rules.md)
+- [Regole Traduzioni User](wiki/reference/raccolta-funzionalita-parte-f.md#translation-keys-rules-e159120be0)
 - [Documentazione Lang](./README.md)
 
 ## Regole Fondamentali per le Traduzioni
@@ -489,18 +477,16 @@ Seguire queste regole per le chiavi di traduzione è fondamentale per garantire 
 ## Collegamenti correlati
 - [Documentazione centrale](README.md)
 - [Collegamenti documentazione](./collegamenti-documentazione.md)
-<<<<<<< .merge_file_R8WhNw
 - [Implementazione Auth Pages](../../user/docs/auth_pages_implementation.md)
 - [Regole Traduzioni User](../../user/docs/translation_keys_rules.md)
-=======
-- [Implementazione Auth Pages](../../User/docs/auth_pages_implementation.md)
-- [Regole Traduzioni User](../../User/docs/translation_keys_rules.md)
->>>>>>> .merge_file_W3MdTN
+
+- [Implementazione Auth Pages](../../User/docs/wiki/reference/raccolta-strumenti.md#auth-pages-implementation-0f789ca464)
+- [Regole Traduzioni User](../../User/docs/wiki/reference/raccolta-funzionalita.md#translation-keys-rules-e159120be0)
 - [Documentazione Lang](README.md)
 - [Documentazione centrale](./README.md)
 - [Collegamenti documentazione](./collegamenti-documentazione.md)
 - [Implementazione Auth Pages](auth_pages_implementation.md)
-- [Regole Traduzioni User](translation_keys_rules.md)
+- [Regole Traduzioni User](wiki/reference/raccolta-funzionalita-parte-f.md#translation-keys-rules-e159120be0)
 - [Documentazione Lang](./README.md)
 
 ## Regole Fondamentali per le Traduzioni
@@ -717,7 +703,7 @@ Seguire queste regole per le chiavi di traduzione è fondamentale per garantire 
 - [Documentazione centrale](./README.md)
 - [Collegamenti documentazione](./collegamenti-documentazione.md)
 - [Implementazione Auth Pages](auth_pages_implementation.md)
-- [Regole Traduzioni User](translation_keys_rules.md)
+- [Regole Traduzioni User](wiki/reference/raccolta-funzionalita-parte-f.md#translation-keys-rules-e159120be0)
 - [Documentazione Lang](./README.md)
 
 ## Regole Fondamentali per le Traduzioni

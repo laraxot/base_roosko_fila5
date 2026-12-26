@@ -6,7 +6,7 @@ namespace Modules\User\Models;
 
 use Illuminate\Support\Carbon;
 use Laravel\Passport\Token as PassportToken;
-use Modules\User\Traits\ResolvesPassportTokenUserRelation;
+use Modules\User\Traits\GetPassportTokenUserRelation;
 
 /**
  * @property bool $revoked
@@ -47,7 +47,7 @@ use Modules\User\Traits\ResolvesPassportTokenUserRelation;
  */
 class OauthToken extends PassportToken
 {
-    use ResolvesPassportTokenUserRelation;
+    use GetPassportTokenUserRelation;
 
     protected $connection = 'user';
 }

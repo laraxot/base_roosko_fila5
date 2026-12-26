@@ -7,8 +7,8 @@ tags: [bmad, ecc, cms, head, laravel-head, sixteen, seo]
 qmd: "cms head adoption plan sixteen laravel head parity seo"
 related:
   - ../seo-head-architecture.md
-  - ../stories/head-sixteen-layout-migration.story.md
-  - ../stories/head-sixteen-parity-closeout.story.md
+  - ../stories/0024-head-sixteen-layout-migration.story.md
+  - ../stories/0025-head-sixteen-parity-closeout.story.md
   - ../../../../Themes/Sixteen/docs/bmad/front-office-readiness-brainstorming.md
   - ../../../../Themes/Sixteen/docs/bmad/front-office-production-readiness-plan.md
   - ./filament-blueprint.md
@@ -78,6 +78,6 @@ The existing migration story reports earlier diffs and tests; this plan does not
 ## Related discussion and execution records
 
 - [GitHub discussion #93 — Head SEO decision differences](https://github.com/laraxot/theme_sixteen_fila5/discussions/93)
-- [Migration story](../stories/head-sixteen-layout-migration.story.md)
-- [Parity closeout story](../stories/head-sixteen-parity-closeout.story.md)
+- [Migration story](../stories/0024-head-sixteen-layout-migration.story.md)
+- [Parity closeout story](../wiki/reference/raccolta-storie-e-requisiti-parte-b.md#0025-head-sixteen-parity-closeout-story-fb118cdd85)
 - [Theme readiness plan](../../../../Themes/Sixteen/docs/bmad/front-office-production-readiness-plan.md)

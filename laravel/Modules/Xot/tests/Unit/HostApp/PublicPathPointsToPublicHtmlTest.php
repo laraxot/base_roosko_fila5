@@ -18,11 +18,9 @@ use function Safe\realpath;
  * asset di un tema) produce file che nessuna richiesta HTTP potra' mai raggiungere — un guasto
  * silenzioso, senza errori e senza log.
  *
- * L'override vive in {@see App\Application::publicPath()} ed e' cablato in `bootstrap/app.php`.
+ * L'override vive in {@see Application::publicPath()} ed e' cablato in `bootstrap/app.php`.
  * Questi test coprono i due modi in cui la regola puo' rompersi: il ritorno del metodo, e il
  * cablaggio che lo rende effettivo.
- *
- * @see docs/wiki/rules/public-path-is-public-html.md
  */
 it('risolve publicPath sotto public_html e mai sotto laravel/public', function (): void {
     $root = sys_get_temp_dir().'/publicpath-'.uniqid('', true);
@@ -77,8 +75,9 @@ it('serve le richieste da public_html/index.php', function (): void {
     $frontController = dirname(__DIR__, 6).'/public_html/index.php';
 
     Assert::assertFileExists($frontController);
-    Assert::assertStringContainsString(
-        "LARAVEL_DIR.'/bootstrap/app.php'",
+    // Il front controller carica il bootstrap di laravel/: con la costante LARAVEL_DIR o con il percorso relativo
+    Assert::assertMatchesRegularExpression(
+        "#(LARAVEL_DIR\\.'/bootstrap/app\\.php'|/\\.\\./laravel/bootstrap/app\\.php')#",
         file_get_contents($frontController),
     );
 });

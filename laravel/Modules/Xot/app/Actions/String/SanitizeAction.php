@@ -6,6 +6,9 @@ namespace Modules\Xot\Actions\String;
 
 use function Safe\preg_replace;
 
+/**
+ * Rimuove i tag HTML, decodifica le entità e applica `trim`.
+ */
 class SanitizeAction
 {
     public function execute(string $str): string

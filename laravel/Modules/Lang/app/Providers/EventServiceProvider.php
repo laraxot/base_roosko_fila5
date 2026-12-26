@@ -25,4 +25,10 @@ class EventServiceProvider extends BaseEventServiceProvider
     /*
      * Configure the proper event listeners for email verification.
      */
+
+    /**
+     * Il listener che invia l'email di verifica lo registra una volta sola l'app: ogni provider di eventi di Laravel
+     * lo aggiungerebbe di nuovo, e chi si registra senza email verificata riceverebbe un'email per ogni modulo.
+     */
+    protected function configureEmailVerification(): void {}
 }

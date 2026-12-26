@@ -7,6 +7,7 @@ namespace Modules\Xot\Filament\Actions;
 use Filament\Actions\ExportAction as FilamentExportAction;
 use Filament\Resources\Pages\ListRecords;
 use Livewire\Component;
+use Modules\Xot\Actions\Export\GetEffectiveTableFiltersAction;
 use Modules\Xot\Actions\Export\GetExportFileNameAction;
 use Modules\Xot\Exports\Jobs\XotPrepareCsvExport;
 
@@ -50,9 +51,14 @@ abstract class XotBaseExportAction extends FilamentExportAction
                 return [];
             }
 
+            $query = $livewire->getFilteredSortedTableQuery();
+
             return [
                 'resource' => $livewire->getResource(),
-                'tableFilters' => $livewire->tableFilters ?? [],
+                'tableFilters' => app(GetEffectiveTableFiltersAction::class)->execute(
+                    $livewire,
+                    $query,
+                ),
                 'livewireClass' => $livewire::class,
             ];
         });

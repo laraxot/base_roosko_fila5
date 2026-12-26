@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
-use Modules\Cms\Actions\ResolvePageAction;
+use Modules\Cms\Actions\GetPageAction;
 use Modules\Cms\Tests\Feature\Dcp283AllowViewPolicy;
 use Modules\Cms\Tests\Feature\Dcp283DenyViewPolicy;
 use Modules\Cms\Tests\Feature\Dcp283Item;
@@ -22,7 +22,7 @@ uses(TestCase::class);
 // Il test usa il TestCase del modulo: eredita il bootstrap applicativo root e
 // mantiene un solo binding Pest per la directory Cms.
 /*
- * DCP-283 (C-04): ResolvePageAction non deve piu' caricare modelli arbitrari dai due segmenti dell'URL.
+ * DCP-283 (C-04): GetPageAction non deve piu' caricare modelli arbitrari dai due segmenti dell'URL.
  * Prima (misurato): /it/profile/<uuid> e /it/user/<uuid> rispondevano 200 per un utente reale (anche a un ospite) e 404 per
  * uno inesistente, e lo snapshot Livewire portava classe e chiave del modello. Ora solo blog/events e i contenitori elencati
  * in `cms.config.container0_models`, con scope del modello e policy `view`.
@@ -73,7 +73,7 @@ test('un ospite non distingue un utente reale da uno inesistente su /profile e /
     Assert::assertSame(404, $real->getStatusCode(), 'un utente reale non deve produrre una pagina');
     Assert::assertSame($missing->getStatusCode(), $real->getStatusCode(), 'nessun oracolo di esistenza');
     Assert::assertStringNotContainsString('Models\\\\User', (string) $real->getContent(), 'il nome della classe non deve comparire nello snapshot');
-})->with(['profile', 'user']);
+})->with(['profile', 'user'])->group('CMS-PAGE-SLUG-INV-4');
 
 test('nemmeno un utente loggato carica il profilo di un altro dall URL', function (): void {
     $users = dcp283Users();
@@ -81,53 +81,53 @@ test('nemmeno un utente loggato carica il profilo di un altro dall URL', functio
 
     $this->get('/it/profile/'.dcp283KeyOf($users['visible']))->assertNotFound();
     $this->get('/it/user/'.dcp283KeyOf($users['visible']))->assertNotFound();
-});
+})->group('CMS-PAGE-SLUG-INV-4');
 
 test('un contenitore non elencato non carica nessun modello', function (): void {
     dcp283Items();
     Gate::policy(Dcp283Item::class, Dcp283AllowViewPolicy::class);
 
-    $result = app(ResolvePageAction::class)->execute('dcp283', '1');
+    $result = app(GetPageAction::class)->execute('dcp283', '1');
 
     Assert::assertNull($result->item);
     Assert::assertSame('cms', $result->renderMode);
-});
+})->group('CMS-RESOLVE-PAGE-INV-1');
 
 test('il ramo profile e l euristica del singolare non esistono piu', function (): void {
     $users = dcp283Users();
     $key = dcp283KeyOf($users['visible']);
 
     foreach (['profile', 'user', 'users'] as $container) {
-        Assert::assertNull(app(ResolvePageAction::class)->execute($container, $key)->item, $container);
+        Assert::assertNull(app(GetPageAction::class)->execute($container, $key)->item, $container);
     }
-});
+})->group('CMS-RESOLVE-PAGE-INV-1');
 
 test('un contenitore elencato carica il modello solo se la policy view lo consente', function (): void {
     dcp283Items();
     config(['cms.config.container0_models' => ['dcp283' => Dcp283Item::class]]);
     Gate::policy(Dcp283Item::class, Dcp283AllowViewPolicy::class);
 
-    $result = app(ResolvePageAction::class)->execute('dcp283', '1');
+    $result = app(GetPageAction::class)->execute('dcp283', '1');
 
     Assert::assertInstanceOf(Dcp283Item::class, $result->item);
     Assert::assertSame('model', $result->renderMode);
     Assert::assertSame('dcp283.view', $result->pageSlug);
-});
+})->group('CMS-RESOLVE-PAGE-INV-2');
 
 test('una policy che nega rende il modello indistinguibile da non trovato', function (): void {
     dcp283Items();
     config(['cms.config.container0_models' => ['dcp283' => Dcp283Item::class]]);
     Gate::policy(Dcp283Item::class, Dcp283DenyViewPolicy::class);
 
-    Assert::assertNull(app(ResolvePageAction::class)->execute('dcp283', '1')->item);
-});
+    Assert::assertNull(app(GetPageAction::class)->execute('dcp283', '1')->item);
+})->group('CMS-RESOLVE-PAGE-INV-2');
 
 test('senza policy il modello elencato non viene esposto', function (): void {
     dcp283Items();
     config(['cms.config.container0_models' => ['dcp283' => Dcp283Item::class]]);
 
-    Assert::assertNull(app(ResolvePageAction::class)->execute('dcp283', '1')->item);
-});
+    Assert::assertNull(app(GetPageAction::class)->execute('dcp283', '1')->item);
+})->group('CMS-RESOLVE-PAGE-INV-2');
 
 test('lo scope globale del modello vale: un record escluso non e raggiungibile', function (): void {
     dcp283Items();
@@ -135,19 +135,19 @@ test('lo scope globale del modello vale: un record escluso non e raggiungibile',
     // alias retrocompatibile: stessa semantica della chiave del modulo
     config(['xra.container0_model_map' => ['dcp283' => Dcp283Item::class]]);
 
-    Assert::assertNull(app(ResolvePageAction::class)->execute('dcp283', '2')->item, 'riga nascosta dallo scope');
-    Assert::assertInstanceOf(Dcp283Item::class, app(ResolvePageAction::class)->execute('dcp283', '1')->item);
-});
+    Assert::assertNull(app(GetPageAction::class)->execute('dcp283', '2')->item, 'riga nascosta dallo scope');
+    Assert::assertInstanceOf(Dcp283Item::class, app(GetPageAction::class)->execute('dcp283', '1')->item);
+})->group('CMS-RESOLVE-PAGE-INV-3');
 
 test('una voce di configurazione che non e un modello viene ignorata', function (): void {
     config(['cms.config.container0_models' => ['dcp283' => 'Illuminate\\Support\\Facades\\Artisan', 'dcp284' => 12]]);
 
-    Assert::assertNull(app(ResolvePageAction::class)->execute('dcp283', '1')->item);
-    Assert::assertNull(app(ResolvePageAction::class)->execute('dcp284', '1')->item);
-});
+    Assert::assertNull(app(GetPageAction::class)->execute('dcp283', '1')->item);
+    Assert::assertNull(app(GetPageAction::class)->execute('dcp284', '1')->item);
+})->group('CMS-RESOLVE-PAGE-INV-4');
 
 test('blog ed events restano serviti dal finder dei soli contenuti pubblicati', function (): void {
-    // Blog e' un modulo opzionale (ResolvePageAction usa il finder solo se Article e ThemeComposer esistono): la classe si risolve per nome.
+    // Blog e' un modulo opzionale (GetPageAction usa il finder solo se Article e ThemeComposer esistono): la classe si risolve per nome.
     $article = app('Modules\\Blog\\Models\\Article');
     Assert::assertInstanceOf(Model::class, $article);
     $composer = new class($article)
@@ -165,7 +165,7 @@ test('blog ed events restano serviti dal finder dei soli contenuti pubblicati', 
         }
     };
     app()->instance('Modules\\Blog\\View\\Composers\\ThemeComposer', $composer);
-    $action = app(ResolvePageAction::class);
+    $action = app(GetPageAction::class);
 
     Assert::assertSame($article, $action->execute('blog', 'post-pubblicato')->item);
     Assert::assertSame('model', $action->execute('blog', 'post-pubblicato')->renderMode);
@@ -173,7 +173,7 @@ test('blog ed events restano serviti dal finder dei soli contenuti pubblicati', 
     Assert::assertNull($action->execute('blog', 'evento-pubblicato')->item, 'un evento non si legge come post');
     Assert::assertNull($action->execute('events', 'post-pubblicato')->item, 'un post non si legge come evento');
     Assert::assertNull($action->execute('blog', 'inesistente')->item);
-})->skip(
+})->group('CMS-RESOLVE-PAGE-INV-5')->skip(
     ! class_exists('Modules\\Blog\\Models\\Article') || ! class_exists('Modules\\Blog\\View\\Composers\\ThemeComposer'),
-    'Modulo Blog non installato: ResolvePageAction non usa il finder dei contenuti pubblicati.'
+    'Modulo Blog non installato: GetPageAction non usa il finder dei contenuti pubblicati.'
 );

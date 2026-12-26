@@ -74,12 +74,6 @@ return [
             'icon' => 'heroicon-o-x-circle',
             'tooltip' => 'Disattiva l\'utente',
         ],
-        'logout' => [
-            'icon' => 'logout',
-        ],
-        'profile' => [
-            'icon' => 'profile',
-        ],
         'reorderRecords' => [
             'icon' => 'reorderRecords',
         ],
@@ -105,6 +99,8 @@ return [
         ],
         'changePassword' => [
             'icon' => 'changePassword',
+            'label' => 'Cambia password',
+            'tooltip' => 'Cambia password',
         ],
         'layout' => [
             'icon' => 'layout',

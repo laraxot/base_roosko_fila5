@@ -35,18 +35,24 @@ test('the callback is a Folio page, not a controller route', function (): void {
         ->and(class_exists(ProcessCallbackAction::class))->toBeTrue();
 });
 
-test('the callback name still resolves to the localized URL', function (string $lang): void {
-    app()->setLocale($lang);
+test('the callback name still resolves to the localized URL', function (): void {
+    // Le lingue sono quelle del tenant (`laravellocalization.supportedLocales`), non un elenco fisso: `folio:list` ne monta una per lingua.
+    $locales = array_keys((array) config('laravellocalization.supportedLocales'));
+    expect($locales)->not->toBeEmpty();
 
-    expect(route('oauth.callback', ['provider' => 'google']))->toContain('/'.$lang.'/auth/login/google/callback');
-})->with(['it', 'en', 'de', 'es']);
+    foreach ($locales as $lang) {
+        app()->setLocale((string) $lang);
+
+        expect(route('oauth.callback', ['provider' => 'google']))->toContain('/'.$lang.'/auth/login/google/callback');
+    }
+});
 
 test('the callback page answers with a real redirect, not an empty 200', function (): void {
     config(['services.google' => ['client_id' => 'test-client', 'client_secret' => 'test-secret', 'redirect' => 'http://localhost/it/auth/login/google/callback']]);
 
     // senza `code` Google non e' tornato: il cittadino rientra nel login, con status 302 (mai una pagina vuota con 200)
     get('/it/auth/login/google/callback')->assertStatus(302)->assertRedirect('/it/auth/login');
-});
+})->group('USER-SOCIAL-CALLBACK-INV-3');
 
 test('the entry language is read and consumed by the Action', function (): void {
     config(['services.google' => ['client_id' => 'test-client', 'client_secret' => 'test-secret', 'redirect' => 'http://localhost/it/auth/login/google/callback']]);
@@ -56,4 +62,4 @@ test('the entry language is read and consumed by the Action', function (): void 
         ->assertRedirect('/en/auth/login');
 
     expect(session()->has(ProcessCallbackSession::KEY))->toBeFalse();
-});
+})->group('USER-SOCIAL-CALLBACK-INV-1');

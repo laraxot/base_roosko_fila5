@@ -6,4 +6,7 @@ namespace Modules\Xot\Tests\Unit\Filament\Actions\Header;
 
 use Modules\Xot\Exports\XotBaseExporter;
 
-class ExporterStub extends XotBaseExporter {}
+class ExporterStub extends XotBaseExporter
+{
+    // ...
+}

@@ -7,9 +7,9 @@ namespace Modules\Cms\Tests\Feature\Auth;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Session;
-use Livewire\Volt\Volt as LivewireVolt;
+use Livewire\Livewire;
 use Modules\Cms\Tests\TestCase;
-use Modules\Xot\Datas\XotData;
+use Modules\User\Filament\Widgets\Auth\LoginWidget;
 
 use function Pest\Laravel\assertAuthenticated;
 use function Pest\Laravel\assertGuest;
@@ -19,32 +19,32 @@ uses(TestCase::class);
 // Helper (createTestUser, generateUniqueEmail, getUserClass) su Modules\Cms\Tests\TestCase, legato qui con uses().
 // Use $this->generateUniqueEmail(), $this->getUserClass(), $this->createTestUser()
 
-describe('Volt Component Rendering', function (): void {
-    test('volt login component can be rendered', function (): void {
-        $component = LivewireVolt::test('auth.login');
+describe('LoginWidget Rendering', function (): void {
+    test('login widget can be rendered', function (): void {
+        $component = Livewire::test(LoginWidget::class);
 
         expect($component)->not->toBeNull();
         $component->assertOk();
     });
 
-    test('volt component has initial state', function (): void {
-        $component = LivewireVolt::test('auth.login');
+    test('login widget has initial state', function (): void {
+        $component = Livewire::test(LoginWidget::class);
 
-        $component->assertSet('email', '')->assertSet('password', '')->assertSet('remember', false);
+        $component->assertSet('data.email', '')->assertSet('data.password', '')->assertSet('data.remember', false);
     });
 
-    test('volt component renders form elements', function (): void {
-        $component = LivewireVolt::test('auth.login');
+    test('login widget renders form elements', function (): void {
+        $component = Livewire::test(LoginWidget::class);
 
         $component
-            ->assertSee('wire:model="email"')
-            ->assertSee('wire:model="password"')
-            ->assertSee('wire:model="remember"');
+            ->assertSee('wire:model="data.email"', false)
+            ->assertSee('wire:model.fill="data.password"', false)
+            ->assertSee('wire:model="data.remember"', false);
     });
 });
 
-describe('Volt Component Authentication', function (): void {
-    test('user can authenticate via volt component', function (): void {
+describe('LoginWidget Authentication', function (): void {
+    test('user can authenticate via login widget', function (): void {
         $email = $this->generateUniqueEmail();
         $this->createTestUser([
             'email' => $email,
@@ -53,10 +53,10 @@ describe('Volt Component Authentication', function (): void {
 
         assertGuest();
 
-        $response = LivewireVolt::test('auth.login')
-            ->set('email', $email)
-            ->set('password', 'password123')
-            ->call('save');
+        $response = Livewire::test(LoginWidget::class)
+            ->set('data.email', $email)
+            ->set('data.password', 'password123')
+            ->call('login');
 
         $response->assertHasNoErrors();
         assertAuthenticated();
@@ -71,12 +71,12 @@ describe('Volt Component Authentication', function (): void {
 
         assertGuest();
 
-        $response = LivewireVolt::test('auth.login')
-            ->set('email', $email)
-            ->set('password', 'wrong_password')
-            ->call('save');
+        $response = Livewire::test(LoginWidget::class)
+            ->set('data.email', $email)
+            ->set('data.password', 'wrong_password')
+            ->call('login');
 
-        $response->assertHasErrors(['email']);
+        $response->assertHasErrors(['data.email']);
         assertGuest();
     });
 
@@ -85,46 +85,47 @@ describe('Volt Component Authentication', function (): void {
 
         assertGuest();
 
-        $response = LivewireVolt::test('auth.login')
-            ->set('email', $email)
-            ->set('password', 'password123')
-            ->call('save');
+        $response = Livewire::test(LoginWidget::class)
+            ->set('data.email', $email)
+            ->set('data.password', 'password123')
+            ->call('login');
 
-        $response->assertHasErrors(['email']);
+        $response->assertHasErrors(['data.email']);
         assertGuest();
     });
 });
 
-describe('Volt Component Validation', function (): void {
+describe('LoginWidget Validation', function (): void {
     test('email validation works', function (): void {
-        $response = LivewireVolt::test('auth.login')
-            ->set('email', 'invalid-email')
-            ->set('password', 'password123')
-            ->call('save');
+        $response = Livewire::test(LoginWidget::class)
+            ->set('data.email', 'invalid-email')
+            ->set('data.password', 'password123')
+            ->call('login');
 
-        $response->assertHasErrors(['email']);
+        $response->assertHasErrors(['data.email' => 'email']);
+        $response->assertSet('data.password', '');
     });
 
     test('required fields validation', function (): void {
-        $response = LivewireVolt::test('auth.login')->call('save');
+        $response = Livewire::test(LoginWidget::class)->call('login');
 
-        $response->assertHasErrors(['email', 'password']);
+        $response->assertHasErrors(['data.email', 'data.password']);
     });
 
-    test('password minimum length validation', function (): void {
+    test('short invalid password fails authentication', function (): void {
         $email = $this->generateUniqueEmail();
 
-        $response = LivewireVolt::test('auth.login')
-            ->set('email', $email)
-            ->set('password', '123')
-            ->call('save');
+        $response = Livewire::test(LoginWidget::class)
+            ->set('data.email', $email)
+            ->set('data.password', '123')
+            ->call('login');
 
-        // Password troppo corta dovrebbe fallire
-        $response->assertHasErrors();
+        $response->assertHasErrors(['data.email']);
+        $response->assertHasNoErrors(['data.password']);
     });
 });
 
-describe('Volt Component Session Management', function (): void {
+describe('LoginWidget Session Management', function (): void {
     test('remember me functionality works', function (): void {
         $email = $this->generateUniqueEmail();
         $this->createTestUser([
@@ -134,11 +135,11 @@ describe('Volt Component Session Management', function (): void {
 
         assertGuest();
 
-        $response = LivewireVolt::test('auth.login')
-            ->set('email', $email)
-            ->set('password', 'password123')
-            ->set('remember', true)
-            ->call('save');
+        $response = Livewire::test(LoginWidget::class)
+            ->set('data.email', $email)
+            ->set('data.password', 'password123')
+            ->set('data.remember', true)
+            ->call('login');
 
         $response->assertHasNoErrors();
         assertAuthenticated();
@@ -154,10 +155,10 @@ describe('Volt Component Session Management', function (): void {
         // Store original session ID
         $originalSessionId = session()->getId();
 
-        LivewireVolt::test('auth.login')
-            ->set('email', $email)
-            ->set('password', 'password123')
-            ->call('save');
+        Livewire::test(LoginWidget::class)
+            ->set('data.email', $email)
+            ->set('data.password', 'password123')
+            ->call('login');
 
         assertAuthenticated();
 
@@ -175,10 +176,10 @@ describe('Volt Component Session Management', function (): void {
         // Set some session data
         Session::put('test_key', 'test_value');
 
-        LivewireVolt::test('auth.login')
-            ->set('email', $email)
-            ->set('password', 'password123')
-            ->call('save');
+        Livewire::test(LoginWidget::class)
+            ->set('data.email', $email)
+            ->set('data.password', 'password123')
+            ->call('login');
 
         assertAuthenticated();
 
@@ -187,7 +188,7 @@ describe('Volt Component Session Management', function (): void {
     });
 });
 
-describe('Volt Component Security', function (): void {
+describe('LoginWidget Security', function (): void {
     test('login attempts are rate limited', function (): void {
         $email = $this->generateUniqueEmail();
         $this->createTestUser([
@@ -197,77 +198,76 @@ describe('Volt Component Security', function (): void {
 
         // Multiple failed attempts
         for ($i = 0; $i < 5; $i++) {
-            LivewireVolt::test('auth.login')
-                ->set('email', $email)
-                ->set('password', 'wrong_password')
-                ->call('save');
+            Livewire::test(LoginWidget::class)
+                ->set('data.email', $email)
+                ->set('data.password', 'wrong_password')
+                ->call('login');
         }
 
         // Should be rate limited after too many attempts
-        $response = LivewireVolt::test('auth.login')
-            ->set('email', $email)
-            ->set('password', 'password123')
-            ->call('save');
+        $response = Livewire::test(LoginWidget::class)
+            ->set('data.email', $email)
+            ->set('data.password', 'password123')
+            ->call('login');
 
-        // May have throttling errors
-        expect($response)->not->toBeNull();
+        $response->assertHasErrors(['data.email']);
+        assertGuest();
     });
 
-    test('csrf protection is active', function (): void {
-        // Volt components should automatically handle CSRF protection
+    test('successful login clears the password', function (): void {
         $email = $this->generateUniqueEmail();
         $this->createTestUser([
             'email' => $email,
             'password' => Hash::make('password123'),
         ]);
 
-        $response = LivewireVolt::test('auth.login')
-            ->set('email', $email)
-            ->set('password', 'password123')
-            ->call('save');
+        $response = Livewire::test(LoginWidget::class)
+            ->set('data.email', $email)
+            ->set('data.password', 'password123')
+            ->call('login');
 
-        // Should work normally with CSRF protection
         $response->assertHasNoErrors();
+        $response->assertSet('data.password', '');
     });
 
     test('input sanitization works', function (): void {
         $email = $this->generateUniqueEmail();
 
-        $response = LivewireVolt::test('auth.login')
-            ->set('email', '<script>alert("xss")</script>'.$email)
-            ->set('password', 'password123')
-            ->call('save');
+        $response = Livewire::test(LoginWidget::class)
+            ->set('data.email', '<script>alert("xss")</script>'.$email)
+            ->set('data.password', 'password123')
+            ->call('login');
 
-        // Should handle potentially malicious input safely
-        expect($response)->not->toBeNull();
+        $response->assertHasErrors(['data.email' => 'email']);
+        $response->assertSet('data.password', '');
     });
 });
 
-describe('Volt Component State Management', function (): void {
+describe('LoginWidget State Management', function (): void {
     test('component state updates correctly', function (): void {
         $email = $this->generateUniqueEmail();
 
-        $component = LivewireVolt::test('auth.login');
+        $component = Livewire::test(LoginWidget::class);
 
         $component
-            ->set('email', $email)
-            ->assertSet('email', $email)
-            ->set('password', 'password123')
-            ->assertSet('password', 'password123')
-            ->set('remember', true)
-            ->assertSet('remember', true);
+            ->set('data.email', $email)
+            ->assertSet('data.email', $email)
+            ->set('data.password', 'password123')
+            ->assertSet('data.password', 'password123')
+            ->set('data.remember', true)
+            ->assertSet('data.remember', true);
     });
 
     test('component resets after failed authentication', function (): void {
         $email = $this->generateUniqueEmail();
 
-        $component = LivewireVolt::test('auth.login')
-            ->set('email', $email)
-            ->set('password', 'wrong_password')
-            ->call('save');
+        $component = Livewire::test(LoginWidget::class)
+            ->set('data.email', $email)
+            ->set('data.password', 'wrong_password')
+            ->call('login');
 
         // Password should be cleared after failed attempt
-        $component->assertSet('password', '');
+        $component->assertSet('data.password', '');
     });
 
     test('loading state is managed correctly', function (): void {
@@ -277,21 +277,21 @@ describe('Volt Component State Management', function (): void {
             'password' => Hash::make('password123'),
         ]);
 
-        $component = LivewireVolt::test('auth.login')->set('email', $email)->set('password', 'password123');
+        $component = Livewire::test(LoginWidget::class)->set('data.email', $email)->set('data.password', 'password123');
 
-        // Should not be in loading state initially
-        $component->assertDontSee('wire:loading');
+        // The submit button disables during login and the idle content hides
+        $component->assertSee('wire:loading.attr="disabled"', false)->assertSee('wire:loading.remove');
 
         // After calling authenticate, component should handle loading state
-        $component->call('save');
+        $component->call('login');
 
         // Should complete successfully
         $component->assertHasNoErrors();
     });
 });
 
-describe('Volt Component User Types Integration', function (): void {
-    test('any user type can login via volt component', function (): void {
+describe('LoginWidget User Types Integration', function (): void {
+    test('any user type can login via login widget', function (): void {
         // Using XotData pattern ensures compatibility with any user type
         $email = $this->generateUniqueEmail();
         $this->createTestUser([
@@ -301,10 +301,10 @@ describe('Volt Component User Types Integration', function (): void {
 
         assertGuest();
 
-        $response = LivewireVolt::test('auth.login')
-            ->set('email', $email)
-            ->set('password', 'password123')
-            ->call('save');
+        $response = Livewire::test(LoginWidget::class)
+            ->set('data.email', $email)
+            ->set('data.password', 'password123')
+            ->call('login');
 
         $response->assertHasNoErrors();
         assertAuthenticated();
@@ -324,10 +324,10 @@ describe('Volt Component User Types Integration', function (): void {
             'name' => 'Test User',
         ]);
 
-        $response = LivewireVolt::test('auth.login')
-            ->set('email', $email)
-            ->set('password', 'password123')
-            ->call('save');
+        $response = Livewire::test(LoginWidget::class)
+            ->set('data.email', $email)
+            ->set('data.password', 'password123')
+            ->call('login');
 
         $response->assertHasNoErrors();
         assertAuthenticated();
@@ -337,7 +337,7 @@ describe('Volt Component User Types Integration', function (): void {
     });
 });
 
-describe('Volt Component Redirects', function (): void {
+describe('LoginWidget Redirects', function (): void {
     test('component redirects after successful authentication', function (): void {
         $email = $this->generateUniqueEmail();
         $this->createTestUser([
@@ -345,10 +345,10 @@ describe('Volt Component Redirects', function (): void {
             'password' => Hash::make('password123'),
         ]);
 
-        $response = LivewireVolt::test('auth.login')
-            ->set('email', $email)
-            ->set('password', 'password123')
-            ->call('save');
+        $response = Livewire::test(LoginWidget::class)
+            ->set('data.email', $email)
+            ->set('data.password', 'password123')
+            ->call('login');
 
         $response->assertHasNoErrors();
         assertAuthenticated();
@@ -367,28 +367,36 @@ describe('Volt Component Redirects', function (): void {
         // Set intended URL
         Session::put('url.intended', '/dashboard');
 
-        $response = LivewireVolt::test('auth.login')
-            ->set('email', $email)
-            ->set('password', 'password123')
-            ->call('save');
+        $response = Livewire::test(LoginWidget::class)
+            ->set('data.email', $email)
+            ->set('data.password', 'password123')
+            ->call('login');
 
         $response->assertHasNoErrors();
         assertAuthenticated();
     });
 });
 
-describe('Volt Component Accessibility', function (): void {
-    test('component has proper aria labels', function (): void {
-        $component = LivewireVolt::test('auth.login');
+describe('LoginWidget Accessibility', function (): void {
+    test('component associates labels with the login fields', function (): void {
+        $component = Livewire::test(LoginWidget::class);
 
         // Component should render with accessibility attributes
-        $component->assertSee('aria-label')->assertSee('id="data.email"')->assertSee('id="data.password"');
+        foreach (['email', 'password', 'remember'] as $field) {
+            $component->assertSee('for="form.'.$field.'"', false)
+                ->assertSee('id="form.'.$field.'"', false);
+        }
     });
 
     test('component handles keyboard navigation', function (): void {
-        $component = LivewireVolt::test('auth.login');
+        $component = Livewire::test(LoginWidget::class);
 
-        // Component should be keyboard accessible
-        expect($component)->not->toBeNull();
+        $component->assertSee('wire:submit="login"', false)->assertSee('type="submit"', false);
     });
+});
+
+test('the login form can be submitted from the keyboard', function (): void {
+    Livewire::test(LoginWidget::class)
+        ->assertSee('wire:submit.prevent="login"', false)
+        ->assertSee('type="submit"', false);
 });

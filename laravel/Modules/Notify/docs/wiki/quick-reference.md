@@ -3,7 +3,7 @@ title: "quick reference"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "quick reference"
 issues: []
 discussions: []
@@ -77,26 +77,11 @@ What happens:
 ## Frontmatter Schema
 
 ```yaml
----
-qmd: "quick reference"
-issues: []
-discussions: []
-title: "Page Title"                    # Required
-type: concept|entity|source|comparison|decision|troubleshooting  # Required
-sources: ["raw/articles/file.md"]      # Required (array)
-confidence: high|medium|low            # Required
-created: 2026-04-15                    # Required (ISO date)
-updated: 2026-04-15                    # Required (ISO date)
-tags: [tag1, tag2]                     # Required (array)
-related:                               # Optional (array of paths)
-  - concepts/related.md
-  - entities/entity.md
----
 ```
 
 ## Naming Conventions
 
-- **Filenames**: lowercase-kebab-case.md
+- **filenames**: lowercase-kebab-case.md
   - ✅ `lmsr-mechanics.md`
   - ❌ `LMSR_Mechanics.md`
 - **Directories**: lowercase
@@ -151,7 +136,7 @@ qmd serve ./docs/wiki
 ### Before Committing
 
 - [ ] Frontmatter schema valid
-- [ ] Filename lowercase-kebab-case.md
+- [ ] filename lowercase-kebab-case.md
 - [ ] Page has 1+ outgoing links
 - [ ] index.md updated (if new page)
 - [ ] log.md updated (if ingestion)
@@ -181,11 +166,7 @@ Templates available:
 ## Related Documentation
 
 - [Complete Integration Guide](wiki/README.md)
-- [Agent Instructions](wiki/AGENTS.md)
+- [Agent Instructions](wiki/agents.md)
 - [Wiki Overview](wiki/overview.md)
-<<<<<<< .merge_file_cMRuB6
 - [Obsidian Setup](.obsidian/README.md)
-=======
-- [Obsidian Setup](.obsidian/readme.md)
->>>>>>> .merge_file_VSQejR
 - [Module Wiki Guide](Modules/Xot/docs/llm-wiki-integration.md)

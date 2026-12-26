@@ -4,18 +4,23 @@ declare(strict_types=1);
 
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Facades\File;
-use Mockery;
+use Laravel\Folio\FolioManager;
+use Laravel\Folio\MountPath;
 use Mockery\MockInterface;
 use Modules\Activity\Tests\TestCase;
 use Modules\Xot\Contracts\UserContract;
-use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use PHPUnit\Framework\Assert;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 use Symfony\Component\HttpKernel\Exception\HttpException;
+
+use function Safe\ob_get_clean;
+use function Safe\ob_start;
 
 uses(TestCase::class);
 
 /*
  * Prova la pagina Folio del download (resources/views/pages/api/log-download.blade.php) attraverso lo stack HTTP
- * completo: routing di Folio su /api, middleware `web`, autorizzazione, risposta.
+ * completo: mount Cms di pages/api su /api, middleware `web`, autorizzazione, risposta in streaming.
  *
  * Nessun database: gli utenti sono mock. storage_path() e' puntato a una cartella temporanea con useStoragePath()
  * e ripristinato in afterEach, cosi' non si tocca mai il vero storage/logs.
@@ -25,13 +30,23 @@ uses(TestCase::class);
  * nel database, cosa che questi test non devono fare.
  */
 beforeEach(function (): void {
-    $uris = [];
-    foreach (app('router')->getRoutes()->getRoutes() as $route) {
-        $uris[] = $route->uri();
+    // Folio non mette il nome del file nel router: una sola fallback, e la vista si risolve
+    // dal mount. Cms monta pages/api su /api. Senza quel mount (PTVX) il test non ha la GET.
+    $mounts = (new ReflectionProperty(app(FolioManager::class), 'mountPaths'))->getValue(app(FolioManager::class));
+    $mounted = false;
+    if (is_array($mounts)) {
+        foreach ($mounts as $mount) {
+            if (! $mount instanceof MountPath || $mount->baseUri !== '/api') {
+                continue;
+            }
+            if (is_file($mount->path.DIRECTORY_SEPARATOR.'log-download.blade.php')) {
+                $mounted = true;
+                break;
+            }
+        }
     }
-    $joined = implode(' ', $uris);
-    if (! str_contains($joined, 'log-download')) {
-        test()->markTestSkipped('Folio /api/log-download non montato (Cms/FolioVolt assente in PTVX)');
+    if (! $mounted) {
+        Assert::markTestSkipped('Folio /api/log-download non montato (Cms/FolioVolt assente in PTVX)');
     }
 
     /** @var TestCase $this */
@@ -41,7 +56,7 @@ beforeEach(function (): void {
     app()->useStoragePath($this->tempStorage);
 
     File::put($this->tempStorage.'/logs/laravel.log', "[2026-09-20 10:00:00] local.INFO: ok\n");
-    File::put($this->tempStorage.'/logs/reports/252/daily.log', "contenuto del report\n");
+    File::put($this->tempStorage.'/logs/reports/252/daily.log', "contatto mario.rossi@example.com\n");
     File::put($this->originalStorage.'/framework/testing/segreto-pagina.log', 'segreto');
 
     $this->statusOf = function (string $url): int {
@@ -58,14 +73,27 @@ beforeEach(function (): void {
     $this->user = function (bool $isSuperAdmin, bool $hasPermission = false): UserContract&Authenticatable {
         /** @var MockInterface&UserContract&Authenticatable $user */
         $user = Mockery::mock(UserContract::class, Authenticatable::class);
-        $user->shouldReceive('hasRole')->with('super-admin')->andReturn($isSuperAdmin);
-        $user->shouldReceive('hasPermissionTo')->with('log.viewAny')->andReturn($hasPermission);
+        TestCase::mockeryExpect($user->shouldReceive('hasRole'))
+            ->with('super-admin')
+            ->andReturn($isSuperAdmin);
+        TestCase::mockeryExpect($user->shouldReceive('hasPermissionTo'))
+            ->with('log.viewAny')
+            ->andReturn($hasPermission);
+        // Il middleware web chiama auth()->id() dopo una risposta riuscita.
+        TestCase::mockeryExpect($user->shouldReceive('getAuthIdentifier'))
+            ->andReturn(1);
 
         return $user;
     };
 });
 
 afterEach(function (): void {
+    if (! isset($this->originalStorage, $this->tempStorage)) {
+        Mockery::close();
+
+        return;
+    }
+
     app()->useStoragePath($this->originalStorage);
     File::deleteDirectory($this->tempStorage);
     File::delete($this->originalStorage.'/framework/testing/segreto-pagina.log');
@@ -83,23 +111,24 @@ it('answers 403 to a logged in user without role and without permission', functi
     expect(($this->statusOf)('/api/log-download?file=laravel.log'))->toBe(403);
 });
 
-it('streams the requested file to a super-admin', function (): void {
+it('streams the requested file masked to a super-admin', function (): void {
     /** @var TestCase $this */
     $response = $this->actingAs(($this->user)(true))->get('/api/log-download?file=reports/252/daily.log');
 
     $response->assertOk();
-    $binaryResponse = $response->baseResponse;
-    expect($binaryResponse)->toBeInstanceOf(BinaryFileResponse::class);
-
-    if (! $binaryResponse instanceof BinaryFileResponse) {
-        $this->fail('La risposta non e\' un BinaryFileResponse.');
-    }
-
+    // Mascheramento PII di difetto (#49): streamed mascherato, mai il grezzo.
+    expect($response->baseResponse)->toBeInstanceOf(StreamedResponse::class);
     expect($response->headers->get('Content-Disposition'))->toContain('reports_252_daily.log');
-    expect(File::get($binaryResponse->getFile()->getPathname()))->toBe("contenuto del report\n");
+    ob_start();
+    $response->baseResponse->sendContent();
+    $content = (string) ob_get_clean();
+    expect($content)->not->toContain('mario.rossi@example.com')
+        ->toContain('[masked-email]');
 });
 
-it('streams the requested file to a user with the log.viewAny permission', function (): void {
+it('streams the requested file to a user with the log.viewAny permission in explicit permission mode (D12)', function (): void {
+    config(['activity.log_viewer.access' => 'super_admin_or_permission']);
+
     /** @var TestCase $this */
     $this->actingAs(($this->user)(false, true))
         ->get('/api/log-download?file=laravel.log')

@@ -9,7 +9,7 @@ created: 2026-07-14
 updated: 2026-07-14
 qmd: "aws"
 related:
-  - "./webm.md"
+  - "wiki/reference/raccolta-funzionalita-parte-b.md#webm-fb8ae4fe9f"
 ---
 https://github.com/kefabean/lambda-transcoder/blob/master/transcoder/transcode.js
 ---

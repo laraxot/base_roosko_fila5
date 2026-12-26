@@ -3,7 +3,7 @@ title: "🧘 Zen of Documentation - Complete Philosophy"
 type: concept
 tags: [zen, documentation]
 created: 2026-07-14
-updated: 2026-07-14
+updated: 2026-11-23
 qmd: "zen-of-documentation 🧘 zen of documentation - complete philosophy"
 issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
 discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
@@ -230,7 +230,7 @@ new class extends Component {
 **Struttura**:
 ```
 docs/                              # Root (SSOT)
-├── MASTER_documentation-index.md
+├── master-documentation-index-2.md
 ├── zen-of-documentation.md
 ├── architecture/
 ├── guides/
@@ -595,8 +595,8 @@ new class extends Component {
 **Struttura**:
 ```
 docs/                              # Root (SSOT)
-├── MASTER_DOCUMENTATION_INDEX.md
-├── ZEN_OF_DOCUMENTATION.md
+├── master-documentation-index-2.md
+├── zen-of-documentation-2.md
 ├── architecture/
 ├── guides/
 └── conventions/

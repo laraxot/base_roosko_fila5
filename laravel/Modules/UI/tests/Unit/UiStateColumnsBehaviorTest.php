@@ -11,6 +11,7 @@ use Filament\Notifications\Notification;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\File;
+use Mockery;
 use Modules\UI\Actions\Icon\GetAllIconsAction;
 use Modules\UI\Filament\Forms\Components\AddressField;
 use Modules\UI\Filament\Forms\Components\InlineDatePicker;
@@ -32,13 +33,13 @@ uses(TestCase::class);
 
 afterEach(function (): void {
     UiCoverageRecord::$findMap = [];
-    \Mockery::close();
+    Mockery::close();
 });
 
 describe('UI state columns — comportamento IconStateColumn', function (): void {
     test('icon color tooltip rispondono allo StateContract', function (): void {
         $column = IconStateColumn::make('state');
-        $state = new UiCoverageStateContract();
+        $state = new UiCoverageStateContract;
 
         Assert::assertSame('heroicon-o-clock', $column->getIcon($state));
         Assert::assertSame('warning', $column->getColor($state));
@@ -254,7 +255,7 @@ describe('UI actions — GetAllIconsAction con factory mock', function (): void 
     });
 
     test('ritorna array vuoto se reflection fallisce', function (): void {
-        $factory = \Mockery::mock(App::make(IconFactory::class))->makePartial();
+        $factory = Mockery::mock(App::make(IconFactory::class))->makePartial();
         App::instance(IconFactory::class, $factory);
 
         Assert::assertSame([], app(GetAllIconsAction::class)->execute());

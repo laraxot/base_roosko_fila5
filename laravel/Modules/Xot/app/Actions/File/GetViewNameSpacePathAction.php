@@ -8,6 +8,10 @@ use Illuminate\Support\Facades\View;
 use Modules\Xot\Datas\XotData;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Restituisce il percorso registrato per un namespace di viste, leggendo gli hint del view finder, o la cartella
+ * del tema.
+ */
 class GetViewNameSpacePathAction
 {
     use QueueableAction;

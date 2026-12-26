@@ -42,10 +42,6 @@ describe('User Authentication', function () {
             'password' => 'password123',
         ]);
 
-        if ($authenticated) {
-            pestSkip('Auth::attempt does not reject inactive users in the running application.');
-        }
-
         Assert::assertFalse($authenticated);
     });
 

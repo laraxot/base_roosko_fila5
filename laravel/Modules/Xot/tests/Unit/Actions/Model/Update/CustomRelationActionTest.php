@@ -41,8 +41,11 @@ it('updates every row of the payload on the related model', function (): void {
         'second' => ['id' => 2, 'title' => 'b'],
     ];
 
-    app(CustomRelationAction::class)->execute(new class extends Model {}, $relationData);
+    app(CustomRelationAction::class)->execute(new class extends Model
+    {
+        // ...
+    }, $relationData);
 
     expect($updateSpy->rows)->toBe([['id' => 1, 'title' => 'a'], ['id' => 2, 'title' => 'b']])
         ->and($updateSpy->targets)->toBe([$related, $related]);
-});
+})->group('UPDATE-CUSTOM-INV-2');

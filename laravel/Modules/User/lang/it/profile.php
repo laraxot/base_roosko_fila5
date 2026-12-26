@@ -141,6 +141,12 @@ return [
         'updated_at' => [
             'label' => 'Modificato il',
         ],
+        'code' => [
+            'label' => 'code',
+        ],
+        'recoveryCode' => [
+            'label' => 'recoveryCode',
+        ],
     ],
     'actions' => [
         'edit' => [
@@ -160,12 +166,15 @@ return [
         ],
         'create' => [
             'icon' => 'create',
+            'label' => 'Crea',
         ],
         'showPassword' => [
             'icon' => 'showPassword',
+            'label' => 'showPassword',
         ],
         'hidePassword' => [
             'icon' => 'hidePassword',
+            'label' => 'hidePassword',
         ],
         'attach' => [
             'icon' => 'attach',
@@ -178,39 +187,78 @@ return [
         ],
         'save' => [
             'icon' => 'save',
+            'label' => 'save',
         ],
         'back' => [
             'icon' => 'back',
+            'label' => 'back',
         ],
         'createAnother' => [
             'icon' => 'createAnother',
+            'label' => 'Crea e aggiungi un altro',
         ],
         'applyFilters' => [
             'icon' => 'applyFilters',
+            'label' => 'Applica filtri',
         ],
         'openFilters' => [
             'icon' => 'openFilters',
+            'label' => 'Filtri',
         ],
         'resetFilters' => [
             'icon' => 'resetFilters',
+            'label' => 'Azzera filtri',
         ],
         'applyTableColumnManager' => [
             'icon' => 'applyTableColumnManager',
+            'label' => 'Applica colonne',
         ],
         'openColumnManager' => [
             'icon' => 'openColumnManager',
+            'label' => 'Scegli colonne',
         ],
         'resetColumnManager' => [
             'icon' => 'resetColumnManager',
+            'label' => 'Ripristina colonne',
         ],
         'reorderRecords' => [
             'icon' => 'reorderRecords',
+            'label' => 'Riordina',
         ],
         'submit' => [
             'icon' => 'submit',
+            'label' => 'submit',
         ],
         'cancel' => [
             'icon' => 'cancel',
+            'label' => 'cancel',
+        ],
+        'setUpAppAuthentication' => [
+            'label' => 'setUpAppAuthentication',
+        ],
+        'regenerateAppAuthenticationRecoveryCodes' => [
+            'label' => 'regenerateAppAuthenticationRecoveryCodes',
+        ],
+        'showNewRecoveryCodes' => [
+            'label' => 'showNewRecoveryCodes',
+        ],
+        'disableAppAuthentication' => [
+            'label' => 'disableAppAuthentication',
+        ],
+        'download' => [
+            'label' => 'download',
+        ],
+        'next' => [
+            'label' => 'next',
+        ],
+        'previous' => [
+            'label' => 'previous',
+        ],
+        'copy' => [
+            'label' => 'copy',
+        ],
+        'useRecoveryCode' => [
+            'label' => 'useRecoveryCode',
         ],
     ],
     'messages' => [
@@ -229,5 +277,15 @@ return [
         'password_confirmation' => 'Conferma la tua password',
         'button' => 'Elimina account',
         'delete' => 'Elimina account',
+    ],
+    'my_profile' => 'Il mio profilo',
+    'subheading' => 'I tuoi dati personali e la password',
+    'steps' => [
+        'app' => [
+            'label' => 'app',
+        ],
+        'recovery' => [
+            'label' => 'recovery',
+        ],
     ],
 ];

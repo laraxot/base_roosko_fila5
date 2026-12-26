@@ -4,7 +4,7 @@ type: index
 module: Geo
 tags: [geo, wiki, index, map-lit, leaflet]
 created: 2026-04-15
-updated: 2026-06-05
+updated: 2026-11-23
 qmd: "geo module wiki index map-lit leaflet marker popup"
 issues:
   - "https://github.com/laraxot/module_geo_fila5/issues/47"
@@ -22,12 +22,8 @@ related:
 - [picker-marker-and-controls-on-host-pages](./concepts/picker-marker-and-controls-on-host-pages.md) - marker con tipo/stato e pulsanti opachi nelle pagine ospiti (DCP-152)
 - [coordinate-picker-field](./concepts/coordinate-picker-field.md) - il campo Filament del picker e il suo componente Lit
 - [coordinate-picker-design-comuni-runtime-rule](./concepts/coordinate-picker-design-comuni-runtime-rule.md) - regola runtime del picker nelle pagine Design Comuni
-- [geo-map-lit](./concepts/geo-map-lit.md) - il componente mappa `geo-map-lit`
-<<<<<<< .merge_file_hozIiX
-- [Elenco completo dei concept](./concepts/INDEX.md) - tutti i 148 concept della cartella, uno per riga
-=======
+- [geo-map-lit](reference/raccolta-conoscenza.md#geo-map-lit-cde24e6b71) - il componente mappa `geo-map-lit`
 - [Elenco completo dei concept](./concepts/index.md) - tutti i 148 concept della cartella, uno per riga
->>>>>>> .merge_file_YGFuh5
 
 ## AI / second brain
 
@@ -39,19 +35,21 @@ related:
 
 
 ## Indices
-<<<<<<< .merge_file_hozIiX
-- [Rules](rules/INDEX.md)
-- [Skills](skills/INDEX.md)
-- [Commands](commands/INDEX.md)
-- [Memories](memories/INDEX.md)
-- [Concepts](concepts/INDEX.md)
-=======
 - [Rules](rules/index.md)
 - [Skills](skills/index.md)
 - [Commands](commands/index.md)
 - [Memories](memories/index.md)
 - [Concepts](concepts/index.md)
->>>>>>> .merge_file_YGFuh5
+- [Rules](rules/index.md)
+- [Skills](skills/index.md)
+- [Commands](commands/index.md)
+- [Memories](memories/index.md)
+- [Concepts](concepts/index.md)
+- [Rules](rules/index.md)
+- [Skills](skills/index.md)
+- [Commands](commands/index.md)
+- [Memories](memories/index.md)
+- [Concepts](concepts/index.md)
 
 ## Nota frontoffice (tema Sixteen)
 
@@ -71,7 +69,7 @@ related:
 - [bem-modifier-dom-contract.md](rules/bem-modifier-dom-contract.md) — vietato `.popup--loading .popup__footer`
 
 
-Il **guscio** delle pagine pub (Tailwind + [DaisyUI docs](https://daisyui.com/docs/) + parity classi Design Comuni) è di competenza del tema; i componenti **Lit** mappa (`coordinate-picker-lit`, `map-lit`, …) non dipendono da DaisyUI ma convivono nello stesso bundle Vite del tema. Indice stack: [design-comuni-class-mapping](../../../../Themes/Sixteen/docs/wiki/entities/design-comuni-class-mapping.md). **Valutazione DaisyUI** (pro/contro, percentuali): [daisyui-pro-contro-metriche](../../../../Modules/Cms/docs/daisyui-pro-contro-metriche.md).
+Il **guscio** delle pagine pub (Tailwind + [DaisyUI docs](https://daisyui.com/docs/) + parity classi Design Comuni) è di competenza del tema; i componenti **Lit** mappa (`coordinate-picker-lit`, `map-lit`, …) non dipendono da DaisyUI ma convivono nello stesso bundle Vite del tema. Indice stack: [design-comuni-class-mapping](../../../../Themes/Sixteen/docs/wiki/entities/design-comuni-class-mapping.md). **Valutazione DaisyUI** (pro/contro, percentuali): [daisyui-pro-contro-metriche](../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-b.md#daisyui-pro-contro-metriche-b13bc457f3).
 
 ## On-Demand Workflow
 

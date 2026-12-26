@@ -5,7 +5,10 @@ declare(strict_types=1);
 return [
     'fields' => [
         'id' => [
-            'label' => 'id',
+            'label' => 'ID',
+        ],
+        'x' => [
+            'label' => 'x',
         ],
     ],
 ];

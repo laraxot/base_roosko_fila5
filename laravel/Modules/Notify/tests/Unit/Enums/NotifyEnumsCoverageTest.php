@@ -42,7 +42,7 @@ test('notification type enum maps icon and color', function () {
 test('sms driver enum default and presentation methods return strings', function () {
     config()->set('sms.default', 'smsfactor');
 
-    Assert::assertCount(1, SmsDriverEnum::cases());
+    Assert::assertCount(7, SmsDriverEnum::cases());
     $default = SmsDriverEnum::getDefault();
     Assert::assertContains($default, SmsDriverEnum::cases());
     Assert::assertSame('smsfactor', $default->value);
@@ -52,23 +52,23 @@ test('sms driver enum default and presentation methods return strings', function
 });
 
 test('telegram driver enum options and default are consistent', function () {
-    config()->set('telegram.default', 'botapi');
+    config()->set('notify.telegram.default', 'nutgram');
 
     Assert::assertCount(3, TelegramDriverEnum::cases());
     Assert::assertContains(TelegramDriverEnum::getDefault(), TelegramDriverEnum::cases());
-    Assert::assertCount(3, TelegramDriverEnum::options());
-    Assert::assertCount(3, TelegramDriverEnum::labels());
-    Assert::assertTrue(TelegramDriverEnum::isSupported('botapi'));
+    Assert::assertCount(3, TelegramDriverEnum::toArray());
+    Assert::assertSame(TelegramDriverEnum::NUTGRAM, TelegramDriverEnum::getDefault());
+    Assert::assertTrue(TelegramDriverEnum::isSupported('official'));
     Assert::assertFalse(TelegramDriverEnum::isSupported('invalid'));
 });
 
 test('whatsapp driver enum options and default are consistent', function () {
-    config()->set('whatsapp.default', 'vonage');
+    config()->set('notify.whatsapp.default', 'vonage');
 
-    Assert::assertCount(4, WhatsAppDriverEnum::cases());
+    Assert::assertCount(5, WhatsAppDriverEnum::cases());
     Assert::assertContains(WhatsAppDriverEnum::getDefault(), WhatsAppDriverEnum::cases());
-    Assert::assertCount(4, WhatsAppDriverEnum::options());
-    Assert::assertCount(4, WhatsAppDriverEnum::labels());
-    Assert::assertTrue(WhatsAppDriverEnum::isSupported('vonage'));
+    Assert::assertCount(5, WhatsAppDriverEnum::toArray());
+    Assert::assertSame(WhatsAppDriverEnum::VONAGE, WhatsAppDriverEnum::getDefault());
+    Assert::assertTrue(WhatsAppDriverEnum::isSupported('360dialog'));
     Assert::assertFalse(WhatsAppDriverEnum::isSupported('invalid'));
 });

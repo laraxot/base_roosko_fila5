@@ -29,7 +29,7 @@ Secondo le regole di organizzazione della documentazione:
 ## Collegamenti ai Temi nel Modulo Cms
 
 - [Compilazione dei Temi](./theme_compilation.md) - Processo di compilazione e pubblicazione dei temi
-- [Processo di Build del Tema](./theme-build-process.md) - Dettagli sul processo di build
+- [Processo di Build del Tema](wiki/reference/raccolta-interfaccia-parte-c.md#theme-build-process-492d34212d) - Dettagli sul processo di build
 - [Struttura dei Temi](./themes/structure.md) - Organizzazione dei file nei temi
 
 ## Collegamenti ai Temi nella Root

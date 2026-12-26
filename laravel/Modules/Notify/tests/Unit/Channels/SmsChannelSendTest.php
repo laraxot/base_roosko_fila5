@@ -37,7 +37,9 @@ function notificationStubReturningFromToSms(mixed $toSmsResult): Notification
 {
     return new class($toSmsResult) extends Notification
     {
-        public function __construct(private readonly mixed $toSmsResult) {}
+        public function __construct(private readonly mixed $toSmsResult)
+        {
+        }
 
         public function toSms(object $notifiable): mixed
         {
@@ -65,7 +67,9 @@ it('still throws when toSms() returns something that is neither SmsData nor null
 
 it('still throws when the notification has no toSms method at all', function (): void {
     $channel = app(SmsChannel::class);
-    $notification = new class extends Notification {};
+    $notification = new class extends Notification
+    {
+    };
 
     expect(fn () => $channel->send(new stdClass, $notification))
         ->toThrow(Exception::class, 'Notification does not have toSms method');

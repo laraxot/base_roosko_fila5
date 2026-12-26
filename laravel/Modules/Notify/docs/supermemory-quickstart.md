@@ -3,24 +3,11 @@ title: "SuperMemory - AI Memory Infrastructure"
 type: concept
 tags: [supermemory, quickstart]
 created: 2026-07-14
-updated: 2026-07-14
+updated: 2026-11-23
 qmd: "supermemory-quickstart supermemory - ai memory infrastructure"
 issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
 discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
 related:
-  - "./00-index.md"
-  - "./00-index-2.md"
-  - "./00-index.md"
-  - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
-  - "./00-index-documentation.md"
-  - "./00-index-2.md"
-  - "./00-index.md"
-  - "./absolute-completion-completamento-assoluto.md"
-  - "./acronym-naming-conventions.md"
-  - "./acronym-naming-conventions.md"
-  - "./acronym-naming-conventions.md"
-  - "./action-plan-immediate.md"
 status: draft
 ---
 
@@ -44,7 +31,7 @@ status: draft
 SuperMemory is the long-term and short-term memory and context infrastructure for AI agents. It provides persistent memory across conversations, semantic search, and knowledge graph capabilities.
 
 **Master MCP Docs**: [Project MCP Servers](../../../docs/mcp-servers.md)
-**Master MCP Docs**: [Project MCP Servers](mcp-servers.md)
+**Master MCP Docs**: [Project MCP Servers](wiki/reference/raccolta-strumenti.md#mcp-servers-5ab0d9ac5c)
 
 ## Quick Start
 
@@ -158,8 +145,8 @@ supermemory search "file upload Livewire" --tag fixcity
 ### After Completion
 ```bash
 # Store completed work summary
-supermemory add --tag fixcity --file path/to/session-summary.md
-supermemory add --tag ptv --file path/to/session-summary.md
+supermemory add --tag fixcity --file wiki/session-summary-2.md
+supermemory add --tag ptv --file wiki/session-summary-2.md
 
 # Update project context if needed
 supermemory update <context-memory-id> --content "Updated architecture..."
@@ -238,7 +225,7 @@ supermemory init --api-key YOUR_KEY --container-tag ptv --scope project
 ## Related Documentation
 
 - **Master MCP Docs**: [Project MCP Servers](../../../docs/mcp-servers.md)
-- **Master MCP Docs**: [Project MCP Servers](mcp-servers.md)
+- **Master MCP Docs**: [Project MCP Servers](wiki/reference/raccolta-strumenti.md#mcp-servers-5ab0d9ac5c)
 - **Xot Module MCP**: [Xot MCP Guide](../../Modules/Xot/docs/mcp-servers.md)
 - **Theme MCP**: [Sixteen Theme MCP](../../Themes/Sixteen/docs/mcp-servers.md)
 - **SuperMemory Skill**: [.qwen/skills/supermemory/](.qwen/skills/supermemory/)

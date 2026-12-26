@@ -5,10 +5,7 @@ declare(strict_types=1);
 namespace Modules\Xot\Tests\Unit;
 
 use Modules\Xot\Tests\TestCase;
-<<<<<<< .merge_file_CwQrYX
-=======
 use Symfony\Component\Process\Process;
->>>>>>> .merge_file_SVecaO
 
 use function Safe\file_get_contents;
 use function Safe\glob;
@@ -87,8 +84,9 @@ it('i .gitignore del docroot escludono cartella reale e symlink di ogni link', f
         if ($link === null) {
             continue;
         }
+        // Come le scrive LinkPublicFolderAction: `nome/` per la cartella reale, `/nome` (ancorato) per il link
         expect($lines)->toContain($link.'/')
-            ->and($lines)->toContain($link);
+            ->and($lines)->toContain('/'.$link);
     }
 })->with([
     'temi' => ['themes', 'Themes/*/public', false],
@@ -113,8 +111,6 @@ it('nessun tema conserva lo script npm copy', function (?string $link, ?string $
 
     expect(file_get_contents($packageJson))->not->toContain('"copy"');
 })->with(publicAssetLinks('themes', 'Themes/*/public', false));
-<<<<<<< .merge_file_CwQrYX
-=======
 
 it('il repo base non versiona copie ne link in public_html/assets e public_html/themes', function (): void {
     $repoRoot = themePublicSymlinkRepoRoot();
@@ -136,4 +132,3 @@ it('il repo base non versiona copie ne link in public_html/assets e public_html/
         'public_html/themes/.gitignore',
     ]);
 });
->>>>>>> .merge_file_SVecaO

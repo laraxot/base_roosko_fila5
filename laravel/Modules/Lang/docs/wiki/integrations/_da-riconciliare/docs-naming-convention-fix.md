@@ -17,11 +17,11 @@ related:
 2025-01-27
 
 ## Problema Identificato
-Le cartelle `docs` contenevano file e sottocartelle con caratteri maiuscoli, violando la convenzione di utilizzare solo caratteri minuscoli (eccetto `README.md`).
+Le cartelle `docs` contenevano file e sottocartelle con caratteri maiuscoli, violando la convenzione di utilizzare solo caratteri minuscoli (eccetto `readme.md`).
 
 ## Convenzione Applicata
 - ✅ Tutti i file devono utilizzare solo caratteri minuscoli
-- ✅ Eccetto `README.md` che può contenere caratteri maiuscoli
+- ✅ Eccetto `readme.md` che può contenere caratteri maiuscoli
 - ✅ Tutte le sottocartelle devono utilizzare solo caratteri minuscoli
 - ✅ Separatori: trattini (`-`) o underscore (`_`)
 
@@ -35,15 +35,7 @@ Le cartelle `docs` contenevano file e sottocartelle con caratteri maiuscoli, vio
 - ✅ `filament/infinite-loop-getStepByName-fix.md` → `filament/infinite-loop-getstepbyname-fix.md`
 
 ### Modulo Geo
-<<<<<<< .merge_file_FEzudu
-- ✅ `MCP_SERVER_RECOMMENDED.md` → `mcp_server_recommended.md`
-=======
-<<<<<<< .merge_file_nkSZxa
-- ✅ `MCP_SERVER_RECOMMENDED.md` → `mcp_server_recommended.md`
-=======
 - ✅ `mcp_server_recommended.md` → `mcp_server_recommended.md`
->>>>>>> .merge_file_HTZHcJ
->>>>>>> .merge_file_kHUfv4
 - ✅ `phpstan_fixes.md` → `phpstan-fixes-uppercase.md`
 
 ### Modulo UI
@@ -66,7 +58,7 @@ Le cartelle `docs` contenevano file e sottocartelle con caratteri maiuscoli, vio
 
 ## Verifica Finale
 Tutti i file e le sottocartelle nelle cartelle `docs` ora rispettano la convenzione di naming:
-- ✅ Nessun file con caratteri maiuscoli (eccetto README.md)
+- ✅ Nessun file con caratteri maiuscoli (eccetto readme.md)
 - ✅ Nessuna sottocartella con caratteri maiuscoli
 - ✅ Struttura coerente e standardizzata
 - ✅ Verifica completa di tutti i moduli confermata

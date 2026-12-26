@@ -7,6 +7,10 @@ namespace Modules\Xot\Actions\Config;
 use Modules\Tenant\Actions\Config\GetTenantFilePathAction;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Restituisce il percorso del file di configurazione del tenant aggiungendo `.php` al nome e delegando a
+ * `Tenant`.
+ */
 class GetTenantConfigPathAction
 {
     use QueueableAction;

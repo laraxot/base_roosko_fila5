@@ -17,7 +17,7 @@ Questo documento descrive le relazioni e i collegamenti tra il modulo Lang e il 
 
 ## Traduzioni nei Componenti Filament
 
-Il modulo Lang fornisce il sistema di traduzione utilizzato dal modulo Cms nei suoi componenti Filament. È fondamentale seguire le [regole per le traduzioni in Filament](./filament-translations.md) quando si lavora con i componenti nel modulo Cms.
+Il modulo Lang fornisce il sistema di traduzione utilizzato dal modulo Cms nei suoi componenti Filament. È fondamentale seguire le [regole per le traduzioni in Filament](wiki/reference/raccolta-interfaccia.md#filament-translations-75ae805fd0) quando si lavora con i componenti nel modulo Cms.
 
 ## Convenzioni di Namespace e Struttura
 
@@ -59,7 +59,7 @@ Questo documento descrive le relazioni e i collegamenti tra il modulo Lang e il 
 
 ## Traduzioni nei Componenti Filament
 
-Il modulo Lang fornisce il sistema di traduzione utilizzato dal modulo Cms nei suoi componenti Filament. È fondamentale seguire le [regole per le traduzioni in Filament](./filament-translations.md) quando si lavora con i componenti nel modulo Cms.
+Il modulo Lang fornisce il sistema di traduzione utilizzato dal modulo Cms nei suoi componenti Filament. È fondamentale seguire le [regole per le traduzioni in Filament](wiki/reference/raccolta-interfaccia.md#filament-translations-75ae805fd0) quando si lavora con i componenti nel modulo Cms.
 
 ## Convenzioni di Namespace e Struttura
 

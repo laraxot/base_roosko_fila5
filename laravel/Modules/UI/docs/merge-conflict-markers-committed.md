@@ -7,9 +7,7 @@ tags: [ui, git, merge-conflict, phpstan, blade, lang]
 created: 2026-08-18
 updated: 2026-08-18
 qmd: "marker conflitto merge committati T_SL phpstan.parse UI blocchi lang blade risoluzione"
-related:
-  - "../../../../docs/chat/formschema-widget-hierarchy-regression.md"
-  - "./stories/5.8.merge-conflict-markers-cleanup.story.md"
+related: []
 ---
 
 # Marker di merge committati nel modulo UI
@@ -46,6 +44,29 @@ git diff --name-only | while read f; do case "$f" in *.php) php -l "$f";; esac; 
 php -d memory_limit=-1 ./vendor/bin/phpstan analyse Modules
 ```
 
+## Rientro del sync di `laraxot/dev` (novembre): nove file PHP
+
+`bashscripts/git/subtrees/merge_remote_repo_2.sh` unisce `laraxot/dev` in ogni modulo e chiude con `commit -am .`:
+un conflitto nested lascia i marker nel commit. Nel modulo `UI` ne sono rientrati nove, tutti sotto `app/`.
+Criterio come sopra: ogni file e' stato confrontato con lo snapshot pulito del repo radice (`6e32612c`), con i
+chiamanti e con i test, non scelto per posizione nel diff. Esito in una riga per file; il dettaglio e' nella
+[story 20](wiki/reference/raccolta-storie-e-requisiti-parte-d.md#stories-log-3b3f08630c).
+
+| Classe | A cosa serve | Esito |
+|---|---|---|
+| `Actions/Block/GetAllBlocksAction` | elenca i blocchi del page builder in `app/Filament/Blocks` di ogni modulo | docblock con descrizione + `@see` al contratto |
+| `Actions/Block/GetLocalizedBlockDataAction` | delega al modulo `Cms` la risoluzione dei dati localizzati di un block, se presente | `@see` al contratto, lato vuoto scartato |
+| `Actions/GetUserDataAction` | dati dell'utente autenticato (identita', ruolo, permessi, `profile.extra`) come `Datas\UserData` | descrizione + `@see` al contratto |
+| `Services/{ComponentService,ThemeService}` e `Services/Map/Null{Map,Geocoding}Service` | stub `SUPERSEDED`, zero caller, in `tests/Arch/debt.php` (`services`) | forma Pint (`{}`, `use` dell'adapter), `@see` a [ui-services-support-to-actions](./wiki/concepts/ui-services-support-to-actions.md) |
+| `Data/UserData` | **duplicato** di `Datas/UserData`, zero caller | tenuto come `@deprecated`: vedi sotto |
+| `Forms/Components/RadioCardSelector` | **duplicato** di `Filament/Forms/Components/RadioCardSelector` (quello importato dai test) | tenuto come `@deprecated`: vedi sotto |
+
+I due duplicati erano gia' stati rimossi dalla story [audit-qualita](./stories/0028-audit-qualita.story.md) e sono
+rientrati dal merge. `Xot/tests/Unit/Architecture/DatasFolderConventionTest` vieta qualunque `*.php` sotto
+`app/Data`, quindi finche' `Data/UserData.php` esiste quel test e' rosso. Cancellarli richiede autorizzazione
+(regola no-delete): fino ad allora restano marcati `@deprecated` con il rimando a questa pagina.
+
 ## Riferimenti
 
-- [Story 5.8 — pulizia marker di merge](./stories/5.8.merge-conflict-markers-cleanup.story.md)
+- [Story 5.8 — pulizia marker di merge](wiki/reference/raccolta-storie-e-requisiti-parte-d.md#stories-log-3b3f08630c)
+- [Story 20 — rientro del sync nei nove file di `app/`](wiki/reference/raccolta-storie-e-requisiti-parte-d.md#stories-log-3b3f08630c)

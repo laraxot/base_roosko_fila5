@@ -8,6 +8,9 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Copia un file nella destinazione senza sovrascriverla, creando la cartella di destinazione se manca.
+ */
 class CopyAction
 {
     use QueueableAction;

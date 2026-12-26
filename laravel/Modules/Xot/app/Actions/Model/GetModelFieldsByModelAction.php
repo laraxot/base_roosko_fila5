@@ -10,6 +10,9 @@ namespace Modules\Xot\Actions\Model;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Restituisce i nomi delle colonne della tabella del modello.
+ */
 class GetModelFieldsByModelAction
 {
     use QueueableAction;

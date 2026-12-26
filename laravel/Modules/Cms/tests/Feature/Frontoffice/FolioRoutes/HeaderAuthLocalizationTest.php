@@ -2,44 +2,31 @@
 
 declare(strict_types=1);
 
-it('GET /de localizes guest auth labels in header', function (): void {
-    $response = cmsGet('/de');
-    $status = (int) $response->getStatusCode();
+use Modules\Cms\Tests\TestCase;
 
-    if ($status >= 500) {
-        cmsSkipTest("Route /de returned server error ({$status}).");
-    }
+uses(TestCase::class);
 
-    if ($status !== 200) {
-        cmsSkipTest("Route /de returned {$status} — cannot verify header auth localization.");
-    }
-
-    $response
-        ->assertSee('lang="de"', false)
-        ->assertSeeText('Anmelden')
-        ->assertSeeText('Registrieren')
-        ->assertDontSeeText('Accedi')
-        ->assertSee('/de/auth/login', false)
-        ->assertSee('/de/auth/register', false);
+beforeEach(function (): void {
+    config(['auth.registration_enabled' => true]);
 });
 
-it('GET /en localizes guest auth labels in header', function (): void {
-    $response = cmsGet('/en');
-    $status = (int) $response->getStatusCode();
+/*
+ * L'header di un ospite mostra "accedi" e "registrati" nella lingua dell'URL, con link localizzati.
+ * Le parole attese vengono dalle chiavi usate dal blocco header (TestCase::headerAuthLabels), che
+ * fallisce anche se la lingua ricade sull'italiano: e' proprio il difetto che il test deve vedere.
+ */
+dataset('non-italian locales', ['en', 'de']);
 
-    if ($status >= 500) {
-        cmsSkipTest("Route /en returned server error ({$status}).");
-    }
+it('localizes guest auth labels in the header', function (string $locale): void {
+    $labels = TestCase::headerAuthLabels($locale);
+    $italian = TestCase::headerAuthLabels('it');
 
-    if ($status !== 200) {
-        cmsSkipTest("Route /en returned {$status} — cannot verify header auth localization.");
-    }
-
-    $response
-        ->assertSee('lang="en"', false)
-        ->assertSeeText('Log in')
-        ->assertSeeText('Create account')
-        ->assertDontSeeText('Accedi')
-        ->assertSee('/en/auth/login', false)
-        ->assertSee('/en/auth/register', false);
-});
+    cmsGet('/'.$locale)
+        ->assertOk()
+        ->assertSee('lang="'.$locale.'"', false)
+        ->assertSeeText($labels['login'])
+        ->assertSeeText($labels['register'])
+        ->assertDontSeeText($italian['login'])
+        ->assertSee('/'.$locale.'/auth/login', false)
+        ->assertSee('/'.$locale.'/auth/register', false);
+})->with('non-italian locales');

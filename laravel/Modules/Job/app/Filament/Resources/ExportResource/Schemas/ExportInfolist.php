@@ -6,26 +6,22 @@ namespace Modules\Job\Filament\Resources\ExportResource\Schemas;
 
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Component;
-use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceInfolist;
+use Filament\Support\Enums\FontFamily;
+use Modules\Job\Filament\Resources\ImportResource\Schemas\ImportInfolist;
 
-class ExportInfolist extends XotBaseResourceInfolist
+/**
+ * Scheda dell'esportazione: stesso riepilogo delle importazioni, poi esportatore e disco.
+ */
+class ExportInfolist extends ImportInfolist
 {
     /**
      * @return array<string, Component>
      */
     public function getInfolistSchema(): array
     {
-        return [
-            'id' => TextEntry::make('id'),
-            'completed_at' => TextEntry::make('completed_at')
-                ->dateTime(),
+        return $this->runSchema('exports', 'export_infolist', [
+            'exporter' => TextEntry::make('exporter')->fontFamily(FontFamily::Mono)->copyable(),
             'file_disk' => TextEntry::make('file_disk'),
-            'file_name' => TextEntry::make('file_name'),
-            'exporter' => TextEntry::make('exporter'),
-            'processed_rows' => TextEntry::make('processed_rows'),
-            'total_rows' => TextEntry::make('total_rows'),
-            'successful_rows' => TextEntry::make('successful_rows'),
-            'user_id' => TextEntry::make('user_id'),
-        ];
+        ]);
     }
 }

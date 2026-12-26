@@ -7,7 +7,7 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
-updated: 2026-08-24
+updated: 2026-11-23
 ---
 
 # 🎨 Theme Architecture - "Il Tema è un Vestito"
@@ -306,9 +306,9 @@ Tema configurabile
 ## 🔗 Riferimenti
 
 ### Project Documentation
-- [THEME_ARCHITECTURE.md](theme_architecture.md) - Questo file
-- [COMPOSER_STRATEGY.md](composer_strategy.md) - Strategia composer
-- [FILAMENT_5_OFFICIAL_POLICY.md](FILAMENT_5_OFFICIAL_POLICY.md) - Politica Filament
+- [THEME_ARCHITECTURE.md](theme-architecture.md) - Questo file
+- [COMPOSER_STRATEGY.md](../../reference/raccolta-conoscenza.md#composer-strategy-80ae12f276) - Strategia composer
+- [filament-5-official-policy-2.md](../../../filament-5-official-policy-2.md) - Politica Filament
 
 ### Laravel Documentation
 - [Package Discovery](https://laravel.com/docs/packages#package-discovery)

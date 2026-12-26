@@ -6,6 +6,7 @@ return [
     'navigation' => [
         'label' => 'Invio Email (Spatie)',
         'group' => 'Notifiche',
+        'icon' => 'heroicon-o-paper-airplane',
     ],
     'fields' => [
         'body_html' => [
@@ -24,12 +25,25 @@ return [
         'mail_template_slug' => [
             'tooltip' => '',
         ],
+        'recipient' => [
+            'tooltip' => '',
+        ],
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
     'actions' => [
         'emailFormActions' => [
+            'icon' => 'emailFormActions',
             'label' => 'emailFormActions',
+        ],
+        'logout' => [
+            'icon' => 'logout',
+        ],
+        'profile' => [
+            'icon' => 'profile',
+        ],
+        'save' => [
+            'icon' => 'save',
         ],
     ],
 ];

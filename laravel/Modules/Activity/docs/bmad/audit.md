@@ -1,4 +1,5 @@
 ---
+created: 2026-12-01
 title: "Audit BMAD — Activity"
 type: audit
 status: review
@@ -6,14 +7,14 @@ updated: 2026-11-16
 module: Activity
 qmd: "audit BMAD Activity sintesi gate P1 audit trail append-only LoginListener PII test vuoti"
 related:
-  - ./audits/activity-audit.md
+  - ./audits/0008-activity-audit.md
   - ./piano-miglioramento.md
   - ../ecc/activity-ecc-audit.md
 ---
 
 # Audit BMAD — Activity
 
-SSoT dettagliata (inventario, evidenze `path:line`, non-finding): [audits/activity-audit.md](./audits/activity-audit.md).
+SSoT dettagliata (inventario, evidenze `path:line`, non-finding): [audits/0008-activity-audit.md](../stories/0008-activity-audit.md).
 
 **Scopo in una frase:** Activity risponde a "chi ha cambiato cosa, quando e com'era prima" — in una PA è un obbligo ([purpose.md](./purpose.md)).
 
@@ -41,9 +42,9 @@ SSoT dettagliata (inventario, evidenze `path:line`, non-finding): [audits/activi
 ## Gate
 
 - PHPStan `Modules/Activity`: **0 errori** (2026-11-16).
-- Pest: **parziale** — 25 pass in 2 probe (`ActivityManagementTest`, `BaseModelBusinessLogicTest`); suite completa in timeout a 900 s (macchina con load ≈ 50; i 40 ⨯ visti non si riproducono in isolamento). Dopo i fix della [story](./stories/module-bmad-audit.story.md), `tests/Feature` da sola: **0 failed / 181 passed / 9 skipped** (~660 s). Dettaglio in [audit § Gate](./audits/activity-audit.md#gate).
+- Pest: **parziale** — 25 pass in 2 probe (`ActivityManagementTest`, `BaseModelBusinessLogicTest`); suite completa in timeout a 900 s (macchina con load ≈ 50; i 40 ⨯ visti non si riproducono in isolamento). Dopo i fix della [story](../stories/0031-module-bmad-audit.story.md), `tests/Feature` da sola: **0 failed / 181 passed / 9 skipped** (~660 s). Dettaglio in [audit § Gate](../stories/0008-activity-audit.md#gate).
 - Security/runtime: le story figlie dei P1 sono in [epics.md](./epics.md).
 
 ## Riferimenti
 
-[Piano](./piano-miglioramento.md) · [Epics](./epics.md) · [Decision log](./decision-log.md) · [ECC](../ecc/activity-ecc-audit.md) · [Story](./stories/module-bmad-audit.story.md)
+[Piano](./piano-miglioramento.md) · [Epics](./epics.md) · [Decision log](./decision-log.md) · [ECC](../ecc/activity-ecc-audit.md) · [Story](../stories/0031-module-bmad-audit.story.md)

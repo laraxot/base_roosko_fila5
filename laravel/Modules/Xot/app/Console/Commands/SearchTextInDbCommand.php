@@ -80,7 +80,7 @@ class SearchTextInDbCommand extends Command
                 }
 
                 // Search only in string-like columns
-                if (! in_array($columnType, ['string', 'text'])) {
+                if (! in_array($columnType, ['string', 'text'], true)) {
                     continue;
                 }
 

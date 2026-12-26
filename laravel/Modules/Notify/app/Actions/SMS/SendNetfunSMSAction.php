@@ -10,17 +10,21 @@ use GuzzleHttp\Exception\ClientException;
 use Illuminate\Support\Facades\Log;
 use Modules\Notify\Datas\SmsData;
 use Modules\Notify\Models\Contracts\SmsActionContract;
+use Modules\Xot\Actions\Cast\SafeIntCastAction;
 use Safe\Exceptions\JsonException;
 use Spatie\QueueableAction\QueueableAction;
 
 use function Safe\json_decode;
 use function Safe\mb_convert_encoding;
 
+/**
+ * @see docs/contracts/send-netfun-sms-action.md
+ *
+ * @contract docs/contracts/send-netfun-sms-action.md
+ */
 final class SendNetfunSMSAction implements SmsActionContract
 {
     use QueueableAction;
-
-    protected bool $debug;
 
     protected int $timeout;
 
@@ -53,8 +57,8 @@ final class SendNetfunSMSAction implements SmsActionContract
         // Parametri a livello di root
         $sender = config('sms.from');
         $this->defaultSender = is_string($sender) ? $sender : null;
-        $this->debug = (bool) config('sms.debug', false);
-        $this->timeout = is_numeric(config('sms.timeout', 30)) ? (int) config('sms.timeout', 30) : 30;
+        $this->timeout = app(SafeIntCastAction::class)
+            ->execute(config('sms.timeout'), 30);
     }
 
     /**
@@ -92,6 +96,7 @@ final class SendNetfunSMSAction implements SmsActionContract
         ];
 
         $client = new Client($headers);
+
         try {
             $response = $client->post($this->endpoint, [
                 'json' => $body,
@@ -110,6 +115,9 @@ final class SendNetfunSMSAction implements SmsActionContract
         if (! $this->isSuccessfulResponse($this->vars['status_code'], $this->vars['status_txt'])) {
             $redactedRequest = $body;
             $redactedRequest['api_token'] = '***redacted***';
+            // Nel log non vanno ne' il numero ne' il testo: il testo porta il link col token.
+            $redactedRequest['text_template'] = '***redacted***';
+            $redactedRequest['destinations'] = '***redacted***';
 
             Log::channel('daily')->error('Netfun SMS response', [
                 'request' => $redactedRequest,

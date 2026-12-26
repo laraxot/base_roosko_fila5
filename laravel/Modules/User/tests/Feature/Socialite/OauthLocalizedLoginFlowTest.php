@@ -6,6 +6,7 @@ namespace Modules\User\Tests\Feature\Socialite;
 
 use Illuminate\Support\MessageBag;
 use Illuminate\Support\ViewErrorBag;
+use Laravel\Folio\FolioManager;
 use Modules\User\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 
@@ -14,6 +15,16 @@ use function Pest\Laravel\withSession;
 use function Safe\parse_url;
 
 uses(TestCase::class);
+
+/*
+ * Le pagine di login e callback sono pagine Folio del tema pubblico, montate dal modulo Cms. Nei progetti senza
+ * Folio montato (PTVX: niente Cms, app/Providers/FolioServiceProvider.php) non esistono: il test non ha oggetto.
+ */
+beforeEach(function (): void {
+    if (app(FolioManager::class)->mountPaths() === []) {
+        Assert::markTestSkipped('Folio non montato in questo progetto: nessuna pagina di login/callback');
+    }
+});
 
 /*
  * Accedi con Google sul front office (DCP-269).
@@ -25,12 +36,18 @@ uses(TestCase::class);
  * 200 vuoto e un abort() li' rompe route('login'): il redirect sta in mount() (OauthCallbackFolioPageTest).
  */
 
-/** Il modulo User e' condiviso: una lingua che il progetto non offre (es. de su Trade) si salta, non fallisce. */
+/**
+ * Il modulo User e' condiviso: una lingua che il progetto non offre (es. de su Trade) si salta, non fallisce.
+ *
+ * `Assert::markTestSkipped()` (statico) e non `test()->markTestSkipped()`: `test()` e' tipizzato
+ * `TestCall|HigherOrderTapProxy` e nessuno dei due dichiara il metodo, anche se a runtime il proxy
+ * lo gira al TestCase. Lancia la stessa `SkippedWithMessageException`.
+ */
 function oauthSkipUnsupportedLocale(string $lang): void
 {
     $supported = config('laravellocalization.supportedLocales');
     if (! is_array($supported) || ! array_key_exists($lang, $supported)) {
-        test()->markTestSkipped('Lingua '.$lang.' non offerta da questo progetto');
+        Assert::markTestSkipped('Lingua '.$lang.' non offerta da questo progetto');
     }
 }
 
@@ -94,7 +111,13 @@ test('the language of the page that started the flow survives the fixed Google c
 });
 
 test('invented languages and providers are a 404, not a server error', function (string $path): void {
-    get($path)->assertNotFound();
+    // Un provider inventato è un 404. Per un prefisso di lingua sconosciuto alcuni progetti rimandano alla home
+    // della lingua predefinita invece del 404: va bene, purché non sia mai un errore del server.
+    $response = $this->get($path);
+    expect($response->status())->toBeIn([301, 302, 404]);
+    if ($response->isRedirection()) {
+        expect($this->followingRedirects()->get($path)->status())->toBeLessThan(500);
+    }
 })->with([
     'unknown provider' => '/it/auth/login/nonexistent',
     'unknown provider callback' => '/it/auth/login/nonexistent/callback',

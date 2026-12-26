@@ -33,12 +33,5 @@ Questo documento descrive le migrazioni del database per il modulo Activity. Ogn
 - Docblock e type hint già presenti
 
 ## Collegamenti tra versioni di migrations.md
-* [migrations.md](../../../Gdpr/docs/migrations.md)
-* [migrations.md](../../../Notify/docs/migrations.md)
-<<<<<<< .merge_file_uAGa70
-* [migrations.md](../../../gdpr/docs/migrations.md)
-* [migrations.md](../../../notify/docs/migrations.md)
-=======
-* [migrations.md](../../../Gdpr/docs/migrations.md)
-* [migrations.md](../../../Notify/docs/migrations.md)
->>>>>>> .merge_file_wNl9pm
+* [migrations.md](../../../Gdpr/docs/wiki/reference/raccolta-architettura.md#migrations-e1c370534d)
+* [migrations.md](../../../Notify/docs/wiki/reference/raccolta-architettura.md#migrations-e1c370534d)

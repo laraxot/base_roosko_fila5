@@ -8,5 +8,5 @@ use Modules\Xot\Filament\Tables\Columns\XotBaseIconColumn;
 
 class IconColumn extends XotBaseIconColumn
 {
-    protected string $view = 'ui::filament.tables.columns.icon';
+    // ...
 }

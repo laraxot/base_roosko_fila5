@@ -75,6 +75,27 @@ return [
             'helper_text' => '',
             'description' => '',
         ],
+        'active' => [
+            'label' => 'Active',
+        ],
+        'required' => [
+            'label' => 'Required',
+        ],
+        'documentVersion' => [
+            'label' => 'DocumentVersion',
+        ],
+        'documentUrl' => [
+            'label' => 'DocumentUrl',
+        ],
+        'weight' => [
+            'label' => 'Weight',
+        ],
+        'created_at' => [
+            'label' => 'Creato il',
+        ],
+        'updated_at' => [
+            'label' => 'Aggiornato il',
+        ],
     ],
     'legal_bases' => [
         'consent' => 'Consenso',
@@ -84,24 +105,54 @@ return [
         'public_interest' => 'Interesse Pubblico',
         'legitimate_interests' => 'Interessi Legittimi',
     ],
-    'label' => 'Treatment',
-    'plural_label' => 'Treatment (Plurale)',
+    'label' => 'Trattamento',
+    'plural_label' => 'Trattamenti',
     'actions' => [
         'create' => [
-            'label' => 'Crea Treatment',
+            'label' => 'Crea trattamento',
         ],
         'edit' => [
-            'label' => 'Modifica Treatment',
+            'label' => 'Modifica trattamento',
         ],
         'delete' => [
-            'label' => 'Elimina Treatment',
+            'label' => 'Elimina trattamento',
         ],
         'logout' => [
             'tooltip' => '',
             'icon' => 'logout',
+            'label' => 'Esci',
         ],
         'profile' => [
+            'tooltip' => 'Profilo',
             'icon' => 'profile',
+            'label' => 'Profilo',
+        ],
+        'applyFilters' => [
+            'label' => 'Applica filtri',
+        ],
+        'resetFilters' => [
+            'label' => 'Azzera filtri',
+        ],
+        'openFilters' => [
+            'label' => 'Filtri',
+        ],
+        'applyTableColumnManager' => [
+            'label' => 'Applica colonne',
+        ],
+        'openColumnManager' => [
+            'label' => 'Scegli colonne',
+        ],
+        'resetColumnManager' => [
+            'label' => 'Ripristina colonne',
+        ],
+        'reorderRecords' => [
+            'label' => 'Riordina',
+        ],
+        'createAnother' => [
+            'label' => 'Crea e aggiungi un altro',
+        ],
+        'cancel' => [
+            'label' => 'Annulla',
         ],
     ],
 ];

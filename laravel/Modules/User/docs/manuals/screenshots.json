@@ -1,0 +1,144 @@
+{
+  "shots": [
+    {
+      "name": "user-admin-login",
+      "path": "/user/admin/login",
+      "auth": false,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:28:00.165Z",
+        "status": 200,
+        "url": "http://trade.local/user/admin/login",
+        "bytes": 9306,
+        "sha256": "32c02e107e32648f1d6af58df2f0ce2cc06fa519fde90a7b36be206f8b2f9cd5"
+      }
+    },
+    {
+      "name": "user-admin-dashboard",
+      "path": "/user/admin",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:28:08.292Z",
+        "status": 200,
+        "url": "http://trade.local/user/admin",
+        "bytes": 40774,
+        "sha256": "39d391ffdb103627388776cac9ed2c58698341db700086bf7b63b37ac2a1ab09"
+      }
+    },
+    {
+      "name": "user-admin-my-profile",
+      "path": "/user/admin/my-profile-page",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:28:12.998Z",
+        "status": 200,
+        "url": "http://trade.local/user/admin/my-profile-page",
+        "bytes": 45964,
+        "sha256": "b414de79bd32df717b96e5fb52c9969229e5b155b15fc82198bb88c127104805"
+      }
+    },
+    {
+      "name": "user-admin-users",
+      "path": "/user/admin/users",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:28:18.343Z",
+        "status": 200,
+        "url": "http://trade.local/user/admin/users",
+        "bytes": 40436,
+        "sha256": "d8524f6e42afdac06a31a560a83c49f8c9b70b55de4bfb4c5a87de60cfef54a4"
+      }
+    },
+    {
+      "name": "user-admin-users-create",
+      "path": "/user/admin/users/create",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:28:23.113Z",
+        "status": 200,
+        "url": "http://trade.local/user/admin/users/create",
+        "bytes": 42202,
+        "sha256": "7578b27cbeb2ac119b2352f4d9208b3d95c3c875f41b187255676fcdce9778a0"
+      }
+    },
+    {
+      "name": "user-admin-roles",
+      "path": "/user/admin/roles",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:28:27.856Z",
+        "status": 200,
+        "url": "http://trade.local/user/admin/roles",
+        "bytes": 30766,
+        "sha256": "4abae6dbfd1bccf28f448ebd29634ccd1f0f4169984b9e42b663c4f073afecaa"
+      }
+    },
+    {
+      "name": "user-admin-permissions",
+      "path": "/user/admin/permissions",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:28:32.527Z",
+        "status": 200,
+        "url": "http://trade.local/user/admin/permissions",
+        "bytes": 25276,
+        "sha256": "32ccd3ed4973df492e23ba93fcc302bc30a3db0fd3770e2ee2f9fb80ce1f1b00"
+      }
+    },
+    {
+      "name": "user-admin-teams",
+      "path": "/user/admin/teams",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:28:37.712Z",
+        "status": 200,
+        "url": "http://trade.local/user/admin/teams",
+        "bytes": 24276,
+        "sha256": "7e53d3ddd3a019da75eb835abf5b90f1af0534811c05a5c1bb7220797d1245e0"
+      }
+    },
+    {
+      "name": "user-admin-tenants",
+      "path": "/user/admin/tenants",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:28:42.281Z",
+        "status": 200,
+        "url": "http://trade.local/user/admin/tenants",
+        "bytes": 24694,
+        "sha256": "3a0aec8bb16d8c20bb418cf3e97b47932e7d49994d3ec87da41a6fdb9d69befa"
+      }
+    },
+    {
+      "name": "user-admin-setting",
+      "path": "/user/admin/setting",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:28:47.032Z",
+        "status": 200,
+        "url": "http://trade.local/user/admin/setting",
+        "bytes": 29788,
+        "sha256": "b757d90cb40853fedbcf5ce527cd3e9456d00f11904343cb92f512d19cb67a12"
+      }
+    }
+  ]
+}

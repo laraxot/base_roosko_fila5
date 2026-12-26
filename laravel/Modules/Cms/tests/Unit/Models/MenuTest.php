@@ -3,9 +3,12 @@
 declare(strict_types=1);
 
 use Modules\Cms\Models\Menu;
+use Modules\Cms\Tests\TestCase;
 use Modules\Tenant\Models\Traits\SushiToJsons;
 use PHPUnit\Framework\Assert;
 use Staudenmeir\LaravelAdjacencyList\Eloquent\HasRecursiveRelationships;
+
+uses(TestCase::class);
 
 test('Menu model can be instantiated', function () {
     Assert::assertSame(Menu::class, (new Menu)::class);
@@ -26,12 +29,12 @@ test('Menu model implements HasRecursiveRelationships', function () {
     $reflection = new ReflectionClass(Menu::class);
     $traits = $reflection->getTraitNames();
 
-    Assert::assertTrue(in_array(HasRecursiveRelationships::class, $traits));
+    Assert::assertTrue(in_array(HasRecursiveRelationships::class, $traits, true));
 });
 
 test('Menu model uses SushiToJsons trait', function () {
     $reflection = new ReflectionClass(Menu::class);
     $traits = $reflection->getTraitNames();
 
-    Assert::assertTrue(in_array(SushiToJsons::class, $traits));
+    Assert::assertTrue(in_array(SushiToJsons::class, $traits, true));
 });

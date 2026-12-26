@@ -14,8 +14,6 @@ use Modules\Xot\Filament\Forms\Components\XotBaseField;
  */
 class RadioCardSelector extends XotBaseField
 {
-    protected string $view = 'ui::forms.components.radio-card-selector';
-
     /**
      * @var array<int, array<string, mixed>>|\Closure
      */

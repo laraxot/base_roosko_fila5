@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\File;
 use Mockery;
 use Mockery\MockInterface;
 use Modules\Xot\Contracts\UserContract;
+use Modules\Xot\Datas\EnvData;
 use Modules\Xot\Filament\Widgets\EnvWidget;
 use Modules\Xot\Tests\TestCase;
 use Symfony\Component\HttpKernel\Exception\HttpException;
@@ -233,7 +234,7 @@ it('resolves field labels and section headings from the translation file, not fr
 });
 
 /*
- * module_<nome progetto>_fila5#47. Scrivere nel .env non basta: con la configurazione
+ * module_quaeris_fila5#47. Scrivere nel .env non basta: con la configurazione
  * in cache (`php artisan config:cache`, la norma in produzione) Laravel legge
  * i valori da bootstrap/cache/config.php e il .env nuovo viene ignorato.
  * Senza la pulizia, l'utente cambiava MAIL_HOST dal pannello, non succedeva
@@ -251,4 +252,16 @@ it('clears the config cache after writing, otherwise a cached config keeps the o
     $widget->submit();
 
     $artisan->shouldHaveReceived('call')->with('config:clear')->once();
+});
+
+it('writes an empty value when a select or a text field is cleared', function (): void {
+    $env = new EnvData;
+    $env->mail_encryption = 'tls';
+    File::put($this->envPath, "MAIL_ENCRYPTION=tls\nMAIL_HOST=mailpit\n");
+
+    $env->update([
+        'mail_encryption' => null,
+    ]);
+
+    expect(File::get($this->envPath))->not->toContain('tls')->toContain('MAIL_ENCRYPTION=')->toContain('MAIL_HOST=mailpit');
 });

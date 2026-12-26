@@ -7,18 +7,16 @@ namespace Modules\Xot\Exports;
 use OpenSpout\Common\Entity\Cell;
 use OpenSpout\Common\Entity\Cell\EmptyCell;
 use OpenSpout\Common\Entity\Cell\ErrorCell;
-use OpenSpout\Common\Entity\Cell\FormulaCell;
 use OpenSpout\Common\Entity\Cell\NumericCell;
 use OpenSpout\Common\Entity\Cell\StringCell;
 use OpenSpout\Common\Entity\Style\Style;
 use PhpOffice\PhpSpreadsheet\Cell\DataType;
-use PhpOffice\PhpSpreadsheet\Cell\DefaultValueBinder;
 use PhpOffice\PhpSpreadsheet\Shared\StringHelper;
 use Webmozart\Assert\Assert;
 
 /**
  * Cella OpenSpout con lo stesso tipo e valore che PhpSpreadsheet darebbe alla
- * stessa stringa (`DefaultValueBinder::bindValue` + `Cell::setValueExplicit`):
+ * stessa stringa ({@see FormulaSafeValueBinder} + `Cell::setValueExplicit`):
  * cosi' l'xlsx del job nativo Filament (`export_xlsx`) coincide con quello di
  * Laravel-Excel (`export_xls`). Story Ptv/5.165.
  */
@@ -28,9 +26,9 @@ class XlsxCellFactory
      * UTF-8 sanificato (byte invalidi → U+FFFD), poi `dataTypeForValue()`:
      * numerica → `NumericCell` (`0 + $value`, quindi float oltre int64; `"007"`
      * resta testo), `''` → `EmptyCell` (PhpSpreadsheet non scrive la cella),
-     * `=...` → `FormulaCell` (stessa esposizione dei due canali, decisione
-     * condivisa in follow-up), `#N/A`... → `ErrorCell`, testo → `StringCell`
-     * passato da `DataType::checkString` (max 32767 caratteri, `\r\n`/`\r` → `\n`).
+     * `#N/A`... → `ErrorCell`, testo (`=...` compreso: mai una formula) →
+     * `StringCell` passato da `DataType::checkString` (max 32767 caratteri,
+     * `\r\n`/`\r` → `\n`).
      */
     public static function make(mixed $value, ?Style $style = null): Cell
     {
@@ -44,17 +42,17 @@ class XlsxCellFactory
             return new EmptyCell($value, $style);
         }
 
-        return match (DefaultValueBinder::dataTypeForValue($value)) {
+        return match (FormulaSafeValueBinder::dataTypeForValue($value)) {
             DataType::TYPE_NUMERIC => new NumericCell(self::numericValue($value), $style),
-            DataType::TYPE_FORMULA => new FormulaCell($value, $style, null),
             DataType::TYPE_ERROR => new ErrorCell($value, $style),
             default => new StringCell(self::stringValue($value), $style),
         };
     }
 
     /**
-     * `0 + $value` di PhpSpreadsheet: int per le intere in range, float con `.`,
-     * esponente o oltre int64 (`(int)` saturerebbe a PHP_INT_MAX).
+     * `0 + $value` di PhpSpreadsheet: int per le intere fino a 15 cifre, float con `.` o
+     * esponente. Le intere piu' lunghe non arrivano qui: `DefaultValueBinder` le tiene
+     * stringa (Excel ha 15 cifre significative) e `(int)` le saturerebbe a PHP_INT_MAX.
      */
     private static function numericValue(string $value): int|float
     {

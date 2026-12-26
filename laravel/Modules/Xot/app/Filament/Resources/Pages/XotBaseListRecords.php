@@ -81,53 +81,85 @@ abstract class XotBaseListRecords extends FilamentListRecords
             return [];
         }
 
-        return [
-            'create' => CreateAction::make()
-                ->icon('heroicon-o-plus')
-                ->visible(fn (): bool => static::getResource()::canCreate())
-                ->url(fn (): string => RecordAnchor::appendReturnTo(
-                    static::getResource()::getUrl('create'),
-                    RecordAnchor::currentUrl(),
-                )),
-        ];
+        $create = CreateAction::make()
+            ->icon('heroicon-o-plus')
+            ->visible(fn (): bool => static::getResource()::canCreate())
+            ->url(fn (): string => RecordAnchor::appendReturnTo(
+                static::getResource()::getUrl('create'),
+                RecordAnchor::currentUrl(),
+            ));
+
+        // "Nuovo evento", "Nuova sede"…: l'etichetta del modulo (<modulo>::<risorsa>.actions.create.label) se tradotta;
+        // altrimenti quella di Filament. Prima restava sempre il generico "Nuovo".
+        $label = static::createActionLabel();
+        if ($label !== null) {
+            $create->label($label)->tooltip($label);
+        }
+
+        return ['create' => $create];
+    }
+
+    protected static function createActionLabel(): ?string
+    {
+        $resource = static::getResource();
+        if (! is_subclass_of($resource, XotBaseResource::class)) {
+            return null;
+        }
+        $label = $resource::trans('actions.create.label');
+
+        // Chiave mancante: trans() restituisce la chiave stessa (contiene "::"), un segnaposto "fix:" o il nome della
+        // chiave scritto da AutoLabelAction ('create'): in tutti i casi vale l'etichetta di Filament ("Nuovo ...").
+        return $label === '' || str_contains($label, '::') || str_starts_with($label, 'fix:') || strcasecmp($label, 'create') === 0 ? null : $label;
     }
 
     /**
-     * DEVE ESSERE FINAL
+     * `final` dal 2026-12-02: prima era solo scritto che dovesse esserlo, e nel frattempo sei
+     * pagine lo avevano sovrascritto senza che nulla lo segnalasse — gli override tornavano
+     * `[]` da qui e le colonne non venivano rese (#297). La tabella
+     * si configura nella classe `*Table` della Resource, non nella pagina.
      *
      * @not-deprecated Hook di progetto, non il metodo deprecato omonimo di Filament.
      */
-    public function getTableColumns(): array
+    final public function getTableColumns(): array
     {
         return [];
     }
 
     /**
-     * DEVE ESSERE FINAL
+     * `final` dal 2026-12-02: prima era solo scritto che dovesse esserlo, e nel frattempo sei
+     * pagine lo avevano sovrascritto senza che nulla lo segnalasse — gli override tornavano
+     * `[]` da qui e le colonne non venivano rese (#297). La tabella
+     * si configura nella classe `*Table` della Resource, non nella pagina.
      *
      * @not-deprecated Hook di progetto, non il metodo deprecato omonimo di Filament.
      */
-    public function getTableActions(): array
+    final public function getTableActions(): array
     {
         return [];
     }
 
     /**
-     * DEVE ESSERE FINAL
+     * `final` dal 2026-12-02: prima era solo scritto che dovesse esserlo, e nel frattempo sei
+     * pagine lo avevano sovrascritto senza che nulla lo segnalasse — gli override tornavano
+     * `[]` da qui e le colonne non venivano rese (#297). La tabella
+     * si configura nella classe `*Table` della Resource, non nella pagina.
      *
      * @not-deprecated Hook di progetto, non il metodo deprecato omonimo di Filament.
      */
-    public function getTableFilters(): array
+    final public function getTableFilters(): array
     {
         return [];
     }
 
     /**
-     * DEVE ESSERE FINAL
+     * `final` dal 2026-12-02: prima era solo scritto che dovesse esserlo, e nel frattempo sei
+     * pagine lo avevano sovrascritto senza che nulla lo segnalasse — gli override tornavano
+     * `[]` da qui e le colonne non venivano rese (#297). La tabella
+     * si configura nella classe `*Table` della Resource, non nella pagina.
      *
      * @not-deprecated Hook di progetto, non il metodo deprecato omonimo di Filament.
      */
-    public function getTableBulkActions(): array
+    final public function getTableBulkActions(): array
     {
         return [];
     }

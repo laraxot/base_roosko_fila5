@@ -7,11 +7,7 @@ qmd: "**indice documentazione modulo activity** activity"
 status: stale
 ---
 
-<<<<<<< .merge_file_AuhLPd
-> Nota 2026-10-14 (docs-audit): Copia con contenuto raddoppiato di 00-INDEX.md (varianti di sola maiuscola) con link a file inesistenti; l'indice canonico e' 00-INDEX.md. Contenuto non riscritto, verificare prima di usarlo.
-=======
 > Nota 2026-10-14 (docs-audit): Copia con contenuto raddoppiato di 00-index.md (varianti di sola maiuscola) con link a file inesistenti; l'indice canonico e' 00-index.md. Contenuto non riscritto, verificare prima di usarlo.
->>>>>>> .merge_file_DRNe8d
 
 app(LogActivityAction::class)->execute(
     type: 'user.login',
@@ -32,7 +28,7 @@ app(LogActivityAction::class)->execute(
 ## 🔗 **Moduli Correlati**
 - [Xot](../../Xot/docs/README.md) - Core framework.
 - [Tenant](../../Tenant/docs/README.md) - Isolamento dati per tenant.
-- [User](../../User/docs/readme.md) - Autenticazione e causer activity.
+- [User](../../User/docs/README.md) - Autenticazione e causer activity.
 
 ---
 *Documentazione conforme agli standard Laraxot - DRY + KISS + SOLID*
@@ -131,7 +127,7 @@ Il modulo Activity serve da **riferimento** per compliance nativa:
 
 ## Dependency Intelligence
 
-- [Dependency intelligence](dependency-intelligence.md)
+- Dependency intelligence
 
 ## Regola Operativa Obbligatoria
 

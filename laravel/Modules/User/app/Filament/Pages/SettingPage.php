@@ -10,7 +10,7 @@ use Modules\Xot\Filament\Pages\BaseSettingPage;
 
 /**
  * Impostazioni di User (`config/{tenant}/user.php`), solo super-admin: team personale alla
- * registrazione e password grant di Passport.
+ * registrazione, password grant di Passport e vincolo del singolo gestore per il login SSO.
  *
  * @see UserConfigData
  */
@@ -24,6 +24,7 @@ class SettingPage extends BaseSettingPage
         return [
             'create_personal_team' => Toggle::make('create_personal_team'),
             'passport_enable_password_grant' => Toggle::make('passport_enable_password_grant'),
+            'sso_require_single_tenant' => Toggle::make('sso_require_single_tenant'),
         ];
     }
 }

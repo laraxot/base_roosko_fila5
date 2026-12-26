@@ -6,11 +6,11 @@ use PHPUnit\Framework\Assert;
 
 /**
  * ptvx: Themes One/Zero — niente directory semantiche sotto pages/.
- * Contratto studiato da <nome progetto> Sixteen (forward-only); qui non si richiede [container0].
+ * Contratto studiato da Sixteen (forward-only); si applica ai temi disponibili.
  *
  * PHPUnit Assert (non Pest expect) → PHPStan L10 senza method.internalClass.
  *
- * @see laravel/Themes/One/docs/folio-pages-structure.md
+ * @see Themes/One/docs/bmad/folio-pages-structure.md
  * @see bashscripts/tools/verify-no-semantic-folio-pages.sh
  */
 test('ptvx theme pages non contiene directory semantiche vietate', function (): void {
@@ -33,6 +33,10 @@ test('ptvx theme pages non contiene directory semantiche vietate', function (): 
 
     foreach (['One', 'Zero'] as $theme) {
         $pagesRoot = $themesRoot.'/'.$theme.'/resources/views/pages';
+        // Temi di ptvx: negli altri progetti possono non esserci
+        if (! is_dir($themesRoot.'/'.$theme)) {
+            continue;
+        }
         Assert::assertDirectoryExists($pagesRoot, "Missing pages root for theme {$theme}");
 
         foreach ($forbidden as $dir) {

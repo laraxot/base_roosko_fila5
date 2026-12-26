@@ -119,3 +119,17 @@ it('tests table method with no optional methods implemented', function (): void 
 
     Assert::assertSame($tableMock, $result);
 });
+
+it('table senza model dichiarato non esplode nel controllo riordino', function (): void {
+    // Regressione pagina Contatti Quaeris: widget con getTableQuery() ma
+    // senza getModel()/getRelationship(); applyReorderable() chiedeva
+    // hasColumn('order_column'), getModelClass() lanciava RuntimeException
+    // e Livewire rispondeva 500.
+    $host = new HasTableWithoutOptionalMethodsTestClass;
+
+    /** @var MockInterface&Table $tableMock */
+    $tableMock = Mockery::mock(Table::class);
+    stubTableChain($tableMock);
+
+    Assert::assertSame($tableMock, $host->table($tableMock));
+});

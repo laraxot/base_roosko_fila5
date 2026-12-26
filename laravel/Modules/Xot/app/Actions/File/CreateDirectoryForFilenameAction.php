@@ -7,6 +7,9 @@ namespace Modules\Xot\Actions\File;
 use Illuminate\Support\Facades\File;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Crea la cartella che contiene un file, se manca.
+ */
 class CreateDirectoryForFilenameAction
 {
     use QueueableAction;

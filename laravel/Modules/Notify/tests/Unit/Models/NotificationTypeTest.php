@@ -35,9 +35,15 @@ describe('Notification Type', function (): void {
     test('_has_correct_fillable_fields', function (): void {
         $notificationType = new NotificationType;
 
+        // Allineato alla tabella (migrazione update_notification_types_table: slug, category, is_active, channels, settings)
         $expectedFillable = [
             'name',
+            'slug',
             'description',
+            'category',
+            'is_active',
+            'channels',
+            'settings',
             'template'];
 
         Assert::assertEquals($expectedFillable, $notificationType->getFillable());

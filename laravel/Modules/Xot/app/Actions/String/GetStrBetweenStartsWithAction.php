@@ -6,6 +6,10 @@ namespace Modules\Xot\Actions\String;
 
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Estrae da `$body` il blocco che inizia alla prima occorrenza di `$start` e si chiude quando il numero di
+ * `$open` eguaglia quello di `$close`.
+ */
 class GetStrBetweenStartsWithAction
 {
     use QueueableAction;

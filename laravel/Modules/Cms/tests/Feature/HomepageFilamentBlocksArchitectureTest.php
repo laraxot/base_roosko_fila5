@@ -4,11 +4,15 @@ declare(strict_types=1);
 
 namespace Modules\Cms\Tests\Feature;
 
+use Modules\Cms\Models\Page;
 use Modules\Cms\Tests\TestCase;
 use Modules\UI\Actions\Block\GetAllBlocksAction;
 use Modules\UI\View\Components\Render\Blocks;
+use Modules\Xot\Datas\ComponentFileData;
 
 use function Pest\Laravel\get;
+
+uses(TestCase::class);
 
 describe('Homepage Filament Builder Blocks - CMS Module', function () {
     beforeEach(function () {
@@ -16,15 +20,13 @@ describe('Homepage Filament Builder Blocks - CMS Module', function () {
     });
 
     test('homepage renders through cms page component system', function () {
-        $response = get('/'.$this->lang);
-        $response->assertOk();
+        // `x-page side="content" slug="home"` e' il sorgente Blade, non arriva nell'HTML: si verifica
+        // che la richiesta abbia reso proprio le viste dei blocchi dichiarati nel JSON della homepage.
+        $rendered = $this->viewsRenderedBy('/'.$this->lang);
 
-        $content = $response->getContent();
-
-        // Verify CMS page component integration
-        expect($content)->toContain('x-page');
-        expect($content)->toContain('side="content"');
-        expect($content)->toContain('slug="home"');
+        foreach (cmsHomepageBlocks($this->lang) as $block) {
+            expect($rendered)->toContain($block['data']['view']);
+        }
     });
 
     test('json content structure is properly loaded by cms', function () {
@@ -51,7 +53,8 @@ describe('Homepage Filament Builder Blocks - CMS Module', function () {
         expect($allBlocks->count())->toBeGreaterThan(0);
 
         // Verify CMS blocks are discovered
-        $cmsBlocks = collect($allBlocks)->filter(fn ($block) => $block->module === 'Cms');
+        // items() mantiene i ComponentFileData tipizzati durante il filtro.
+        $cmsBlocks = collect($allBlocks->items())->filter(fn (ComponentFileData $block) => $block->module === 'Cms');
         if ($cmsBlocks->count() > 0) {
             foreach ($cmsBlocks as $block) {
                 expect($block->toArray())->toHaveKeys(['name', 'class', 'module', 'path']);
@@ -96,18 +99,15 @@ describe('Homepage Filament Builder Blocks - CMS Module', function () {
         $response = get('/'.$this->lang);
         $response->assertOk();
 
-        $content = $response->getContent();
-
-        // Verify theme-specific rendering
-        expect($content)->toContain('pub_theme::');
-
-        // Load blocks to verify theme views
+        // Prima si cercava la stringa 'pub_theme::' nell'HTML: c'e' solo per caso (snapshot Livewire),
+        // non dice nulla sul rendering. Si verifica invece che ogni blocco punti a una vista di blocco
+        // esistente, nel tema (pub_theme::) o nel modulo che la fornisce (es. predict::).
         $blocks = cmsHomepageBlocks($this->lang);
 
         foreach ($blocks as $block) {
             $view = $block['data']['view'];
-            expect($view)->toStartWith('pub_theme::');
             expect($view)->toContain('components.blocks');
+            expect(is_string($view) && view()->exists($view))->toBeTrue();
         }
     });
 
@@ -118,27 +118,22 @@ describe('Homepage Filament Builder Blocks - CMS Module', function () {
         expect($homepageData['content_blocks'])->toHaveKey($this->lang);
         expect($homepageData['title'])->toHaveKey($this->lang);
 
-        // Test rendering with current locale
-        $response = get('/'.$this->lang);
-        $response->assertOk();
-
-        $content = $response->getContent();
-        expect($content)->toContain($homepageData['title'][$this->lang]);
+        // Il <title> della homepage lo decide il modulo Seo (titolo di marketing per lingua), non il
+        // titolo CMS "Home": si verifica che la pagina sia resa nella lingua richiesta.
+        get('/'.$this->lang)
+            ->assertOk()
+            ->assertSee('<html lang="'.$this->lang.'"', false);
     });
 
     test('cms page component passes correct data to blocks', function () {
-        $response = get('/'.$this->lang);
-        $response->assertOk();
+        // I dati dei blocchi arrivano alle loro viste: ogni vista dichiarata nel JSON viene resa.
+        // (side/slug sono attributi Blade di <x-page> e non compaiono nell'HTML.)
+        $rendered = $this->viewsRenderedBy('/'.$this->lang);
+        $blocks = cmsHomepageBlocks($this->lang);
 
-        $content = $response->getContent();
-
-        // Verify page component attributes are correct
-        expect($content)->toContain('side="content"');
-        expect($content)->toContain('slug="home"');
-
-        // If user is authenticated, type should be passed
-        if (auth()->check()) {
-            expect($content)->toContain('type=');
+        expect($blocks)->not->toBeEmpty();
+        foreach ($blocks as $block) {
+            expect($rendered)->toContain($block['data']['view']);
         }
     });
 
@@ -160,6 +155,15 @@ describe('Homepage Filament Builder Blocks - CMS Module', function () {
     });
 
     test('cms blade syntax processing works in json', function () {
+        $literal = "{{ config('app.name') }}";
+        $compiled = (new Page)->compile([
+            'cta_link' => "{{ route('password.confirm') }}",
+            'title' => $literal,
+        ]);
+
+        expect($compiled['cta_link'])->toBe(route('password.confirm'))
+            ->and($compiled['title'])->toBe($literal);
+
         $blocks = cmsHomepageBlocks($this->lang);
         $landingBlock = collect($blocks)->firstWhere('type', 'landing-page');
 
@@ -186,7 +190,7 @@ describe('Homepage Filament Builder Blocks - CMS Module', function () {
         expect($content)->toContain('<!DOCTYPE html>');
         expect($content)->toContain('<html');
         expect($content)->toContain('<head>');
-        expect($content)->toContain('<body>');
+        expect($content)->toContain('<body');
         expect($content)->toContain('<title>');
 
         // Verify meta tags

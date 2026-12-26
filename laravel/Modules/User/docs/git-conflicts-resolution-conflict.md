@@ -1,4 +1,5 @@
 ---
+status: active
 title: "Risoluzione Conflitti Git - Modulo User (2025-01-27)"
 type: concept
 tags: [git, conflicts, resolution, conflict]
@@ -27,34 +28,28 @@ related:
 Documentazione della risoluzione dei conflitti Git nel modulo User, inclusi i file modificati e le decisioni prese per migliorare la stabilità del sistema.
 
 ## Collegamenti correlati
-<<<<<<< .merge_file_i2w4Ho
 - [Indice documentazione User](/laravel/modules/user/docs/index.md)
 - [README User](/laravel/modules/user/docs/readme.md)
 - [Auth Components Best Practices](/laravel/modules/user/docs/auth-components-best-practices.md)
 - [Filament Widgets Structure](/laravel/modules/user/docs/widgets-structure-2.md)
 - [BaseUser Documentation](/laravel/modules/user/docs/baseuser.md)
-=======
-- [Indice documentazione User](/laravel/Modules/User/docs/index.md)
-- [README User](/laravel/Modules/User/docs/readme.md)
-- [Auth Components Best Practices](/laravel/Modules/User/docs/auth-components-best-practices.md)
-- [Filament Widgets Structure](/laravel/Modules/User/docs/widgets-structure-2.md)
-- [BaseUser Documentation](/laravel/Modules/User/docs/baseuser.md)
->>>>>>> .merge_file_eg8p1G
 - [Indice documentazione User](/laravel/Modules/User/docs/index.md)
 - [README User](/laravel/Modules/User/docs/README.md)
 - [Auth Components Best Practices](/laravel/Modules/User/docs/auth-components-best-practices.md)
 - [Filament Widgets Structure](/laravel/Modules/User/docs/widgets-structure-2.md)
-<<<<<<< .merge_file_i2w4Ho
+- [BaseUser Documentation](/laravel/Modules/User/docs/baseuser.md)
+- [Indice documentazione User](/laravel/Modules/User/docs/index.md)
+- [README User](/laravel/Modules/User/docs/README.md)
+- [Auth Components Best Practices](/laravel/Modules/User/docs/auth-components-best-practices.md)
+- [Filament Widgets Structure](/laravel/Modules/User/docs/widgets-structure-2.md)
 - [BaseUser Documentation](/laravel/Modules/User/docs/BaseUser.md)
 - [Auth Components Best Practices](/laravel/modules/user/docs/auth_components_best_practices.md)
 - [Filament Widgets Structure](/laravel/modules/user/docs/widgets_structure.md)
 - [BaseUser Documentation](/laravel/modules/user/docs/baseuser.md)
-=======
 - [BaseUser Documentation](/laravel/Modules/User/docs/baseuser.md)
 - [Auth Components Best Practices](/laravel/Modules/User/docs/auth_components_best_practices.md)
 - [Filament Widgets Structure](/laravel/Modules/User/docs/widgets_structure.md)
 - [BaseUser Documentation](/laravel/Modules/User/docs/baseuser.md)
->>>>>>> .merge_file_eg8p1G
 
 ## File Risolti
 
@@ -338,9 +333,9 @@ La risoluzione dei conflitti Git ha migliorato significativamente la stabilità 
 - **Tipizzazione**: PHPDoc rigorosi per conformità PHPStan
 
 ### **Documentazione Aggiornata:**
-- [widgets-structure-2.md](./widgets-structure-user.md) - Regole per widget structure
-- [widget-translation-rules.md](./widget-translation-rules.md) - Pattern traduzioni
-- [path-conventions-2.md](./path-conventions-user.md) - Convenzioni percorsi
+- [widgets-structure-2.md](wiki/reference/raccolta-interfaccia.md#widgets-structure-user-89c7df06b3) - Regole per widget structure
+- [widget-translation-rules.md](wiki/reference/raccolta-interfaccia.md#widget-translation-rules-b811beb475) - Pattern traduzioni
+- [path-conventions-2.md](wiki/reference/raccolta-funzionalita.md#path-conventions-user-5f86453620) - Convenzioni percorsi
 - [volt-blade-implementation-3.md](./volt-blade-implementation-3.md) - View patterns
 
 ### **Post-Risoluzione TODO:**

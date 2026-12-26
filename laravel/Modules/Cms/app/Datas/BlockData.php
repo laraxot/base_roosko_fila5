@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
 use Illuminate\View\Factory;
 use Illuminate\View\FileViewFinder;
 use Livewire\Wireable;
-use Modules\Cms\Actions\ResolveBlockQueryAction;
+use Modules\Cms\Actions\GetBlockQueryAction;
 use Spatie\LaravelData\Concerns\WireableData;
 use Spatie\LaravelData\Data;
 use Spatie\LaravelData\DataCollection;
@@ -53,7 +53,7 @@ class BlockData extends Data implements Wireable
         /** @var array<string, mixed> $query */
         $query = Arr::get($data, 'query');
         if (is_array($query)) {
-            $dynamicData = app(ResolveBlockQueryAction::class)->execute($query);
+            $dynamicData = app(GetBlockQueryAction::class)->execute($query);
             $data = array_merge($data, $dynamicData);
         }
 

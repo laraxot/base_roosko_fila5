@@ -55,17 +55,13 @@ describe('TeamChangeWidget', function (): void {
         Assert::assertSame(0, $reflection->getNumberOfParameters());
     });
 
-    test('render view is the explicit team.change view, not the GetViewByClassAction convention', function (): void {
-        // TeamChangeWidget::render() usa 'user::filament.widgets.team.change' come
-        // stringa esplicita invece di delegare a GetViewByClassAction: la convenzione
-        // naturale per Filament\Widgets\Team\TeamChangeWidget produrrebbe
-        // 'filament.widgets.team.team-change' (stutter "team"/"team-change"), vista che
-        // non esiste su disco. GetViewByClassAction lancia un'eccezione per questa
-        // classe: e' la prova, verificata a runtime (non staticamente provabile, quindi
-        // PHPStan --level=max non la marca come "always true/false"), che il widget
-        // bypassa l'azione apposta invece di usarla.
-        expect(static fn () => app(GetViewByClassAction::class)->execute(TeamChangeWidget::class))
-            ->toThrow(Exception::class, 'View not found');
+    test('render view is derived from the class by convention', function (): void {
+        // Nessuna `$view` dichiarata e nessuna stringa in render(): il nome si ricava dalla classe
+        // (ADR Xot 0050), blade in resources/views/filament/widgets/team/team-change.blade.php.
+        Assert::assertSame(
+            'user::filament.widgets.team.team-change',
+            app(GetViewByClassAction::class)->execute(TeamChangeWidget::class),
+        );
 
         Assert::assertTrue(Lang::has('user::team_change_widget.switched.title'));
     });

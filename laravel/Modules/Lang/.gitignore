@@ -4,6 +4,7 @@
 *~BASE
 *~HEAD
 *~headagentdb.rvf
+agentdb.rvf
 *~LOCAL
 *~REMOTE
 /.ai*
@@ -16,6 +17,7 @@ audit-coverage/
 *.backup-*
 *.backup.*
 # BACKUP FILES
+
 *.bak
 *.bakcup
 /bashscripts
@@ -32,6 +34,8 @@ composer.lock
 config/development.php
 config/local.php
 # Copie residue da merge/rebase o editor (mai committare — es. `.agent~HEAD`, `*.md~head`)
+.claude/
+.claude-audit/
 .cursor/
 /.cursor
 /.cursor/
@@ -78,10 +82,31 @@ error_log
 .git-blame-ignore-revs
 .git-rewrite/
 # GIT SPECIFIC
+.docs-archive/
+docs/**/_archive/
+docs/**/archive/
+docs/**/archived/
+docs/archived/
+docs/**/archivio/
+docs/archivio/
+docs/**/*backup*/
+docs/**/backup/
+docs/backup/
+docs/**/backups/
+docs/backups/
+docs/graphify
+docs/**/historical/
+docs/historical/
+docs/project/visual-comparison/
+docs/visual-comparison/
+docs/**/wiki-archive/
+/.github/skills/
+graphify-out/
 Homestead.json
 Homestead.yaml
 .idea/
 *.jar
+lang.code-workspace
 lang/drafts/
 lang/exports/
 lang/lang/
@@ -103,6 +128,8 @@ lerna-debug.log*
 # MODULE SPECIFIC - LANG
 # Modulo Lang Laraxot - Template standardizzato
 *.new
+/laravel/
+/node_modules/
 node_modules/
 npm-debug.log
 npm-debug.log*
@@ -110,6 +137,7 @@ npm-debug.log*
 *.old1
 *.old2
 # OLD DIRECTORIES (LEGACY CLEANUP)
+
 *.orig
 package-lock.json
 packages/lara-zeus/
@@ -134,6 +162,7 @@ rector.php
 *.rej
 resources/views/Components_old/
 # Root quality tool configs forbidden in module root
+resources/lang
 ruvector.db
 .Spotlight-V100
 *.stackdump
@@ -144,11 +173,18 @@ storage/translations/
 *.swp
 # SYSTEM FILES
 tests/AuditCoverage/
+test-results/
+/tests/coverage/
+tests/coverage-*.*
+/tests/*coverage*.xml
+/tests/coverage.xml/
+tests/graphify-out/
 test_translations.sql
 Thumbs.db
 *.tmp
 .Trashes
 # Ultimo aggiornamento: 2025-01-31
+
 v8-compile-cache-*
 .vagrant/
 vendor/
@@ -175,3 +211,55 @@ lang.code-workspace
 /.github/skills/
 docs/graphify
 resources/lang
+
+# Regole portate dal remoto laraxot/dev (sync del 24/11), unite alla base senza perdere nulla
+tests/coverage-*.*
+docs/screenshots/
+tests/graphify-out/
+
+# screenshot di comparazione visiva (artefatti locali)
+docs/project/visual-comparison/
+docs/visual-comparison/
+
+# fila5-guard: mai nel repo di un modulo/tema
+/node_modules/
+/laravel/
+/tests/coverage/
+/tests/coverage.xml/
+/tests/*coverage*.xml
+docs/archivio/
+docs/**/archivio/
+
+# Niente cartelle di backup/archivio in docs: lo storico e' git (ADR Xot 0041)
+docs/**/archive/
+docs/**/_archive/
+docs/**/archived/
+docs/**/*backup*/
+docs/**/wiki-archive/
+docs/**/historical/
+
+# No docs archive folders — restore via Git only (Xot ADR 0041)
+docs/archivio/
+docs/**/archivio/
+docs/archive/
+docs/**/archive/
+docs/_archive/
+docs/**/_archive/
+docs/archived/
+docs/**/archived/
+docs/historical/
+docs/**/historical/
+docs/backup/
+docs/**/backup/
+docs/backups/
+docs/**/backups/
+.docs-archive/
+tests/coverage-*.*
+docs/screenshots/
+
+# Lock delle dipendenze e degli agenti: li tiene la app root, mai il pacchetto (ADR Xot 0057)
+pnpm-lock.yaml
+bun.lockb
+
+# Grafo di graphify: output generato e rigenerabile (graphify update .), mai versionato (ADR Xot 0058)
+docs/graphify/

@@ -527,9 +527,6 @@ return [
         'test' => [
             'icon' => 'test',
         ],
-        'register' => [
-            'icon' => 'register',
-        ],
         'refresh' => [
             'icon' => 'refresh',
         ],
@@ -550,13 +547,6 @@ return [
         ],
         'nome_stabi' => [
             'icon' => 'nome_stabi',
-        ],
-        'logout' => [
-            'icon' => 'logout',
-        ],
-        'profile' => [
-            'icon' => 'profile',
-            'label' => 'profile',
         ],
         'convert' => [
             'icon' => 'convert',
@@ -590,9 +580,6 @@ return [
         ],
         'previous' => [
             'icon' => 'previous',
-        ],
-        'billing' => [
-            'icon' => 'billing',
         ],
         'view' => [
             'icon' => 'view',

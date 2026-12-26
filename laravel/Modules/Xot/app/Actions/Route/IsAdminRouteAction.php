@@ -6,6 +6,9 @@ namespace Modules\Xot\Actions\Route;
 
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Stabilisce se la richiesta corrente è una rotta di amministrazione.
+ */
 class IsAdminRouteAction
 {
     use QueueableAction;

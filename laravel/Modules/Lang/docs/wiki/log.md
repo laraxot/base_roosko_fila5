@@ -18,7 +18,7 @@ discussions:
 
 - Pest coverage STORY-345 ha evidenziato `UNIQUE constraint failed: translations.id`.
 - Fix: `TranslationFactory` non valorizza piu' `id`; la migration usa `$table->id()` e l'id resta al database.
-- Nuova regola: [translation-factory-auto-increment-id](rules/translation-factory-auto-increment-id.md).
+- Nuova regola: [translation-factory-auto-increment-id](reference/raccolta-conoscenza-parte-f.md#translation-factory-auto-increment-id-77057f93d9).
 
 ## [2026-06-05] docs | HackerNoon harness — tips 001-022 in wiki locale
 

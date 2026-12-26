@@ -13,6 +13,7 @@ use Filament\Schemas\Schema;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
+use Modules\Xot\Filament\Traits\HasConventionalView;
 use Modules\Xot\Filament\Traits\NavigationLabelTrait;
 
 /**
@@ -27,6 +28,7 @@ use Modules\Xot\Filament\Traits\NavigationLabelTrait;
  */
 abstract class XotBasePage extends FilamentPage implements HasForms
 {
+    use HasConventionalView;
     use InteractsWithFormActions;
     use InteractsWithForms;
     use NavigationLabelTrait;
@@ -44,30 +46,6 @@ abstract class XotBasePage extends FilamentPage implements HasForms
      * @var array<string, mixed>
      */
     public array $data = [];
-
-    /**
-     * Get the view that should be used for the page.
-     */
-    public function getView(): string
-    {
-        if ($this->view !== 'filament-panels::pages.page') {
-            return $this->view;
-        }
-
-        $view = Str::of(static::class)
-            ->after('Modules\\')
-            ->before('\\Filament\\')
-            ->lower()
-            ->append('::filament.pages.')
-            ->append(
-                Str::of(static::class)
-                    ->afterLast('\\')
-                    ->kebab()
-                    ->toString(),
-            );
-
-        return $view->toString();
-    }
 
     public function getViewTest(): string
     {

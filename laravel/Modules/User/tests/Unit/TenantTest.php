@@ -6,17 +6,8 @@ use Filament\Models\Contracts\HasAvatar;
 use Modules\User\Contracts\TenantContract;
 use Modules\User\Models\Tenant;
 use Modules\User\Models\User;
-<<<<<<< .merge_file_2ItwWA
-use Spatie\MediaLibrary\HasMedia;
-use Modules\User\Tests\TestCase;
-=======
 use Modules\User\Tests\TestCase;
 use Spatie\MediaLibrary\HasMedia;
-<<<<<<< .merge_file_5TFBHQ
-=======
-use Modules\User\Tests\TestCase;
->>>>>>> .merge_file_wPaIfO
->>>>>>> .merge_file_wkFr0g
 
 uses(TestCase::class);
 
@@ -88,23 +79,11 @@ test('tenant slug is automatically generated', function (): void {
 // il file non supererebbe l'analisi statica — e nascondeva l'asserzione vera, che e' la
 // riga successiva: la relazione punta al model giusto.
 test('tenant has users relationship', function (): void {
-<<<<<<< .merge_file_2ItwWA
-    expect(method_exists($this->tenant, 'users'))->toBeTrue();
-
-    expect($this->tenant->users()->getRelated())->toBeInstanceOf(User::class);
-});
-
-test('tenant has members relationship', function (): void {
-    expect(method_exists($this->tenant, 'members'))->toBeTrue();
-
-    expect($this->tenant->members()->getRelated())->toBeInstanceOf(User::class);
-=======
     expect(userTestTenant()->users()->getRelated())->toBeInstanceOf(User::class);
 });
 
 test('tenant has members relationship', function (): void {
     expect(userTestTenant()->members()->getRelated())->toBeInstanceOf(User::class);
->>>>>>> .merge_file_wkFr0g
 });
 
 test('tenant implements required interfaces', function (): void {
@@ -116,21 +95,11 @@ test('tenant implements required interfaces', function (): void {
 });
 
 test('tenant has slug options configuration', function (): void {
-<<<<<<< .merge_file_2ItwWA
-    expect(method_exists($this->tenant, 'getSlugOptions'))->toBeTrue();
-
-    expect($this->tenant->getSlugOptions()->slugField)->toBe('slug');
-});
-
-test('tenant has filament avatar url method', function (): void {
-    expect(method_exists($this->tenant, 'getFilamentAvatarUrl'))->toBeTrue();
-=======
     expect(userTestTenant()->getSlugOptions()->slugField)->toBe('slug');
 });
 
 test('tenant has filament avatar url method', function (): void {
     $avatarUrl = userTestTenant()->getFilamentAvatarUrl();
->>>>>>> .merge_file_wkFr0g
 
     expect($avatarUrl)->toBeNull(); // Default implementation returns null
 });
@@ -153,11 +122,7 @@ test('tenant has correct primary key', function (): void {
 
 test('tenant has correct connection', function (): void {
     // I modelli del modulo User vivono sulla connessione dedicata 'user' (BaseModel).
-<<<<<<< .merge_file_2ItwWA
-    expect($this->tenant->getConnectionName())->toBe('user');
-=======
     expect(userTestTenant()->getConnectionName())->toBe('user');
->>>>>>> .merge_file_wkFr0g
 });
 
 test('tenant can be updated', function (): void {

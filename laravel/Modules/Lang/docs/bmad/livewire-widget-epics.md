@@ -9,7 +9,7 @@ title: "Epics — Lang Livewire"
 type: epics
 module: Lang
 related:
-  - ../stories/12.1.retire-lang-http-switchers.story.md
+  - ../stories/0046-retire-lang-http-switchers.story.md
   - ./livewire-inventory.md
 ---
 

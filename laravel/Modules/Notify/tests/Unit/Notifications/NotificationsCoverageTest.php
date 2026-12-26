@@ -75,7 +75,9 @@ function makeThemeNotifiableDummy(): CanThemeNotificationContract
             $this->smsCallbackCalled = true;
         }
 
-        public function increase(string $what, array $data): void {}
+        public function increase(string $what, array $data): void
+        {
+        }
     };
 }
 

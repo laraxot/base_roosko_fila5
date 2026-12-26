@@ -7,7 +7,7 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
-updated: 2026-08-24
+updated: 2026-11-23
 status: draft
 ---
 
@@ -52,25 +52,25 @@ Supporta template dinamici, allegati binari, multi-canale e integrazione complet
 ### Guide Complete
 
 #### Email System
-- **[Email Attachments Usage](./email-sending/attachments_usage.md)** ⭐  
+- **[Email Attachments Usage](wiki/reference/raccolta-funzionalita.md#attachments-usage-839958298d)** ⭐  
   Guida completa agli allegati email (path e binary data)
 
-- **[Spatie Mail Templates Deep Dive](./spatie-database-mail-templates-deep-dive.md)**  
+- **[Spatie Mail Templates Deep Dive](wiki/reference/raccolta-architettura.md#spatie-database-mail-templates-deep-dive-8cc67597ae)**  
   Sistema template email database
 
-- **[Email Layouts Best Practices](mail-templates/email_layouts_best_practices.md)**  
-- **[Email Layouts Best Practices](./mail-templates/email_layouts_best_practices.md)**  
+- **[Email Layouts Best Practices](wiki/reference/raccolta-interfaccia.md#email-layouts-best-practices-45b0123db1)**  
+- **[Email Layouts Best Practices](wiki/reference/raccolta-interfaccia.md#email-layouts-best-practices-45b0123db1)**  
   Best practices layout email
 
 #### Notifications
-- **[Notifications Implementation Guide](./notifications/notifications_implementation_guide.md)**  
+- **[Notifications Implementation Guide](wiki/reference/raccolta-conoscenza.md#notifications-implementation-guide-4e2735041f)**  
   Come implementare notifiche custom
 
-- **[RecordNotification Usage](./notifications/record-notification.md)**  
+- **[RecordNotification Usage](wiki/reference/raccolta-funzionalita.md#record-notification-68acbc466e)**  
   Notifiche basate su record Eloquent
 
 #### SMS & WhatsApp
-- **[WhatsApp Provider Architecture](./whatsapp_provider_architecture.md)**  
+- **[WhatsApp Provider Architecture](wiki/reference/raccolta-architettura.md#whatsapp-provider-architecture-e758069480)**  
   Architettura provider WhatsApp
 
 ---
@@ -250,8 +250,8 @@ Notification::route('mail', 'to@example.com')->notify($notify);
 **Versione**: 1.1  
 **Stato**: PSR-4 compliant, test business logic completati (95% copertura)  
 **Prossimi passi**: Completamento test modelli base  
-**Changelog**: [CHANGELOG.md](./CHANGELOG.MD)
-**Changelog**: [CHANGELOG.md](./CHANGELOG.MD)
+**Changelog**: [CHANGELOG.md](./CHANGELOG.md)
+**Changelog**: [CHANGELOG.md](./CHANGELOG.md)
 
 ## 🔗 Collegamenti
 
@@ -274,15 +274,15 @@ Notification::route('mail', 'to@example.com')->notify($notify);
 ### Documentazione Interna
 
 #### Email System
-- [Email Layouts Best Practices](mail-templates/email_layouts_best_practices.md)
-- [Spatie Mail Templates Structure](mail-templates/spatie_mail_templates_structure.md)
-- [Email Troubleshooting](email-sending/email_troubleshooting.md)
-- [Email Layouts Best Practices](./mail-templates/email_layouts_best_practices.md)
-- [Spatie Mail Templates Structure](./mail-templates/spatie_mail_templates_structure.md)
-- [Email Troubleshooting](./email-sending/email_troubleshooting.md)
+- [Email Layouts Best Practices](wiki/reference/raccolta-interfaccia.md#email-layouts-best-practices-45b0123db1)
+- [Spatie Mail Templates Structure](wiki/reference/raccolta-funzionalita.md#spatie-mail-templates-structure-740a0a7a75)
+- [Email Troubleshooting](wiki/reference/raccolta-interfaccia.md#email-troubleshooting-00a872dee4)
+- [Email Layouts Best Practices](wiki/reference/raccolta-interfaccia.md#email-layouts-best-practices-45b0123db1)
+- [Spatie Mail Templates Structure](wiki/reference/raccolta-funzionalita.md#spatie-mail-templates-structure-740a0a7a75)
+- [Email Troubleshooting](wiki/reference/raccolta-interfaccia.md#email-troubleshooting-00a872dee4)
 
 #### Notifications
-- [Notifications Implementation Guide](./notifications/notifications_implementation_guide.md)
+- [Notifications Implementation Guide](wiki/reference/raccolta-conoscenza.md#notifications-implementation-guide-4e2735041f)
 - [Notification Management Business Logic](./notifications/notification-management-business-logic.md)
 
 ---

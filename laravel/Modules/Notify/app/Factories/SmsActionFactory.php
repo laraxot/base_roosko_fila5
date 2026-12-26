@@ -6,19 +6,13 @@ namespace Modules\Notify\Factories;
 
 use Exception;
 use Illuminate\Support\Facades\Config;
-use Modules\Notify\Actions\SMS\SendAgiletelecomSMSAction;
-use Modules\Notify\Actions\SMS\SendGammuSMSAction;
-use Modules\Notify\Actions\SMS\SendNetfunSMSAction;
-use Modules\Notify\Actions\SMS\SendNexmoSMSAction;
-use Modules\Notify\Actions\SMS\SendPlivoSMSAction;
-use Modules\Notify\Actions\SMS\SendSmsFactorSMSAction;
-use Modules\Notify\Actions\SMS\SendTwilioSMSAction;
+use Modules\Notify\Enums\SmsDriverEnum;
 use Modules\Notify\Models\Contracts\SmsActionContract;
 
 /**
  * Factory per la creazione di azioni SMS.
  *
- * Mappa esplicita driver → `Send{Provider}SMSAction`. Il driver arriva da
+ * Mappa esplicita driver → `Send{Provider}SMSAction` in `SmsDriverEnum::actionClass()`. Il driver arriva da
  * `SmsChannel` (override per-notifica via `getProvider()`) o, in mancanza, da
  * `config('sms.default')` (env `SMS_DRIVER`).
  *
@@ -30,18 +24,6 @@ use Modules\Notify\Models\Contracts\SmsActionContract;
  */
 class SmsActionFactory
 {
-    /**
-     * @var array<string, class-string<SmsActionContract>>
-     */
-    protected array $driverActions = [
-        'smsfactor' => SendSmsFactorSMSAction::class,
-        'netfun' => SendNetfunSMSAction::class,
-        'twilio' => SendTwilioSMSAction::class,
-        'nexmo' => SendNexmoSMSAction::class,
-        'plivo' => SendPlivoSMSAction::class,
-        'gammu' => SendGammuSMSAction::class,
-        'agiletelecom' => SendAgiletelecomSMSAction::class];
-
     /** @var array<string, string> */
     protected array $driverAliases = [
         'smsfac' => 'smsfactor',
@@ -60,11 +42,11 @@ class SmsActionFactory
         $driver ??= \is_string($configDefault) ? $configDefault : 'smsfactor';
 
         $key = $this->normalizeDriverName($driver);
-        $className = $this->driverActions[$key] ?? null;
+        $className = SmsDriverEnum::tryFrom($key)?->actionClass();
 
         if ($className === null) {
             throw new Exception(
-                "Unsupported SMS driver [{$key}]. Aggiungerlo a ".self::class.'::$driverActions.',
+                "Unsupported SMS driver [{$key}]. Aggiungerlo a ".SmsDriverEnum::class.'.',
             );
         }
 

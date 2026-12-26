@@ -4,67 +4,59 @@ declare(strict_types=1);
 
 namespace Modules\Notify\Enums;
 
-use Modules\Xot\Actions\Cast\SafeStringCastAction;
+use Filament\Support\Contracts\HasColor;
+use Filament\Support\Contracts\HasIcon;
+use Filament\Support\Contracts\HasLabel;
+use Modules\Notify\Actions\WhatsApp\Send360dialogWhatsAppAction;
+use Modules\Notify\Actions\WhatsApp\SendFacebookWhatsAppAction;
+use Modules\Notify\Actions\WhatsApp\SendTwilioWhatsAppAction;
+use Modules\Notify\Actions\WhatsApp\SendVonageWhatsAppAction;
+use Modules\Notify\Actions\WhatsApp\SendYCloudWhatsAppAction;
+use Modules\Notify\Contracts\WhatsAppProviderActionContract;
 use Modules\Xot\Traits\EnumTrait;
 
 /**
- * Enum per i driver WhatsApp supportati
+ * Driver WhatsApp: un case per ogni `Actions\WhatsApp\Send{Driver}WhatsAppAction` esistente.
  *
- * Questo enum centralizza la gestione dei driver WhatsApp disponibili
- * e fornisce metodi helper per ottenere le opzioni e le etichette.
+ * Prima l'enum elencava `messagebird` e `infobip` (senza Action: scelti nella pagina, fallivano)
+ * e mancavano `facebook` e `360dialog` (con Action, ma non selezionabili).
+ *
+ * @see ../../docs/adr/0006-test-cluster-sends-synchronously-from-enums.md
  */
-enum WhatsAppDriverEnum: string
+enum WhatsAppDriverEnum: string implements HasColor, HasIcon, HasLabel
 {
     use EnumTrait;
 
     case TWILIO = 'twilio';
-    case MESSAGEBIRD = 'messagebird';
     case VONAGE = 'vonage';
-    case INFOBIP = 'infobip';
+    case FACEBOOK = 'facebook';
+    case DIALOG360 = '360dialog';
+    // Migrato da iTER7: YCloud (BSP Meta) come driver del canale Notify.
+    case YCLOUD = 'ycloud';
 
     /**
-     * Restituisce le opzioni per il componente Select di Filament
-     *
-     * @return array<string, string>
+     * @return class-string<WhatsAppProviderActionContract>
      */
-    public static function options(): array
+    public function actionClass(): string
     {
-        return [
-            self::TWILIO->value => 'Twilio',
-            self::MESSAGEBIRD->value => 'MessageBird',
-            self::VONAGE->value => 'Vonage',
-            self::INFOBIP->value => 'Infobip'];
+        return match ($this) {
+            self::TWILIO => SendTwilioWhatsAppAction::class,
+            self::VONAGE => SendVonageWhatsAppAction::class,
+            self::FACEBOOK => SendFacebookWhatsAppAction::class,
+            self::DIALOG360 => Send360dialogWhatsAppAction::class,
+            self::YCLOUD => SendYCloudWhatsAppAction::class,
+        };
     }
 
-    /**
-     * Restituisce le etichette localizzate per il componente Select di Filament
-     *
-     * @return array<string, string>
-     */
-    public static function labels(): array
-    {
-        return [
-            self::TWILIO->value => SafeStringCastAction::cast(__('notify::whatsapp.drivers.twilio')),
-            self::MESSAGEBIRD->value => SafeStringCastAction::cast(__('notify::whatsapp.drivers.messagebird')),
-            self::VONAGE->value => SafeStringCastAction::cast(__('notify::whatsapp.drivers.vonage')),
-            self::INFOBIP->value => SafeStringCastAction::cast(__('notify::whatsapp.drivers.infobip'))];
-    }
-
-    /**
-     * Verifica se un driver è supportato
-     */
     public static function isSupported(string $driver): bool
     {
-        return in_array($driver, array_column(self::cases(), 'value'), strict: true);
+        return self::tryFrom($driver) !== null;
     }
 
-    /**
-     * Restituisce il driver predefinito dal file di configurazione
-     */
     public static function getDefault(): self
     {
-        $default = config('whatsapp.default', self::TWILIO->value);
+        $default = config('notify.whatsapp.default');
 
-        return self::from(is_string($default) ? $default : self::TWILIO->value);
+        return (is_string($default) ? self::tryFrom($default) : null) ?? self::TWILIO;
     }
 }

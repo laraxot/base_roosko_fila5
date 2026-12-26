@@ -68,20 +68,20 @@ Per ogni risorsa o campo localizzato, vedi anche il file corrispondente in quest
 > Aggiorna entrambi i riferimenti se aggiungi nuove chiavi di traduzione o modifichi la struttura.
 
 ## Collegamenti tra versioni di lang-link.md
-* [lang-link.md](laravel/Modules/Chart/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Reporting/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Gdpr/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Notify/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Xot/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Dental/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/User/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/UI/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Job/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Media/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Tenant/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Activity/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Patient/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Cms/docs/lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
 # Collegamento alle Traduzioni del Modulo Chart
 
 Questo modulo utilizza le traduzioni centralizzate nella cartella [Lang](../../Lang/docs/).
@@ -104,24 +104,24 @@ Per ogni risorsa o campo localizzato, vedi anche il file corrispondente in quest
 > Aggiorna entrambi i riferimenti se aggiungi nuove chiavi di traduzione o modifichi la struttura.
 
 ## Collegamenti tra versioni di lang-link.md
-* [lang-link.md](laravel/Modules/Chart/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Reporting/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Gdpr/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Notify/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Xot/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Dental/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/User/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/UI/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Job/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Media/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Tenant/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Activity/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Patient/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Cms/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Cms/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Cms/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Cms/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Cms/docs/lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
 
 ---
 
@@ -185,9 +185,9 @@ Il LangServiceProvider è un componente fondamentale di <nome progetto> che gest
 
 La documentazione completa del LangServiceProvider è disponibile nel modulo Lang:
 
-- [Analisi e Proposte di Miglioramento](../laravel/Modules/Lang/docs/lang-service-provider.md)
-- [Analisi e Proposte di Miglioramento](../laravel/modules/lang/docs/lang-service-provider.md)
-- [Analisi e Proposte di Miglioramento](../laravel/modules/lang/docs/lang-service-provider.md)
+- [Analisi e Proposte di Miglioramento](../reference/raccolta-funzionalita-parte-a.md#lang-service-provider-f93d9299c5)
+- [Analisi e Proposte di Miglioramento](../reference/raccolta-funzionalita-parte-a.md#lang-service-provider-f93d9299c5)
+- [Analisi e Proposte di Miglioramento](../reference/raccolta-funzionalita-parte-a.md#lang-service-provider-f93d9299c5)
 
 ## Caratteristiche Principali
 
@@ -423,8 +423,8 @@ class TranslationMissing
 - Fallback rate: < 5%
 
 ## Collegamenti
-- [Documentazione Traduzioni](../README.md)
-- [Documentazione Traduzioni](README.md)
+- [Documentazione Traduzioni](../readme.md)
+- [Documentazione Traduzioni](readme.md)
 - [Guida Implementazione](./implementation-guide.md)
 - [Best Practices](./best-practices.md)
 
@@ -602,7 +602,7 @@ class TranslationMissing
 - Fallback rate: < 5%
 
 ## Collegamenti
-- [Documentazione Traduzioni](../README.md)
+- [Documentazione Traduzioni](../readme.md)
 - [Guida Implementazione](./implementation-guide.md)
 - [Best Practices](./best-practices.md)
 
@@ -1293,13 +1293,13 @@ Nel campo `value`, il valore di `helper_text` era uguale alla chiave del padre (
 ## Collegamenti
 
 ### Documentazione Correlata
-- [Translation Standards](translation-standards.md)
-- [Helper Text Rules](translation-helper-text-standards.md)
-- [Lang Service Provider](lang-service-provider.md)
+- [Translation Standards](../reference/raccolta-funzionalita-parte-f.md#translation-standards-dce886a952)
+- [Helper Text Rules](../reference/raccolta-funzionalita-parte-e.md#translation-helper-text-standards-b5aa1eeda1)
+- [Lang Service Provider](../reference/raccolta-funzionalita-parte-a.md#lang-service-provider-f93d9299c5)
 
 ### Regole Applicate
 - [Regola Helper Text Critica](../../../docs/translation-helper-text-critical-rule.md)
-- [Struttura Espansa Traduzioni](struttura-traduzioni.md)
+- [Struttura Espansa Traduzioni](../reference/raccolta-funzionalita-parte-d.md#struttura-traduzioni-be63010634)
 - [Convenzioni Multi-Lingua](../../../../docs/multi-language-conventions.md)
 
 ## Note Implementative
@@ -1470,13 +1470,13 @@ Nel campo `value`, il valore di `helper_text` era uguale alla chiave del padre (
 ## Collegamenti
 
 ### Documentazione Correlata
-- [Translation Standards](translation-standards.md)
-- [Helper Text Rules](translation-helper-text-standards.md)
-- [Lang Service Provider](lang-service-provider.md)
+- [Translation Standards](../reference/raccolta-funzionalita-parte-f.md#translation-standards-dce886a952)
+- [Helper Text Rules](../reference/raccolta-funzionalita-parte-e.md#translation-helper-text-standards-b5aa1eeda1)
+- [Lang Service Provider](../reference/raccolta-funzionalita-parte-a.md#lang-service-provider-f93d9299c5)
 
 ### Regole Applicate
 - [Regola Helper Text Critica](../../docs/translation-helper-text-critical-rule.md)
-- [Struttura Espansa Traduzioni](struttura-traduzioni.md)
+- [Struttura Espansa Traduzioni](../reference/raccolta-funzionalita-parte-d.md#struttura-traduzioni-be63010634)
 - [Convenzioni Multi-Lingua](../../../docs/multi-language-conventions.md)
 
 ## Note Implementative
@@ -1547,20 +1547,20 @@ Per ogni risorsa o campo localizzato, vedi anche il file corrispondente in quest
 > Aggiorna entrambi i riferimenti se aggiungi nuove chiavi di traduzione o modifichi la struttura.
 
 ## Collegamenti tra versioni di lang-link.md
-* [lang-link.md](laravel/Modules/Chart/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Reporting/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Gdpr/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Notify/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Xot/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Dental/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/User/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/UI/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Job/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Media/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Tenant/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Activity/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Patient/docs/lang-link.md)
-* [lang-link.md](laravel/Modules/Cms/docs/lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
+* [lang-link.md](../../lang-link.md)
 
 
 ---
@@ -2035,7 +2035,7 @@ class TranslationMissing
 - Fallback rate: < 5%
 
 ## Collegamenti
-- [Documentazione Traduzioni](../README.md)
+- [Documentazione Traduzioni](../readme.md)
 - [Guida Implementazione](./implementation-guide.md)
 - [Best Practices](./best-practices.md)
 

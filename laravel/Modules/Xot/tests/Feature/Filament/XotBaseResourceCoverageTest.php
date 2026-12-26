@@ -149,9 +149,6 @@ it('covers get attachments schema branches', function (): void {
     };
 
     Assert::assertSame([], $resourceNoAttachments::getAttachmentsSchema());
-    if (! class_exists('Modules\\Xot\\Tests\\Fixtures\\Models\\ProbeBadAttachments')) {
-        eval(' class ProbeBadAttachments extends \\Illuminate\\Database\\Eloquent\\Model { public static function getAttachments(): string { return "invalid"; } }');
-    }
 
     $resourceBadAttachments = new class extends XotBaseResource
     {
@@ -159,9 +156,6 @@ it('covers get attachments schema branches', function (): void {
     };
 
     Assert::assertSame([], $resourceBadAttachments::getAttachmentsSchema());
-    if (! class_exists('Modules\\Xot\\Tests\\Fixtures\\Models\\ProbeGoodAttachments')) {
-        eval(' class ProbeGoodAttachments extends \\Illuminate\\Database\\Eloquent\\Model { public static function getAttachments(): array { return ["one", 7, "two"]; } }');
-    }
 
     app()->instance(GetAttachmentsSchemaAction::class, new class
     {

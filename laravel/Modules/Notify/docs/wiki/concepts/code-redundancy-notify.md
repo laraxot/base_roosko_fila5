@@ -7,9 +7,9 @@ module: Notify
 type: concept
 tags: [redundancy, notify, filament, templates]
 created: "2026-05-26"
-updated: "2026-05-26"
+updated: 2026-11-23
 related:
-  - ../../../redundancy-audit-2026-05-21.md
+  - ../../../redundancy-audit.md
   - ../../redundancy-audit-notify.md
   - ../../../../Xot/docs/wiki/concepts/code-redundancy-philosophy.md
   - ../../../../Xot/docs/wiki/redundancy-audit-2026-05-26.md
@@ -53,8 +53,8 @@ Nove file `*.php.up`: backup pre-migrazione Filament 3/5, **duplicano** classi e
 
 ## Audit precedente
 
-- [redundancy-audit-2026-05-21.md](../../redundancy-audit-2026-05-21.md): fragment email case, config annidate.
-- [redundancy-audit-2026-05-21.md](../../redundancy-audit-notify.md): fragment email case, config annidate.
+- [redundancy-audit.md](../reference/raccolta-interfaccia.md#redundancy-audit-f3b78cc8fc): fragment email case, config annidate.
+- [redundancy-audit.md](../reference/raccolta-interfaccia.md#redundancy-audit-notify-25e74478b1): fragment email case, config annidate.
 
 ## Collegamenti
 

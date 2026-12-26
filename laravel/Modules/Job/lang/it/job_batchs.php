@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 return [
     'fields' => [
-        'id' => ['label' => 'id'],
-        'name' => ['label' => 'name'],
-        'created_at' => ['label' => 'created_at'],
-        'total_jobs' => ['label' => 'total_jobs'],
-        'pending_jobs' => ['label' => 'pending_jobs'],
-        'failed_jobs' => ['label' => 'failed_jobs'],
-        'finished_at' => ['label' => 'finished_at'],
-        'cancelled_at' => ['label' => 'cancelled_at'],
+        'id' => ['label' => 'ID'],
+        'name' => ['label' => 'Nome'],
+        'created_at' => ['label' => 'Creato il'],
+        'total_jobs' => ['label' => 'Jobs Totali'],
+        'pending_jobs' => ['label' => 'Jobs in Attesa'],
+        'failed_jobs' => ['label' => 'Jobs Falliti'],
+        'finished_at' => ['label' => 'Terminato il'],
+        'cancelled_at' => ['label' => 'Cancellato il'],
     ],
     'actions' => [
         'create' => ['label' => 'create', 'icon' => 'create', 'tooltip' => 'create'],

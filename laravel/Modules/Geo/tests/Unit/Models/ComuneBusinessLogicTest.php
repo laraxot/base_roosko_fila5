@@ -32,29 +32,27 @@ describe('Comune Business Logic', function () {
     });
 
     test('comune has expected fillable fields for italian municipalities', function () {
-        $comune = new Comune();
+        // Le chiavi di `comuni-istat.json`, il catalogo che il modello legge. Prima l'elenco
+        // portava sette campi che il catalogo non ha (lat, lng, superficie, ...):
+        // module_quaeris_fila5#139.
         $expectedFillable = [
             'id',
             'codice',
             'nome',
+            'zona',
             'regione',
             'provincia',
-            'sigla_provincia',
+            'sigla',
+            'codiceCatastale',
             'cap',
-            'codice_catastale',
             'popolazione',
-            'zona_altimetrica',
-            'altitudine',
-            'superficie',
-            'lat',
-            'lng',
         ];
 
-        Assert::assertSame($expectedFillable, $comune->getFillable());
+        Assert::assertSame($expectedFillable, (new Comune)->getFillable());
     });
 
     test('comune has schema definition for structured geographic data', function () {
-        $schema = (new Comune())->getSchema();
+        $schema = (new Comune)->getSchema();
 
         Assert::assertSame('json', $schema['zona'] ?? null);
         Assert::assertSame('json', $schema['provincia'] ?? null);
@@ -63,14 +61,14 @@ describe('Comune Business Logic', function () {
     });
 
     test('comune has json directory property for data source', function () {
-        Assert::assertSame('', (new Comune())->jsonDirectory);
+        Assert::assertSame('', (new Comune)->jsonDirectory);
     });
 
     test('comune has translatable array configured', function () {
-        Assert::assertSame([], (new Comune())->translatable);
+        Assert::assertSame([], (new Comune)->translatable);
     });
 
     test('comune model can be instantiated without errors', function () {
-        new Comune();
+        new Comune;
     });
 });

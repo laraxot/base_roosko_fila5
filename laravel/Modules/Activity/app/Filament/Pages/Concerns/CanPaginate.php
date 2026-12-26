@@ -15,7 +15,7 @@ trait CanPaginate
 {
     public int|string|null $recordsPerPage = null;
 
-    protected int|string|null $defaultRecordsPerPageSelectOption = null;
+    protected int|string|null $defaultPerPageOption = null;
 
     public function updatedRecordsPerPage(): void
     {
@@ -41,6 +41,7 @@ trait CanPaginate
         if (is_numeric($page)) {
             return (int) $page;
         }
+
         return 1;
     }
 
@@ -48,12 +49,13 @@ trait CanPaginate
     {
         $option = session()->get(
             $this->getPerPageSessionKey(),
-            $this->defaultRecordsPerPageSelectOption,
+            $this->defaultPerPageOption,
         );
 
         $pageOptions = $this->getRecordsPerPageSelectOptions();
 
-        if (is_numeric($option) && in_array($option, $pageOptions)) {
+        // confronto stretto sul testo: in sessione '25' (stringa), tra le opzioni 25 (intero)
+        if (is_numeric($option) && in_array((string) $option, array_map(static fn (mixed $o): string => is_scalar($o) ? (string) $o : '', $pageOptions), true)) {
             return (int) $option;
         }
 
@@ -78,6 +80,7 @@ trait CanPaginate
 
     /**
      * @template TModel of Model
+     *
      * @param  Builder<TModel>  $query
      * @return Paginator<int, TModel>|CursorPaginator<int, TModel>|LengthAwarePaginator<int, TModel>
      */

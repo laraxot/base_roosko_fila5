@@ -437,15 +437,13 @@ IconService
 - **Root README**: [UI Module](./README.md)
 - **Framework Base**: [Xot Architecture Patterns](../../Xot/docs/architecture-patterns.md)
 - **Disabled Components**: [disabled-components.md](./disabled-components.md)
-<<<<<<< .merge_file_72Y0Rl
-- **Architecture Overview**: [ARCHITECTURE.md](./ARCHITECTURE.md)
-- **Index**: [INDEX.md](./INDEX.md)
-=======
+- **Architecture Overview**: [architecture-2.md](./architecture-2.md)
+- **Index**: [index-2.md](./index-2.md)
+
 - **Architecture Overview**: [architecture.md](./architecture.md)
 - **Index**: [index.md](./index.md)
->>>>>>> .merge_file_HytPJz
-- **Design System**: [DESIGN_COMUNI_IMPLEMENTATION.md](design_comuni_implementation.md)
-- **Icon Integration**: [BRANDS_ICONS_INTEGRATION.md](brands_icons_integration.md)
+- **Design System**: [design-comuni-implementation-2.md](design-comuni-implementation-2.md)
+- **Icon Integration**: [brands-icons-integration-2.md](brands-icons-integration-2.md)
 
 ---
 

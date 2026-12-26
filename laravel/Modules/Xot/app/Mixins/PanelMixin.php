@@ -8,7 +8,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
-use Nwidart\Modules\Facades\Module;
+use Nwidart\Modules\Contracts\RepositoryInterface as ModuleRepositoryContract;
 use Nwidart\Modules\Module as NwidartModule;
 use Webmozart\Assert\Assert;
 
@@ -44,7 +44,8 @@ class PanelMixin
     {
         return function (): NwidartModule {
             $name = $this->getName();
-            $module = Module::find($name);
+            $module = app(ModuleRepositoryContract::class)->find($name);
+            Assert::isInstanceOf($module, NwidartModule::class, '['.__LINE__.']['.class_basename($this).']');
 
             return $module;
         };
@@ -70,6 +71,7 @@ class PanelMixin
     {
         return function (): array {
             $module = $this->getModule();
+            Assert::isInstanceOf($module, NwidartModule::class, '['.__LINE__.']['.class_basename($this).']');
             $configFilePath = $module->getPath().'/config/config.php';
             $config = File::getRequire($configFilePath);
             Assert::isArray($config, '['.__LINE__.']['.class_basename($this).']');

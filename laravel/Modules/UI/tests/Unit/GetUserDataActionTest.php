@@ -6,10 +6,12 @@ namespace Modules\UI\Tests\Unit;
 
 use Illuminate\Auth\GenericUser;
 use Illuminate\Contracts\Auth\Authenticatable;
-use Modules\User\Models\User;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Support\Facades\Auth;
 use Modules\UI\Actions\GetUserDataAction;
 use Modules\UI\Tests\TestCase;
+use Modules\Xot\Contracts\UserContract;
+use Modules\Xot\Datas\XotData;
 use PHPUnit\Framework\Assert;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
@@ -24,38 +26,35 @@ uses(TestCase::class);
  * connessione. Non è una scorciatoia — è il modo di provare la logica dell'azione invece
  * della disponibilità del database.
  *
- * @param array<int, string>   $roles
- * @param array<int, string>   $permissions
- * @param array<string, mixed> $attributes
+ * @see Modules/UI/docs/contracts/get-user-data-action.md
+ *
+ * @param  array<int, string>  $roles
+ * @param  array<int, string>  $permissions
+ * @param  array<string, mixed>  $attributes
  */
 function uiAuthUser(array $roles = [], array $permissions = [], array $attributes = []): Authenticatable
 {
-    $user = new class extends User {
-        public ?object $profile = null;
-
-        public function relationLoaded(mixed $key): bool
-        {
-            if (! is_string($key)) {
-                return false;
-            }
-
-            return 'profile' === $key && null !== $this->profile;
-        }
-    };
+    // il modello utente vero del progetto (UserContract), in memoria: l'azione accetta solo quello
+    $class = XotData::make()->getUserClass();
+    $user = new $class;
+    Assert::assertInstanceOf(UserContract::class, $user);
+    Assert::assertInstanceOf(Authenticatable::class, $user);
     $user->forceFill(array_merge([
-        'id' => 42,
+        'id' => '5814cab3-0000-4000-8000-000000000042',
         'name' => 'Mario Rossi',
         'email' => 'mario.rossi@example.test',
     ], $attributes));
-
-    $user->setRelation('roles', collect(array_map(
-        static fn (string $name): Role => tap(new Role())->forceFill(['name' => $name]),
+    // ogni ruolo ha gia' la sua relazione `permissions` (vuota): getAllPermissions() non apre il database.
+    // Gli id servono: merge() delle collezioni Eloquent indicizza per chiave, senza id i permessi collassano in uno.
+    $user->setRelation('roles', new EloquentCollection(array_map(
+        static fn (string $name, int $i): Role => tap(new Role)->forceFill(['id' => $i + 1, 'name' => $name])->setRelation('permissions', new EloquentCollection),
         $roles,
+        array_keys($roles),
     )));
-
-    $user->setRelation('permissions', collect(array_map(
-        static fn (string $name): Permission => tap(new Permission())->forceFill(['name' => $name]),
+    $user->setRelation('permissions', new EloquentCollection(array_map(
+        static fn (string $name, int $i): Permission => tap(new Permission)->forceFill(['id' => $i + 1, 'name' => $name]),
         $permissions,
+        array_keys($permissions),
     )));
 
     return $user;
@@ -67,14 +66,14 @@ afterEach(function (): void {
 
 it('restituisce null quando nessuno è autenticato', function (): void {
     Assert::assertNull(app(GetUserDataAction::class)->execute());
-});
+})->group('UI-USERDATA-INV-1');
 
 it('restituisce null quando l autenticato non è un User del modulo', function (): void {
     // Un Authenticatable qualsiasi non basta: l'azione richiede il modello del dominio.
     Auth::setUser(new GenericUser(['id' => 1, 'name' => 'Estraneo']));
 
     Assert::assertNull(app(GetUserDataAction::class)->execute());
-});
+})->group('UI-USERDATA-INV-1');
 
 it('mappa identità, nome e email dell utente autenticato', function (): void {
     Auth::setUser(uiAuthUser());
@@ -82,7 +81,8 @@ it('mappa identità, nome e email dell utente autenticato', function (): void {
     $data = app(GetUserDataAction::class)->execute();
 
     Assert::assertNotNull($data);
-    Assert::assertSame(42, $data->id);
+    // la chiave uuid arriva intera, non convertita in numero
+    Assert::assertSame('5814cab3-0000-4000-8000-000000000042', $data->id);
     Assert::assertSame('Mario Rossi', $data->name);
     Assert::assertSame('mario.rossi@example.test', $data->email);
 });
@@ -94,7 +94,7 @@ it('usa profile_photo_path come avatar quando è presente', function (): void {
 
     Assert::assertNotNull($data);
     Assert::assertSame('avatars/mario.jpg', $data->avatar);
-});
+})->group('UI-USERDATA-INV-5');
 
 it('lascia l avatar nullo quando non c è né foto né profilo caricato', function (): void {
     Auth::setUser(uiAuthUser());
@@ -103,7 +103,7 @@ it('lascia l avatar nullo quando non c è né foto né profilo caricato', functi
 
     Assert::assertNotNull($data);
     Assert::assertNull($data->avatar);
-});
+})->group('UI-USERDATA-INV-5');
 
 it('prende il primo ruolo, non tutti', function (): void {
     Auth::setUser(uiAuthUser(roles: ['hr-manager', 'evaluator']));
@@ -112,7 +112,7 @@ it('prende il primo ruolo, non tutti', function (): void {
 
     Assert::assertNotNull($data);
     Assert::assertSame('hr-manager', $data->role);
-});
+})->group('UI-USERDATA-INV-4');
 
 it('lascia il ruolo nullo quando l utente non ne ha', function (): void {
     Auth::setUser(uiAuthUser());
@@ -121,7 +121,7 @@ it('lascia il ruolo nullo quando l utente non ne ha', function (): void {
 
     Assert::assertNotNull($data);
     Assert::assertNull($data->role);
-});
+})->group('UI-USERDATA-INV-4');
 
 it('elenca i permessi per nome', function (): void {
     Auth::setUser(uiAuthUser(permissions: ['schede.view', 'schede.update']));
@@ -131,7 +131,7 @@ it('elenca i permessi per nome', function (): void {
     Assert::assertNotNull($data);
     Assert::assertContains('schede.view', $data->permissions);
     Assert::assertContains('schede.update', $data->permissions);
-});
+})->group('UI-USERDATA-INV-4');
 
 it('restituisce impostazioni vuote quando il profilo non è caricato', function (): void {
     Auth::setUser(uiAuthUser());
@@ -140,4 +140,4 @@ it('restituisce impostazioni vuote quando il profilo non è caricato', function 
 
     Assert::assertNotNull($data);
     Assert::assertSame([], $data->settings);
-});
+})->group('UI-USERDATA-INV-3');

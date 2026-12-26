@@ -3,7 +3,7 @@ title: "llm wiki module adoption"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "llm wiki module adoption"
 issues: []
 discussions: []
@@ -14,7 +14,7 @@ discussions: []
 > Stato: adottato
 > Aggiornato: 2026-04-15
 > Fonte originale: [gist Karpathy](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)
-> Schema globale: [../../docs/.schema/wiki-schema.md](../../docs/.schema/wiki-schema.md)
+> Schema globale: [../../docs/.schema/wiki-schema.md](../wiki/reference/raccolta-funzionalita.md#wiki-schema-46d2c6f9e9)
 
 ## Mapping Notify
 
@@ -24,7 +24,7 @@ Il pattern originale di Karpathy usa tre cartelle distinte alla root del progett
 project/
 ├── raw/     # fonti immutabili
 ├── wiki/    # conoscenza compilata dall'LLM
-└── schema/  # CLAUDE.md / AGENTS.md
+└── schema/  # CLAUDE.md / agents-2.md
 ```
 
 Nel nostro caso, ogni modulo e tema ha già una cartella `docs/`. Il mapping naturale è:

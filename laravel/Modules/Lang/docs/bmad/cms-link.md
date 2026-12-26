@@ -15,7 +15,7 @@ Questo documento descrive le relazioni e i collegamenti tra il modulo Lang e il 
 
 ## Traduzioni nei Componenti Filament
 
-Il modulo Lang fornisce il sistema di traduzione utilizzato dal modulo Cms nei suoi componenti Filament. È fondamentale seguire le [regole per le traduzioni in Filament](./filament-translations.md) quando si lavora con i componenti nel modulo Cms.
+Il modulo Lang fornisce il sistema di traduzione utilizzato dal modulo Cms nei suoi componenti Filament. È fondamentale seguire le [regole per le traduzioni in Filament](../wiki/reference/raccolta-interfaccia.md#filament-translations-75ae805fd0) quando si lavora con i componenti nel modulo Cms.
 
 ## Convenzioni di Namespace e Struttura
 
@@ -32,11 +32,11 @@ Il modulo Cms segue specifiche convenzioni di namespace documentate in [Convenzi
 ## Collegamenti Bidirezionali
 
 - [Convenzioni Namespace Filament](../../Cms/project_docs/convenzioni-namespace-filament.md)
-- [Lang Link nel modulo Cms](../../Cms/project_docs/lang-link.md)
+- [Lang Link nel modulo Cms](../lang-link.md)
 - [Convenzioni Namespace Filament](../../Cms/project_docs/convenzioni-namespace-filament.md)
-- [Lang Link nel modulo Cms](../../Cms/project_docs/lang-link.md)
+- [Lang Link nel modulo Cms](../lang-link.md)
 - [Convenzioni Namespace Filament](../../Cms/project_docs/convenzioni-namespace-filament.md)
-- [Lang Link nel modulo Cms](../../Cms/project_docs/lang-link.md)
+- [Lang Link nel modulo Cms](../lang-link.md)
 
 ---
 
@@ -57,7 +57,7 @@ Questo documento descrive le relazioni e i collegamenti tra il modulo Lang e il 
 
 ## Traduzioni nei Componenti Filament
 
-Il modulo Lang fornisce il sistema di traduzione utilizzato dal modulo Cms nei suoi componenti Filament. È fondamentale seguire le [regole per le traduzioni in Filament](./filament-translations.md) quando si lavora con i componenti nel modulo Cms.
+Il modulo Lang fornisce il sistema di traduzione utilizzato dal modulo Cms nei suoi componenti Filament. È fondamentale seguire le [regole per le traduzioni in Filament](../wiki/reference/raccolta-interfaccia.md#filament-translations-75ae805fd0) quando si lavora con i componenti nel modulo Cms.
 
 ## Convenzioni di Namespace e Struttura
 
@@ -74,11 +74,11 @@ Il modulo Cms segue specifiche convenzioni di namespace documentate in [Convenzi
 ## Collegamenti Bidirezionali
 
 - [Convenzioni Namespace Filament](../../Cms/docs/convenzioni-namespace-filament.md)
-- [Lang Link nel modulo Cms](../../Cms/docs/lang-link.md)
+- [Lang Link nel modulo Cms](../lang-link.md)
 - [Convenzioni Namespace Filament](../../Cms/docs/convenzioni-namespace-filament.md)
-- [Lang Link nel modulo Cms](../../Cms/docs/lang-link.md)
+- [Lang Link nel modulo Cms](../lang-link.md)
 - [Convenzioni Namespace Filament](../../Cms/docs/convenzioni-namespace-filament.md)
-- [Lang Link nel modulo Cms](../../Cms/docs/lang-link.md)
+- [Lang Link nel modulo Cms](../lang-link.md)
 
 ---
 
@@ -90,8 +90,8 @@ Quando aggiungi nuovi componenti Filament nel modulo Cms, ricorda di:
 
 ## Collegamenti tra versioni di cms-link.md
 * [cms-link.md](../../../Xot/docs/cms-link.md)
-* [cms-link.md](../../../User/docs/cms-link.md)
-* [cms-link.md](../../../UI/docs/cms-link.md)
+* [cms-link.md](../../../User/docs/wiki/reference/raccolta-funzionalita.md#cms-link-c6270110ba)
+* [cms-link.md](../../../UI/docs/wiki/reference/raccolta-funzionalita.md#cms-link-c6270110ba)
 * [cms-link.md](../../../Lang/docs/cms-link.md)
 * [cms-link.md](../../../Lang/docs/cms-link.md)
 * [cms-link.md](../../../Lang/docs/cms-link.md)

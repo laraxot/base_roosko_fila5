@@ -35,3 +35,11 @@ stati cancellati; questi no.
 
 Va qui, non accanto alla classe. Se serve che chi legge il codice la trovi,
 basta un `@see` nel docblock.
+
+## Aggiunta del 2026-12-01
+
+Altri file spostati qui da `app/` ([base_quaeris_fila5#286](https://github.com/laraxot/base_quaeris_fila5/issues/286)),
+quando il job `guard` ha girato per la prima volta e ne ha contati 49 in sette moduli.
+Quelli che erano coppie maiuscolo/minuscolo identiche sono stati ridotti a uno; i gemelli
+divergenti portano il suffisso `.variante-minuscola` e **sono mutilati** — vanno letti per
+intero prima di fidarsene.

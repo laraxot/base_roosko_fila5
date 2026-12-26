@@ -20,9 +20,9 @@ class NotificationForm extends XotBaseResourceForm
         return [
             'type' => TextInput::make('type')->required()->label('Notification Type'),
             'notifiable_type' => TextInput::make('notifiable_type')->required()->label('Notifiable Type'),
+            // Gli id degli utenti sono UUID: niente ->numeric()
             'notifiable_id' => TextInput::make('notifiable_id')
                 ->required()
-                ->numeric()
                 ->label('Notifiable ID'),
             'data' => Textarea::make('data')->label('Notification Data')->columnSpanFull(),
             'read_at' => DateTimePicker::make('read_at')->label('Read At')->nullable(),

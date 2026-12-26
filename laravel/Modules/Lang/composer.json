@@ -1,6 +1,6 @@
 {
     "name": "laraxot/module_lang_fila5",
-    "description": "Internationalization and localization module for the Laraxot ecosystem: translations, languages, and locale management.",
+    "description": "Modulo Lang Fila5: internazionalizzazione e localizzazione per Laravel/Filament — traduzioni, lingue e locale, editor traduzioni, sincronizzazione chiavi e fallback runtime.",
     "keywords": [
         "laraxot",
         "laravel",
@@ -13,9 +13,6 @@
         "localization"
     ],
 
-    "description": "",
-    "license": "MIT",
-    "homepage": "https://github.com/laraxot/module_lang_fila3.git",
     "license": "MIT",
     "homepage": "https://github.com/laraxot/module_lang_fila5.git",
     "authors": [
@@ -50,18 +47,6 @@
         }
         
     ],
-    "repositories-comment": [
-        {
-            "type": "path",
-            "url": "./packages/lara-zeus/spatie-translatable"
-        },
-        {
-            "type": "composer",
-            "url": "https://packagist.org",
-            "canonical": false
-        }
-    ],
-
     "repositories-comment": [
         {
             "type": "path",

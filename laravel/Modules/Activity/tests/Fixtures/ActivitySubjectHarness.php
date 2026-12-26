@@ -13,7 +13,12 @@ use Modules\Activity\Models\Activity;
  */
 class ActivitySubjectHarness extends Model
 {
-    protected $table = 'activity_subject_harness';
+    /**
+     * Tabella esistente nel DB di test: le query action caricano la relazione `subject` (with('subject')) e una
+     * tabella inesistente faceva fallire la query. Nessuna riga ha questi id stringa: la relazione resta vuota.
+     * Niente DDL nei test (sarebbe un commit implicito dentro DatabaseTransactions).
+     */
+    protected $table = 'activity_log';
 
     public $timestamps = false;
 

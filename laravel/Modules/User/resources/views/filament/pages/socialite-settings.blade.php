@@ -13,7 +13,6 @@ declare(strict_types=1);
     Configuration is saved to: storage/app/private/socialite-config.php
     
     @see https://developers.google.com/identity/protocols/oauth2/web-server
-    @see laravel/Modules/User/docs/wiki/concepts/socialite-admin-configuration.md
 --}}
 
 <x-filament-panels::page>

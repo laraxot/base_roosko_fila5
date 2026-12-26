@@ -11,6 +11,9 @@ use Modules\Xot\Datas\RelationData as RelationDTO;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
+/**
+ * Collega un correlato esistente a una `hasOne`, solo nel caso di un id singolo.
+ */
 class HasOneAction
 {
     use QueueableAction;

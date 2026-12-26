@@ -224,24 +224,54 @@ return [
         ],
         'activeLocale' => [
             'icon' => 'activeLocale',
+            'label' => 'activeLocale',
         ],
         'create' => [
             'icon' => 'create',
+            'label' => 'Nuovo template',
+            'tooltip' => 'Nuovo template',
         ],
         'createAnother' => [
             'icon' => 'createAnother',
+            'label' => 'createAnother',
         ],
         'delete' => [
             'icon' => 'delete',
+            'label' => 'delete',
         ],
         'save' => [
             'icon' => 'save',
+            'label' => 'save',
         ],
         'view' => [
             'icon' => 'view',
         ],
         'edit' => [
             'icon' => 'edit',
+        ],
+        'applyTableColumnManager' => [
+            'label' => 'applyTableColumnManager',
+        ],
+        'openColumnManager' => [
+            'label' => 'openColumnManager',
+        ],
+        'resetColumnManager' => [
+            'label' => 'resetColumnManager',
+        ],
+        'cancel' => [
+            'label' => 'cancel',
+        ],
+        'applyFilters' => [
+            'label' => 'applyFilters',
+        ],
+        'resetFilters' => [
+            'label' => 'resetFilters',
+        ],
+        'openFilters' => [
+            'label' => 'openFilters',
+        ],
+        'reorderRecords' => [
+            'label' => 'reorderRecords',
         ],
     ],
     'messages' => [
@@ -264,6 +294,6 @@ return [
     'model' => [
         'label' => 'mail template.model',
     ],
-    'label' => 'Mail Template',
-    'plural_label' => 'Mail Template (Plurale)',
+    'label' => 'Template email',
+    'plural_label' => 'Template email',
 ];

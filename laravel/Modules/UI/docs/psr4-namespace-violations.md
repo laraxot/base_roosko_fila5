@@ -402,14 +402,12 @@ composer dump-autoload = Manifestation of Truth
 - [Wikimedia Composer Merge Plugin](https://github.com/wikimedia/composer-merge-plugin)
 
 **Documentazione Interna**:
-- [../../../../docs/modules-index.md](../../../../docs/modules-index.md) - Module Index
-<<<<<<< .merge_file_9Kiv5I
+- [../../Geo/docs/raw/history/modules-index-2.md](../../Geo/docs/raw/history/modules-index-2.md) - Module Index
 - [../../Xot/docs/README.md](../../xot/docs/readme.md) - XotBase Pattern
 - [./README.md](./readme.md) - UI Module Overview
-=======
+
 - [../../Xot/docs/README.md](../../Xot/docs/README.md) - XotBase Pattern
 - [./README.md](./README.md) - UI Module Overview
->>>>>>> .merge_file_Kwu6pT
 
 ---
 

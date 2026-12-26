@@ -6,6 +6,10 @@ return [
     'fields' => [
         'channels' => [
             'tooltip' => '',
+            'label' => 'channels',
+        ],
+        'x' => [
+            'label' => 'x',
         ],
     ],
     'label' => 'Channel Checkbox List',

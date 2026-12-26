@@ -15,7 +15,8 @@ final class PestExpectation
     public function __construct(
         private readonly mixed $value,
         private readonly bool $negated = false,
-    ) {}
+    ) {
+    }
 
     public function __get(string $name): self
     {

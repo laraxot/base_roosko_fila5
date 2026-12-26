@@ -7,82 +7,45 @@ module: Xot
 status: active
 tags: [xot, foundation, laraxot, filament, architecture]
 created: 2026-09-14
-updated: 2026-09-28
+updated: 2026-12-23
 qmd: "xot laraxot foundation base classes xotbase filament architecture module documentation"
 issues:
-  - "https://github.com/laraxot/module_xot_fila5/issues/120"
-discussions:
-  - "https://github.com/laraxot/module_xot_fila5/discussions/121"
+  - "https://github.com/laraxot/module_xot_fila5/issues/154"
 related:
   - "./docs/"
 sources: []
 ---
 
-# 🏗️ Xot
+# Xot
 
-> **Fondazione architetturale di Laraxot.**
+Xot raccoglie i contratti e le classi base che i moduli Laraxot usano per integrare Laravel e Filament. Il namespace è `Modules\Xot`.
 
-Classi base, contratti e convenzioni condivise; nessuna logica di dominio.
+## Responsabilità
 
-## Cosa offre
+- **Modelli**. `XotBaseModel`, `XotBaseUuidModel`, `XotBasePivot`, `XotBaseMorphPivot` e `XotBaseTreeModel` condividono convenzioni Eloquent. `InteractsWithExtra` gestisce gli attributi aggiuntivi.
+- **Filament**. Risorse, pagine e widget estendono le classi `XotBase*`. Le tabelle nei widget usano `XotBaseTableWidget`.
+- **Infrastruttura**. Provider, migrazioni, contratti, sessioni, cache e log seguono le convenzioni comuni. Le operazioni riutilizzabili risiedono in `app/Actions/`.
+- **Confini**. Ogni modulo di dominio mantiene le proprie regole. I componenti visivi condivisi appartengono a [UI](../UI/README.md).
 
-- **BaseModel** – modello base per tutti i moduli
-- **XotBase Filament** – base per pannelli admin
-- **Migrazioni/provider** – schemi e provider
-- **Convenzioni comuni** – standard di codifica
+## Integrazione e verifica
 
-## Confini architetturali
+Il progetto monta il modulo in `laravel/Modules/Xot` dal repository [module_xot_fila5](https://github.com/laraxot/module_xot_fila5). Il ramo di lavoro è `dev`. Il [manifest](composer.json) dichiara Laravel 13, Filament 5 e licenza MIT.
 
-This module publishes contracts usable by other modules. Logic lives in `Actions`; admin UI follows Laraxot/XotBase.
-
-## Integrazione rapida
+Dalla radice del progetto, con un database di test isolato e configurato, eseguire i controlli del modulo.
 
 ```bash
 cd laravel
 php artisan module:list
 ./vendor/bin/phpstan analyse Modules/Xot
+./vendor/bin/pint --test Modules/Xot
+./vendor/bin/pest Modules/Xot/tests
 ```
 
-See local docs for integration patterns.
+Per ogni modifica mantenere `declare(strict_types=1);` e aggiornare la documentazione quando cambia un contratto.
 
 ## Documentazione
 
-The technical map is in [docs/README.md](./docs/README.md).
-
-- [Story BMAD del modulo](./docs/stories/)
-- [Regole del progetto](../../../docs/wiki/)
-- [README del progetto](../../README.md)
-
-## Qualità e manutenzione
-
-Maintain `declare(strict_types=1);` in PHP, adhere to project PHPStan config, and update docs when contracts evolve.
-
----
-
-**Modulo** `xot` · **Laraxot ecosystem** · **Project-agnostic**
----
-
-## Scheda tecnica verificata (2026-09-28)
-
-| Voce | Valore |
-|---|---|
-| Nome dichiarato | `Xot` |
-| Namespace | `Modules\\Xot\\` |
-| File PHP (escluso vendor) | 1773 |
-| File PHP di test | 286 |
-| Aree `app/` rilevate | Actions, Adapters, Casts, Console, Contracts, DTOs, Database, Datas, Enums, Events, Exceptions, Exports, Facades, Filament, Helpers, Http, Interfaces, Mail, Mixins, Models, PHPStan, Phpstan, Providers, QueryBuilders, Relations, Resources, Routes, Rules, Services, States, Support, Traits, ValueObjects, View |
-| Migrazioni PHP | 40 |
-| SSoT locale | [`docs/`](docs/) e [`docs/bmad/`](docs/bmad/) |
-
-Questa scheda è un inventario statico, non una dichiarazione di qualità. Per ogni
-modifica eseguire i gate dal progetto Laravel:
-
-```bash
-cd laravel
-php -d memory_limit=2G ./vendor/bin/phpstan analyse Modules/Xot
-./vendor/bin/pest Modules/Xot
-```
-
-La responsabilità del modulo, le decisioni architetturali e le opportunità sono
-documentate negli artefatti BMAD sotto [`docs/bmad/`](docs/bmad/). I numeri vanno
-rigenerati quando il modulo cambia; non copiarli in badge non verificati.
+- [Indice tecnico](docs/00-index.md) e [wiki](docs/wiki/)
+- [Manuali](docs/manuals/)
+- [Decisioni BMAD](docs/bmad/) e [storie](docs/stories/)
+- [Regole condivise](../../../docs/wiki/) e [progetto](../../../README.md)

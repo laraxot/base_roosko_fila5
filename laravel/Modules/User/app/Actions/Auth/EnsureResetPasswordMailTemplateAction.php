@@ -16,6 +16,10 @@ use Spatie\QueueableAction\QueueableAction;
  * nella sola lingua corrente. Qui si crea se manca e, per ogni lingua, si scrive il testo solo se la lingua e' vuota oppure ha
  * ancora quel default: un testo personalizzato dall'ente non si tocca. I testi sono in `user::reset_password_email`; il motore dei
  * segnaposto resta Mustache (`{{ reset_password_url }}`), nessun Blade::render su stringhe del database.
+ *
+ * @see docs/contracts/ensure-reset-password-mail-template-action.md
+ *
+ * @contract docs/contracts/ensure-reset-password-mail-template-action.md
  */
 class EnsureResetPasswordMailTemplateAction
 {
@@ -35,7 +39,7 @@ class EnsureResetPasswordMailTemplateAction
 
     public function execute(): MailTemplate
     {
-        $template = MailTemplate::query()->firstOrCreate(
+        $template = MailTemplate::restoreOrCreate(
             ['mailable' => SpatieEmail::class, 'slug' => self::SLUG],
             ['html_layout_path' => 'base.html'],
         );

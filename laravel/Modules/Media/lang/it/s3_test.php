@@ -5,6 +5,7 @@ declare(strict_types=1);
 return [
     'navigation' => [
         'group' => 'Media',
+        'label' => 'Prova S3',
     ],
     'fields' => [
         'debug_output' => [
@@ -53,7 +54,14 @@ return [
         'test01' => [
             'label' => 'Test 01',
         ],
+        'profile' => [
+            'label' => 'Profilo',
+        ],
+        'logout' => [
+            'label' => 'Esci',
+        ],
     ],
     'label' => 'S3 Test',
     'plural_label' => 'S3 Test (Plurale)',
+    'title' => 'Prova S3',
 ];

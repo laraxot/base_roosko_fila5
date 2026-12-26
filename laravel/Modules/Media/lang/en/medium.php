@@ -43,6 +43,24 @@ return [
             'helper_text' => '',
             'description' => '',
         ],
+        'applyFilters' => [
+            'label' => 'Apply filters',
+            'tooltip' => '',
+            'helper_text' => '',
+            'description' => '',
+        ],
+        'toggleColumns' => [
+            'label' => 'Columns',
+            'tooltip' => '',
+            'helper_text' => '',
+            'description' => '',
+        ],
+        'reorderRecords' => [
+            'label' => 'Reorder',
+            'tooltip' => '',
+            'helper_text' => '',
+            'description' => '',
+        ],
     ],
     'navigation' => [
         'label' => 'Missing Navigation Label',
@@ -50,7 +68,18 @@ return [
         'group' => 'Missing Group',
         'icon' => 'heroicon-o-puzzle-piece',
         'sort' => 100,
+        'name' => 'Medium',
+        'plural' => 'Medium',
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'actions' => [
+        'create' => [
+            'label' => 'create',
+        ],
+        'logout' => [
+            'tooltip' => '',
+            'icon' => 'logout',
+        ],
+    ],
 ];

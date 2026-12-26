@@ -3,7 +3,7 @@ title: "architecture diagrams"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "architecture diagrams"
 issues: []
 discussions: []
@@ -12,7 +12,7 @@ discussions: []
 # Architecture Diagrams & Visual Reference
 
 **📍 Cross-References:**
-- [← Back to Master Index](master_documentation_index.md)
+- [← Back to Master Index](wiki/integrations/_da-riconciliare/master-documentation-index-2.md)
 - [Code Quality Analysis](CODE_QUALITY_ANALYSIS.md)
 - [Module Dependencies](#module-dependencies)
 - [Theme Architecture](#theme-architecture)
@@ -442,8 +442,8 @@ Modules/ModuleName/
 
 ## See Also
 
-- [→ Module Documentation Index](module_docs_index.md)
-- [→ Theme Documentation Index](themes_documentation_index.md)
+- [→ Module Documentation Index](wiki/integrations/_da-riconciliare/module-docs-index-2.md)
+- [→ Theme Documentation Index](wiki/integrations/_da-riconciliare/themes-documentation-index-2.md)
 - [→ Component Catalog](../laravel/Themes/Sixteen/docs/COMPONENT_CATALOG.md)
 - [→ Filament Integration Guide](../laravel/Themes/Sixteen/docs/filament-integration.md)
 - [→ Data Flow Analysis](COMPREHENSIVE_CODE_ANALYSIS.md#data-flow)

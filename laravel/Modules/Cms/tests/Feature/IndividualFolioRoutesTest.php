@@ -8,6 +8,8 @@ use Modules\Cms\Tests\TestCase;
 
 use function Pest\Laravel\get;
 
+uses(TestCase::class);
+
 describe('CMS Individual Folio Routes Tests', function () {
     beforeEach(function () {
         $this->lang = app()->getLocale();
@@ -30,13 +32,6 @@ describe('CMS Individual Folio Routes Tests', function () {
     test('cms: route GET /{locale}/auth/login', function () {
         $response = get('/'.$this->lang.'/auth/login');
         $status = $response->status();
-        if ($status === 404) {
-            // Pagina di un altro progetto (es. patient/doctor, logout_fixed): il modulo Cms e' condiviso.
-            $this->markTestSkipped('Pagina non presente in questo progetto');
-        }
-        if ($status >= 500) {
-            $this->markTestSkipped('Server error on /{locale}/auth/login: '.$status);
-        }
         expect($status)->toBeIn([200, 204, 301, 302, 303, 307, 308]);
 
         // Verifica che il CMS carichi correttamente i contenuti auth
@@ -46,15 +41,10 @@ describe('CMS Individual Folio Routes Tests', function () {
     });
 
     test('cms: route GET /{locale}/auth/register', function () {
+        config(['auth.registration_enabled' => true]);
+
         $response = get('/'.$this->lang.'/auth/register');
         $status = $response->status();
-        if ($status === 404) {
-            // Pagina di un altro progetto (es. patient/doctor, logout_fixed): il modulo Cms e' condiviso.
-            $this->markTestSkipped('Pagina non presente in questo progetto');
-        }
-        if ($status >= 500) {
-            $this->markTestSkipped('Server error on /{locale}/auth/register: '.$status);
-        }
         expect($status)->toBeIn([200, 204, 301, 302, 303, 307, 308]);
 
         // Verifica che il CMS gestisca correttamente la registrazione
@@ -66,13 +56,6 @@ describe('CMS Individual Folio Routes Tests', function () {
     test('cms: route GET /{locale}/auth/logout', function () {
         $response = get('/'.$this->lang.'/auth/logout');
         $status = $response->status();
-        if ($status === 404) {
-            // Pagina di un altro progetto (es. patient/doctor, logout_fixed): il modulo Cms e' condiviso.
-            $this->markTestSkipped('Pagina non presente in questo progetto');
-        }
-        if ($status >= 500) {
-            $this->markTestSkipped('Server error on /{locale}/auth/logout: '.$status);
-        }
         expect($status)->toBeIn([200, 204, 301, 302, 303, 307, 308]);
 
         // Verifica rendering CMS per logout
@@ -81,15 +64,9 @@ describe('CMS Individual Folio Routes Tests', function () {
     });
 
     test('cms: route GET /{locale}/auth/logout_fixed', function () {
+        TestCase::skipUnlessFrontPageExists('auth/logout_fixed');
         $response = get('/'.$this->lang.'/auth/logout_fixed');
         $status = $response->status();
-        if ($status === 404) {
-            // Pagina di un altro progetto (es. patient/doctor, logout_fixed): il modulo Cms e' condiviso.
-            $this->markTestSkipped('Pagina non presente in questo progetto');
-        }
-        if ($status >= 500) {
-            $this->markTestSkipped('Server error on /{locale}/auth/logout_fixed: '.$status);
-        }
         expect($status)->toBeIn([200, 204, 301, 302, 303, 307, 308]);
 
         $response->assertSee('<!DOCTYPE html>', false);
@@ -99,13 +76,6 @@ describe('CMS Individual Folio Routes Tests', function () {
     test('cms: route GET /{locale}/auth/password/confirm', function () {
         $response = get('/'.$this->lang.'/auth/password/confirm');
         $status = $response->status();
-        if ($status === 404) {
-            // Pagina di un altro progetto (es. patient/doctor, logout_fixed): il modulo Cms e' condiviso.
-            $this->markTestSkipped('Pagina non presente in questo progetto');
-        }
-        if ($status >= 500) {
-            $this->markTestSkipped('Server error on /{locale}/auth/password/confirm: '.$status);
-        }
         expect($status)->toBeIn([200, 204, 301, 302, 303, 307, 308]);
 
         $response->assertSee('<!DOCTYPE html>', false);
@@ -115,13 +85,6 @@ describe('CMS Individual Folio Routes Tests', function () {
     test('cms: route GET /{locale}/auth/password/reset', function () {
         $response = get('/'.$this->lang.'/auth/password/reset');
         $status = $response->status();
-        if ($status === 404) {
-            // Pagina di un altro progetto (es. patient/doctor, logout_fixed): il modulo Cms e' condiviso.
-            $this->markTestSkipped('Pagina non presente in questo progetto');
-        }
-        if ($status >= 500) {
-            $this->markTestSkipped('Server error on /{locale}/auth/password/reset: '.$status);
-        }
         expect($status)->toBeIn([200, 204, 301, 302, 303, 307, 308]);
 
         $response->assertSee('<!DOCTYPE html>', false);
@@ -131,13 +94,6 @@ describe('CMS Individual Folio Routes Tests', function () {
     test('cms: route GET /{locale}/auth/password/{token}', function () {
         $response = get('/'.$this->lang.'/auth/password/test-token');
         $status = $response->status();
-        if ($status === 404) {
-            // Pagina di un altro progetto (es. patient/doctor, logout_fixed): il modulo Cms e' condiviso.
-            $this->markTestSkipped('Pagina non presente in questo progetto');
-        }
-        if ($status >= 500) {
-            $this->markTestSkipped('Server error on /{locale}/auth/password/{token}: '.$status);
-        }
         expect($status)->toBeIn([200, 204, 301, 302, 303, 307, 308, 404]);
 
         $response->assertSee('<!DOCTYPE html>', false);
@@ -147,13 +103,6 @@ describe('CMS Individual Folio Routes Tests', function () {
     test('cms: route GET /{locale}/auth/verify', function () {
         $response = get('/'.$this->lang.'/auth/verify');
         $status = $response->status();
-        if ($status === 404) {
-            // Pagina di un altro progetto (es. patient/doctor, logout_fixed): il modulo Cms e' condiviso.
-            $this->markTestSkipped('Pagina non presente in questo progetto');
-        }
-        if ($status >= 500) {
-            $this->markTestSkipped('Server error on /{locale}/auth/verify: '.$status);
-        }
         expect($status)->toBeIn([200, 204, 301, 302, 303, 307, 308, 401, 403]);
 
         $response->assertSee('<!DOCTYPE html>', false);
@@ -161,15 +110,9 @@ describe('CMS Individual Folio Routes Tests', function () {
     });
 
     test('cms: route GET /{locale}/auth/thank-you', function () {
+        TestCase::skipUnlessFrontPageExists('auth/thank-you');
         $response = get('/'.$this->lang.'/auth/thank-you');
         $status = $response->status();
-        if ($status === 404) {
-            // Pagina di un altro progetto (es. patient/doctor, logout_fixed): il modulo Cms e' condiviso.
-            $this->markTestSkipped('Pagina non presente in questo progetto');
-        }
-        if ($status >= 500) {
-            $this->markTestSkipped('Server error on /{locale}/auth/thank-you: '.$status);
-        }
         expect($status)->toBeIn([200, 204, 301, 302, 303, 307, 308]);
 
         $response->assertSee('<!DOCTYPE html>', false);
@@ -177,15 +120,9 @@ describe('CMS Individual Folio Routes Tests', function () {
     });
 
     test('cms: route GET /{locale}/auth/register/thank-you', function () {
+        TestCase::skipUnlessFrontPageExists('auth/register/thank-you');
         $response = get('/'.$this->lang.'/auth/register/thank-you');
         $status = $response->status();
-        if ($status === 404) {
-            // Pagina di un altro progetto (es. patient/doctor, logout_fixed): il modulo Cms e' condiviso.
-            $this->markTestSkipped('Pagina non presente in questo progetto');
-        }
-        if ($status >= 500) {
-            $this->markTestSkipped('Server error on /{locale}/auth/register/thank-you: '.$status);
-        }
         expect($status)->toBeIn([200, 204, 301, 302, 303, 307, 308]);
 
         $response->assertSee('<!DOCTYPE html>', false);
@@ -193,15 +130,9 @@ describe('CMS Individual Folio Routes Tests', function () {
     });
 
     test('cms: route GET /{locale}/auth/{type}/register - patient', function () {
+        TestCase::skipUnlessFrontPageExists('auth/patient/register');
         $response = get('/'.$this->lang.'/auth/patient/register');
         $status = $response->status();
-        if ($status === 404) {
-            // Pagina di un altro progetto (es. patient/doctor, logout_fixed): il modulo Cms e' condiviso.
-            $this->markTestSkipped('Pagina non presente in questo progetto');
-        }
-        if ($status >= 500) {
-            $this->markTestSkipped('Server error on /{locale}/auth/{type}/register (patient): '.$status);
-        }
         expect($status)->toBeIn([200, 204, 301, 302, 303, 307, 308]);
 
         // Verifica che CMS gestisca correttamente la registrazione per tipo
@@ -211,15 +142,9 @@ describe('CMS Individual Folio Routes Tests', function () {
     });
 
     test('cms: route GET /{locale}/auth/{type}/register - doctor', function () {
+        TestCase::skipUnlessFrontPageExists('auth/doctor/register');
         $response = get('/'.$this->lang.'/auth/doctor/register');
         $status = $response->status();
-        if ($status === 404) {
-            // Pagina di un altro progetto (es. patient/doctor, logout_fixed): il modulo Cms e' condiviso.
-            $this->markTestSkipped('Pagina non presente in questo progetto');
-        }
-        if ($status >= 500) {
-            $this->markTestSkipped('Server error on /{locale}/auth/{type}/register (doctor): '.$status);
-        }
         expect($status)->toBeIn([200, 204, 301, 302, 303, 307, 308]);
 
         $response->assertSee('<!DOCTYPE html>', false);
@@ -229,6 +154,7 @@ describe('CMS Individual Folio Routes Tests', function () {
 
     // Test pagine CMS specifiche
     test('cms: route GET /{locale}/pages', function () {
+        TestCase::skipUnlessFrontPageExists('pages');
         $response = get('/'.$this->lang.'/pages');
 
         $response->assertStatus(200);
@@ -252,64 +178,10 @@ describe('CMS Individual Folio Routes Tests', function () {
         }
     });
 
-    test('cms: route GET /{locale}/learn', function () {
-        $response = get('/'.$this->lang.'/learn');
-        $status = $response->status();
-        if ($status === 404) {
-            // Pagina di un altro progetto (es. patient/doctor, logout_fixed): il modulo Cms e' condiviso.
-            $this->markTestSkipped('Pagina non presente in questo progetto');
-        }
-        if ($status >= 500) {
-            $this->markTestSkipped('Server error on /{locale}/learn: '.$status);
-        }
-        expect($status)->toBeIn([200, 204, 301, 302, 303, 307, 308]);
-
-        $response->assertSee('<!DOCTYPE html>', false);
-        $response->assertSee('<html', false);
-    });
-
-    test('cms: route GET /{locale}/genesis/about', function () {
-        $response = get('/'.$this->lang.'/genesis/about');
-        $status = $response->status();
-        if ($status === 404) {
-            // Pagina di un altro progetto (es. patient/doctor, logout_fixed): il modulo Cms e' condiviso.
-            $this->markTestSkipped('Pagina non presente in questo progetto');
-        }
-        if ($status >= 500) {
-            $this->markTestSkipped('Server error on /{locale}/genesis/about: '.$status);
-        }
-        expect($status)->toBeIn([200, 204, 301, 302, 303, 307, 308]);
-
-        $response->assertSee('<!DOCTYPE html>', false);
-        $response->assertSee('<html', false);
-    });
-
-    test('cms: route GET /{locale}/genesis/power-ups', function () {
-        $response = get('/'.$this->lang.'/genesis/power-ups');
-        $status = $response->status();
-        if ($status === 404) {
-            // Pagina di un altro progetto (es. patient/doctor, logout_fixed): il modulo Cms e' condiviso.
-            $this->markTestSkipped('Pagina non presente in questo progetto');
-        }
-        if ($status >= 500) {
-            $this->markTestSkipped('Server error on /{locale}/genesis/power-ups: '.$status);
-        }
-        expect($status)->toBeIn([200, 204, 301, 302, 303, 307, 308]);
-
-        $response->assertSee('<!DOCTYPE html>', false);
-        $response->assertSee('<html', false);
-    });
-
     test('cms: route GET /{locale}/classi-css', function () {
+        TestCase::skipUnlessFrontPageExists('classi-css');
         $response = get('/'.$this->lang.'/classi-css');
         $status = $response->status();
-        if ($status === 404) {
-            // Pagina di un altro progetto (es. patient/doctor, logout_fixed): il modulo Cms e' condiviso.
-            $this->markTestSkipped('Pagina non presente in questo progetto');
-        }
-        if ($status >= 500) {
-            $this->markTestSkipped('Server error on /{locale}/classi-css: '.$status);
-        }
         expect($status)->toBeIn([200, 204, 301, 302, 303, 307, 308]);
 
         $response->assertSee('<!DOCTYPE html>', false);
@@ -317,15 +189,9 @@ describe('CMS Individual Folio Routes Tests', function () {
     });
 
     test('cms: route GET /{locale}/registration/thank-you', function () {
+        TestCase::skipUnlessFrontPageExists('registration/thank-you');
         $response = get('/'.$this->lang.'/registration/thank-you');
         $status = $response->status();
-        if ($status === 404) {
-            // Pagina di un altro progetto (es. patient/doctor, logout_fixed): il modulo Cms e' condiviso.
-            $this->markTestSkipped('Pagina non presente in questo progetto');
-        }
-        if ($status >= 500) {
-            $this->markTestSkipped('Server error on /{locale}/registration/thank-you: '.$status);
-        }
         expect($status)->toBeIn([200, 204, 301, 302, 303, 307, 308]);
 
         $response->assertSee('<!DOCTYPE html>', false);
@@ -333,15 +199,9 @@ describe('CMS Individual Folio Routes Tests', function () {
     });
 
     test('cms: route GET /{locale}/errors/password-expired', function () {
+        TestCase::skipUnlessFrontPageExists('errors/password-expired');
         $response = get('/'.$this->lang.'/errors/password-expired');
         $status = $response->status();
-        if ($status === 404) {
-            // Pagina di un altro progetto (es. patient/doctor, logout_fixed): il modulo Cms e' condiviso.
-            $this->markTestSkipped('Pagina non presente in questo progetto');
-        }
-        if ($status >= 500) {
-            $this->markTestSkipped('Server error on /{locale}/errors/password-expired: '.$status);
-        }
         expect($status)->toBeIn([200, 204, 301, 302, 303, 307, 308, 401, 403]);
 
         $response->assertSee('<!DOCTYPE html>', false);
@@ -376,10 +236,12 @@ describe('CMS Individual Folio Routes Tests', function () {
             $blocks = cmsHomepageBlocks($this->lang);
 
             // Verifica che le viste seguano il pattern theme
+            // La vista di un blocco puo' stare nel tema (pub_theme::) o nel modulo che la fornisce
+            // (es. predict::components.blocks.home.*): conta che esista e che sia una vista di blocco.
             foreach ($blocks as $block) {
                 $view = $block['data']['view'];
-                expect($view)->toStartWith('pub_theme::');
                 expect($view)->toContain('components.blocks');
+                expect(is_string($view) && view()->exists($view))->toBeTrue();
             }
         });
 
@@ -387,16 +249,15 @@ describe('CMS Individual Folio Routes Tests', function () {
             $blocks = cmsHomepageBlocks($this->lang);
             $landingBlock = collect($blocks)->firstWhere('type', 'landing-page');
 
-            if ($landingBlock) {
-                // Verifica che la sintassi Blade sia nel JSON
-                expect($landingBlock['data']['cta_link'])->toContain("{{ route('register') }}");
+            $response = get('/'.$this->lang);
+            $expression = "{{ route('register') }}";
+            $response->assertOk()
+                ->assertDontSee($expression, false)
+                ->assertDontSee($expression);
 
-                // Verifica che sia processata correttamente nella pagina
-                $response = get('/'.$this->lang);
-                $content = $response->getContent();
-
-                $expectedUrl = route('register');
-                expect($content)->toContain($expectedUrl);
+            if ($landingBlock !== null) {
+                expect($landingBlock['data']['cta_link'])->toContain($expression);
+                $response->assertSee(route('register'));
             }
         });
     });

@@ -13,6 +13,10 @@ use Spatie\QueueableAction\QueueableAction;
  *
  * Questa action crea un nuovo client OAuth2 con le configurazioni specificate.
  * Invocazione: app(CreateClientAction::class)->execute(...)
+ *
+ * @see docs/contracts/oauth-client-e-token.md
+ *
+ * @contract docs/contracts/oauth-client-e-token.md
  */
 class CreatePersonalAccessClientAction
 {

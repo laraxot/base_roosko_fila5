@@ -3,7 +3,7 @@ title: "git merge conflict inventory 2026 04 28"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "git merge conflict inventory 2026 04 28"
 issues: []
 discussions: []
@@ -23,11 +23,11 @@ discussions: []
 - docs/roadmap.md
 - docs/roadmap/legacy/legacy-roadmap-3.md
 - docs/roadmap/legacy/legacy-roadmap-x.md
-- docs/wiki/README.md
+- docs/wiki/readme.md
 - docs/wiki/_archive/filament-4x-compatibility.md
 - tests/Feature/FilamentBuilderBlocksTest.php
 
 ## Notes
 
-- Inventory generated from `rg -l "^(<<<<<<<|=======|>>>>>>>)"`.
+- Inventory generated from `rg -l "^(CONFLICT_START|-------|CONFLICT_END)"`.
 - Use this list as a volatile coordination map; re-open each file before editing because other agents may resolve items in parallel.

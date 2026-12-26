@@ -6,6 +6,9 @@ namespace Modules\Xot\Actions\String;
 
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Genera una password pronunciabile con lettere, una cifra e un simbolo, con sorgente CSPRNG.
+ */
 class GetPronounceablePasswordAction
 {
     use QueueableAction;

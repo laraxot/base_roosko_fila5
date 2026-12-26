@@ -15,6 +15,14 @@ return [
         'icon' => 'heroicon-o-document',
     ],
     'fields' => [
+        'seo' => [
+            'label' => 'How it looks on Google',
+            'helper_text' => 'Title and description in search results. Empty: the page title and its first text.',
+        ],
+        'schema_type' => [
+            'label' => 'Page type (structured data)',
+            'helper_text' => 'List = CollectionPage, About = AboutPage, Contact = ContactPage. Empty: decided by the site.',
+        ],
         'id' => [
             'label' => 'ID',
             'placeholder' => 'Page ID',
@@ -44,17 +52,17 @@ return [
             'description' => '',
         ],
         'meta_title' => [
-            'label' => 'Meta Title',
+            'label' => 'Title for Google',
             'placeholder' => 'Meta title for SEO',
             'tooltip' => '',
-            'helper_text' => '',
+            'helper_text' => 'Max ~60 characters, without the site name (added automatically). Different for every page.',
             'description' => '',
         ],
         'meta_description' => [
-            'label' => 'Meta Description',
+            'label' => 'Description for Google',
             'placeholder' => 'Meta description for SEO',
             'tooltip' => '',
-            'helper_text' => '',
+            'helper_text' => '1-2 sentences, max ~155 characters: what the visitor finds on the page. Different for every page.',
             'description' => '',
         ],
         'status' => [

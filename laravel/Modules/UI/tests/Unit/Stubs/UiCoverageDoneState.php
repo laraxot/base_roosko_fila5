@@ -12,7 +12,7 @@ final class UiCoverageDoneState implements StateContract
 {
     /** @param array<array-key, mixed>|Model|string|null $record */
     /**
-     * @param Model|array<string, mixed>|string|null $record
+     * @param  Model|array<string, mixed>|string|null  $record
      */
     public function __construct(
         public Model|array|string|null $record = null,
@@ -66,7 +66,7 @@ final class UiCoverageDoneState implements StateContract
     }
 
     /**
-     * @param array<string, mixed> $data
+     * @param  array<string, mixed>  $data
      */
     public function modalActionByRecord(Model $record, array $data): void
     {

@@ -6,6 +6,7 @@ namespace Modules\Gdpr\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Modules\Gdpr\Models\Consent;
+use Modules\Xot\Datas\XotData;
 
 /**
  * @extends Factory<Consent>
@@ -26,12 +27,12 @@ class ConsentFactory extends Factory
      */
     public function definition(): array
     {
-        // Colonne reali di `consents`, come le scrive SaveGdprConsentsAction (user_id + user_type, `type` = trattamento,
-        // `accepted_at`): le chiavi subject_type / consent_type / accepted non esistono e facevano fallire ogni insert.
+        $userId = fake()->uuid();
+
         return [
-            'subject_id' => fake()->uuid(),
-            'user_id' => fake()->uuid(),
-            'user_type' => 'Modules\User\Models\User',
+            'user_id' => $userId,
+            'user_type' => XotData::make()->getUserClass(),
+            'subject_id' => $userId,
             'type' => 'privacy_policy',
             'accepted_at' => now(),
             'ip_address' => '127.0.0.1',

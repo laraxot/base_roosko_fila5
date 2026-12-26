@@ -9,7 +9,5 @@ use Modules\Xot\Models\Cache as CacheModel;
 
 final class XotResPageStub extends ResourceXotBasePage
 {
-    protected string $view = 'xot::filament.pages.stub';
-
     public static ?string $model = CacheModel::class;
 }

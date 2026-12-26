@@ -22,28 +22,18 @@ declare(strict_types=1);
             {{ $this->form }}
         </div>
 
-        @if (Route::has('password.request'))
-            <div class="flex justify-end">
-                <a href="{{ route('password.request') }}" class="text-sm font-medium transition-colors duration-200" style="color: #1E5A96;">
-                    {{ __('user::auth.login.forgot_password.text') }}
-                </a>
-            </div>
-        @endif
+        {{-- Niente Route::has(): non vede i nomi delle pagine Folio, e il link spariva sempre. --}}
+        <div class="flex justify-end">
+            <a href="{{ route('password.request') }}" class="inline-flex min-h-[44px] items-center text-sm font-medium underline underline-offset-4" style="color: #1E5A96;">
+                {{ __('user::auth.login.forgot_password.text') }}
+            </a>
+        </div>
 
-        <!--
-            Submit Button - Colori espliciti per visibilità (WCAG AA).
-            Era: background: url('/vendor/geo/img/btn/submit-button-bg.svg') — asset mai esistito
-            nel repo (404), lasciava testo bianco su sfondo trasparente = invisibile.
-            Fix: colore solido esplicito, stesso brand color dei link sopra (#1E5A96).
-        -->
         <button
             type="submit"
             wire:loading.attr="disabled"
-            wire:loading.attr="aria-busy"
             wire:target="save"
-            aria-describedby="login-submit-status"
-            class="w-full py-3 px-5 rounded-xl font-semibold text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 ease-in-out shadow-sm hover:shadow-md transform hover:scale-[1.02] active:scale-[1.00] flex justify-center items-center gap-2 group focus:outline-none focus:ring-4 focus:ring-[#1E5A96]/30 motion-reduce:transition-none motion-reduce:transform-none"
-            style="background: linear-gradient(135deg, #1E5A96 0%, #164675 100%);"
+            class="flex min-h-[44px] w-full items-center justify-center rounded-lg bg-primary-700 px-4 py-3 font-semibold text-white hover:bg-primary-800 disabled:opacity-50"
         >
             <span wire:loading wire:target="save" class="flex items-center gap-2" role="status" aria-live="polite">
                 <x-filament::icon icon="heroicon-o-arrow-path" class="animate-spin h-5 w-5" aria-hidden="true" />
@@ -55,9 +45,6 @@ declare(strict_types=1);
                 <x-filament::icon icon="heroicon-o-arrow-right" class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
             </div>
         </button>
-        <span id="login-submit-status" class="sr-only" wire:loading wire:target="save" role="status" aria-live="polite">
-            {{ __('user::auth.login.logging_in.text') }}
-        </span>
     </form>
 
     @php
@@ -78,7 +65,7 @@ declare(strict_types=1);
             <div class="w-full border-t border-gray-200"></div>
         </div>
         <div class="relative flex justify-center text-sm font-medium leading-6">
-            <span class="bg-white px-4 text-gray-400 font-normal italic">
+            <span class="bg-white px-4 text-gray-700">
                 {{ __('user::auth.login.or_continue_with.text') }}
             </span>
         </div>
@@ -119,9 +106,9 @@ declare(strict_types=1);
     @endif
 
     <!-- Register CTA -->
-    @if (Route::has('register'))
+    @if (app(\Modules\User\Actions\Auth\IsPublicRegistrationEnabledAction::class)->execute())
         <div class="text-center pt-4">
-            <p class="text-sm text-gray-500">
+            <p class="text-sm text-gray-700">
                 {{ __('user::auth.login.no_account.text') }}
                 <a href="{{ route('register') }}" class="font-semibold transition-colors duration-200 ml-1" style="color: #1E5A96;">
                     {{ __('user::auth.login.create_account.text') }}

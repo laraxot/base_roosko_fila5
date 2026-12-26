@@ -20,7 +20,7 @@ related:
 ## Pest + PHPStan L10
 
 - `uses(Modules\Activity\Tests\TestCase::class)`
-- Assertion: `PHPUnit\Framework\Assert::assert*` — **no** `expect()` ([phpstan-pest-discipline](phpstan-pest-discipline.md))
+- Assertion: `PHPUnit\Framework\Assert::assert*` — **no** `expect()` ([phpstan-pest-discipline](../reference/raccolta-verifiche-parte-d.md#phpstan-pest-discipline-6fe2823c5f))
 - `UserFactory::new()->createOne()` per tipi non-null
 
 ## Quality gate

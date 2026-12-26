@@ -12,6 +12,7 @@ use Modules\Gdpr\Tests\TestCase;
 uses(TestCase::class);
 
 beforeEach(function (): void {
+    config(['auth.registration_enabled' => true]);
     /* @var \Modules\Gdpr\Tests\TestCase $this */
     LaravelLocalization::setLocale('en');
     app()->setLocale('en');

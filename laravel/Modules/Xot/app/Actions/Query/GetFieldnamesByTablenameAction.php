@@ -9,6 +9,9 @@ use Illuminate\Support\Facades\Schema;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
+/**
+ * Restituisce i nomi delle colonne di una tabella su una connessione indicata.
+ */
 final class GetFieldnamesByTablenameAction
 {
     use QueueableAction;

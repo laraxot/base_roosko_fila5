@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\UI\Filament\Forms\Components;
 
+use BladeUI\Icons\Factory;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
 use Filament\Schemas\Components\Utilities\Get;
@@ -31,7 +32,9 @@ class IconPicker extends XotBaseTextInput
 
         $this->suffixAction(
             Action::make('icon')
-                ->icon(static fn (?string $state) => $state)
+                // Il valore puo' essere un'emoji o un nome di icona inesistente (es. categorie con ⚽): mostrarlo come
+                // icona SVG mandava la pagina in 500 ("Svg by name ... not found"). Si usa solo se l'icona esiste.
+                ->icon(static fn (?string $state): string => self::existingIcon($state))
                 ->schema([
                     Select::make('pack')
                         ->options(static function () use ($packs): array {
@@ -71,5 +74,20 @@ class IconPicker extends XotBaseTextInput
                     $set('icon', $data['newstate']);
                 }),
         );
+    }
+
+    public static function existingIcon(?string $state): string
+    {
+        $fallback = 'heroicon-o-photo';
+        if (! \is_string($state) || $state === '' || \Safe\preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)+$/', $state) !== 1) {
+            return $fallback;
+        }
+        try {
+            app(Factory::class)->svg($state);
+
+            return $state;
+        } catch (\Throwable) {
+            return $fallback;
+        }
     }
 }

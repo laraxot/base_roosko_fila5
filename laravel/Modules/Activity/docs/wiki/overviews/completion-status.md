@@ -49,7 +49,7 @@ Assert::assertInstanceOf(User::class, $user);
 // Eccezioni: try/catch, non test()->throws() (PHPStan function.void)
 ```
 
-Dettaglio: [phpstan-pest-discipline](../concepts/phpstan-pest-discipline.md).
+Dettaglio: [phpstan-pest-discipline](../reference/raccolta-verifiche-parte-d.md#phpstan-pest-discipline-6fe2823c5f).
 
 ## Da completare
 

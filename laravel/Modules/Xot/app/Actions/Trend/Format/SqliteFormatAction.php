@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Actions\Trend\Format;
 
+/**
+ * Formato data SQLite per il trend, come `Trend\Adapters\SqliteAdapter` ma con `InvalidArgumentException`.
+ */
 class SqliteFormatAction extends BaseFormatAction
 {
     #[\Override]

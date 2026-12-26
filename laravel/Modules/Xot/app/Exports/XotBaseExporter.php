@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Exports;
 
+use Filament\Actions\Exports\Downloaders\Contracts\Downloader;
+use Filament\Actions\Exports\Enums\Contracts\ExportFormat as ExportFormatInterface;
+use Filament\Actions\Exports\Enums\ExportFormat;
 use Filament\Actions\Exports\ExportColumn;
 use Filament\Actions\Exports\Exporter;
 use Filament\Actions\Exports\Models\Export;
@@ -13,6 +16,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use Modules\Lang\Actions\TransArrayAction;
+use Modules\Xot\Actions\Export\GetEffectiveTableFiltersAction;
 use Modules\Xot\Actions\GetTransKeyAction;
 use OpenSpout\Common\Entity\Cell;
 use OpenSpout\Common\Entity\Row;
@@ -59,6 +63,28 @@ abstract class XotBaseExporter extends Exporter
      * Escape del CSV intermedio (writer e reader devono coincidere).
      */
     public const string CSV_ESCAPE = '';
+
+    /**
+     * Solo XLSX, dove il testo resta testo. Il CSV di Filament uscirebbe con le formule attive: per offrirlo serve
+     * prima `ExportColumn::preventFormulaInjection()` sulle colonne.
+     *
+     * @return array<ExportFormat>
+     */
+    #[\Override]
+    public function getFormats(): array
+    {
+        return [ExportFormat::Xlsx];
+    }
+
+    /**
+     * Il formato arriva dalla query string del download, fuori dalla firma: chiedere `csv` non deve consegnare il
+     * file intermedio.
+     */
+    #[\Override]
+    public static function getDownloader(ExportFormatInterface $format): Downloader
+    {
+        return parent::getDownloader(ExportFormat::Xlsx);
+    }
 
     /**
      * Relation caricate se esistono sul model: `ratings_by_id` le legge entrambe.
@@ -142,9 +168,15 @@ abstract class XotBaseExporter extends Exporter
             return [];
         }
 
+        // SSoT filtri export (applied + deferred + query anni) — ADR Xot 0043 / 0042.
+        $filters = app(GetEffectiveTableFiltersAction::class)->execute(
+            $livewire,
+            $livewire->getFilteredSortedTableQuery(),
+        );
+
         return static::resolveColumns(
             $livewire->getResource(),
-            $livewire->tableFilters ?? [],
+            $filters,
             $livewire::class,
         );
     }

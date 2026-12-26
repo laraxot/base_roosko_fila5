@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Illuminate\Support\Str;
 use Modules\Notify\Models\InboundEmail;
 use Modules\Notify\Tests\TestCase;
 use PHPUnit\Framework\Assert;
@@ -19,7 +20,7 @@ test('inbound webhook rejects requests without valid token', function (): void {
         'To' => 'noreply@fixcity.eu',
         'Subject' => 'Test',
     ])->assertUnauthorized();
-});
+})->group('NOTIFY-INBOUND-INV-1');
 
 test('inbound webhook rejects requests when token is not configured', function (): void {
     config(['notify.notify.inbound_token' => null]);
@@ -28,7 +29,7 @@ test('inbound webhook rejects requests when token is not configured', function (
         'MessageID' => 'abc@postmarkapp.com',
         'From' => 'sender@example.com',
     ])->assertUnauthorized();
-});
+})->group('NOTIFY-INBOUND-INV-1');
 
 test('inbound webhook stores postmark payload', function (): void {
     $response = $this->postJson('/api/inbound/postmark/test-secret-token', [
@@ -70,4 +71,21 @@ test('inbound webhook is idempotent on message id', function (): void {
     $this->postJson('/api/inbound/postmark/test-secret-token', array_merge($payload, ['Subject' => 'Due']))->assertOk();
 
     expect(InboundEmail::query()->where('message_id', 'dup-1@postmarkapp.com')->count())->toBe(1);
-});
+})->group('NOTIFY-INBOUND-INV-2');
+
+test('inbound webhook keeps every email without message id', function (): void {
+    $sender = 'senza-id-'.Str::uuid()->toString().'@example.com';
+
+    foreach (['Uno', 'Due'] as $subject) {
+        $this->post('/api/inbound/mailgun/test-secret-token', [
+            'sender' => $sender,
+            'recipient' => 'noreply@example.com',
+            'subject' => $subject,
+            'body-plain' => 'Testo '.$subject,
+        ])->assertOk();
+    }
+
+    $subjects = InboundEmail::query()->where('from_email', $sender)->pluck('subject')->sort()->values()->all();
+
+    expect($subjects)->toBe(['Due', 'Uno']);
+})->group('NOTIFY-INBOUND-INV-5');

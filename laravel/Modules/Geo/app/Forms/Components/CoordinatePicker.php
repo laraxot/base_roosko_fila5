@@ -24,8 +24,6 @@ class CoordinatePicker extends Field
 
     public bool $enableReverseGeocoding = false;
 
-    protected string $view = 'geo::filament.forms.components.coordinate-picker';
-
     protected ?float $latitude = null;
 
     protected ?float $longitude = null;

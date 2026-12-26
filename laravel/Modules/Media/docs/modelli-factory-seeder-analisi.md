@@ -9,7 +9,7 @@ created: 2026-07-14
 updated: 2026-07-14
 qmd: "modelli factory seeder analisi"
 related:
-  - "./webm.md"
+  - "wiki/reference/raccolta-funzionalita-parte-b.md#webm-fb8ae4fe9f"
 ---
 
 
@@ -215,9 +215,9 @@ Tutti i file factory devono essere validati con PHPStan livello 9:
 - Modulo sanitario legacy - Documenti medici
 ---
 - [SaluteOra Module](../../SaluteOra/docs/modelli_factory_seeder_analisi.md) - Documenti medici
-- [User Module](../../User/docs/modelli_factory_seeder_analisi.md) - Avatar e documenti utente
-- [Cms Module](../../Cms/docs/modelli_factory_seeder_analisi.md) - Contenuti multimediali
-- [Notify Module](../../Notify/docs/modelli_factory_seeder_analisi.md) - Allegati notifiche
+- [User Module](../../User/docs/wiki/reference/raccolta-strumenti.md#modelli-factory-seeder-analisi-c46c4fa77f) - Avatar e documenti utente
+- [Cms Module](../../Cms/docs/wiki/reference/raccolta-architettura.md#modelli-factory-seeder-analisi-c46c4fa77f) - Contenuti multimediali
+- [Notify Module](../../Notify/docs/wiki/reference/raccolta-architettura.md#modelli-factory-seeder-analisi-c46c4fa77f) - Allegati notifiche
 
 ### Librerie e Servizi
 - [Intervention Image](http://image.intervention.io/) - Image processing

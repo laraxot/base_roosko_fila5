@@ -1,8 +1,22 @@
 {
     "name": "Media",
     "alias": "media",
-    "description": "",
-    "keywords": [],
+    "description": "Modulo Media Laraxot: file, documenti e firma, upload, immagini Intervention, video FFmpeg, storage S3/CDN e libreria Filament 5.",
+    "keywords": [
+        "media",
+        "documents",
+        "file-upload",
+        "storage",
+        "images",
+        "video",
+        "ffmpeg",
+        "intervention-image",
+        "s3",
+        "laravel",
+        "laravel-module",
+        "filament-5",
+        "laraxot"
+    ],
     "priority": 0,
     "providers": [
         "Modules\\Media\\Providers\\MediaServiceProvider",

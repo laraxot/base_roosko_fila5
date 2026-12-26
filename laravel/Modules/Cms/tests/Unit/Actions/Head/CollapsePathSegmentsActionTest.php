@@ -5,7 +5,10 @@ declare(strict_types=1);
 namespace Modules\Cms\Tests\Unit\Actions\Head;
 
 use Modules\Cms\Actions\Head\CollapsePathSegmentsAction;
+use Modules\Cms\Tests\TestCase;
 use PHPUnit\Framework\Assert;
+
+uses(TestCase::class);
 
 test('a path is reduced to the form the router serves', function (string $path, string $expected): void {
     Assert::assertSame($expected, (new CollapsePathSegmentsAction)->execute($path), $path);

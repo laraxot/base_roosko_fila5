@@ -147,6 +147,12 @@ return [
         'save' => [
             'icon' => 'save',
         ],
+        'profile' => [
+            'label' => 'Profilo',
+        ],
+        'logout' => [
+            'label' => 'Esci',
+        ],
     ],
     'title' => 'Ambiente',
     'sections' => [

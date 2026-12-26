@@ -18,7 +18,8 @@ final class SocialiteUserWithRawFixture implements SocialiteUserContract
         private readonly ?string $name,
         private readonly ?string $email,
         private readonly array $raw = [],
-    ) {}
+    ) {
+    }
 
     public function getId(): string
     {

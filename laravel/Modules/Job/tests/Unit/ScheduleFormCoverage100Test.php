@@ -42,7 +42,7 @@ describe('ScheduleForm coverage', function (): void {
 
         /** @var MockInterface&GetCommandsAction $action */
         $action = Mockery::mock(GetCommandsAction::class);
-        expectMethod($action, 'execute')->andReturn($commands);
+        TestCase::singleExpectation($action, 'execute')->andReturn($commands);
         app()->instance(GetCommandsAction::class, $action);
 
         $schema = (new ScheduleForm)->getFormSchema();

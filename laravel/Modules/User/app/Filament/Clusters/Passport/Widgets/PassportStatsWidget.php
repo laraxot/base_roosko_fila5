@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Modules\User\Filament\Clusters\Passport\Widgets;
 
 use Filament\Widgets\StatsOverviewWidget\Stat;
-use Laravel\Passport\Passport as LaravelPassport;
 use Modules\User\Filament\Clusters\Passport;
 use Modules\User\Filament\Clusters\Passport\Resources\OauthAccessTokenResource;
 use Modules\User\Filament\Clusters\Passport\Resources\OauthClientResource;
@@ -29,18 +28,17 @@ class PassportStatsWidget extends XotBaseStatsOverviewWidget
     #[\Override]
     protected function getStats(): array
     {
-        $clientModel = LaravelPassport::clientModel();
-        $tokenModel = LaravelPassport::tokenModel();
-        $refreshTokenModel = LaravelPassport::refreshTokenModel();
-
-        $clientsTotal = $clientModel::query()->count();
-        $tokensTotal = $tokenModel::query()->count();
-        $tokensRevoked = $tokenModel::query()->where('revoked', true)->count();
-        $tokensValid = $tokenModel::query()
+        // Dalle query delle risorse, gia' ristrette a chi guarda: i conteggi
+        // nudi sui modelli sommavano client e token di ogni gestore
+        // (laraxot/module_quaeris_fila5#163, #72).
+        $clientsTotal = OauthClientResource::getEloquentQuery()->count();
+        $tokensTotal = OauthAccessTokenResource::getEloquentQuery()->count();
+        $tokensRevoked = OauthAccessTokenResource::getEloquentQuery()->where('revoked', true)->count();
+        $tokensValid = OauthAccessTokenResource::getEloquentQuery()
             ->where('revoked', false)
             ->where('expires_at', '>', now())
             ->count();
-        $refreshTokensTotal = $refreshTokenModel::query()->count();
+        $refreshTokensTotal = OauthRefreshTokenResource::getEloquentQuery()->count();
 
         return [
             Stat::make(__('user::passport.stats.clients_total'), (string) $clientsTotal)

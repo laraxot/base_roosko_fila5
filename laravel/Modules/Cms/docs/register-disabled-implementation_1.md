@@ -176,7 +176,7 @@ Per aggiornamenti futuri:
 
 ## Collegamenti
 
-- [Sistema Content Blocks](./content_blocks_system.md)
+- [Sistema Content Blocks](wiki/reference/raccolta-funzionalita-parte-b.md#content-blocks-system-7505df7b83)
 - [Architettura Content Blocks](./content_blocks_architecture.md)
 - [Documentazione Filament Builder](https://filamentphp.com/docs/3.x/forms/fields/builder)
 

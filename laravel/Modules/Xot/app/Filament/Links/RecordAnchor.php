@@ -96,6 +96,35 @@ final class RecordAnchor
         return is_string($path) ? $path : null;
     }
 
+    /**
+     * Dove torna una pagina "di lavoro su un record" (compila, assenze…): l'elenco come l'utente l'ha lasciato
+     * (pagina, filtri) con l'ancora del record. Ordine: `return_to` esplicito → pagina precedente se e' l'elenco →
+     * `return_to` portato dalla pagina precedente della stessa resource (view/edit) → elenco + ancora.
+     * Ogni candidato passa da {@see resolveReturnTo()} (solo URL interni).
+     *
+     * @see Modules/Ptv/docs/adr/0010-indietro-torna-alla-riga-dell-elenco.md
+     */
+    public static function returnUrl(?string $returnTo, ?string $previousUrl, string $indexUrl, int|string $key): string
+    {
+        $candidates = [$returnTo];
+        $previous = self::previousWithinResource($previousUrl, $indexUrl);
+        if ($previous !== null) {
+            $isIndex = self::pathOf($previous) === self::pathOf($indexUrl);
+            parse_str(explode('?', explode('#', $previous, 2)[0], 2)[1] ?? '', $query);
+            $nested = $query[self::RETURN_TO_PARAMETER] ?? null;
+            $candidates[] = $isIndex ? $previous : (is_string($nested) ? $nested : null);
+        }
+
+        foreach ($candidates as $candidate) {
+            $resolved = self::resolveReturnTo($candidate, $key);
+            if ($resolved !== null) {
+                return $resolved;
+            }
+        }
+
+        return self::appendTo($indexUrl, $key);
+    }
+
     public static function resolveReturnTo(?string $returnTo, int|string $key): ?string
     {
         if (! is_string($returnTo) || $returnTo === '' || preg_match(self::UNSAFE_URL_CHARACTERS, $returnTo) === 1) {

@@ -6,6 +6,9 @@ namespace Modules\Xot\Actions\File;
 
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Copia il file Blade di una vista in un'altra vista, risolvendo entrambi i nomi in percorsi.
+ */
 class ViewCopyAction
 {
     use QueueableAction;

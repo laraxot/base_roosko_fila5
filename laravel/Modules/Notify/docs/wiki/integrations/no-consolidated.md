@@ -7,7 +7,7 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
-updated: 2026-08-24
+updated: 2026-11-23
 status: draft
 ---
 
@@ -41,9 +41,9 @@ Consolidated from **35** individual files.
 - [Guida Completa ai Provider di Notifiche ](#notification-providers)
 - [Notification System](#notification-system)
 - [Notification System Behavior](#notification_behavior)
-- [<<<<<<< HEAD](#notification_channels_implementation)
+- [Notification Channels Implementation](#notification_channels_implementation)
 - [Errori Comuni nelle Notifiche](#notification_errors)
-- [<<<<<<< HEAD](#notification_providers_guide)
+- [Notification Providers Guide](#notification_providers_guide)
 - [Sistema di Notifiche](#notifications-system)
 - [https://medium.com/@peterhrobar/push-notifications-with-laravel-61049ab9aec6](#notifications)
 - [Sistemazione e Miglioramenti File Traduzione send_email.php - Modulo Notify](#notify-send-email-translations-improvements)
@@ -669,7 +669,7 @@ This keeps the HTTP surface in Folio (the correct location) while the business l
 ## Related
 
 - CLAUDE.md rule 1: "NEVER use traditional controllers or routes in web.php/api.php for front office"
-- `laravel/CLAUDE.md` rule 2: Architecture frontend: NO Controller, NO Routes in web.php
+- `laravel/Modules/Geo/docs/root-md-files/claude.md` rule 2: Architecture frontend: NO Controller, NO Routes in web.php
 - Folio routing docs: `Themes/Meetup/docs/folio-pages-json-only-rule.md`
 
 ---
@@ -763,7 +763,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -1157,7 +1157,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -1474,7 +1474,7 @@ L'utilizzo di Queueable Actions e componenti Blade di Filament garantisce:
 
 ## notification-behavior-1
 
-*Consolidated from: `notification-behavior.md`*
+*Consolidated from: `notification-behavior-2.md`*
 
 title: "Notification System Behavior"
 type: concept
@@ -1489,7 +1489,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -1582,13 +1582,13 @@ public function via($notifiable)
 - [Laravel Notification Channels](https://laravel.com/docs/notifications#specifying-delivery-channels)
 - [Laravel Notification Routing](https://laravel.com/docs/notifications#routing-notifications)
 - [Notification Best Practices](best-practices.md)
-- [Notification Best Practices](../../best-practices.md)
+- [Notification Best Practices](../reference/raccolta-conoscenza.md#best-practices-85c42c903f)
 
 ---
 
 ## notification-behavior
 
-*Consolidated from: `notification-behavior.md`*
+*Consolidated from: `notification-behavior-2.md`*
 
 
 ## Notification Channels Behavior
@@ -1671,7 +1671,7 @@ public function via($notifiable)
 - [Laravel Notification Channels](https://laravel.com/docs/notifications#specifying-delivery-channels)
 - [Laravel Notification Routing](https://laravel.com/docs/notifications#routing-notifications)
 - [Notification Best Practices](best-practices.md)
-- [Notification Best Practices](../../best-practices.md)
+- [Notification Best Practices](../reference/raccolta-conoscenza.md#best-practices-85c42c903f)
 
 ---
 
@@ -1823,7 +1823,7 @@ After implementation, users can:
 
 ## notification-channels-implementation-1
 
-*Consolidated from: `notification-channels-implementation.md`*
+*Consolidated from: `notification-channels-implementation-2.md`*
 
 
 Questo documento descrive l'architettura e l'implementazione dei canali di notifica nel progetto <nome progetto>, con particolare attenzione al pattern Factory utilizzato.
@@ -1975,17 +1975,17 @@ L'implementazione dei canali di notifica  segue un'architettura coerente e ben s
 ## Collegamenti a Documentazione Correlata
 - [Modulo di Notifica](./index.md)
 - [Panoramica dell'Architettura](./architecture.md)
-- [Modelli di Email](./EMAIL_TEMPLATES.md)
-- [Implementazione SMS](./SMS_IMPLEMENTATION.md)
-- [Modelli di Email](../../email_templates.md)
-- [Implementazione SMS](../../sms_implementation.md)
+- [Modelli di Email](../../email-templates-2.md)
+- [Implementazione SMS](../../sms-implementation-2.md)
+- [Modelli di Email](../../email-templates-2.md)
+- [Implementazione SMS](../../sms-implementation-2.md)
 - [Risoluzione dei Problemi](./TROUBLESHOOTING.md)
 
 ---
 
 ## notification-channels-implementation-2
 
-*Consolidated from: `notification-channels-implementation.md`*
+*Consolidated from: `notification-channels-implementation-2.md`*
 
 title: "Implementazione dei Canali di Notifica"
 type: concept
@@ -2000,7 +2000,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -2163,22 +2163,22 @@ L'implementazione dei canali di notifica  segue un'architettura coerente e ben s
 ## Collegamenti a Documentazione Correlata
 - [Modulo di Notifica](./index.md)
 - [Panoramica dell'Architettura](./architecture.md)
-- [Modelli di Email](./email-templates.md)
-- [Modelli di Email](../../email-templates.md)
-- [Implementazione SMS](./sms-implementation.md)
+- [Modelli di Email](../../email-templates-2.md)
+- [Modelli di Email](../reference/raccolta-funzionalita.md#email-templates-a56a7312f2)
+- [Implementazione SMS](../../sms-implementation-2.md)
 - [Risoluzione dei Problemi](./troubleshooting.md)
 - [Modulo di Notifica](./index.md)
 - [Panoramica dell'Architettura](./architecture.md)
-- [Modelli di Email](./email-templates.md)
-- [Implementazione SMS](./sms-implementation.md)
-- [Modelli di Email](../../email-templates.md)
-- [Implementazione SMS](../../sms-implementation.md)
+- [Modelli di Email](../../email-templates-2.md)
+- [Implementazione SMS](../../sms-implementation-2.md)
+- [Modelli di Email](../reference/raccolta-funzionalita.md#email-templates-a56a7312f2)
+- [Implementazione SMS](../reference/raccolta-funzionalita.md#sms-implementation-49c7779505)
 - [Risoluzione dei Problemi](./troubleshooting.md)
 ---
 
 ## notification-channels-implementation
 
-*Consolidated from: `notification-channels-implementation.md`*
+*Consolidated from: `notification-channels-implementation-2.md`*
 
 
 Questo documento descrive l'architettura e l'implementazione dei canali di notifica nel progetto , con particolare attenzione al pattern Factory utilizzato.
@@ -2332,10 +2332,10 @@ L'implementazione dei canali di notifica  segue un'architettura coerente e ben s
 ## Collegamenti a Documentazione Correlata
 - [Modulo di Notifica](./index.md)
 - [Panoramica dell'Architettura](./architecture.md)
-- [Modelli di Email](./email_templates.md)
-- [Implementazione SMS](./sms_implementation.md)
-- [Modelli di Email](../../email_templates.md)
-- [Implementazione SMS](../../sms_implementation.md)
+- [Modelli di Email](../../email-templates-2.md)
+- [Implementazione SMS](../../sms-implementation-2.md)
+- [Modelli di Email](../../email-templates-2.md)
+- [Implementazione SMS](../../sms-implementation-2.md)
 - [Risoluzione dei Problemi](./troubleshooting.md)
 
 
@@ -2343,7 +2343,7 @@ L'implementazione dei canali di notifica  segue un'architettura coerente e ben s
 
 ## notification-errors-1
 
-*Consolidated from: `notification-errors.md`*
+*Consolidated from: `notification-errors-2.md`*
 
 title: "Errori Comuni nelle Notifiche"
 type: concept
@@ -2358,7 +2358,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -2537,7 +2537,7 @@ class YourNotification extends Notification
 
 ## notification-errors
 
-*Consolidated from: `notification-errors.md`*
+*Consolidated from: `notification-errors-2.md`*
 
 
 ## 1. Errore Destinatario Mancante
@@ -2747,7 +2747,7 @@ Customer List -> Bulk Action -> Modal (Select Template + Channels) -> Submit -> 
     - **Reasoning**: Applies DRY and KISS. The logic to send to *one* record exists in `SendRecordNotificationAction`. The Bulk action should only care about iteration and result aggregation, not the sending implementation details.
 
 Vedi: [DRY Composition Pattern](./dry-composition-pattern.md)
-Vedi: [DRY Composition Pattern](../../dry-composition-pattern.md)
+Vedi: [DRY Composition Pattern](../reference/raccolta-architettura.md#dry-composition-pattern-8985288dba)
 
 ### Estrazione Attributi Contatti (DRY Pattern)
 
@@ -2759,7 +2759,7 @@ Vedi: [DRY Composition Pattern](../../dry-composition-pattern.md)
     - **Reasoning**: DRY + KISS. Logica di estrazione centralizzata in un metodo, wrapper mantengono semantica chiara.
 
 Vedi: [Contact Extraction Pattern](./contact-extraction-pattern.md)
-Vedi: [Contact Extraction Pattern](../../contact-extraction-pattern.md)
+Vedi: [Contact Extraction Pattern](../reference/raccolta-architettura.md#contact-extraction-pattern-d8207a4bd3)
 
 ### Dependency Resolution (Runtime Service Resolution)
 
@@ -2768,14 +2768,14 @@ Vedi: [Contact Extraction Pattern](../../contact-extraction-pattern.md)
     - **Philosophy**: Keep Actions simple, stateless, and serialization-friendly.
 
 Vedi: [Actions Calling Actions Pattern](./actions-calling-actions-pattern.md)
-Vedi: [Actions Calling Actions Pattern](../../actions-calling-actions-pattern.md)
+Vedi: [Actions Calling Actions Pattern](../reference/raccolta-architettura.md#actions-calling-actions-pattern-a3bb435a29)
 
 
 ---
 
 ## notification-providers-guide-1
 
-*Consolidated from: `notification-providers-guide.md`*
+*Consolidated from: `notification-providers-guide-2.md`*
 
 
 Questo documento fornisce una panoramica completa dell'architettura standardizzata per tutti i provider di notifiche supportati nel modulo Notify di <nome progetto>.
@@ -2909,18 +2909,18 @@ Quando si implementa un nuovo provider (es. WhatsApp, Push, ecc.):
 5. **Documentazione**: Mantenere aggiornata la documentazione con nuovi provider
 
 Per implementazioni specifiche, vedere i documenti:
-- [PROVIDER_ACTIONS_ARCHITECTURE.md](./PROVIDER_ACTIONS_ARCHITECTURE.md)
-- [SMS_ACTIONS_PATTERN.md](./SMS_ACTIONS_PATTERN.md)
-- [WHATSAPP_PROVIDER_ARCHITECTURE.md](./WHATSAPP_PROVIDER_ARCHITECTURE.md)
-- [PROVIDER_ACTIONS_ARCHITECTURE.md](../../provider_actions_architecture.md)
-- [SMS_ACTIONS_PATTERN.md](../../sms_actions_pattern.md)
-- [WHATSAPP_PROVIDER_ARCHITECTURE.md](../../whatsapp_provider_architecture.md)
+- [provider-actions-architecture-2.md](../../provider-actions-architecture-2.md)
+- [sms-actions-pattern-2.md](../../sms-actions-pattern-2.md)
+- [whatsapp-provider-architecture-2.md](../../whatsapp-provider-architecture-2.md)
+- [provider-actions-architecture-2.md](../../provider-actions-architecture-2.md)
+- [sms-actions-pattern-2.md](../../sms-actions-pattern-2.md)
+- [whatsapp-provider-architecture-2.md](../../whatsapp-provider-architecture-2.md)
 
 ---
 
 ## notification-providers-guide-2
 
-*Consolidated from: `notification-providers-guide.md`*
+*Consolidated from: `notification-providers-guide-2.md`*
 
 title: "Guida Completa ai Provider di Notifiche"
 type: guide
@@ -2935,7 +2935,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -3085,18 +3085,18 @@ Per implementazioni specifiche, vedere i documenti:
 - [PROVIDER_ACTIONS_architecture.md](./provider-actions-architecture.md)
 - [SMS_ACTIONS_PATTERN.md](./sms-actions-pattern.md)
 - [WHATSAPP_PROVIDER_architecture.md](./whatsapp-provider-architecture.md)
-- [PROVIDER_ACTIONS_architecture.md](../../provider-actions-architecture.md)
-- [SMS_ACTIONS_PATTERN.md](../../sms-actions-pattern.md)
-- [WHATSAPP_PROVIDER_architecture.md](../../whatsapp-provider-architecture.md)
-- [PROVIDER_ACTIONS_architecture.md](../../provider-actions-architecture.md)
-- [SMS_ACTIONS_PATTERN.md](../../sms-actions-pattern.md)
-- [WHATSAPP_PROVIDER_architecture.md](../../whatsapp-provider-architecture.md)
+- [PROVIDER_ACTIONS_architecture.md](../reference/raccolta-architettura.md#provider-actions-architecture-df4db26ef7)
+- [SMS_ACTIONS_PATTERN.md](../reference/raccolta-architettura.md#sms-actions-pattern-ffc962f0a0)
+- [WHATSAPP_PROVIDER_architecture.md](../reference/raccolta-architettura.md#whatsapp-provider-architecture-cd96bce89a)
+- [PROVIDER_ACTIONS_architecture.md](../reference/raccolta-architettura.md#provider-actions-architecture-df4db26ef7)
+- [SMS_ACTIONS_PATTERN.md](../reference/raccolta-architettura.md#sms-actions-pattern-ffc962f0a0)
+- [WHATSAPP_PROVIDER_architecture.md](../reference/raccolta-architettura.md#whatsapp-provider-architecture-cd96bce89a)
 
 ---
 
 ## notification-providers-guide
 
-*Consolidated from: `notification-providers-guide.md`*
+*Consolidated from: `notification-providers-guide-2.md`*
 
 
 Questo documento fornisce una panoramica completa dell'architettura standardizzata per tutti i provider di notifiche supportati nel modulo Notify di .
@@ -3231,12 +3231,12 @@ Quando si implementa un nuovo provider (es. WhatsApp, Push, ecc.):
 5. **Documentazione**: Mantenere aggiornata la documentazione con nuovi provider
 
 Per implementazioni specifiche, vedere i documenti:
-- [PROVIDER_ACTIONS_ARCHITECTURE.md](./PROVIDER_ACTIONS_ARCHITECTURE.md)
-- [SMS_ACTIONS_PATTERN.md](./SMS_ACTIONS_PATTERN.md)
-- [WHATSAPP_PROVIDER_ARCHITECTURE.md](./WHATSAPP_PROVIDER_ARCHITECTURE.md)
-- [PROVIDER_ACTIONS_ARCHITECTURE.md](../../provider_actions_architecture.md)
-- [SMS_ACTIONS_PATTERN.md](../../sms_actions_pattern.md)
-- [WHATSAPP_PROVIDER_ARCHITECTURE.md](../../whatsapp_provider_architecture.md)
+- [provider-actions-architecture-2.md](../../provider-actions-architecture-2.md)
+- [sms-actions-pattern-2.md](../../sms-actions-pattern-2.md)
+- [whatsapp-provider-architecture-2.md](../../whatsapp-provider-architecture-2.md)
+- [provider-actions-architecture-2.md](../../provider-actions-architecture-2.md)
+- [sms-actions-pattern-2.md](../../sms-actions-pattern-2.md)
+- [whatsapp-provider-architecture-2.md](../../whatsapp-provider-architecture-2.md)
 
 ---
 
@@ -3377,12 +3377,12 @@ Quando si implementa un nuovo provider (es. WhatsApp, Push, ecc.):
 5. **Documentazione**: Mantenere aggiornata la documentazione con nuovi provider
 
 Per implementazioni specifiche, vedere i documenti:
-- [PROVIDER_ACTIONS_ARCHITECTURE.md](./provider_actions_architecture.md)
-- [SMS_ACTIONS_PATTERN.md](./sms_actions_pattern.md)
-- [WHATSAPP_PROVIDER_ARCHITECTURE.md](./whatsapp_provider_architecture.md)
-- [PROVIDER_ACTIONS_ARCHITECTURE.md](../../provider_actions_architecture.md)
-- [SMS_ACTIONS_PATTERN.md](../../sms_actions_pattern.md)
-- [WHATSAPP_PROVIDER_ARCHITECTURE.md](../../whatsapp_provider_architecture.md)
+- [provider-actions-architecture-2.md](../../provider-actions-architecture-2.md)
+- [sms-actions-pattern-2.md](../../sms-actions-pattern-2.md)
+- [whatsapp-provider-architecture-2.md](../../whatsapp-provider-architecture-2.md)
+- [provider-actions-architecture-2.md](../../provider-actions-architecture-2.md)
+- [sms-actions-pattern-2.md](../../sms-actions-pattern-2.md)
+- [whatsapp-provider-architecture-2.md](../../whatsapp-provider-architecture-2.md)
 
 ---
 
@@ -3395,7 +3395,7 @@ Per implementazioni specifiche, vedere i documenti:
 
 ## notification_behavior
 
-*Consolidated from: `notification_behavior.md`*
+*Consolidated from: `notification-behavior-2.md`*
 
 
 ## Notification Channels Behavior
@@ -3478,13 +3478,13 @@ public function via($notifiable)
 - [Laravel Notification Channels](https://laravel.com/docs/notifications#specifying-delivery-channels)
 - [Laravel Notification Routing](https://laravel.com/docs/notifications#routing-notifications)
 - [Notification Best Practices](best-practices.md)
-- [Notification Best Practices](../../best-practices.md)
+- [Notification Best Practices](../reference/raccolta-conoscenza.md#best-practices-85c42c903f)
 
 ---
 
 ## notification_channels_implementation
 
-*Consolidated from: `notification_channels_implementation.md`*
+*Consolidated from: `notification-channels-implementation-2.md`*
 
 # Implementazione dei Canali di Notifica
 
@@ -3643,10 +3643,10 @@ L'implementazione dei canali di notifica  segue un'architettura coerente e ben s
 ## Collegamenti a Documentazione Correlata
 - [Modulo di Notifica](./index.md)
 - [Panoramica dell'Architettura](./architecture.md)
-- [Modelli di Email](./EMAIL_TEMPLATES.md)
-- [Implementazione SMS](./SMS_IMPLEMENTATION.md)
-- [Modelli di Email](../../email_templates.md)
-- [Implementazione SMS](../../sms_implementation.md)
+- [Modelli di Email](../../email-templates-2.md)
+- [Implementazione SMS](../../sms-implementation-2.md)
+- [Modelli di Email](../../email-templates-2.md)
+- [Implementazione SMS](../../sms-implementation-2.md)
 - [Risoluzione dei Problemi](./TROUBLESHOOTING.md)
 
 
@@ -3654,7 +3654,7 @@ L'implementazione dei canali di notifica  segue un'architettura coerente e ben s
 
 ## notification_errors
 
-*Consolidated from: `notification_errors.md`*
+*Consolidated from: `notification-errors-2.md`*
 
 
 ## 1. Errore Destinatario Mancante
@@ -3823,7 +3823,7 @@ class YourNotification extends Notification
 
 ## notification_providers_guide
 
-*Consolidated from: `notification_providers_guide.md`*
+*Consolidated from: `notification-providers-guide-2.md`*
 
 # Guida Completa ai Provider di Notifiche
 
@@ -3966,12 +3966,12 @@ Quando si implementa un nuovo provider (es. WhatsApp, Push, ecc.):
 5. **Documentazione**: Mantenere aggiornata la documentazione con nuovi provider
 
 Per implementazioni specifiche, vedere i documenti:
-- [PROVIDER_ACTIONS_ARCHITECTURE.md](./PROVIDER_ACTIONS_ARCHITECTURE.md)
-- [SMS_ACTIONS_PATTERN.md](./SMS_ACTIONS_PATTERN.md)
-- [WHATSAPP_PROVIDER_ARCHITECTURE.md](./WHATSAPP_PROVIDER_ARCHITECTURE.md)
-- [PROVIDER_ACTIONS_ARCHITECTURE.md](../../provider_actions_architecture.md)
-- [SMS_ACTIONS_PATTERN.md](../../sms_actions_pattern.md)
-- [WHATSAPP_PROVIDER_ARCHITECTURE.md](../../whatsapp_provider_architecture.md)
+- [provider-actions-architecture-2.md](../../provider-actions-architecture-2.md)
+- [sms-actions-pattern-2.md](../../sms-actions-pattern-2.md)
+- [whatsapp-provider-architecture-2.md](../../whatsapp-provider-architecture-2.md)
+- [provider-actions-architecture-2.md](../../provider-actions-architecture-2.md)
+- [sms-actions-pattern-2.md](../../sms-actions-pattern-2.md)
+- [whatsapp-provider-architecture-2.md](../../whatsapp-provider-architecture-2.md)
 
 ---
 
@@ -4113,9 +4113,9 @@ return [
 - Errori e retry
 
 ## Collegamenti
-- [Documentazione API](./api.md)
+- [Documentazione API](../../../../User/docs/api-2.md)
 - [Template Email](./templates.md)
-- [Template Email](../../templates.md)
+- [Template Email](../reference/raccolta-funzionalita.md#templates-1be6c5b917)
 - [Guida Contribuzione](./CONTRIBUTING.md)
 
 ## Note
@@ -4395,7 +4395,7 @@ La sistemazione del file `send_email.php` ha risolto problemi critici e implemen
 
 ## notify-translation-guide-1
 
-*Consolidated from: `notify-translation-guide.md`*
+*Consolidated from: `notify-translation-guide-2.md`*
 
 
 ## Introduzione
@@ -4538,7 +4538,7 @@ return [
 
 ## Eccezione alle Convenzioni Generali
 
-È importante notare che questa struttura rappresenta un'eccezione documentata alle convenzioni generali di <nome progetto>. Mentre le convenzioni generali (descritte in `Modules/Lang/docs/TRANSLATION_KEYS_RULES.md`) prevedono una struttura gerarchica espansa senza chiavi come `.navigation`, il modulo Notify utilizza intenzionalmente questa struttura specifica.
+È importante notare che questa struttura rappresenta un'eccezione documentata alle convenzioni generali di <nome progetto>. Mentre le convenzioni generali (descritte in `Modules/Lang/docs/translation-keys-rules.md`) prevedono una struttura gerarchica espansa senza chiavi come `.navigation`, il modulo Notify utilizza intenzionalmente questa struttura specifica.
 
 ### Motivazione dell'Eccezione
 
@@ -4567,22 +4567,22 @@ Questo comando verificherà che tutte le chiavi di traduzione necessarie siano p
 
 ## Collegamenti Correlati
 
-- [Convenzioni di Traduzione nel Modulo Notify](./TRANSLATION_CONVENTIONS.md)
-- [Chiarimento sulle Convenzioni di Traduzione](./TRANSLATION_CONVENTIONS_CLARIFICATION.md)
+- [Convenzioni di Traduzione nel Modulo Notify](../../translation-conventions-2.md)
+- [Chiarimento sulle Convenzioni di Traduzione](../../translation-conventions-clarification-2.md)
 - [Regole Generali per le Chiavi di Traduzione](../../Lang/docs/TRANSLATION_KEYS_RULES.md)
-- [Best Practices per le Chiavi di Traduzione](../../Lang/docs/TRANSLATION_KEYS_BEST_PRACTICES.md)
-- [Standard per le Traduzioni ](./TRANSLATION_STANDARDS.md)
-- [Convenzioni di Traduzione nel Modulo Notify](../../translation_conventions.md)
-- [Chiarimento sulle Convenzioni di Traduzione](../../translation_conventions_clarification.md)
-- [Regole Generali per le Chiavi di Traduzione](../../../../Lang/docs/translation_keys_rules.md)
-- [Best Practices per le Chiavi di Traduzione](../../../../Lang/docs/translation_keys_best_practices.md)
-- [Standard per le Traduzioni ](../../translation_standards.md)
+- [Best Practices per le Chiavi di Traduzione](../../../../Lang/docs/translation-keys-best-practices-2.md)
+- [Standard per le Traduzioni ](../../../../Lang/docs/translation-standards-2.md)
+- [Convenzioni di Traduzione nel Modulo Notify](../../translation-conventions-2.md)
+- [Chiarimento sulle Convenzioni di Traduzione](../../translation-conventions-clarification-2.md)
+- [Regole Generali per le Chiavi di Traduzione](../../../../Lang/docs/translation-keys-rules.md)
+- [Best Practices per le Chiavi di Traduzione](../../../../Lang/docs/translation-keys-best-practices-2.md)
+- [Standard per le Traduzioni ](../../translation-standards-2.md)
 
 ---
 
 ## notify-translation-guide-2
 
-*Consolidated from: `notify-translation-guide.md`*
+*Consolidated from: `notify-translation-guide-2.md`*
 
 title: "Guida alle Traduzioni nel Modulo Notify"
 type: guide
@@ -4597,7 +4597,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -4750,7 +4750,7 @@ return [
 
 ## Eccezione alle Convenzioni Generali
 
-È importante notare che questa struttura rappresenta un'eccezione documentata alle convenzioni generali di App. Mentre le convenzioni generali (descritte in `Modules/Lang/docs/TRANSLATION_KEYS_RULES.md`) prevedono una struttura gerarchica espansa senza chiavi come `.navigation`, il modulo Notify utilizza intenzionalmente questa struttura specifica.
+È importante notare che questa struttura rappresenta un'eccezione documentata alle convenzioni generali di App. Mentre le convenzioni generali (descritte in `Modules/Lang/docs/translation-keys-rules.md`) prevedono una struttura gerarchica espansa senza chiavi come `.navigation`, il modulo Notify utilizza intenzionalmente questa struttura specifica.
 
 ### Motivazione dell'Eccezione
 
@@ -4779,24 +4779,24 @@ Questo comando verificherà che tutte le chiavi di traduzione necessarie siano p
 
 ## Collegamenti Correlati
 
-- [Convenzioni di Traduzione nel Modulo Notify](./translation-conventions.md)
-- [Chiarimento sulle Convenzioni di Traduzione](./translation-conventions-clarification.md)
-- [Regole Generali per le Chiavi di Traduzione](../../lang/docs/translation-keys-rules.md)
+- [Convenzioni di Traduzione nel Modulo Notify](../../translation-conventions-2.md)
+- [Chiarimento sulle Convenzioni di Traduzione](../../translation-conventions-clarification-2.md)
+- [Regole Generali per le Chiavi di Traduzione](../../translation-keys-rules.md)
 - [Best Practices per le Chiavi di Traduzione](../../lang/docs/translation-keys-best-practices.md)
 - [Standard per le Traduzioni ](./translation-standards.md)
-- [Convenzioni di Traduzione nel Modulo Notify](./translation-conventions.md)
-- [Chiarimento sulle Convenzioni di Traduzione](./translation-conventions-clarification.md)
+- [Convenzioni di Traduzione nel Modulo Notify](../../translation-conventions-2.md)
+- [Chiarimento sulle Convenzioni di Traduzione](../../translation-conventions-clarification-2.md)
 - [Regole Generali per le Chiavi di Traduzione](../../Lang/docs/TRANSLATION_KEYS_RULES.md)
-- [Best Practices per le Chiavi di Traduzione](../../Lang/docs/TRANSLATION_KEYS_BEST_PRACTICES.md)
-- [Standard per le Traduzioni ](./translation-standards.md)
-- [Regole Generali per le Chiavi di Traduzione](../../../../Lang/docs/translation_keys_rules.md)
-- [Best Practices per le Chiavi di Traduzione](../../../../Lang/docs/translation_keys_best_practices.md)
-- [Standard per le Traduzioni ](../../translation-standards.md)
+- [Best Practices per le Chiavi di Traduzione](../../../../Lang/docs/translation-keys-best-practices-2.md)
+- [Standard per le Traduzioni ](../../../../Lang/docs/translation-standards-2.md)
+- [Regole Generali per le Chiavi di Traduzione](../../../../Lang/docs/translation-keys-rules.md)
+- [Best Practices per le Chiavi di Traduzione](../../../../Lang/docs/translation-keys-best-practices-2.md)
+- [Standard per le Traduzioni ](../reference/raccolta-funzionalita.md#translation-standards-dce886a952)
 ---
 
 ## notify-translation-guide
 
-*Consolidated from: `notify-translation-guide.md`*
+*Consolidated from: `notify-translation-guide-2.md`*
 
 
 ## Introduzione
@@ -4940,8 +4940,8 @@ return [
 
 ## Eccezione alle Convenzioni Generali
 
-È importante notare che questa struttura rappresenta un'eccezione documentata alle convenzioni generali di . Mentre le convenzioni generali (descritte in `Modules/Lang/docs/TRANSLATION_KEYS_RULES.md`) prevedono una struttura gerarchica espansa senza chiavi come `.navigation`, il modulo Notify utilizza intenzionalmente questa struttura specifica.
-È importante notare che questa struttura rappresenta un'eccezione documentata alle convenzioni generali di <nome progetto>. Mentre le convenzioni generali (descritte in `Modules/Lang/docs/TRANSLATION_KEYS_RULES.md`) prevedono una struttura gerarchica espansa senza chiavi come `.navigation`, il modulo Notify utilizza intenzionalmente questa struttura specifica.
+È importante notare che questa struttura rappresenta un'eccezione documentata alle convenzioni generali di . Mentre le convenzioni generali (descritte in `Modules/Lang/docs/translation-keys-rules.md`) prevedono una struttura gerarchica espansa senza chiavi come `.navigation`, il modulo Notify utilizza intenzionalmente questa struttura specifica.
+È importante notare che questa struttura rappresenta un'eccezione documentata alle convenzioni generali di <nome progetto>. Mentre le convenzioni generali (descritte in `Modules/Lang/docs/translation-keys-rules.md`) prevedono una struttura gerarchica espansa senza chiavi come `.navigation`, il modulo Notify utilizza intenzionalmente questa struttura specifica.
 
 ### Motivazione dell'Eccezione
 
@@ -4970,16 +4970,16 @@ Questo comando verificherà che tutte le chiavi di traduzione necessarie siano p
 
 ## Collegamenti Correlati
 
-- [Convenzioni di Traduzione nel Modulo Notify](./TRANSLATION_CONVENTIONS.md)
-- [Chiarimento sulle Convenzioni di Traduzione](./TRANSLATION_CONVENTIONS_CLARIFICATION.md)
+- [Convenzioni di Traduzione nel Modulo Notify](../../translation-conventions-2.md)
+- [Chiarimento sulle Convenzioni di Traduzione](../../translation-conventions-clarification-2.md)
 - [Regole Generali per le Chiavi di Traduzione](../../Lang/docs/TRANSLATION_KEYS_RULES.md)
-- [Best Practices per le Chiavi di Traduzione](../../Lang/docs/TRANSLATION_KEYS_BEST_PRACTICES.md)
-- [Standard per le Traduzioni ](./TRANSLATION_STANDARDS.md)
-- [Convenzioni di Traduzione nel Modulo Notify](../../translation_conventions.md)
-- [Chiarimento sulle Convenzioni di Traduzione](../../translation_conventions_clarification.md)
-- [Regole Generali per le Chiavi di Traduzione](../../../../Lang/docs/translation_keys_rules.md)
-- [Best Practices per le Chiavi di Traduzione](../../../../Lang/docs/translation_keys_best_practices.md)
-- [Standard per le Traduzioni ](../../translation_standards.md)
+- [Best Practices per le Chiavi di Traduzione](../../../../Lang/docs/translation-keys-best-practices-2.md)
+- [Standard per le Traduzioni ](../../../../Lang/docs/translation-standards-2.md)
+- [Convenzioni di Traduzione nel Modulo Notify](../../translation-conventions-2.md)
+- [Chiarimento sulle Convenzioni di Traduzione](../../translation-conventions-clarification-2.md)
+- [Regole Generali per le Chiavi di Traduzione](../../../../Lang/docs/translation-keys-rules.md)
+- [Best Practices per le Chiavi di Traduzione](../../../../Lang/docs/translation-keys-best-practices-2.md)
+- [Standard per le Traduzioni ](../../translation-standards-2.md)
 
 ---
 
@@ -5129,8 +5129,8 @@ return [
 
 ## Eccezione alle Convenzioni Generali
 
-È importante notare che questa struttura rappresenta un'eccezione documentata alle convenzioni generali di . Mentre le convenzioni generali (descritte in `Modules/Lang/docs/TRANSLATION_KEYS_RULES.md`) prevedono una struttura gerarchica espansa senza chiavi come `.navigation`, il modulo Notify utilizza intenzionalmente questa struttura specifica.
-È importante notare che questa struttura rappresenta un'eccezione documentata alle convenzioni generali di <nome progetto>. Mentre le convenzioni generali (descritte in `Modules/Lang/docs/TRANSLATION_KEYS_RULES.md`) prevedono una struttura gerarchica espansa senza chiavi come `.navigation`, il modulo Notify utilizza intenzionalmente questa struttura specifica.
+È importante notare che questa struttura rappresenta un'eccezione documentata alle convenzioni generali di . Mentre le convenzioni generali (descritte in `Modules/Lang/docs/translation-keys-rules.md`) prevedono una struttura gerarchica espansa senza chiavi come `.navigation`, il modulo Notify utilizza intenzionalmente questa struttura specifica.
+È importante notare che questa struttura rappresenta un'eccezione documentata alle convenzioni generali di <nome progetto>. Mentre le convenzioni generali (descritte in `Modules/Lang/docs/translation-keys-rules.md`) prevedono una struttura gerarchica espansa senza chiavi come `.navigation`, il modulo Notify utilizza intenzionalmente questa struttura specifica.
 
 ### Motivazione dell'Eccezione
 
@@ -5159,22 +5159,22 @@ Questo comando verificherà che tutte le chiavi di traduzione necessarie siano p
 
 ## Collegamenti Correlati
 
-- [Convenzioni di Traduzione nel Modulo Notify](./translation_conventions.md)
-- [Chiarimento sulle Convenzioni di Traduzione](./translation_conventions_clarification.md)
-- [Regole Generali per le Chiavi di Traduzione](../../lang/docs/translation_keys_rules.md)
+- [Convenzioni di Traduzione nel Modulo Notify](../../translation-conventions-2.md)
+- [Chiarimento sulle Convenzioni di Traduzione](../../translation-conventions-clarification-2.md)
+- [Regole Generali per le Chiavi di Traduzione](../../translation-keys-rules.md)
 - [Best Practices per le Chiavi di Traduzione](../../lang/docs/translation-keys-best-practices.md)
 - [Standard per le Traduzioni ](./translation_standards.md)
-- [Convenzioni di Traduzione nel Modulo Notify](../../translation_conventions.md)
-- [Chiarimento sulle Convenzioni di Traduzione](../../translation_conventions_clarification.md)
-- [Regole Generali per le Chiavi di Traduzione](../../../../Lang/docs/translation_keys_rules.md)
-- [Best Practices per le Chiavi di Traduzione](../../../../Lang/docs/translation-keys-best-practices.md)
-- [Standard per le Traduzioni ](../../translation_standards.md)
+- [Convenzioni di Traduzione nel Modulo Notify](../../translation-conventions-2.md)
+- [Chiarimento sulle Convenzioni di Traduzione](../../translation-conventions-clarification-2.md)
+- [Regole Generali per le Chiavi di Traduzione](../../../../Lang/docs/translation-keys-rules.md)
+- [Best Practices per le Chiavi di Traduzione](../../../../Lang/docs/wiki/reference/raccolta-conoscenza.md#translation-keys-best-practices-beb0767b93)
+- [Standard per le Traduzioni ](../../translation-standards-2.md)
 
 ---
 
 ## notify_translation_guide
 
-*Consolidated from: `notify_translation_guide.md`*
+*Consolidated from: `notify-translation-guide-2.md`*
 
 
 ## Introduzione
@@ -5318,8 +5318,8 @@ return [
 
 ## Eccezione alle Convenzioni Generali
 
-È importante notare che questa struttura rappresenta un'eccezione documentata alle convenzioni generali di <nome progetto>. Mentre le convenzioni generali (descritte in `Modules/Lang/docs/TRANSLATION_KEYS_RULES.md`) prevedono una struttura gerarchica espansa senza chiavi come `.navigation`, il modulo Notify utilizza intenzionalmente questa struttura specifica.
-È importante notare che questa struttura rappresenta un'eccezione documentata alle convenzioni generali di SaluteOra. Mentre le convenzioni generali (descritte in `Modules/Lang/docs/TRANSLATION_KEYS_RULES.md`) prevedono una struttura gerarchica espansa senza chiavi come `.navigation`, il modulo Notify utilizza intenzionalmente questa struttura specifica.
+È importante notare che questa struttura rappresenta un'eccezione documentata alle convenzioni generali di <nome progetto>. Mentre le convenzioni generali (descritte in `Modules/Lang/docs/translation-keys-rules.md`) prevedono una struttura gerarchica espansa senza chiavi come `.navigation`, il modulo Notify utilizza intenzionalmente questa struttura specifica.
+È importante notare che questa struttura rappresenta un'eccezione documentata alle convenzioni generali di SaluteOra. Mentre le convenzioni generali (descritte in `Modules/Lang/docs/translation-keys-rules.md`) prevedono una struttura gerarchica espansa senza chiavi come `.navigation`, il modulo Notify utilizza intenzionalmente questa struttura specifica.
 
 ### Motivazione dell'Eccezione
 
@@ -5348,16 +5348,16 @@ Questo comando verificherà che tutte le chiavi di traduzione necessarie siano p
 
 ## Collegamenti Correlati
 
-- [Convenzioni di Traduzione nel Modulo Notify](./TRANSLATION_CONVENTIONS.md)
-- [Chiarimento sulle Convenzioni di Traduzione](./TRANSLATION_CONVENTIONS_CLARIFICATION.md)
+- [Convenzioni di Traduzione nel Modulo Notify](../../translation-conventions-2.md)
+- [Chiarimento sulle Convenzioni di Traduzione](../../translation-conventions-clarification-2.md)
 - [Regole Generali per le Chiavi di Traduzione](../../Lang/docs/TRANSLATION_KEYS_RULES.md)
-- [Best Practices per le Chiavi di Traduzione](../../Lang/docs/TRANSLATION_KEYS_BEST_PRACTICES.md)
-- [Standard per le Traduzioni ](./TRANSLATION_STANDARDS.md)
-- [Convenzioni di Traduzione nel Modulo Notify](../../translation_conventions.md)
-- [Chiarimento sulle Convenzioni di Traduzione](../../translation_conventions_clarification.md)
-- [Regole Generali per le Chiavi di Traduzione](../../../../Lang/docs/translation_keys_rules.md)
-- [Best Practices per le Chiavi di Traduzione](../../../../Lang/docs/translation_keys_best_practices.md)
-- [Standard per le Traduzioni ](../../translation_standards.md)
+- [Best Practices per le Chiavi di Traduzione](../../../../Lang/docs/translation-keys-best-practices-2.md)
+- [Standard per le Traduzioni ](../../../../Lang/docs/translation-standards-2.md)
+- [Convenzioni di Traduzione nel Modulo Notify](../../translation-conventions-2.md)
+- [Chiarimento sulle Convenzioni di Traduzione](../../translation-conventions-clarification-2.md)
+- [Regole Generali per le Chiavi di Traduzione](../../../../Lang/docs/translation-keys-rules.md)
+- [Best Practices per le Chiavi di Traduzione](../../../../Lang/docs/translation-keys-best-practices-2.md)
+- [Standard per le Traduzioni ](../../translation-standards-2.md)
 
 ---
 

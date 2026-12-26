@@ -13,7 +13,7 @@ return [
     'fields' => [
         'authenticatable' => [
             'name' => [
-                'label' => 'authenticatable.name',
+                'label' => 'Utente autenticato',
             ],
             'label' => '',
             'tooltip' => '',
@@ -24,19 +24,19 @@ return [
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
-            'label' => 'login_at',
+            'label' => 'Ora accesso',
         ],
         'ip_address' => [
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
-            'label' => 'ip_address',
+            'label' => 'Indirizzo IP',
         ],
         'user_agent' => [
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
-            'label' => 'user_agent',
+            'label' => 'Browser (user agent)',
         ],
         'toggleColumns' => [
             'tooltip' => '',
@@ -67,49 +67,49 @@ return [
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
-            'label' => 'user',
+            'label' => 'Utente',
         ],
     ],
     'actions' => [
         'reorderRecords' => [
             'icon' => 'reorderRecords',
-            'label' => 'reorderRecords',
+            'label' => 'Riordina',
         ],
         'openColumnManager' => [
             'icon' => 'openColumnManager',
-            'label' => 'openColumnManager',
+            'label' => 'Gestisci colonne',
         ],
         'applyTableColumnManager' => [
             'icon' => 'applyTableColumnManager',
-            'label' => 'applyTableColumnManager',
+            'label' => 'Applica colonne',
         ],
         'resetFilters' => [
             'icon' => 'resetFilters',
-            'label' => 'resetFilters',
+            'label' => 'Reimposta filtri',
         ],
         'applyFilters' => [
             'icon' => 'applyFilters',
-            'label' => 'applyFilters',
+            'label' => 'Applica filtri',
         ],
         'openFilters' => [
             'icon' => 'openFilters',
-            'label' => 'openFilters',
+            'label' => 'Apri filtri',
         ],
         'resetColumnManager' => [
             'icon' => 'resetColumnManager',
-            'label' => 'resetColumnManager',
+            'label' => 'Reimposta colonne',
         ],
         'delete' => [
             'icon' => 'delete',
-            'label' => 'delete',
+            'label' => 'Elimina',
         ],
         'layout' => [
             'icon' => 'layout',
-            'label' => 'layout',
+            'label' => 'Layout',
         ],
         'create' => [
             'icon' => 'create',
-            'label' => 'create',
+            'label' => 'Crea',
         ],
     ],
     'navigation' => [

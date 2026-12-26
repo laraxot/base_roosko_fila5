@@ -24,19 +24,6 @@ class PasswordResetWidget extends XotBaseSchemaWidget
 
     public bool $emailSent = false;
 
-    /**
-     * @return class-string<UserForm>
-     */
-    protected static function formClass(): string
-    {
-        return UserForm::class;
-    }
-
-    protected static function schemaMethod(): string
-    {
-        return 'getPasswordResetFormSchema';
-    }
-
     public function sendResetPasswordLink(): void
     {
         $data = $this->form->getState();
@@ -82,5 +69,18 @@ class PasswordResetWidget extends XotBaseSchemaWidget
     public function checkEmailStatus(): void
     {
         $this->redirect(route('login'));
+    }
+
+    /**
+     * @return class-string<UserForm>
+     */
+    protected static function formClass(): string
+    {
+        return UserForm::class;
+    }
+
+    protected static function schemaMethod(): string
+    {
+        return 'getPasswordResetFormSchema';
     }
 }

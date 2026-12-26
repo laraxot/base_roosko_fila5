@@ -13,11 +13,14 @@ use Modules\Notify\Datas\SmsData;
 use Modules\Notify\Models\Contracts\SmsActionContract;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * @see docs/contracts/send-twilio-sms-action.md
+ *
+ * @contract docs/contracts/send-twilio-sms-action.md
+ */
 final class SendTwilioSMSAction implements SmsActionContract
 {
     use QueueableAction;
-
-    protected bool $debug;
 
     protected ?string $defaultSender = null;
 
@@ -46,7 +49,6 @@ final class SendTwilioSMSAction implements SmsActionContract
         // Parametri a livello di root
         $sender = config('sms.from');
         $this->defaultSender = is_string($sender) ? $sender : null;
-        $this->debug = (bool) config('sms.debug', false);
     }
 
     /**

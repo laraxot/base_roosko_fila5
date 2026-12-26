@@ -4,22 +4,26 @@ declare(strict_types=1);
 
 namespace Modules\Activity\Actions\Query;
 
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use InvalidArgumentException;
 use Modules\Activity\Models\Activity;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
  * Get activities by event type.
+ *
+ * @see docs/contracts/get-activities-by-type-action.md
+ *
+ * @contract docs/contracts/get-activities-by-type-action.md
  */
 class GetActivitiesByTypeAction
 {
     use QueueableAction;
 
     /**
-     * @return Collection<int, Activity>
+     * @return EloquentCollection<int, Activity>
      */
-    public function execute(string $type, int $limit = 50): Collection
+    public function execute(string $type, int $limit = 50): EloquentCollection
     {
         if ($type === '') {
             throw new InvalidArgumentException('Type cannot be empty');

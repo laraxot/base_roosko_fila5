@@ -1,18 +1,10 @@
 ---
-<<<<<<< .merge_file_Qohhqs
-title: "sprint planning"
-=======
 title: "Sprint Planning"
->>>>>>> .merge_file_J6pvgn
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
-<<<<<<< .merge_file_Qohhqs
+updated: 2026-12-24
 qmd: "sprint planning"
-=======
-qmd: "Sprint Planning"
->>>>>>> .merge_file_J6pvgn
 issues: []
 discussions: []
 ---
@@ -23,24 +15,6 @@ discussions: []
 **Sprint:** Sprint 1 (March 12-25, 2026)  
 **Version:** 1.0.0
 
----
-
-<<<<<<< .merge_file_Qohhqs
-title: "sprint planning"
-=======
-title: "SPRINT PLANNING"
->>>>>>> .merge_file_J6pvgn
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-<<<<<<< .merge_file_Qohhqs
-qmd: "sprint planning"
-=======
-qmd: "SPRINT PLANNING"
->>>>>>> .merge_file_J6pvgn
-issues: []
-discussions: []
 ## Sprint Goal
 
 Launch core CMS page builder with content creation and publishing capabilities.
@@ -98,4 +72,3 @@ Launch core CMS page builder with content creation and publishing capabilities.
 | Performance | Lazy loading, caching |
 
 ---
-

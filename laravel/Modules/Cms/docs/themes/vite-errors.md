@@ -3,10 +3,11 @@ title: "vite errors"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "vite errors"
 issues: []
 discussions: []
+status: draft
 ---
 
 # Gestione Errori Vite nei Temi
@@ -61,7 +62,8 @@ cd /var/www/html/_bases/base_predict_fila5_mono/laravel/Themes/[NomeTema]
 npm install
 
 # Compilazione tema
-# niente npm run copy: public_html/themes/<Tema> è un symlink a ../../laravel/Themes/<Tema>/public
+# public_html/themes/<Tema> è un symlink a laravel/Themes/<Tema>/public: niente copia (Modules/Xot/docs/wiki/concepts/public-html-symlink-assets.md)
+
 ```
 
 ### 3. Verifica Post-Compilazione
@@ -86,14 +88,11 @@ ls -la dist/
 - Verifica dell'integrità dei file compilati
 
 ## Collegamenti Correlati
-<<<<<<< .merge_file_hheXi1
-- [Documentazione Generale Errori](/project_docs/errors/readme.md)
-- [Gestione Temi CMS](../themes/readme.md)
-=======
 - [Documentazione Generale Errori](/project_docs/errors/README.md)
-- [Gestione Temi CMS](../themes/README.md)
->>>>>>> .merge_file_Qk9xGv
+- [Documentazione del modulo Cms](../README.md)
+- [Gestione dei temi](../../../../Themes/README.md)
 - [Processo di Deploy](../../project_docs/deployment/themes.md)
+- [Workflow del manifest Vite](../wiki/reference/raccolta-interfaccia-parte-c.md#theme-vite-manifest-workflow-215e541da8)
 
 ## Note Tecniche
 - La compilazione deve essere eseguita per ogni tema individualmente

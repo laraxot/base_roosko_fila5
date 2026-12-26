@@ -25,8 +25,6 @@ uses(TestCase::class);
  * Il debito storico è grosso (74 numeri duplicati sull'intero repo), quindi la
  * guardia usa un tetto che **può solo scendere**: impedisce di aggiungerne, non
  * pretende la bonifica in un colpo.
- *
- * @see docs/wiki/rules/bmad-story-numbering.md
  */
 
 /**
@@ -74,9 +72,9 @@ function storyNumberCollisions(): array
 }
 
 /**
- * Tetto misurato il 2026-09-08. Scende con la bonifica, non sale mai.
+ * Tetto misurato il 2026-11-26 (era 57 il 2026-09-08). Scende con la bonifica, non sale mai.
  */
-const STORY_NUMBER_COLLISION_BASELINE = 57;
+const STORY_NUMBER_COLLISION_BASELINE = 4;
 
 test('nessuna story nuova riusa un numero gia preso', function (): void {
     $collisions = storyNumberCollisions();

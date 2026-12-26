@@ -6,14 +6,21 @@ namespace Modules\Notify\Providers;
 
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Mail;
+use Modules\Notify\Actions\ChannelInbox\NullChannelMessageClassifierAction;
 use Modules\Notify\Actions\Mail\Mailjet\CreateMailjetTransportAction;
+use Modules\Notify\Contracts\ChannelMessageClassifierContract;
 use Modules\Notify\Providers\Concerns\MergesNotifyConfigFromEnv;
-use Modules\Tenant\Actions\Config\ResolveTenantConfigValueAction;
+use Modules\Tenant\Actions\Config\GetTenantConfigValueAction;
 use Modules\Xot\Providers\XotBaseServiceProvider;
 use Symfony\Component\Mailer\Bridge\Mailjet\Transport\MailjetTransportFactory;
 use Symfony\Component\Mailer\Transport\TransportInterface;
 use Webmozart\Assert\Assert;
 
+/**
+ * Registers Notify configuration and mail transports.
+ *
+ * @see docs/wiki/guidelines/modules/notify/architectural-patterns.md
+ */
 class NotifyServiceProvider extends XotBaseServiceProvider
 {
     use MergesNotifyConfigFromEnv;
@@ -28,21 +35,26 @@ class NotifyServiceProvider extends XotBaseServiceProvider
     {
         parent::register();
         $this->mergeNotifyModuleConfigFromEnv();
+        // Classificatore AI inbox: default nullo (nessuna proposta
+        // automatica). L'ospite puo' legare un classificatore vero
+        // prima, bindIf non lo sovrascrive.
+        $this->app->bindIf(
+            ChannelMessageClassifierContract::class,
+            NullChannelMessageClassifierAction::class,
+        );
     }
 
     public function boot(): void
     {
         parent::boot();
         $this->registerMailjetTransport();
-        // if (! app()->environment('production')) {
-        $mail = app(ResolveTenantConfigValueAction::class)->execute('mail');
+        $mail = app(GetTenantConfigValueAction::class)->execute('mail');
         Assert::isArray($mail);
         $fallback_to = Arr::get($mail, 'fallback_to', null);
         if (is_string($fallback_to)) {
             Mail::alwaysTo($fallback_to);
         }
 
-        // }
     }
 
     /**

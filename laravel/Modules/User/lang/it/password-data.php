@@ -29,4 +29,13 @@ return [
             ],
         ],
     ],
+    'requirements' => [
+        'min' => 'Almeno :min caratteri',
+        'with' => ', con :list',
+        'mixed_case' => 'una lettera maiuscola e una minuscola',
+        'letters' => 'una lettera',
+        'numbers' => 'un numero',
+        'symbols' => 'un carattere speciale',
+        'uncompromised' => 'Non deve risultare compromessa in fughe di dati note.',
+    ],
 ];

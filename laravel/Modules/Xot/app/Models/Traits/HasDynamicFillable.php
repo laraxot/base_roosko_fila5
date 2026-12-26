@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Modules\Xot\Models\Traits;
 
 /**
- * @phpstan-ignore trait.unused
+ * @phpstan-ignore trait.unused (API del modulo Xot: fillable dinamico da enum. Nessun consumer in questo repo, riusato in altri progetti Laraxot. Si rimuove solo se il trait viene ritirato.)
  */
-trait HasDynamicFillable // @phpstan-ignore trait.unused
+trait HasDynamicFillable
 {
     /**
      * Overrides the default getFillable method to include fields from specified Enums.

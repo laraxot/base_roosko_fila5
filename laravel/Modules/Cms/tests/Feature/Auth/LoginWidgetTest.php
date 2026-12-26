@@ -36,8 +36,10 @@ test('widget has correct view', function (): void {
 test('widget initializes correctly', function (): void {
     $component = Livewire::test(LoginWidget::class);
 
-    // Widget dovrebbe inizializzare la proprietà data
-    $component->assertSet('data', []);
+    // Il form Filament viene riempito al mount: ogni campo esiste ed e' vuoto (remember spento).
+    $component->assertSet('data.email', null)
+        ->assertSet('data.password', null)
+        ->assertSet('data.remember', false);
 });
 
 // WIDGET DATA BINDING TESTS

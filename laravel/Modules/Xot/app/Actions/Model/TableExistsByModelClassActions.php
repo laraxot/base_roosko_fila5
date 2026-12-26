@@ -8,6 +8,9 @@ use Illuminate\Database\Eloquent\Model as EloquentModel;
 use Illuminate\Support\Facades\Schema;
 use Webmozart\Assert\Assert;
 
+/**
+ * Dice se esiste la tabella di un modello. I modelli Sushi sono considerati sempre con tabella.
+ */
 class TableExistsByModelClassActions
 {
     public function execute(string $modelClass): bool

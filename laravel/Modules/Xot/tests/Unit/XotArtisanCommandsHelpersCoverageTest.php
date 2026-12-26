@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Xot\Tests\Unit;
 
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Process;
 use Mockery;
@@ -21,6 +22,10 @@ use ReflectionMethod;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\NullOutput;
 
+use function Safe\chdir;
+use function Safe\getcwd;
+use function Safe\mkdir;
+
 uses(TestCase::class)->group('no-xot-db');
 
 afterEach(function (): void {
@@ -31,6 +36,16 @@ describe('Xot artisan commands helpers coverage', function (): void {
     test('console commands helpers ResourceFormSchema Transition', function (): void {
         Http::fake();
         Process::fake();
+        // I metodi privati dei generatori scrivono file con percorsi relativi ("Xot"): li si fa scrivere in una
+        // cartella temporanea, non nella root del progetto (creavano il file vuoto laravel/Xot)
+        $cwd = getcwd();
+        $sandbox = sys_get_temp_dir().'/xot-commands-coverage-'.uniqid();
+        mkdir($sandbox);
+        chdir($sandbox);
+        $this->beforeApplicationDestroyed(static function () use ($cwd, $sandbox): void {
+            chdir($cwd);
+            File::deleteDirectory($sandbox);
+        });
         $n = 0;
         foreach ([
             BuildTestSqliteCommand::class,

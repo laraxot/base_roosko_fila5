@@ -5,14 +5,15 @@ declare(strict_types=1);
 namespace Modules\Geo\Tests\Fixtures\Traits;
 
 use Modules\Geo\Models\BaseModel;
-use Modules\Geo\Traits\HasAddresses;
+use Modules\Geo\Models\Traits\HasAddress;
 
 /**
- * Model fixture for the HasAddresses contract.
+ * Model fixture for the HasAddress contract.
  */
 final class HasAddressesTestModel extends BaseModel
 {
-    use HasAddresses;
+    /** @use HasAddress<self> */
+    use HasAddress;
 
     protected $table = 'test_models';
 

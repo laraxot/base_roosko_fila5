@@ -30,7 +30,7 @@ class TeamFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->unique()->company(),
+            'name' => fake()->randomElement(['Squadra Test Uno', 'Squadra Test Due', 'Squadra Test Tre']),
             'personal_team' => 0,
             'user_id' => User::factory(),
             'uuid' => (string) Str::uuid(),

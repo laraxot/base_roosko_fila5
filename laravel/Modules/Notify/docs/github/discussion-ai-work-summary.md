@@ -3,7 +3,7 @@ title: "🤖 AI Agent Work Summary - GitHub Actions & Documentation"
 type: concept
 tags: [discussion, work, summary]
 created: 2026-07-14
-updated: 2026-07-14
+updated: 2026-11-23
 qmd: "discussion-ai-work-summary 🤖 ai agent work summary - github actions & documentation"
 issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
 discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
@@ -54,7 +54,7 @@ This discussion tracks the AI agent's work on improving GitHub Actions, document
 
 | File | Purpose | Location |
 |------|---------|----------|
-| **ai-agent-lessons-learned.md** | Honest report about testing failures | Root |
+| **ai-agent-lessons-learned-2.md** | Honest report about testing failures | Root |
 | **github-action-setup-required.md** | Step-by-step setup guide | Root |
 | **task-complete-git-pushed.md** | Final completion report | Root |
 | **docs/ai-rules-critical.md** | Critical rules for AI agents | docs/ |
@@ -186,11 +186,11 @@ ssh-keygen -t ed25519 -C "actions@github.com"
 ## 📚 Resources
 
 ### Documentation
-- [GitHub Action Setup Guide](github-action-setup-required.md)
+- [GitHub Action Setup Guide](../wiki/reference/raccolta-architettura.md#github-action-setup-required-53af93daf0)
 - [AI Lessons Learned](../project/ai-agent-lessons-learned.md)
 - [Critical AI Rules](docs/ai-rules-critical.md)
 - [AI Lessons Learned](../project/ai-agent-lessons-learned.md)
-- [Critical AI Rules](../ai-rules-critical.md)
+- [Critical AI Rules](../wiki/reference/raccolta-funzionalita.md#ai-rules-critical-664c174eb7)
 - [Sync Subtrees Docs](bashscripts/docs/github/actions/sync-subtrees.md)
 
 ### GitHub Links

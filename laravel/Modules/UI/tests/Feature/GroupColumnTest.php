@@ -7,6 +7,7 @@ namespace Modules\UI\Tests\Feature;
 use Filament\Tables\Columns\TextColumn;
 use Illuminate\View\ComponentAttributeBag;
 use Modules\UI\Filament\Tables\Columns\GroupColumn;
+use Modules\Xot\Filament\Traits\GetViewByClass;
 use PHPUnit\Framework\Assert;
 
 // Test GroupColumn class
@@ -51,11 +52,13 @@ describe('GroupColumn class', function (): void {
     });
 
     it('uses correct view path', function (): void {
-        $column = GroupColumn::make('test');
-        $reflection = new \ReflectionClass($column);
-        $property = $reflection->getProperty('view');
-
-        Assert::assertSame('ui::filament.tables.columns.group', $property->getValue($column));
+        // Nessuna `$view` dichiarata: la vista si ricava dalla classe (ADR Xot 0050), quindi il blade sta nel percorso
+        // convenzionale `filament/tables/columns/group` e la base applica la convenzione.
+        Assert::assertFileExists(dirname(__DIR__, 2).'/resources/views/filament/tables/columns/group.blade.php');
+        Assert::assertContains(
+            GetViewByClass::class,
+            class_uses_recursive(GroupColumn::class),
+        );
     });
 });
 
@@ -137,7 +140,7 @@ describe('GroupColumn view rendering', function (): void {
         $html = view($viewName, [
             'getFields' => fn () => $fields,
             'getRecord' => fn () => $record,
-            'attributes' => new ComponentAttributeBag(),
+            'attributes' => new ComponentAttributeBag,
             'getExtraAttributes' => fn () => [],
             'isInline' => fn () => false,
         ])->render();
@@ -172,7 +175,7 @@ describe('GroupColumn view rendering', function (): void {
         $html = view($viewName, [
             'getFields' => fn () => $fields,
             'getRecord' => fn () => $record,
-            'attributes' => new ComponentAttributeBag(),
+            'attributes' => new ComponentAttributeBag,
             'getExtraAttributes' => fn () => [],
             'isInline' => fn () => false,
         ])->render();
@@ -193,7 +196,7 @@ describe('GroupColumn view rendering', function (): void {
 
         // The view logic: skip if empty($value) && $value !== 0 && $value !== '0'
         $shouldSkip = static function (mixed $value): bool {
-            return empty($value) && 0 !== $value && '0' !== $value;
+            return empty($value) && $value !== 0 && $value !== '0';
         };
 
         Assert::assertTrue($shouldSkip($record->empty_field));

@@ -19,4 +19,7 @@ use Illuminate\Support\Carbon;
  *
  * @mixin Model
  */
-interface UpdaterContract {}
+interface UpdaterContract
+{
+    // ...
+}

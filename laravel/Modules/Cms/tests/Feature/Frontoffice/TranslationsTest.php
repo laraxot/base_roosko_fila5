@@ -2,9 +2,17 @@
 
 declare(strict_types=1);
 
+use Modules\Cms\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 
 use function Safe\file_get_contents;
+
+// Senza questo binding le closure di `test()`/`it()` restano legate a
+// PHPUnit\Framework\TestCase, cioe' a un caso di test SENZA applicazione
+// Laravel: `app()`, `config()` e le facade non si risolvono. Era la causa di
+// 94 fallimenti «Target class [config] does not exist» nel modulo
+// (base_quaeris_fila5#228).
+uses(TestCase::class);
 
 /*
  * Test that translations work correctly for each locale.
@@ -36,11 +44,13 @@ test('auth buttons show correct translation for German locale on login page', fu
 
     $content = (string) $response->getContent();
 
-    // Assert translations work correctly
-    Assert::assertStringContainsString('Anmelden', $content);
-    Assert::assertStringContainsString('Registrieren', $content);
-    Assert::assertStringNotContainsString('>Accedi<', $content);
-    Assert::assertStringNotContainsString('>Registrati<', $content);
+    // Parole attese dalle chiavi del blocco header: falliscono se il tedesco ricade sull'italiano.
+    $german = TestCase::headerAuthLabels('de');
+    $italian = TestCase::headerAuthLabels('it');
+    Assert::assertStringContainsString('>'.$german['login'].'<', $content);
+    Assert::assertStringContainsString('>'.$german['register'].'<', $content);
+    Assert::assertStringNotContainsString('>'.$italian['login'].'<', $content);
+    Assert::assertStringNotContainsString('>'.$italian['register'].'<', $content);
 });
 
 test('auth buttons show correct translation for Italian locale on login page', function () {
@@ -62,9 +72,10 @@ test('auth buttons show correct translation for Italian locale on login page', f
 
     $content = (string) $response->getContent();
 
-    Assert::assertStringContainsString('>Accedi<', $content);
-    Assert::assertStringContainsString('>Registrati<', $content);
-    Assert::assertStringNotContainsString('>Anmelden<', $content);
+    $italian = TestCase::headerAuthLabels('it');
+    Assert::assertStringContainsString('>'.$italian['login'].'<', $content);
+    Assert::assertStringContainsString('>'.$italian['register'].'<', $content);
+    Assert::assertStringNotContainsString('>'.TestCase::headerAuthLabels('en')['login'].'<', $content);
 });
 
 test('auth buttons show correct translation for English locale on login page', function () {
@@ -86,9 +97,10 @@ test('auth buttons show correct translation for English locale on login page', f
 
     $content = (string) $response->getContent();
 
-    Assert::assertStringNotContainsString('>Accedi<', $content);
-    Assert::assertStringContainsString('>Log in<', $content);
-    Assert::assertStringContainsString('>Sign up<', $content);
+    $english = TestCase::headerAuthLabels('en');
+    Assert::assertStringNotContainsString('>'.TestCase::headerAuthLabels('it')['login'].'<', $content);
+    Assert::assertStringContainsString('>'.$english['login'].'<', $content);
+    Assert::assertStringContainsString('>'.$english['register'].'<', $content);
 });
 
 test('no hardcoded Italian strings in theme header components', function () {

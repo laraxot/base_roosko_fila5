@@ -8,8 +8,7 @@ tags: [lang, service, helper, text]
 created: 2026-07-14
 updated: 2026-07-14
 qmd: "lang service helper text fix"
-related:
-  - "./italian-text-refined-audit-report.md"
+related: []
 ---
 # Testing Rules Summary
 
@@ -72,7 +71,7 @@ uses(TestCase::class);
 
 Mai `uses(...)->in(...)` in `tests/Pest.php`: il runner di root non lo esegue (i test restano senza
 applicazione) e con `--test-directory` raddoppia il binding (`TestCaseAlreadyInUse`). Decisione e guardia:
-[ADR pest-testcase-binding-per-file](../../Xot/docs/adr/pest-testcase-binding-per-file.md).
+[ADR pest-testcase-binding-per-file](../../Xot/docs/adr/0034-pest-testcase-binding-per-file.md).
 
 ## Test che riscrivono lang/
 

@@ -3,7 +3,7 @@ title: "05 Front Office Audit"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "05 Front Office Audit"
 issues: []
 discussions: []
@@ -11,30 +11,23 @@ discussions: []
 
 # 📋 Front Office Pages Audit Checklist
 
-<<<<<<< .merge_file_2vZcl7
-**Part of**: [00-INDEX.md](00-INDEX.md) — AI Agents Coordination  
-**Related**: [03-ARCHITECTURE-ZEN.md](03-ARCHITECTURE-ZEN.md) — Architecture
+**Part of**: [00-INDEX.md](00-index.md) — AI Agents Coordination  
+**Related**: [03-architecture-zen-2.md](03-architecture-zen.md) — Architecture
 
 ---
 
 title: "05 front office audit"
-=======
 **Part of**: [00-index.md](00-index.md) — AI Agents Coordination  
 **Related**: [03-architecture-zen.md](03-architecture-zen.md) — Architecture
 
 ---
 
 title: "05 FRONT OFFICE AUDIT"
->>>>>>> .merge_file_EkexSi
 type: note
 tags: [documentation]
 created: 2026-09-26
 updated: 2026-09-26
-<<<<<<< .merge_file_2vZcl7
 qmd: "05 front office audit"
-=======
-qmd: "05 FRONT OFFICE AUDIT"
->>>>>>> .merge_file_EkexSi
 issues: []
 discussions: []
 ## 🔍 Mandatory Checklist (Before Commit)

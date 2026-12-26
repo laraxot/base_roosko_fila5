@@ -6,7 +6,7 @@ return [
     'navigation' => [
         'label' => 'WhatsApp',
         'group' => 'Notify',
-        'icon' => 'heroicon-o-chat-bubble-left-right',
+        'icon' => 'heroicon-o-chat-bubble-oval-left-ellipsis',
         'sort' => 10,
     ],
     'fields' => [
@@ -32,6 +32,18 @@ return [
             'helper_text' => '',
             'description' => '',
         ],
+        'recipient' => [
+            'label' => 'recipient',
+        ],
+        'driver' => [
+            'label' => 'driver',
+        ],
+        'from' => [
+            'label' => 'from',
+        ],
+        'body' => [
+            'label' => 'body',
+        ],
     ],
     'actions' => [
         'send' => [
@@ -54,12 +66,6 @@ return [
         ],
         'reorder' => [
             'icon' => 'reorder',
-        ],
-        'profile' => [
-            'icon' => 'profile',
-        ],
-        'logout' => [
-            'icon' => 'logout',
         ],
     ],
     'label' => 'Send Whats App',

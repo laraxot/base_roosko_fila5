@@ -31,3 +31,19 @@ test('admin_panel_provider_has_panel_method', function (): void {
 
     Assert::assertTrue((new \ReflectionClass($provider))->hasMethod('panel'));
 });
+
+/*
+ * Il pannello registra la pagina profilo (gestione MFA) su `gdpr/admin/profile`. Un cluster
+ * `Profile` usava lo stesso percorso e ne sovrascriveva la rotta: ogni pagina del pannello
+ * andava in 500 con `Route [filament.gdpr::admin.auth.profile] not defined` (#114).
+ */
+test('admin_panel_profile_route_is_not_shadowed_by_a_cluster', function (): void {
+    $routes = app('router')->getRoutes();
+    $routes->refreshNameLookups();
+
+    Assert::assertTrue($routes->hasNamedRoute('filament.gdpr::admin.auth.profile'));
+    Assert::assertSame(
+        'filament.gdpr::admin.auth.profile',
+        $routes->match(request()->create('/gdpr/admin/profile'))->getName(),
+    );
+});

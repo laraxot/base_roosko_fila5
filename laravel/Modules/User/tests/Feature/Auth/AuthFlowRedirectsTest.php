@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Livewire\Livewire;
@@ -20,8 +21,7 @@ uses(TestCase::class);
 
 /*
  * Flusso di accesso nel front office (story auth-flow-redirects-reset-token).
- * 1. Dopo login e registrazione si va all'area personale localizzata: `/it/dashboard` risponde 404, perche' la pagina Folio
- *    del tema `[container0]` la intercetta prima del modulo User.
+ * 1. Zero espone la dashboard autenticata. Altri tenant possono scegliere la propria destinazione.
  * 2. Il link della mail di reset porta a una pagina che monta `ResetPasswordWidget` con il token, e la password si salva
  *    con un solo hash.
  * 3. Il link "Accedi" di una pagina del sito riporta a quella pagina dopo il login, senza open redirect.
@@ -33,7 +33,7 @@ uses(TestCase::class);
  */
 function livewireMarker(string $component): string
 {
-    return trim(htmlspecialchars(json_encode(['name' => $component])), '{}');
+    return trim(htmlspecialchars(json_encode(['name' => $component]), ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401), '{}');
 }
 
 beforeEach(function (): void {
@@ -42,20 +42,24 @@ beforeEach(function (): void {
 });
 
 test('the post-login url is the localized personal area', function (): void {
-    config(['xra.post_login_path' => null]);
+    config(['auth' => Arr::except(config()->array('auth'), ['post_login_path'])]);
     expect(app(GetPostLoginUrlAction::class)->execute())->toBe(url('/it/area-personale'));
 });
 
 test('a tenant can choose its own post-login page', function (): void {
-    config(['xra.post_login_path' => 'events/my']);
+    config(['auth.post_login_path' => 'events/my']);
     expect(app(GetPostLoginUrlAction::class)->execute())->toBe(url('/it/events/my'));
 });
 
-test('the old dashboard url answers 404 and the personal area redirects', function (): void {
+test('Zero sends guests to login and gives verified users the localized dashboard', function (): void {
+    $this->get('/it/dashboard')->assertRedirect(url('/it/auth/login'));
     $this->actingAs(UserFactory::new()->createOne(['email_verified_at' => now()]));
 
-    $this->get('/it/dashboard')->assertNotFound();
-    $this->get('/it/area-personale')->assertRedirect(url('/it/area-personale/pratiche'));
+    expect(app(GetPostLoginUrlAction::class)->execute())->toBe(url('/it/dashboard'));
+    $this->get('/it/dashboard')->assertOk()
+        ->assertSee(route('logout'))
+        ->assertDontSee('lemonsqueezy.com')
+        ->assertDontSee(route('filament.admin.pages.my-profile-page'));
 });
 
 test('login without an intended url goes to the personal area', function (): void {
@@ -149,7 +153,9 @@ test('the reset link page mounts the reset widget with the token', function (): 
     $response = $this->get('/it/auth/password/'.$token);
 
     $response->assertOk();
-    $response->assertSee(livewireMarker(ResetPasswordWidget::class), false);
+    // Il form è un componente Livewire con il token: ResetPasswordWidget del modulo (Sixteen) o un componente
+    // Volt del tema (TwentyOne). Conta che il token arrivi al componente, non quale componente sia.
+    $response->assertSee('wire:snapshot', false);
     $response->assertSee($token, false);
 });
 

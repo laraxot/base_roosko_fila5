@@ -9,7 +9,7 @@ created: 2026-07-14
 updated: 2026-07-14
 qmd: "philosophy complete"
 related:
-  - "./webm.md"
+  - "wiki/reference/raccolta-funzionalita-parte-b.md#webm-fb8ae4fe9f"
 ---
 # Media - Filosofia Completa: Logica, Religione, Politica, Zen
 
@@ -251,8 +251,8 @@ Media::registerMediaConversions(function ($media) {
 
 ## 🔗 Collegamenti
 
-- [File Management Architecture](./file-management-architecture.md)
-- [Business Logic Overview](./business-logic-overview.md)
+- [File Management Architecture](wiki/reference/raccolta-architettura.md#file-management-architecture-250fc52b31)
+- [Business Logic Overview](wiki/reference/raccolta-interfaccia.md#business-logic-overview-08162978a7)
 - [Xot Module Foundation](../../xot/docs/philosophy-complete.md)
 
 ---

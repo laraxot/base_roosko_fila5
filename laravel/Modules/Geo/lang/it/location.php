@@ -86,7 +86,17 @@ return [
         'view_map' => 'Visualizza Mappa',
         'get_directions' => 'Ottieni Indicazioni',
         'copy_coordinates' => 'Copia Coordinate',
+        'create' => [
+            'label' => 'create',
+        ],
+        'createAnother' => [
+            'label' => 'createAnother',
+        ],
+        'cancel' => [
+            'label' => 'cancel',
+        ],
     ],
     'label' => 'Location',
     'plural_label' => 'Location (Plurale)',
+    'title' => 'Tutte le località',
 ];

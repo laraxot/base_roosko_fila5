@@ -9,6 +9,9 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Log;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Registra un listener che scrive ogni query SQL su un file di log dedicato.
+ */
 class StartQueryLogAction
 {
     use QueueableAction;
@@ -27,7 +30,7 @@ class StartQueryLogAction
             $log->debug('query : '.$sql);
             $log->debug('time '.$time);
             $log->debug('connection '.$connection);
-            $log->debug('bindings '.print_r($query->bindings, true));
+            $log->debug('bindings', ['bindings' => $query->bindings]);
         });
     }
 }

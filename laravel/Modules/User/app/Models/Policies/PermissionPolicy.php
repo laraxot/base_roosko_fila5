@@ -7,46 +7,50 @@ namespace Modules\User\Models\Policies;
 use Modules\User\Models\Permission;
 use Modules\Xot\Contracts\UserContract;
 
+/**
+ * Permessi: gestione riservata a super-admin e `user::admin` (passano da
+ * `XotBasePolicy::before()`), come i ruoli in {@see RolePolicy}.
+ *
+ * Il catalogo e' dichiarato nel `PermissionSeeder` e vigilato dalla guardia drift
+ * (laraxot/module_quaeris_fila5#104): concedere create/update/delete a ogni utente
+ * autenticato, come faceva questa policy, riapriva fuori matrice la creazione dei
+ * permessi e permetteva di rinominare o cancellare voci del catalogo, concedendo o
+ * togliendo accessi a tutti i ruoli che le usano.
+ */
 class PermissionPolicy extends UserBasePolicy
 {
-    /**
-     * Determine whether the user can view any models.
-     */
-    public function viewAny(UserContract $user): bool
+    public function viewAny(UserContract $_user): bool
     {
         return false;
     }
 
-    /**
-     * Determine whether the user can view the model.
-     */
     public function view(UserContract $_user, Permission $_permission): bool
     {
         return true;
     }
 
-    /**
-     * Determine whether the user can create models.
-     */
     public function create(UserContract $_user): bool
     {
-        return true;
+        return false;
     }
 
-    /**
-     * Determine whether the user can update the model.
-     */
     public function update(UserContract $_user, Permission $_permission): bool
     {
-        return true;
+        return false;
     }
 
-    /**
-     * Determine whether the user can delete the model.
-     */
     public function delete(UserContract $_user, Permission $_permission): bool
     {
-        // return $user->ownsTeam($team);
-        return true;
+        return false;
+    }
+
+    public function restore(UserContract $_user, Permission $_permission): bool
+    {
+        return false;
+    }
+
+    public function forceDelete(UserContract $_user, Permission $_permission): bool
+    {
+        return false;
     }
 }

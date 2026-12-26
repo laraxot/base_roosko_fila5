@@ -3,7 +3,8 @@ title: "✅ SQLite Database Permission Fix - COMPLETE"
 type: concept
 tags: [sqlite, permission, fix]
 created: 2026-07-14
-updated: 2026-07-14
+updated: 2026-11-23
+updated: 2026-11-23
 qmd: "sqlite-permission-fix ✅ sqlite database permission fix - complete"
 issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
 discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
@@ -214,7 +215,7 @@ bash bashscripts/fix-permissions.sh
 | **Vite Fix** | `vite-fix-and-execution-plan.md` |
 | **Improvement Plan** | `.planning/improvements/FIXCITY_IT_IMPROVEMENT_PLAN.md` |
 | **Execution Plan** | `.planning/improvements/EXECUTION_PLAN.md` |
-| **Start Here** | `fixcity-improvement-start-here.md` |
+| **Start Here** | `fixcity-improvement-start-here-2.md` |
 
 ---
 
@@ -235,6 +236,9 @@ bash bashscripts/fix-permissions.sh
 - [ ] Add permission fix to deployment docs
 - [ ] Create bash script for permissions
 - [ ] Add to pre-deployment checklist
+- [ ] Document in AGENTS.md
+- [ ] Document in AGENTS.md
+- [ ] Document in AGENTS.md
 - [ ] Document in AGENTS.md
 - [ ] Document in AGENTS.md
 

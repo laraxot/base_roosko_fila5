@@ -1,12 +1,8 @@
----title: "excellence 2025"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "excellence 2025"
-issues: []
-discussions: []
-superseded_by: excellence.md
+---
+title: "excellence year note snake"
+created: 2026-11-23
+updated: 2026-11-23
+qmd: "excellence year note snake"
 ---
 
 # 🏆 FIXCITY - ECCELLENZA 2025
@@ -15,26 +11,7 @@ superseded_by: excellence.md
 **Status**: 🚀 BEST IN CLASS  
 **Obiettivo**: Piattaforma #1 per gestione segnalazioni urbane in Italia  
 
----
-
-title: "excellence 2025"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "excellence 2025"
-issues: []
-discussions: []
 ## 🎯 VISIONE
-
-FixCity è la piattaforma enterprise leader per la gestione delle segnalazioni urbane, progettata per essere:
-- **La più accessibile**: 100% AGID compliant
-- **La più sicura**: PHPStan Level 9, 2FA, SSO
-- **La più scalabile**: Architettura modulare, API-first
-- **La più documentata**: 90%+ coverage documentazione
-- **La più performante**: < 200ms response time
-
----
 
 ## ✅ LAVORO COMPLETATO (2025-10-01)
 
@@ -55,15 +32,7 @@ FixCity è la piattaforma enterprise leader per la gestione delle segnalazioni u
 ### 👥 Modulo User - ECCELLENZA (92%)
 - ✅ **2FA_GUIDE.md** - Implementazione 2FA completa (NEW)
 - ✅ **SSO_GUIDE.md** - SAML 2.0 + OIDC completo (NEW)
-<<<<<<< .merge_file_FWE8kd
 - ✅ **ROADMAP.md** - Timeline Q4 2025-Q1 2026
-=======
-<<<<<<< .merge_file_NHabsR
-- ✅ **ROADMAP.md** - Timeline Q4 2025-Q1 2026
-=======
-- ✅ **roadmap.md** - Timeline Q4 2025-Q1 2026
->>>>>>> .merge_file_oy241P
->>>>>>> .merge_file_QBMSGM
 - 📋 **API.md** - Authentication API (TODO)
 
 ### 🎨 Tema Sixteen - ECCELLENZA (78%)
@@ -425,21 +394,9 @@ FixCity è orgogliosamente open source:
 ## 📚 RISORSE
 
 ### Documentazione
-<<<<<<< .merge_file_FWE8kd
-- **[DOCUMENTATION_INDEX.md](./DOCUMENTATION_INDEX.md)** - Indice completo
-- **[QUICK_START.md](./QUICK_START.md)** - Guida rapida
-- **[PROJECT_COMPLETION_STATUS.md](./PROJECT_COMPLETION_STATUS.md)** - Status
-=======
-<<<<<<< .merge_file_NHabsR
-- **[DOCUMENTATION_INDEX.md](./DOCUMENTATION_INDEX.md)** - Indice completo
-- **[QUICK_START.md](./QUICK_START.md)** - Guida rapida
-- **[PROJECT_COMPLETION_STATUS.md](./PROJECT_COMPLETION_STATUS.md)** - Status
-=======
-- **[DOCUMENTATION_INDEX.md](./documentation_index.md)** - Indice completo
-- **[QUICK_START.md](./quick_start.md)** - Guida rapida
-- **[PROJECT_COMPLETION_STATUS.md](./project_completion_status.md)** - Status
->>>>>>> .merge_file_oy241P
->>>>>>> .merge_file_QBMSGM
+- **[DOCUMENTATION_INDEX.md](wiki/reference/raccolta-funzionalita.md#documentation-index-60751009fd)** - Indice completo
+- **[QUICK_START.md](./quick-start.md)** - Guida rapida
+- **[PROJECT_COMPLETION_STATUS.md](wiki/reference/raccolta-funzionalita.md#project-completion-status-27b99e6c4e)** - Status
 
 ### Moduli Principali
 - **[Fixcity Docs](./laravel/Modules/Fixcity/docs/)** - Core business
@@ -447,9 +404,9 @@ FixCity è orgogliosamente open source:
 - **[Sixteen Docs](./laravel/Themes/Sixteen/docs/)** - Frontend theme
 
 ### API
-- **[Fixcity API](./laravel/Modules/Fixcity/docs/API.md)** - REST API
-- **[User 2FA](./laravel/Modules/User/docs/2FA_GUIDE.md)** - 2FA Guide
-- **[User SSO](./laravel/Modules/User/docs/SSO_GUIDE.md)** - SSO Guide
+- **[Fixcity API](./laravel/Modules/Fixcity/docs/api.md)** - REST API
+- **[User 2FA](./laravel/Modules/User/docs/2fa_guide.md)** - 2FA Guide
+- **[User SSO](./laravel/Modules/User/docs/sso_guide.md)** - SSO Guide
 
 ---
 

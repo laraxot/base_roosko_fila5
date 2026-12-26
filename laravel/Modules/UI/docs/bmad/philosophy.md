@@ -161,7 +161,7 @@ Tracked in: `docs/form-column-parity.md`
 
 ---
 
-## Regole operative (migrate da `PHILOSOPHY.md` in root, 2026-09-24)
+## Regole operative (migrate da `../philosophy-2.md` in root, 2026-09-24)
 
 > Questo blocco stava nella root del modulo, dove sono ammessi solo README,
 > CHANGELOG, LICENSE, AGENTS e CLAUDE. Il contenuto non era duplicato qui
@@ -283,7 +283,7 @@ If you think a rule is wrong:
 
 ### See Also
 
-- [architecture.md](./architecture.md) — component organization and Filament patterns
+- [architecture.md](../wiki/reference/raccolta-storie-e-requisiti.md#architecture-93fb08bfac) — component organization and Filament patterns
 - [testing.md](../wiki/concepts/testing.md) — component testing strategies
 - `filament-patterns.md` (non ancora scritto) — Filament resource best practices
 - `folio-volt-integration.md` (non ancora scritto) — Folio+Volt workflow

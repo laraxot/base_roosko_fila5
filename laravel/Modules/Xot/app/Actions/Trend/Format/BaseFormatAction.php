@@ -6,6 +6,9 @@ namespace Modules\Xot\Actions\Trend\Format;
 
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Classe astratta delle Action di formato data SQL del trend. Duplica il ruolo di `AbstractAdapter`.
+ */
 abstract class BaseFormatAction
 {
     use QueueableAction;

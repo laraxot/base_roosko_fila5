@@ -18,6 +18,10 @@ use function Safe\json_encode;
 
 /**
  * @property string $base_endpoint
+ *
+ * @see docs/contracts/esendex-send-action.md
+ *
+ * @contract docs/contracts/esendex-send-action.md
  */
 class EsendexSendAction
 {
@@ -44,7 +48,6 @@ class EsendexSendAction
             'sender' => config('esendex.sender')];
 
         $curlHandle = curl_init();
-        curl_setopt($curlHandle, CURLOPT_SSL_VERIFYPEER, false);
         curl_setopt($curlHandle, CURLOPT_URL, $this->base_endpoint.'sms');
 
         curl_setopt($curlHandle, CURLOPT_HTTPHEADER, [
@@ -80,20 +83,20 @@ class EsendexSendAction
     public function login(): ?array
     {
         $curlHandle = curl_init();
-        curl_setopt($curlHandle, CURLOPT_SSL_VERIFYPEER, false);
 
         Assert::string($username = config('esendex.username'));
         Assert::string($password = config('esendex.password'));
 
-        $login_string = $this->base_endpoint.'login?username='.$username.'&password='.$password;
+        $login_string = $this->base_endpoint.'login?'.http_build_query([
+            'username' => $username,
+            'password' => $password,
+        ]);
 
         curl_setopt($curlHandle, CURLOPT_URL, $login_string);
 
         curl_setopt($curlHandle, CURLOPT_RETURNTRANSFER, true);
 
         $response = curl_exec($curlHandle);
-
-        // dddx(['login_string' => $login_string, 'response' => $response]);
 
         $info = curl_getinfo($curlHandle);
 

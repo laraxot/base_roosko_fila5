@@ -18,8 +18,6 @@ use Modules\Xot\Filament\Pages\XotBasePage;
  */
 class CustomCss extends XotBasePage
 {
-    protected string $view = 'user::filament.clusters.appearance.pages.custom-css';
-
     protected static ?string $cluster = Appearance::class;
 
     protected static ?int $navigationSort = 6;

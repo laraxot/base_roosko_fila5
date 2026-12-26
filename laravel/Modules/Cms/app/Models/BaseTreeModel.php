@@ -32,21 +32,21 @@ use Staudenmeir\LaravelAdjacencyList\Eloquent\HasRecursiveRelationships;
  * @property Carbon|null $deleted_at
  * @property string|null $deleted_by
  *
- * @method static Builder|Menu newModelQuery()
- * @method static Builder|Menu newQuery()
- * @method static Builder|Menu onlyTrashed()
- * @method static Builder|Menu query()
- * @method static Builder|Menu whereCreatedAt($value)
- * @method static Builder|Menu whereCreatedBy($value)
- * @method static Builder|Menu whereDeletedAt($value)
- * @method static Builder|Menu whereDeletedBy($value)
- * @method static Builder|Menu whereId($value)
- * @method static Builder|Menu whereItems($value)
- * @method static Builder|Menu whereName($value)
- * @method static Builder|Menu whereUpdatedAt($value)
- * @method static Builder|Menu whereUpdatedBy($value)
- * @method static Builder|Menu withTrashed()
- * @method static Builder|Menu withoutTrashed()
+ * @method static Builder<static> newModelQuery()
+ * @method static Builder<static> newQuery()
+ * @method static Builder<static> onlyTrashed()
+ * @method static Builder<static> query()
+ * @method static Builder<static> whereCreatedAt($value)
+ * @method static Builder<static> whereCreatedBy($value)
+ * @method static Builder<static> whereDeletedAt($value)
+ * @method static Builder<static> whereDeletedBy($value)
+ * @method static Builder<static> whereId($value)
+ * @method static Builder<static> whereItems($value)
+ * @method static Builder<static> whereName($value)
+ * @method static Builder<static> whereUpdatedAt($value)
+ * @method static Builder<static> whereUpdatedBy($value)
+ * @method static Builder<static> withTrashed()
+ * @method static Builder<static> withoutTrashed()
  *
  * @property string $title
  * @property int|null $parent_id
@@ -76,8 +76,8 @@ use Staudenmeir\LaravelAdjacencyList\Eloquent\HasRecursiveRelationships;
  * @property int|null $siblings_and_self_count
  *
  * @method static Collection<int, static> all($columns = ['*'])
- * @method static \Staudenmeir\LaravelAdjacencyList\Eloquent\Builder|Menu breadthFirst()
- * @method static \Staudenmeir\LaravelAdjacencyList\Eloquent\Builder|Menu depthFirst()
+ * @method static \Staudenmeir\LaravelAdjacencyList\Eloquent\Builder<static> breadthFirst()
+ * @method static \Staudenmeir\LaravelAdjacencyList\Eloquent\Builder<static> depthFirst()
  * @method static \Staudenmeir\LaravelAdjacencyList\Eloquent\Builder|Menu doesntHaveChildren()
  * @method static Collection<int, static> get($columns = ['*'])
  * @method static \Staudenmeir\LaravelAdjacencyList\Eloquent\Builder|Menu getExpressionGrammar()
@@ -95,6 +95,8 @@ use Staudenmeir\LaravelAdjacencyList\Eloquent\HasRecursiveRelationships;
  *
  * @property ProfileContract|null $creator
  * @property ProfileContract|null $updater
+ *
+ * @see Modules/Cms/docs/adr/0001-cms-owns-page-resolution.md
  *
  * @method static MenuFactory factory($count = null, $state = [])
  *

@@ -41,9 +41,9 @@ test('snapshot test', function () {
 ```
 
 **Documentazione**:
-- [No RefreshDatabase Policy](./testing/no-refresh-database-policy.md)
-- [Snapshot Testing Patterns](./testing/snapshot-testing-patterns.md)
-- [Xot Testing Strategy](../../Xot/docs/testing-strategy.md)
+- [No RefreshDatabase Policy](wiki/reference/raccolta-verifiche-parte-c.md#no-refresh-database-policy-fcbe504151)
+- [Snapshot Testing Patterns](wiki/reference/raccolta-verifiche-parte-c.md#snapshot-testing-patterns-a7746c2993)
+- [Xot Testing Strategy](../../Xot/docs/wiki/reference/raccolta-verifiche.md#testing-strategy-b9c5f20f8a)
 
 #### Test Coverage
 
@@ -116,9 +116,9 @@ test('snapshot test', function () {
 ```
 
 **Documentazione**:
-- [No RefreshDatabase Policy](./testing/no-refresh-database-policy.md)
-- [Snapshot Testing Patterns](./testing/snapshot-testing-patterns.md)
-- [Xot Testing Strategy](../../Xot/docs/testing-strategy.md)
+- [No RefreshDatabase Policy](wiki/reference/raccolta-verifiche-parte-c.md#no-refresh-database-policy-fcbe504151)
+- [Snapshot Testing Patterns](wiki/reference/raccolta-verifiche-parte-c.md#snapshot-testing-patterns-a7746c2993)
+- [Xot Testing Strategy](../../Xot/docs/wiki/reference/raccolta-verifiche.md#testing-strategy-b9c5f20f8a)
 
 #### Test Coverage
 

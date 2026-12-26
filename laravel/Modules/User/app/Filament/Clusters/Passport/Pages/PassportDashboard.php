@@ -36,8 +36,6 @@ class PassportDashboard extends XotBasePage
      */
     protected static ?string $cluster = Passport::class;
 
-    protected string $view = 'user::filament.pages.passport-dashboard';
-
     /**
      * `ExecuteArtisanCommandAction::execute()` è sincrona e bloccante: al suo
      * ritorno il comando è già completato per davvero. Prima leggevamo lo

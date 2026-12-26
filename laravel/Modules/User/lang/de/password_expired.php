@@ -14,4 +14,13 @@ return [
             'label' => 'Passwort zurücksetzen',
         ],
     ],
+    'navigation' => [
+        'label' => 'Passwort abgelaufen',
+        'icon' => 'heroicon-o-key',
+        'group' => [
+            'name' => 'Konto',
+            'description' => 'Konto',
+        ],
+        'sort' => 99,
+    ],
 ];

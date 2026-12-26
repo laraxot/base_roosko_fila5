@@ -8,6 +8,7 @@ use Modules\User\Events\Registered;
 use Modules\User\Models\SocialiteUser;
 use Modules\User\Models\User;
 use Modules\User\Tests\TestCase;
+use Modules\Xot\Contracts\UserContract;
 use PHPUnit\Framework\Assert;
 
 uses(TestCase::class);
@@ -36,7 +37,7 @@ describe('RegisterOauthUserAction', function (): void {
         $user = User::where('email', $email)->first();
         Assert::assertNotNull($user);
         Assert::assertSame('Mario', $user->name);
-    });
+    })->group('SOCIALITE-REGISTER-OAUTH-INV-1');
 
     test('dispatches registered event', function () use ($getMockUser): void {
         $oauthUser = $getMockUser();
@@ -52,7 +53,7 @@ describe('RegisterOauthUserAction', function (): void {
 
         Assert::assertCount(1, $dispatchedEvents);
         Assert::assertSame($socialiteUser->id, $dispatchedEvents[0]->socialiteUser->id);
-    });
+    })->group('SOCIALITE-REGISTER-OAUTH-INV-2');
 
     test('registers users with different emails successfully', function () use ($getMockUser): void {
         $email1 = 'user1-'.uniqid().'@example.com';
@@ -119,7 +120,8 @@ describe('RegisterOauthUserAction', function (): void {
 
         $socialiteUser = $action->execute('google', $oauthUser);
 
-        Assert::assertInstanceOf(User::class, $socialiteUser->user);
+        // la classe utente la sceglie il progetto (es. Predict\Models\User): conta il contratto
+        Assert::assertInstanceOf(UserContract::class, $socialiteUser->user);
         Assert::assertSame($oauthUser->getEmail(), $socialiteUser->user->email);
     });
 

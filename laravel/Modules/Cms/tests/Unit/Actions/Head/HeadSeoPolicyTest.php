@@ -7,13 +7,12 @@ namespace Modules\Cms\Tests\Unit\Actions\Head;
 use Laravel\Head\Schema\SchemaObject;
 use Modules\Cms\Actions\BuildPageSchemaAction;
 use Modules\Cms\Actions\Head\BuildHeadSchemaAction;
-use Modules\Cms\Actions\Head\ResolveHreflangAlternatesAction;
-use Modules\Cms\Actions\Head\ResolveRobotsPolicyAction;
+use Modules\Cms\Actions\Head\GetHreflangAlternatesAction;
+use Modules\Cms\Actions\Head\GetRobotsPolicyAction;
 use Modules\Cms\Tests\TestCase;
 use Modules\Xot\Datas\MetatagData;
 use PHPUnit\Framework\Assert;
 
-// TestCase legato per file (laravel/tests/Pest.php): MetatagData::make() legge la config.
 uses(TestCase::class);
 
 /**
@@ -28,7 +27,7 @@ function schemaType(SchemaObject|array $schema): ?string
 }
 
 test('robots policy hides private and untranslated pages', function (): void {
-    $policy = new ResolveRobotsPolicyAction;
+    $policy = new GetRobotsPolicyAction;
     $locales = ['it', 'en'];
 
     Assert::assertSame('noindex, follow', $policy->execute('it/auth/login', $locales));
@@ -37,7 +36,7 @@ test('robots policy hides private and untranslated pages', function (): void {
 });
 
 test('hreflang policy removes query fragments and adds the default locale', function (): void {
-    $policy = new ResolveHreflangAlternatesAction;
+    $policy = new GetHreflangAlternatesAction;
 
     Assert::assertSame(
         [

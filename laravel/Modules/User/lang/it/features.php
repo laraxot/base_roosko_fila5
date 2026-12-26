@@ -18,5 +18,23 @@ return [
         'view' => [
             'icon' => 'view',
         ],
+        'name' => [
+            'label' => 'name',
+        ],
+        'scope' => [
+            'label' => 'scope',
+        ],
+        'value' => [
+            'label' => 'value',
+        ],
+        'created_at' => [
+            'label' => 'created_at',
+        ],
+        'updated_at' => [
+            'label' => 'updated_at',
+        ],
+        'deleted_at' => [
+            'label' => 'deleted_at',
+        ],
     ],
 ];

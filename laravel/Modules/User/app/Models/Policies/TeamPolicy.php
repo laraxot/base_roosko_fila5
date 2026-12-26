@@ -72,4 +72,14 @@ class TeamPolicy extends UserBasePolicy
     {
         return $user->ownsTeam($team);
     }
+
+    public function restore(UserContract $_user, Team $_team): bool
+    {
+        return false;
+    }
+
+    public function forceDelete(UserContract $_user, Team $_team): bool
+    {
+        return false;
+    }
 }

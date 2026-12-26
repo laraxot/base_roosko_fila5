@@ -147,18 +147,18 @@ return [
         ],
         'create' => [
             'icon' => 'create',
-        ],
-        'logout' => [
-            'icon' => 'logout',
+            'label' => 'create',
         ],
         'reorderRecords' => [
             'icon' => 'reorderRecords',
         ],
         'openColumnManager' => [
             'icon' => 'openColumnManager',
+            'label' => 'openColumnManager',
         ],
         'applyTableColumnManager' => [
             'icon' => 'applyTableColumnManager',
+            'label' => 'applyTableColumnManager',
         ],
         'resetFilters' => [
             'icon' => 'resetFilters',
@@ -184,9 +184,6 @@ return [
         'submit' => [
             'icon' => 'submit',
         ],
-        'profile' => [
-            'icon' => 'profile',
-        ],
         'delete' => [
             'icon' => 'delete',
         ],
@@ -201,6 +198,7 @@ return [
         ],
         'resetColumnManager' => [
             'icon' => 'resetColumnManager',
+            'label' => 'resetColumnManager',
         ],
     ],
     'plural' => [

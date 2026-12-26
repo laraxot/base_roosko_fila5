@@ -1,9 +1,9 @@
 ---
-title: "modular architecture update summary"
+title: "Modular Architecture Update Summary"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-12-24
 qmd: "modular architecture update summary"
 issues: []
 discussions: []
@@ -232,16 +232,6 @@ La regola "Il modulo User è un modulo BASE che NON può MAI dipendere da <nome 
 
 Questa correzione è **CRITICA** per l'integrità architettuale del sistema.
 
----
-
-title: "modular architecture update summary"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "modular architecture update summary"
-issues: []
-discussions: []
 **Questa regola è ora SUPREMA e ha precedenza su qualsiasi altra considerazione architettuale.**
 
 **Data implementazione**: Gennaio 2025  

@@ -16,9 +16,6 @@ class UserWidget extends XotBaseWidget
 
     protected static ?bool $isLazyLoaded = false;
 
-    /** @var view-string */
-    protected string $view;
-
     public function getFormSchema(): array
     {
         return [];

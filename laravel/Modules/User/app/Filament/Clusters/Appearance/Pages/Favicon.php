@@ -18,8 +18,6 @@ use Modules\Xot\Filament\Pages\XotBasePage;
  */
 class Favicon extends XotBasePage
 {
-    protected string $view = 'user::filament.clusters.appearance.pages.favicon';
-
     protected static ?string $cluster = Appearance::class;
 
     protected static ?int $navigationSort = 5;

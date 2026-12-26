@@ -1,4 +1,5 @@
 ---
+created: 2026-12-01
 title: "Epics — Activity"
 type: epics
 status: review
@@ -6,15 +7,15 @@ updated: 2026-11-16
 module: Activity
 qmd: "epics Activity audit trail append-only redazione PII login listener test ripristino"
 related:
-  - ./audits/activity-audit.md
+  - ./audits/0008-activity-audit.md
   - ./piano-miglioramento.md
   - ./epics/module-roadmap.md
-  - ./stories/module-bmad-audit.story.md
+  - ../stories/0031-module-bmad-audit.story.md
 ---
 
 # Epics — Activity
 
-Derivate dai finding dell'[audit profondo](./audits/activity-audit.md). Roadmap storica: [epics/module-roadmap.md](./epics/module-roadmap.md).
+Derivate dai finding dell'[audit profondo](../stories/0008-activity-audit.md). Roadmap storica: [epics/module-roadmap.md](./epics/module-roadmap.md).
 Ogni epic diventa una story BMAD prima di toccare il codice.
 
 ## E1 — Registro append-only (P1-2)

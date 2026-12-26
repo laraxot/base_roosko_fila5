@@ -122,8 +122,11 @@ TextColumn::make('name')
 
 ## 📚 Riferimenti
 
+- [Filament 4 Migration Guide](../../Xot/docs/wiki/reference/raccolta-interfaccia.md#filament-4-migration-guide-db720242b6)
 - [Filament 4 Migration Guide](../../xot/docs/filament-4-migration-guide.md)
 - [PHPStan Errors Philosophy](./phpstan-errors-philosophy.md)
-- [Filament 4 Actions Namespace](./filament-4-actions-namespace.md)
+- [Filament 4 Actions Namespace](wiki/reference/raccolta-interfaccia.md#filament-4-actions-namespace-e746b14a6f)
 
 ---
+
+*Ultimo aggiornamento: 2025-01-22*

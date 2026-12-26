@@ -15,7 +15,7 @@ use Modules\Gdpr\Models\Treatment;
 use Modules\Gdpr\Tests\TestCase;
 use Modules\User\Actions\User\CreateUserAction;
 use Modules\User\Database\Factories\UserFactory;
-use Modules\User\Models\User;
+use Modules\Xot\Contracts\UserContract;
 use PHPUnit\Framework\Assert;
 
 uses(TestCase::class);
@@ -52,11 +52,10 @@ it('completes full registration with privacy and terms accepted', function (): v
     $validatedData = app(ValidateUserDataAction::class)->execute($formData);
 
     Assert::assertSame('customer_user', $validatedData['type']);
-    $hashed = is_string($validatedData['password'] ?? null) ? $validatedData['password'] : '';
-    Assert::assertTrue(Hash::check('SecureP@ssw0rd!', $hashed));
+    Assert::assertTrue(Hash::check('SecureP@ssw0rd!', $validatedData['password']));
     // 3. Create user
     $user = app(CreateUserAction::class)->execute($validatedData);
-    Assert::assertInstanceOf(User::class, $user);
+    Assert::assertInstanceOf(UserContract::class, $user);
     Assert::assertSame('Mario', $user->first_name);
     Assert::assertSame('customer_user', $user->type);
     // 4. Collect consents
@@ -159,7 +158,7 @@ it('always sets customer_user type regardless of input', function (): void {
     $formData = [
         'first_name' => 'Hacker',
         'last_name' => 'Attempt',
-        'email' => 'hacker@example.com',
+        'email' => 'hacker-'.uniqid().'@example.com',
         'password' => 'Tr1ckyP@ss!',
     ];
 

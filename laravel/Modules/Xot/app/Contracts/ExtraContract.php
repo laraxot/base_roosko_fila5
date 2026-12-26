@@ -47,4 +47,7 @@ use Spatie\SchemalessAttributes\SchemalessAttributes;
  *
  * @mixin Model
  */
-interface ExtraContract {}
+interface ExtraContract
+{
+    // ...
+}

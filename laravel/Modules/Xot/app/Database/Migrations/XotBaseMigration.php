@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use Modules\Xot\Actions\Cast\SafeIntCastAction;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
+use Modules\Xot\Actions\Database\BuildIndexPrefixExpressionAction;
 use Modules\Xot\Datas\XotData;
 use Nwidart\Modules\Facades\Module;
 use Webmozart\Assert\Assert;
@@ -191,6 +192,22 @@ abstract class XotBaseMigration extends LaravelMigration
         }
     }
 
+    /**
+     * True se la colonna esiste ed e' di un tipo intero (anche auto-increment).
+     *
+     * `getColumnType()` restituisce il `type_name` del driver: su MySQL/MariaDB e' `int`, `bigint`,
+     * `smallint`... (mai `integer`), su SQLite/PostgreSQL `integer`. Confrontarlo con `['bigint', 'integer']`
+     * scambiava un `INT AUTO_INCREMENT` per una chiave non intera (`team_user`: DROP PRIMARY KEY fallito).
+     */
+    public function isIntegerColumn(string $column): bool
+    {
+        return $this->hasColumn($column) && in_array(
+            strtolower($this->getColumnType($column)),
+            ['tinyint', 'smallint', 'mediumint', 'int', 'integer', 'bigint', 'int2', 'int4', 'int8'],
+            true,
+        );
+    }
+
     public function isColumnType(string $column, string $type): bool
     {
         return $this->hasColumn($column) && $this->getColumnType($column) === $type;
@@ -358,10 +375,60 @@ abstract class XotBaseMigration extends LaravelMigration
                     continue;
                 }
 
-                $schema->table($tableName, static function (Blueprint $table) use ($columns, $indexName): void {
+                // Oltre la lunghezza massima della chiave (MyISAM 1000 byte) l'indice usa i prefissi.
+                $prefixExpression = app(BuildIndexPrefixExpressionAction::class)
+                    ->execute($schema->getConnection(), $tableName, $columns);
+
+                $schema->table($tableName, static function (Blueprint $table) use ($columns, $indexName, $prefixExpression): void {
+                    if ($prefixExpression !== null) {
+                        $table->rawIndex($prefixExpression, $indexName);
+
+                        return;
+                    }
+
                     $table->index($columns, $indexName);
                 });
             }
+        }
+    }
+
+    /**
+     * Aggiunge solo le foreign key che mancano sulla tabella del modello della migrazione.
+     *
+     * Idempotente: salta se manca la tabella, la colonna o la tabella riferita (schema piu' vecchio) e se una FK
+     * sulla stessa colonna c'e' gia' (con qualunque nome). Non toglie mai nulla. Serve nelle create owner rigirate con
+     * timestamp nuovo, quando la tabella riferita nasce dopo la create originale (ADR Xot 0075).
+     *
+     * @param  array<string, array{on: string, onDelete?: string|null}>  $foreignKeys  colonna => tabella riferita
+     */
+    protected function ensureForeignKeys(array $foreignKeys): void
+    {
+        $schema = $this->getConn();
+        $tableName = $this->getTable();
+        if (! $schema->hasTable($tableName)) {
+            return;
+        }
+
+        $existing = [];
+        foreach ($schema->getForeignKeys($tableName) as $foreignKey) {
+            $existing[] = $foreignKey['columns'];
+        }
+
+        foreach ($foreignKeys as $column => $definition) {
+            if (! $schema->hasColumn($tableName, $column) || ! $schema->hasTable($definition['on'])) {
+                continue;
+            }
+            if (in_array([$column], $existing, true)) {
+                continue;
+            }
+
+            $onDelete = $definition['onDelete'] ?? null;
+            $schema->table($tableName, static function (Blueprint $table) use ($column, $definition, $onDelete): void {
+                $foreign = $table->foreign($column)->references('id')->on($definition['on']);
+                if ($onDelete !== null) {
+                    $foreign->onDelete($onDelete);
+                }
+            });
         }
     }
 
@@ -493,14 +560,14 @@ abstract class XotBaseMigration extends LaravelMigration
         $legacyRows = $legacyQuery->count();
 
         if ($legacyRows > 0 && ! $preserveLegacyValues) {
-            /** @var list<int|string|float> $legacyIds */
+            /** @var list<mixed> $legacyIds */
             $legacyIds = $legacyQuery
                 ->distinct()
                 ->orderBy('user_id')
                 ->pluck('user_id')
                 ->all();
             $legacyIdList = implode(', ', array_map(
-                static fn (int|string|float $value): string => SafeStringCastAction::cast($value),
+                static fn (mixed $value): string => SafeStringCastAction::cast($value),
                 $legacyIds,
             ));
 

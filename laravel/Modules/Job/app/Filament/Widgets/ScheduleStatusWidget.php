@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Modules\Job\Filament\Widgets;
 
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\Artisan;
+use Modules\Xot\Filament\Traits\SuperAdminOnlyTrait;
 use Modules\Xot\Filament\Widgets\XotBaseWidget;
 
 /**
@@ -12,17 +14,25 @@ use Modules\Xot\Filament\Widgets\XotBaseWidget;
  */
 class ScheduleStatusWidget extends XotBaseWidget
 {
+    use SuperAdminOnlyTrait;
+
     public string $out = '';
 
-    /** @var view-string */
-    protected string $view = 'job::filament.widgets.schedule-status';
-
     protected int|string|array $columnSpan = 'full';
+
+    public static function canView(): bool
+    {
+        return static::canAccess();
+    }
 
     public function artisan(string $cmd): void
     {
         if (! in_array($cmd, $this->getAllowedCommands(), true)) {
             return;
+        }
+
+        if (! static::canAccess()) {
+            throw new AuthorizationException('Only super-admins may run scheduler commands.');
         }
 
         $this->out .= '<hr/>';

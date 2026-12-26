@@ -14,7 +14,7 @@ return [
             'description' => 'Send push notifications via Firebase',
         ],
         'label' => 'Send Push Notifications',
-        'icon' => 'notify-push-animated',
+        'icon' => 'heroicon-o-bell-alert',
         'sort' => '51',
     ],
     'fields' => [
@@ -53,6 +53,9 @@ return [
             'tooltip' => '',
             'helper_text' => '',
         ],
+        'value' => [
+            'helper_text' => '',
+        ],
     ],
     'actions' => [
         'send' => [
@@ -62,6 +65,51 @@ return [
         ],
         'preview' => [
             'label' => 'Anteprima',
+        ],
+        'save' => [
+            'icon' => 'save',
+        ],
+        'notificationFormActions' => [
+            'icon' => 'notificationFormActions',
+        ],
+        'add' => [
+            'icon' => 'add',
+        ],
+        'addBetween' => [
+            'icon' => 'addBetween',
+        ],
+        'clone' => [
+            'icon' => 'clone',
+        ],
+        'collapse' => [
+            'icon' => 'collapse',
+        ],
+        'collapseAll' => [
+            'icon' => 'collapseAll',
+        ],
+        'delete' => [
+            'icon' => 'delete',
+        ],
+        'expand' => [
+            'icon' => 'expand',
+        ],
+        'expandAll' => [
+            'icon' => 'expandAll',
+        ],
+        'moveDown' => [
+            'icon' => 'moveDown',
+        ],
+        'moveUp' => [
+            'icon' => 'moveUp',
+        ],
+        'reorder' => [
+            'icon' => 'reorder',
+        ],
+        'profile' => [
+            'icon' => 'profile',
+        ],
+        'logout' => [
+            'icon' => 'logout',
         ],
     ],
     'label' => 'Missing Label',

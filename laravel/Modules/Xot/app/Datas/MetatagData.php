@@ -59,6 +59,10 @@ use function Safe\file_get_contents;
  * @property string $color_hamburger
  * @property string $color_banner
  * @property string $favicon
+ * @property string|null $favicon_svg
+ * @property string|null $apple_touch_icon
+ * @property string|null $web_manifest
+ * @property string $manifest_url
  * @property array<string, array{key?: string, color: string, hex?: string}> $colors
  *
  * @method string getBrandLogoBase64() Get the brand logo as base64 data URI for inline embedding
@@ -115,10 +119,13 @@ class MetatagData extends Data implements Wireable
     public string $youtube_href = '';
 
     /**
-     * Altri profili ufficiali del sito (LinkedIn, GitHub, Wikidata…): URL assoluti in https. Con i link social sopra
-     * diventano lo `sameAs` dell'Organization nel JSON-LD della home; un valore che non e' un URL https si scarta.
-     *
-     * @see Modules/Seo/docs/adr/search-engine-presence.md
+     * Logo per i dati strutturati (Organization): quadrato, raster (PNG/JPG), almeno 112×112, leggibile su sfondo bianco.
+     * Vuoto = il logo dell'header.
+     */
+    public string $logo_schema = '';
+
+    /**
+     * Profili ufficiali del sito (social, Wikipedia, directory) per `Organization.sameAs`: solo URL veri e pubblici.
      *
      * @var list<string>
      */
@@ -148,6 +155,26 @@ class MetatagData extends Data implements Wireable
     public string $favicon = '/favicon.ico';
 
     /**
+     * Icone del sito dichiarate dal tenant (`config/<tenant>/metatag.php`), percorsi pubblici che iniziano con `/`.
+     * null = il tenant non le dichiara e Cms\View\Components\Head usa le icone del tema o del public root.
+     * I moduli e i temi sono condivisi fra più siti: l'identità visiva di un sito (favicon, icona per la home del telefono,
+     * manifest) si configura solo nel tenant.
+     */
+    public ?string $favicon_svg = null;
+
+    /** Icona 180×180 per la schermata home di iOS (PNG pieno, senza trasparenza). */
+    public ?string $apple_touch_icon = null;
+
+    /** Web App Manifest del sito (nome, colori, icone 192/512 e maskable). */
+    public ?string $web_manifest = null;
+
+    /**
+     * URL di un Web App Manifest generato dall'istanza (es. `/api/app-manifest` con nome e lingua dell'ente).
+     * Vuoto: vale `web_manifest` o il `site.webmanifest` del tema (ordine in Cms Head::applyIcons()).
+     */
+    public string $manifest_url = '';
+
+    /**
      * @var array<string, array{key?: string, color: string, hex?: string}>
      */
     public array $colors = [];
@@ -165,7 +192,12 @@ class MetatagData extends Data implements Wireable
         if (! self::$instance) {
             /** @var array<string, mixed> $data */
             $data = app(GetTenantConfigArrayAction::class)->execute('metatag');
-            $data['description'] = app(TranslateTenantKeyAction::class)->execute('metatag.description');
+            // descrizione nella lingua corrente (lang/{locale}/metatag.php del tenant); se manca o e' vuota resta quella
+            // della config, invece di sparire (prima un file di lingua con '' toglieva la meta description a tutto il sito)
+            $translated = app(TranslateTenantKeyAction::class)->execute('metatag.description');
+            if (trim($translated) !== '' && $translated !== 'metatag.description') {
+                $data['description'] = $translated;
+            }
             self::$instance = self::from($data);
         }
 
@@ -196,6 +228,23 @@ class MetatagData extends Data implements Wireable
             return $this->normalizeBrandLogoUrl($path);
         } catch (\Throwable $e) {
             return $this->fallbackPublicAssetUrl($this->logo_header);
+        }
+    }
+
+    /** URL del logo da dichiarare nei dati strutturati: `logo_schema` se c'e', altrimenti il logo dell'header. */
+    public function getSchemaLogo(): string
+    {
+        if (trim($this->logo_schema) === '') {
+            return $this->getBrandLogo();
+        }
+
+        try {
+            /** @var string $path */
+            $path = app(AssetAction::class)->execute($this->logo_schema);
+
+            return $this->normalizeBrandLogoUrl($path);
+        } catch (\Throwable) {
+            return $this->fallbackPublicAssetUrl($this->logo_schema);
         }
     }
 
@@ -392,8 +441,6 @@ class MetatagData extends Data implements Wireable
      * Profili ufficiali per lo `sameAs` di schema.org: link social e `same_as`, solo URL https validi, senza doppioni.
      * Un valore segnaposto (es. `aa`) non diventa un'identita' dichiarata.
      *
-     * @see Modules/Seo/docs/adr/search-engine-presence.md
-     *
      * @return list<string>
      */
     public function getSameAs(): array
@@ -412,8 +459,6 @@ class MetatagData extends Data implements Wireable
 
     /**
      * Meta di verifica dei motori di ricerca da stampare in home: nome del meta => token, solo quelli valorizzati.
-     *
-     * @see Modules/Seo/docs/adr/search-engine-presence.md
      *
      * @return array<string, string>
      */
@@ -491,10 +536,29 @@ class MetatagData extends Data implements Wireable
      * Get the default Filament colors configuration.
      *
      * @return array<string, array<int, string>|string>
+     *
+     * @see Modules/Xot/docs/actions-and-contracts.md
      */
     public function getFilamentColors(): array
     {
-        return app(PaDesignColorsAction::class)->filamentPalette();
+        $palette = app(PaDesignColorsAction::class)->filamentPalette();
+
+        // Un progetto con un proprio marchio può cambiare il colore primario dei pannelli senza toccare la palette PA:
+        // config/local/<tenant>/metatag.php => 'filament_primary' => 'red' (palette Tailwind, consigliata: tonalità
+        // calibrate per il contrasto dei pulsanti) oppure un esadecimale '#dc2626'.
+        $primary = config('metatag.filament_primary');
+        if (\is_string($primary) && $primary !== '') {
+            $constant = Color::class.'::'.ucfirst(strtolower($primary));
+            if (\defined($constant)) {
+                /** @var array<int, string> $shades */
+                $shades = \constant($constant);
+                $palette['primary'] = $shades;
+            } elseif (\Safe\preg_match('/^#[0-9a-fA-F]{6}$/', $primary) === 1) {
+                $palette['primary'] = Color::hex($primary);
+            }
+        }
+
+        return $palette;
     }
 
     /**

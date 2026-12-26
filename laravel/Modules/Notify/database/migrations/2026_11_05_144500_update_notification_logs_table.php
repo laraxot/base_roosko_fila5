@@ -23,7 +23,7 @@ use Modules\Xot\Database\Migrations\XotBaseMigration;
  * `notifiable_id` passa da bigint a string(36) come da morph canonico: i valori
  * legacy interi restano leggibili come stringhe, nessun cast distruttivo.
  *
- * @see Modules/Notify/docs/wiki/decisions/notification-logs-migration-consolidation.md
+ * @see Modules/Notify/docs/wiki/reference/raccolta-architettura.md#notification-logs-migration-consolidation-ce2139ecd5
  */
 return new class extends XotBaseMigration
 {

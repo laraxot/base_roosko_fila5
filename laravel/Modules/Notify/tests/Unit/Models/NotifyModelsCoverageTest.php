@@ -63,8 +63,9 @@ test('mail template has slug options and expected casts', function () {
 test('notification model has array and datetime casts', function () {
     $notification = new Notification;
 
-    Assert::assertContains('message', $notification->getFillable());
-    Assert::assertContains('channels', $notification->getFillable());
+    // Tabella standard `notifications`: messaggio e canali stanno dentro `data`
+    Assert::assertContains('data', $notification->getFillable());
+    Assert::assertContains('notifiable_id', $notification->getFillable());
     Assert::assertArrayHasKey('data', $notification->getCasts());
     Assert::assertArrayHasKey('read_at', $notification->getCasts());
 });

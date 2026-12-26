@@ -19,6 +19,9 @@ it('resolves model types correctly', function (): void {
     Assert::assertSame(Log::class, $classAction->execute('log'));
 
     $typeAction = app(GetModelTypeByModelAction::class);
-    $result = $typeAction->execute(new class extends EloquentModel implements ModelContract {});
+    $result = $typeAction->execute(new class extends EloquentModel implements ModelContract
+    {
+        // ...
+    });
     Assert::assertIsString($result);
 });

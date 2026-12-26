@@ -1,3 +1,22 @@
+---
+title: "Comandi Console - Modulo User"
+type: concept
+tags: [readme]
+created: 2026-07-14
+updated: 2026-12-24
+qmd: "readme comandi console - modulo user"
+issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
+discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
+related:
+  - "../wiki/reference/raccolta-funzionalita.md#assign-module-command-f039f349d7"
+  - "../wiki/reference/raccolta-strumenti.md#change-password-command-fbd1c93ba9"
+  - "../wiki/reference/raccolta-conoscenza.md#console-commands-philosophy-50436fdaba"
+  - "./console-commands-philosophy.md"
+  - "./console-commands-philosophy.md"
+  - "./console-commands-philosophy.md"
+  - "../wiki/reference/raccolta-funzionalita.md#console-commands-5b077782a7"
+---
+
 # Comandi Console - Modulo User
 
 ## Panoramica
@@ -205,11 +224,15 @@ Modules/User/
 ```
 
 ## Collegamenti
-- [Console Commands Philosophy](console_commands_philosophy.md)
+- [Console Commands Philosophy](console-commands-philosophy.md)
 - [User Models](../models/readme.md)
 - [Role Management](../models/role-management.md)
-- [Password Management](../password.md)
-- [README.md](../readme.md)
+- [Password Management](../wiki/reference/raccolta-strumenti.md#password-c5c7c30893)
+- [README.md](../README.md)
+- [User Models](../wiki/reference/raccolta-strumenti.md#readme-1d83aff5f1)
+- [Role Management](../models/role-management.md)
+- [Password Management](../wiki/reference/raccolta-strumenti.md#password-c5c7c30893)
+- [README.md](../README.md)
 
 ## Aggiornamenti Recenti
 
@@ -242,5 +265,3 @@ Modules/User/
 - [ ] Validazione input avanzata
 - [ ] Logging strutturato
 - [ ] Metriche di utilizzo
-
-*Ultimo aggiornamento: 2025-01-27*

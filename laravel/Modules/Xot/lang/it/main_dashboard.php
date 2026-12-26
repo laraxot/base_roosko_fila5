@@ -4,19 +4,15 @@ declare(strict_types=1);
 
 return [
     'sections' => [
+        'no_modules' => [
+            'description' => 'Nessun modulo da mostrare: al tuo utente non è assegnato il ruolo di alcun modulo.',
+        ],
         'empty' => [
             'label' => 'Vuoto',
             'heading' => 'Nessun Dato',
         ],
     ],
     'actions' => [
-        'logout' => [
-            'icon' => 'logout',
-            'label' => 'logout',
-        ],
-        'profile' => [
-            'icon' => 'profile',
-        ],
         'il-mio-profilo' => [
             'icon' => 'il-mio-profilo',
         ],

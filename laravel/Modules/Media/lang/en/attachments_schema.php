@@ -94,6 +94,13 @@ return [
             ],
             'tooltip' => '',
         ],
+        'doctor_certificate' => [
+            'helper_text' => 'doctor_certificate1',
+            'tooltip' => '',
+            'description' => '',
+            'label' => 'Doctor certificate',
+            'placeholder' => '',
+        ],
     ],
     'validation' => [
         'file_required' => 'File is required',
@@ -113,7 +120,20 @@ return [
         'group' => 'Missing Group',
         'icon' => 'heroicon-o-puzzle-piece',
         'sort' => 100,
+        'name' => 'Attachments schema',
+        'plural' => 'Attachments schema',
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'actions' => [
+        'create' => [
+            'label' => 'Create attachments schema',
+        ],
+        'edit' => [
+            'label' => 'Edit attachments schema',
+        ],
+        'delete' => [
+            'label' => 'Delete attachments schema',
+        ],
+    ],
 ];

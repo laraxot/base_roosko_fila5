@@ -231,15 +231,19 @@ return [
         ],
         'openColumnManager' => [
             'icon' => 'openColumnManager',
+            'label' => 'openColumnManager',
         ],
         'applyTableColumnManager' => [
             'icon' => 'applyTableColumnManager',
+            'label' => 'applyTableColumnManager',
         ],
         'resetFilters' => [
             'icon' => 'resetFilters',
+            'label' => 'resetFilters',
         ],
         'applyFilters' => [
             'icon' => 'applyFilters',
+            'label' => 'applyFilters',
         ],
         'openFilters' => [
             'icon' => 'openFilters',
@@ -256,12 +260,6 @@ return [
         'attach' => [
             'icon' => 'attach',
         ],
-        'logout' => [
-            'icon' => 'logout',
-        ],
-        'profile' => [
-            'icon' => 'profile',
-        ],
         'layout' => [
             'icon' => 'layout',
         ],
@@ -276,6 +274,7 @@ return [
         ],
         'resetColumnManager' => [
             'icon' => 'resetColumnManager',
+            'label' => 'resetColumnManager',
         ],
     ],
     'sections' => [
@@ -373,7 +372,8 @@ return [
         'editor' => 'Editor',
         'user' => 'Utente',
     ],
-    // Display names of the role codes (spatie role `name`). Il codice resta il valore salvato.
+    'label' => 'Ruolo',
+    'plural_label' => 'Role (Plurale)',
     'labels' => [
         'super-admin' => 'Super amministratore',
         'restaurant__admin' => 'Titolare',
@@ -390,6 +390,4 @@ return [
         'waiter' => 'Cameriere',
         'respHACCP' => 'Responsabile HACCP',
     ],
-    'label' => 'Ruolo',
-    'plural_label' => 'Role (Plurale)',
 ];

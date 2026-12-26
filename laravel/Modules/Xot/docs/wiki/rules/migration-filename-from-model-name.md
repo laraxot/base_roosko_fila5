@@ -9,6 +9,7 @@ tags: [migration, naming, model, database]
 qmd: "migration filename timestamp model plural snake case table XotBaseMigration model_class additive"
 related:
   - ../../migration-standards.md
+  - ../../migrations-consolidated.md
   - ../../../../Lang/docs/migrations.md
   - ../../bmad/decision-log.md
 ---
@@ -73,13 +74,18 @@ Le sette eccezioni trovate sono:
 - `User/2026_02_13_172135_add_lang_column.php`
 - `User/2026_10_16_000001_fix_profiles_id_autoincrement.php`
 - `User/2026_10_22_000001_repair_users_type_state_columns.php`
-- `User/2026_11_04_220000_add_query_supporting_indexes.php`
 
-Questi filename sono già presenti nello storico: non rinominarli senza controllo
+~~`User/2026_11_04_220000_add_query_supporting_indexes.php`~~ — **risolto 2026-12-16**:
+indici piegati nelle create_* owner (AuthenticationLog / SocialiteUser / RoleHasPermission);
+file rimosso. Canon: User ADR
+[0009](../../../../User/docs/adr/0009-query-indexes-in-owner-create-migration.md),
+story [0312](../../../../User/docs/stories/0312-fold-query-indexes-into-owner-migrations.story.md).
+Mai replicare `add_*` multi-modello.
+
+Questi filename restanti sono già presenti nello storico: non rinominarli senza controllo
 del ledger di tutti gli ambienti e prova di idempotenza. I file Sigma usano la
 data senza la componente `HHMMSS`. Il file Activity è riconducibile a
-`activities`; i quattro file User a `users`/`profiles`;
-quello sugli indici interessa tre tabelle e non ha un unico modello owner. Anche il percorso
+`activities`; i tre file User a `users`/`profiles`. Anche il percorso
 legacy maiuscolo `Lang/database/Migrations/2024_03_20_000001_create_language_lines_table.php`
 va verificato rispetto al loader prima di spostarlo o rimuoverlo. Queste eccezioni
 sono debito storico censito, non esempi da replicare per nuove migrazioni.

@@ -9,9 +9,12 @@ declare(strict_types=1);
 namespace Modules\User\Filament\Pages;
 
 use Filament\Actions\Action;
+use Filament\Auth\MultiFactor\Contracts\MultiFactorAuthenticationProvider;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
+use Filament\Schemas\Components\Component;
+use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Concerns\InteractsWithSchemas;
 use Filament\Schemas\Contracts\HasSchemas;
@@ -27,6 +30,7 @@ use Modules\Xot\Filament\Pages\XotBasePage;
  * @property Schema $form
  * @property Schema $editProfileForm
  * @property Schema $editPasswordForm
+ * @property Schema $multiFactorAuthenticationForm
  */
 class MyProfilePage extends XotBasePage implements HasSchemas
 {
@@ -69,6 +73,39 @@ class MyProfilePage extends XotBasePage implements HasSchemas
             ])
             ->model($this->getUser())
             ->statePath('profileData');
+    }
+
+    /**
+     * Gestione MFA (attiva/disattiva, codici di recupero) quando il dominio la rende facoltativa o obbligatoria.
+     * Stesso componente di Filament `SetUpRequiredMultiFactorAuthentication`; vuoto se il pannello non ha MFA.
+     *
+     * @see Modules/Xot/docs/adr/0047-mfa-mode-per-domain.md
+     */
+    public function multiFactorAuthenticationForm(Schema $schema): Schema
+    {
+        if (! Filament::hasMultiFactorAuthentication()) {
+            return $schema->components([]);
+        }
+
+        $user = $this->getUser();
+
+        return $schema
+            ->components([
+                Section::make()
+                    ->aside()
+                    ->heading(__('filament-panels::auth/pages/edit-profile.multi_factor_authentication.label'))
+                    ->schema(collect(Filament::getMultiFactorAuthenticationProviders())
+                        ->sort(static fn (MultiFactorAuthenticationProvider $provider): int => $provider->isEnabled($user) ? 0 : 1)
+                        ->map(static fn (MultiFactorAuthenticationProvider $provider): Component => Group::make($provider->getManagementSchemaComponents())
+                            ->statePath($provider->getId()))
+                        ->values()
+                        ->all()),
+            ]);
+    }
+
+    public function hasMultiFactorAuthenticationSection(): bool
+    {
+        return Filament::hasMultiFactorAuthentication();
     }
 
     public function editPasswordForm(Schema $schema): Schema
@@ -152,6 +189,9 @@ class MyProfilePage extends XotBasePage implements HasSchemas
     // {
     //     return filament('filament-breezy')->getRegisteredMyProfileComponents();
     // }
+    /**
+     * @return array<int, TextInput>
+     */
     public function getFormSchema(): array
     {
         return [
@@ -209,11 +249,15 @@ class MyProfilePage extends XotBasePage implements HasSchemas
         $this->sendSuccessNotification();
     }
 
+    /**
+     * @return array<int, string>
+     */
     protected function getForms(): array
     {
         return [
             'editProfileForm',
             'editPasswordForm',
+            'multiFactorAuthenticationForm',
         ];
     }
 

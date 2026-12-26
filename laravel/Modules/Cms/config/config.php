@@ -18,7 +18,7 @@ return [
     'page_middleware_allowlist' => ['auth', 'throttle'],
 
     /*
-     * DCP-283 (C-04): contenitori dell'URL (`/{container0}/{slug0}`) per cui `ResolvePageAction` puo' caricare un modello.
+     * DCP-283 (C-04): contenitori dell'URL (`/{container0}/{slug0}`) per cui `GetPageAction` puo' caricare un modello.
      * Mappa contenitore => classe Eloquent. Il modello viene letto con `resolveRouteBinding()` (chiave di rotta e
      * scope del modello) e mostrato solo se la policy `view` lo consente anche a un ospite. Default vuota: `blog` e
      * `events` hanno un ramo proprio (solo contenuti pubblicati) e non passano da qui.

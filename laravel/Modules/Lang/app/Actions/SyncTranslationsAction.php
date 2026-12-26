@@ -5,9 +5,13 @@ declare(strict_types=1);
 namespace Modules\Lang\Actions;
 
 use Illuminate\Support\Facades\File;
-use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * @see docs/contracts/sync-translations-action.md
+ *
+ * @contract docs/contracts/sync-translations-action.md
+ */
 class SyncTranslationsAction
 {
     use QueueableAction;
@@ -113,8 +117,11 @@ class SyncTranslationsAction
                 // Merge translations
                 $mergedTranslations = $this->mergeTranslations($sourceTranslations, $targetTranslations);
 
-                // Save merged translations
-                $this->saveTranslations($targetFile, $mergedTranslations);
+                // Riscrivere un file gia' allineato non aggiunge nulla e ne cambia la forma
+                // (formattazione, commenti persi): si scrive solo quando manca qualche chiave.
+                if (! File::exists($targetFile) || $mergedTranslations !== $targetTranslations) {
+                    $this->saveTranslations($targetFile, $mergedTranslations);
+                }
 
                 $newKeys = count($mergedTranslations) - count($targetTranslations);
                 $translationsAdded += (int) $newKeys;
@@ -153,8 +160,11 @@ class SyncTranslationsAction
     /**
      * Carica le traduzioni da un file.
      *
+     * Le chiavi intere restano: un ramo `ratings.1.pivot...` e' una traduzione vera,
+     * e scartarlo qui significava cancellarlo dal file di destinazione al primo sync.
+     *
      * @param  string  $filePath  Percorso del file
-     * @return array<string, mixed> Traduzioni caricate
+     * @return array<array-key, mixed> Traduzioni caricate
      */
     private function loadTranslations(string $filePath): array
     {
@@ -164,49 +174,20 @@ class SyncTranslationsAction
 
         try {
             $translations = require $filePath;
-
-            // Ensure we return an array with string keys
-            if (is_array($translations)) {
-                $result = [];
-                foreach ($translations as $key => $value) {
-                    if (is_string($key)) {
-                        $result[$key] = $value;
-                    }
-                }
-
-                return $result;
-            }
-
-            return [];
-        } catch (\Exception $e) {
+        } catch (\Throwable) {
             return [];
         }
+
+        return is_array($translations) ? $translations : [];
     }
 
     /**
-     * Filtra un array per avere solo chiavi stringa (aiuta PHPStan).
+     * Unisce le traduzioni sorgente con quelle target: aggiunge solo le chiavi mancanti,
+     * non sovrascrive mai un testo gia' tradotto.
      *
-     * @param  array<array-key, mixed>  $arr
-     * @return array<string, mixed>
-     */
-    private function filterStringKeyArray(array $arr): array
-    {
-        $out = [];
-        foreach ($arr as $k => $v) {
-            if (is_string($k)) {
-                $out[$k] = $v;
-            }
-        }
-
-        return $out;
-    }
-
-    /**
-     * Unisce le traduzioni sorgente con quelle target.
-     *
-     * @param  array<string, mixed>  $source  Traduzioni sorgente
-     * @param  array<string, mixed>  $target  Traduzioni target
-     * @return array<string, mixed> Traduzioni unite
+     * @param  array<array-key, mixed>  $source  Traduzioni sorgente
+     * @param  array<array-key, mixed>  $target  Traduzioni target
+     * @return array<array-key, mixed> Traduzioni unite
      */
     private function mergeTranslations(array $source, array $target): array
     {
@@ -214,15 +195,14 @@ class SyncTranslationsAction
 
         foreach ($source as $key => $value) {
             if (is_array($value)) {
-                /** @var array<string, mixed> $subTarget */
-                $subTarget = isset($target[$key]) && is_array($target[$key])
-                    ? $this->filterStringKeyArray($target[$key])
-                    : [];
-                $merged[$key] = $this->mergeTranslations($this->filterStringKeyArray($value), $subTarget);
-            } else {
-                if (! isset($merged[$key])) {
-                    $merged[$key] = $value;
-                }
+                $subTarget = isset($target[$key]) && is_array($target[$key]) ? $target[$key] : [];
+                $merged[$key] = $this->mergeTranslations($value, $subTarget);
+
+                continue;
+            }
+
+            if (! isset($merged[$key])) {
+                $merged[$key] = $value;
             }
         }
 
@@ -230,44 +210,13 @@ class SyncTranslationsAction
     }
 
     /**
-     * Salva le traduzioni in un file.
+     * Salva le traduzioni in un file con lo stesso formato del pannello Lang.
      *
      * @param  string  $filePath  Percorso del file
-     * @param  array<string, mixed>  $translations  Traduzioni da salvare
+     * @param  array<array-key, mixed>  $translations  Traduzioni da salvare
      */
     private function saveTranslations(string $filePath, array $translations): void
     {
-        $content = "<?php\n\nreturn [\n";
-        $content .= $this->arrayToPhp($this->filterStringKeyArray($translations), 1);
-        $content .= "];\n";
-
-        File::put($filePath, $content);
-    }
-
-    /**
-     * Converte un array in formato PHP.
-     *
-     * @param  array<string, mixed>  $array  Array da convertire
-     * @param  int  $indent  Livello di indentazione
-     * @return string Codice PHP
-     */
-    private function arrayToPhp(array $array, int $indent = 0): string
-    {
-        $content = '';
-        $indentStr = str_repeat('    ', $indent);
-
-        foreach ($array as $key => $value) {
-            $content .= $indentStr."'".addslashes($key)."' => ";
-
-            if (is_array($value)) {
-                $content .= "[\n";
-                $content .= $this->arrayToPhp($this->filterStringKeyArray($value), $indent + 1);
-                $content .= $indentStr."],\n";
-            } else {
-                $content .= "'".addslashes(SafeStringCastAction::cast($value))."',\n";
-            }
-        }
-
-        return $content;
+        File::put($filePath, app(ReadTranslationFileAction::class)->toPhp($translations));
     }
 }

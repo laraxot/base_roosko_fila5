@@ -37,10 +37,10 @@ class OauthClientFactory extends Factory
         return [
             'id' => $this->faker->uuid(),
             'user_id' => User::factory(),
-            'name' => $this->faker->company(),
+            'name' => $this->faker->randomElement(['Client Test Uno', 'Client Test Due']),
             'secret' => $this->faker->sha256(),
             'provider' => $this->faker->optional()->randomElement(['users', null]),
-            'redirect' => $this->faker->url(),
+            'redirect' => 'https://'.$this->faker->unique()->slug().'.example.test/callback', // #172
             'personal_access_client' => $this->faker->boolean(20),
             'password_client' => $this->faker->boolean(30),
             'revoked' => $this->faker->boolean(5),

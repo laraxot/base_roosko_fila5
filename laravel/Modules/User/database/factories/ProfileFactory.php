@@ -25,14 +25,16 @@ class ProfileFactory extends Factory
     public function definition(): array
     {
         return [
-            'first_name' => $this->faker->firstName(),
-            'last_name' => $this->faker->lastName(),
-            'user_name' => $this->faker->unique()->userName(),
+            'first_name' => $this->faker->randomElement(['NomeTestUno', 'NomeTestDue', 'NomeTestTre']),
+            'last_name' => $this->faker->randomElement(['CognomeTestUno', 'CognomeTestDue', 'CognomeTestTre']),
+            'user_name' => 'utente.test.'.$this->faker->unique()->randomNumber(6),
             'email' => $this->faker->unique()->safeEmail(),
             'bio' => $this->faker->text(200),
             'avatar' => '/avatars/'.$this->faker->word(),
-            'phone' => $this->faker->phoneNumber(),
-            'birth_date' => $this->faker->date(),
+            // Telefono palesemente finto: phoneNumber() genera numeri plausibili (REQ-38, #172).
+            'phone' => $this->faker->numerify('+39 000 0000000'),
+            // Data fissa di test: una data di nascita generata simula una persona vera (#172).
+            'birth_date' => '2000-01-01',
             'status' => 'active',
         ];
     }

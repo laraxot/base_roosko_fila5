@@ -8,6 +8,11 @@ use Spatie\Permission\Models\Permission;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
+/**
+ * @see docs/contracts/shield-configurazione.md
+ *
+ * @contract docs/contracts/shield-configurazione.md
+ */
 final class GetPermissionModelAction
 {
     use QueueableAction;

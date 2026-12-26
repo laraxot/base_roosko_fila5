@@ -15,11 +15,16 @@ use Webmozart\Assert\Assert;
 
 /**
  * Trait Modules\Xot\Models\Traits\RelationX.
+ *
+ * @see Modules/Xot/docs/traits/relation-x.md
  */
 trait RelationX
 {
     /**
+     * Many-to-many del progetto: usarla sempre al posto di `belongsToMany()` (regola e guardia in relation-x.md).
+     *
      * @template TRelatedModel of Model
+     * @template TPivot of Pivot
      *
      * @param  class-string<TRelatedModel>  $related  Related model class
      * @param  class-string<Model>|string|null  $_table  Pivot table name
@@ -27,8 +32,11 @@ trait RelationX
      * @param  string|null  $relatedPivotKey  Related pivot key
      * @param  string|null  $parentKey  Parent key
      * @param  string|null  $relatedKey  Related key
-     * @param  string|null  $relation  Relation name
-     * @return BelongsToMany<TRelatedModel, $this, Pivot, 'pivot'>
+     * @param  string|null  $relation  Relation name (default: il metodo del modello che chiama, non `belongsToManyX`)
+     * @param  class-string<TPivot>|null  $pivotClass  Pivot che non segue la convenzione dei nomi (es. `*Pivot`)
+     * @return BelongsToMany<TRelatedModel, $this, ($pivotClass is null ? Pivot : TPivot), 'pivot'>
+     *
+     * @see Modules/Xot/docs/traits/relation-x.md
      */
     public function belongsToManyX(
         string $related,
@@ -38,6 +46,7 @@ trait RelationX
         ?string $parentKey = null,
         ?string $relatedKey = null,
         ?string $relation = null,
+        ?string $pivotClass = null,
     ): BelongsToMany {
         Assert::subclassOf($related, Model::class);
         Assert::isInstanceOf(
@@ -45,7 +54,9 @@ trait RelationX
             Model::class,
             '['.__LINE__.']['.class_basename($this).']',
         );
-        $pivot = $this->guessPivot($related);
+        $relation ??= $this->relationXCaller();
+        $pivot = $pivotClass !== null ? app($pivotClass) : $this->guessPivot($related);
+        Assert::isInstanceOf($pivot, Pivot::class);
         $table = $pivot->getTable();
         $pivotFields = $pivot->getFillable();
 
@@ -91,9 +102,13 @@ trait RelationX
      * Define a polymorphic many-to-many relationship.
      *
      * @template TRelatedModel of \Illuminate\Database\Eloquent\Model
+     * @template TPivot of \Illuminate\Database\Eloquent\Relations\MorphPivot
      *
      * @param  class-string<TRelatedModel>  $related
-     * @return MorphToMany<TRelatedModel, $this>
+     * @param  class-string<TPivot>|null  $pivotClass  Concrete pivot class; inferred from convention when null
+     * @return MorphToMany<TRelatedModel, $this, ($pivotClass is null ? MorphPivot : TPivot), 'pivot'>
+     *
+     * @see Modules/Xot/docs/traits/relation-x.md
      */
     public function morphToManyX(
         string $related,
@@ -105,11 +120,14 @@ trait RelationX
         ?string $relatedKey = null,
         ?string $relation = null,
         bool $inverse = false,
+        ?string $pivotClass = null,
     ): MorphToMany {
         Assert::subclassOf($related, Model::class);
         Assert::isInstanceOf($related_model = app($related), Model::class);
 
-        $pivot = $this->guessMorphPivot($related);
+        $relation ??= $this->relationXCaller();
+        $pivot = $pivotClass !== null ? app($pivotClass) : $this->guessMorphPivot($related);
+        Assert::isInstanceOf($pivot, MorphPivot::class);
         $table = $this->qualifyPivotTable($pivot, $related_model, $pivot->getTable());
         $pivotFields = $pivot->getFillable();
 
@@ -127,6 +145,22 @@ trait RelationX
             ->using($pivot::class)
             ->withPivot($pivotFields)
             ->withTimestamps();
+    }
+
+    /**
+     * Nome della relazione = metodo del modello che ha chiamato `belongsToManyX()`/`morphToManyX()`. Laravel lo
+     * deduce dal backtrace saltando solo i propri metodi, quindi senza questo la relazione si chiamerebbe
+     * `belongsToManyX` (touches, relazione inversa, messaggi di errore sbagliati).
+     */
+    private function relationXCaller(): ?string
+    {
+        foreach (debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 5) as $trace) {
+            if (! in_array($trace['function'], ['relationXCaller', 'belongsToManyX', 'morphToManyX'], true)) {
+                return $trace['function'];
+            }
+        }
+
+        return null;
     }
 
     /**

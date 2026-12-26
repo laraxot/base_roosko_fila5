@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\Notify\Console\Commands;
 
 use Illuminate\Console\Command;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Modules\Notify\Datas\NotifyConfigData;
 use Modules\Notify\Enums\NotificationLogStatusEnum;
 use Modules\Notify\Models\NotificationLog;
@@ -53,7 +53,7 @@ class CleanupNotificationLogsCommand extends Command
         }
 
         $totalDeleted = 0;
-        $query->chunkById($batchSize, function (Collection $logs) use (&$totalDeleted): void {
+        $query->chunkById($batchSize, function (EloquentCollection $logs) use (&$totalDeleted): void {
             $count = $logs->count();
             $logs->each->delete();
             $totalDeleted += $count;

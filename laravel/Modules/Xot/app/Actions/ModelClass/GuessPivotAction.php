@@ -9,6 +9,10 @@ use Illuminate\Database\Eloquent\Relations\Pivot;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
+/**
+ * Individua e istanzia la classe pivot di una relazione many-to-many, con nome formato dai basename dei due
+ * modelli in ordine alfabetico.
+ */
 class GuessPivotAction
 {
     use QueueableAction;

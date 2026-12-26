@@ -106,16 +106,16 @@ Tutti i modelli attivi hanno le factory corrispondenti.
 ## Collegamenti
 
 ### Documentazione Correlata
-- [Translation System](./translation_system.md)
+- [Translation System](../../reference/raccolta-funzionalita-parte-f.md#translation-system-de89b7afd7)
 - [Multi-language Support](./multi_language_support.md)
 - [Localization Best Practices](./localization_best_practices.md)
 
 ### Moduli Collegati
-- [SaluteOra Module](../../SaluteOra/docs/modelli_factory_seeder_analisi.md) - Traduzioni mediche
+- [SaluteOra Module](../../reference/raccolta-architettura.md#modelli-factory-seeder-analisi-c46c4fa77f) - Traduzioni mediche
 - [<nome progetto>corrente Module<nome progetto>rogetto corrente/docs/modelli_factory_seeder_analisi.md) - Traduzioni mediche
-- [User Module](../../User/docs/modelli_factory_seeder_analisi.md) - Traduzioni utente
-- [Cms Module](../../Cms/docs/modelli_factory_seeder_analisi.md) - Contenuti multilingua
-- [Notify Module](../../Notify/docs/modelli_factory_seeder_analisi.md) - Notifiche multilingua
+- [User Module](../../reference/raccolta-architettura.md#modelli-factory-seeder-analisi-c46c4fa77f) - Traduzioni utente
+- [Cms Module](../../reference/raccolta-architettura.md#modelli-factory-seeder-analisi-c46c4fa77f) - Contenuti multilingua
+- [Notify Module](../../reference/raccolta-architettura.md#modelli-factory-seeder-analisi-c46c4fa77f) - Notifiche multilingua
 
 *Ultimo aggiornamento: Gennaio 2025*
 *Analisi completa di 6 modelli, sistema traduzioni completo*

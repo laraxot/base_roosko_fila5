@@ -162,15 +162,11 @@ con una query read-only reale su questa installazione (Ptv): 482/482 righe hanno
 `model_type='user'` corretto, zero righe stantie. Il debito riguardava il tenant
 Quaeris, non questo. Nessuna azione necessaria su Ptv per questo punto specifico.
 
-**Rationale:** modulo condiviso fra progetti (Sigma/Ptv/Fila5/Quaeris) — un data
-
 **Rationale:** modulo condiviso fra progetti (Sigma/Ptv/Fila5/Quaeris): un data
 debt osservato su un tenant non implica lo stesso stato su un altro (memoria
 [[moduli-condivisi-fra-progetti]], [[il-morph-map-e-per-tenant]]).
 
 ## [2026-09-22] Nessuna scrittura DB, nessuna migration eseguita
-
-**Decision:** confermato a fine sessione — nessun file `app/`, `database/`,
 
 **Decision:** confermato a fine sessione: nessun file `app/`, `database/`,
 `config/`, `routes/`, `lang/` modificato; unica query eseguita e' stata una

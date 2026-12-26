@@ -16,6 +16,9 @@ use Webmozart\Assert\Assert;
 
 use function Safe\ini_set;
 
+/**
+ * Importa un file CSV in una tabella con `LOAD DATA LOCAL INFILE`.
+ */
 class ImportCsvAction
 {
     use QueueableAction;

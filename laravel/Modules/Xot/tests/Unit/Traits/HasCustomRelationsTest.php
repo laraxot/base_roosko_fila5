@@ -1,7 +1,7 @@
 <?php
 
 declare(strict_types=1);
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Xot\Relations\CustomRelation;
 use Modules\Xot\Tests\TestCase;
@@ -30,7 +30,7 @@ it('creates custom relation', function (): void {
      * @param  array<int, Model>  $models
      * @param  mixed  $relation  relation name/value forwarded by the relation contract
      */
-    $eagerMatcher = fn (array $models, Collection $results, mixed $relation) => [];
+    $eagerMatcher = fn (array $models, EloquentCollection $results, mixed $relation) => [];
 
     $relation = $parentModel->customRelation(
         get_class($relatedModel),

@@ -1,0 +1,144 @@
+{
+  "shots": [
+    {
+      "name": "activity-admin-login",
+      "path": "/activity/admin/login",
+      "auth": false,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:23:06.599Z",
+        "status": 200,
+        "url": "http://trade.local/activity/admin/login",
+        "bytes": 9306,
+        "sha256": "32c02e107e32648f1d6af58df2f0ce2cc06fa519fde90a7b36be206f8b2f9cd5"
+      }
+    },
+    {
+      "name": "activity-admin-dashboard",
+      "path": "/activity/admin",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:23:15.205Z",
+        "status": 200,
+        "url": "http://trade.local/activity/admin",
+        "bytes": 14266,
+        "sha256": "dd6f70db537e753eb3a546b8ab33b20b6409e200ee828151d383363f5d3ec703"
+      }
+    },
+    {
+      "name": "activity-admin-activities",
+      "path": "/activity/admin/activities",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:23:20.384Z",
+        "status": 200,
+        "url": "http://trade.local/activity/admin/activities",
+        "bytes": 21808,
+        "sha256": "24f6b5ddb49961093b448dead121fe384917412c166ce1bebe1f43ab2839c25e"
+      }
+    },
+    {
+      "name": "activity-admin-activities-create",
+      "path": "/activity/admin/activities/create",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:23:25.259Z",
+        "status": 200,
+        "url": "http://trade.local/activity/admin/activities/create",
+        "bytes": 21390,
+        "sha256": "e4e870e50ee97da411be73519b62dec8f0bb118fe9603c069514deaac8c94f43"
+      }
+    },
+    {
+      "name": "activity-admin-snapshots",
+      "path": "/activity/admin/snapshots",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:23:29.803Z",
+        "status": 200,
+        "url": "http://trade.local/activity/admin/snapshots",
+        "bytes": 24046,
+        "sha256": "62a9e96249f19687e0cf67e117bd2a2ecddfa5fe9b205e4800e1e8b9f389c391"
+      }
+    },
+    {
+      "name": "activity-admin-snapshots-create",
+      "path": "/activity/admin/snapshots/create",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:23:33.618Z",
+        "status": 200,
+        "url": "http://trade.local/activity/admin/snapshots/create",
+        "bytes": 21690,
+        "sha256": "e85a7bd1090b302775207123b44e5daba254870366ae7dc89daf676c3af4e743"
+      }
+    },
+    {
+      "name": "activity-admin-stored-events",
+      "path": "/activity/admin/stored-events",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:23:37.531Z",
+        "status": 200,
+        "url": "http://trade.local/activity/admin/stored-events",
+        "bytes": 25102,
+        "sha256": "05400ff3b716792fea81e2c95b9dc59e935dc5b99d2a1fcc7bff10e444aa8c6a"
+      }
+    },
+    {
+      "name": "activity-admin-stored-events-create",
+      "path": "/activity/admin/stored-events/create",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:23:41.534Z",
+        "status": 200,
+        "url": "http://trade.local/activity/admin/stored-events/create",
+        "bytes": 25790,
+        "sha256": "75896b9648702a6a4c21d74e7acc4e58b29adec461f5a65ef4dbc7577639227d"
+      }
+    },
+    {
+      "name": "activity-admin-log-viewer",
+      "path": "/activity/admin/log-viewer",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:23:45.609Z",
+        "status": 200,
+        "url": "http://trade.local/activity/admin/log-viewer",
+        "bytes": 28864,
+        "sha256": "3cb6721a4f331f37f6b3acd692870deee58cb6683e76fb739832ad7200fa1542"
+      }
+    },
+    {
+      "name": "activity-admin-setting",
+      "path": "/activity/admin/setting",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:23:49.455Z",
+        "status": 200,
+        "url": "http://trade.local/activity/admin/setting",
+        "bytes": 39152,
+        "sha256": "39c028e7754ff8697fa6715203ec91195d385b8f06e5faa09407711f656feea6"
+      }
+    }
+  ]
+}

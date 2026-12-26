@@ -1,9 +1,9 @@
 ---
-title: "testing business behavior update summary"
+title: "Testing Business Behavior Update Summary"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-12-24
 qmd: "testing business behavior update summary"
 issues: []
 discussions: []
@@ -123,16 +123,6 @@ Ora posso procedere a:
 3. **Far funzionare tutti i test** senza cancellarli
 4. **Focus sulla logica business** in ogni test
 
----
-
-title: "testing business behavior update summary"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "testing business behavior update summary"
-issues: []
-discussions: []
 **Questa regola è ora SUPREMA e ha precedenza su qualsiasi altra considerazione di testing.**
 
 **Data implementazione**: Gennaio 2025  

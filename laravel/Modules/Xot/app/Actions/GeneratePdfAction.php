@@ -4,10 +4,14 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Actions;
 
+use Illuminate\Support\Facades\Storage;
+use InvalidArgumentException;
+use Modules\Xot\Datas\PdfData;
 use Spatie\QueueableAction\QueueableAction;
-use Spipu\Html2Pdf\Exception\Html2PdfException;
-use Spipu\Html2Pdf\Html2Pdf;
 
+/**
+ * Genera un PDF da HTML, in una delle tre modalità di uscita.
+ */
 final class GeneratePdfAction
 {
     use QueueableAction;
@@ -18,26 +22,42 @@ final class GeneratePdfAction
         string $orientation = 'P',
         string $outputMode = 'download',
     ): string {
-        $html2pdf = new Html2Pdf($orientation, 'A4', 'it');
-        $html2pdf->setTestTdInOnePage(false);
-
-        try {
-            $html2pdf->WriteHTML($html);
-
-            return match ($outputMode) {
-                'content' => $html2pdf->Output($filename.'.pdf', 'S'),
-                'file' => $this->saveToFile($html2pdf, $filename),
-                default => $html2pdf->Output(),
-            };
-        } catch (Html2PdfException $exception) {
-            $html2pdf->clean();
-            throw $exception;
+        $data = PdfData::make();
+        $data->orientation = $orientation;
+        $data->disk = 'local';
+        $data->dest = match ($outputMode) {
+            'content' => 'S',
+            'file' => 'F',
+            default => 'I',
+        };
+        if ($data->dest === 'F') {
+            $data->filename = $this->relativeFilename($data, $filename);
         }
+        $data->fromHtml($html);
+
+        return match ($data->dest) {
+            'F' => $data->getPath(),
+            'S' => $data->getContent(),
+            default => '',
+        };
     }
 
-    private function saveToFile(Html2Pdf $pdf, string $filename): string
+    /** @return non-falsy-string */
+    private function relativeFilename(PdfData $data, string $filename): string
     {
-        $pdf->Output($filename, 'F');
+        if (str_starts_with($filename, '/')) {
+            foreach (['local', 'cache'] as $disk) {
+                $root = Storage::disk($disk)->path('');
+                if (str_starts_with($filename, $root)) {
+                    $filename = substr($filename, strlen($root));
+                    $data->disk = $disk;
+                    break;
+                }
+            }
+        }
+        if ($filename === '' || $filename === '0' || str_starts_with($filename, '/')) {
+            throw new InvalidArgumentException('Invalid PDF destination');
+        }
 
         return $filename;
     }

@@ -13,6 +13,9 @@ use Modules\Xot\Datas\RelationData;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
+/**
+ * Aggiorna i figli di una `hasMany` e ne gestisce il collegamento al padre.
+ */
 class HasManyAction
 {
     use QueueableAction;

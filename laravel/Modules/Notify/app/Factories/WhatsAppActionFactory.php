@@ -5,60 +5,43 @@ declare(strict_types=1);
 namespace Modules\Notify\Factories;
 
 use Exception;
-use Illuminate\Support\Facades\Config;
-use Modules\Notify\Contracts\WhatsAppProviderActionInterface;
+use Modules\Notify\Contracts\WhatsAppProviderActionContract;
+use Modules\Notify\Enums\WhatsAppDriverEnum;
 use Webmozart\Assert\Assert;
 
-use function Safe\preg_replace;
-
 /**
- * Factory per la creazione di azioni WhatsApp.
+ * Risolve l'Action del driver WhatsApp da `WhatsAppDriverEnum::actionClass()` (unica mappa).
  *
- * Questa factory centralizza la logica di selezione del driver WhatsApp
- * e la creazione dell'azione corrispondente, seguendo il pattern Factory.
+ * Prima il nome classe era costruito per convenzione da `config('whatsapp.default')`: chiave
+ * sbagliata (il default sta in `notify.whatsapp.default`) e driver dell'enum senza Action.
+ *
+ * @see ../../docs/adr/0006-test-cluster-sends-synchronously-from-enums.md
+ * @see Modules/Xot/docs/adr/0046-contracts-suffix-contract-not-interface.md
  */
 final class WhatsAppActionFactory
 {
     /**
-     * Crea un'azione WhatsApp basata sul driver specificato o su quello predefinito.
-     * Utilizza una formula per calcolare il nome della classe dell'azione.
-     *
-     * @param  string|null  $driver  Driver WhatsApp da utilizzare (se null, viene utilizzato quello predefinito)
-     * @return WhatsAppProviderActionInterface Azione WhatsApp corrispondente al driver
-     *
-     * @throws Exception Se il driver specificato non è supportato o la classe non esiste
+     * @throws Exception driver fuori da WhatsAppDriverEnum
      */
-    public function create(?string $driver = null): WhatsAppProviderActionInterface
+    public function create(WhatsAppDriverEnum|string|null $driver = null): WhatsAppProviderActionContract
     {
-        $driver ??= Config::get('whatsapp.default', 'twilio');
-        Assert::string($driver, 'Driver must be a string');
+        $enum = match (true) {
+            $driver instanceof WhatsAppDriverEnum => $driver,
+            $driver === null => WhatsAppDriverEnum::getDefault(),
+            default => WhatsAppDriverEnum::tryFrom(strtolower($driver)),
+        };
 
-        // Gestione speciale per driver con caratteri non alfanumerici (es. 360dialog)
-        $normalizedDriverRaw = preg_replace('/[^a-zA-Z0-9]/', '', ucfirst(strtolower($driver)));
-        Assert::string($normalizedDriverRaw, 'Failed to normalize driver name');
-        $normalizedDriver = $normalizedDriverRaw;
-
-        // Costruisci il nome completo della classe
-        $className = "\\Modules\\Notify\\Actions\\WhatsApp\\Send{$normalizedDriver}WhatsAppAction";
-
-        // Verifica se la classe esiste
-        if (! class_exists($className)) {
-            throw new Exception(
-                'Unsupported WhatsApp driver: '.
-                $driver.
-                    ". Class {$className} not found.",
-            );
+        if ($enum === null) {
+            throw new Exception(sprintf(
+                'Unsupported WhatsApp driver [%s]. Driver disponibili: %s.',
+                is_string($driver) ? $driver : '?',
+                implode(', ', array_column(WhatsAppDriverEnum::cases(), 'value')),
+            ));
         }
 
-        // Verifica se la classe implementa l'interfaccia richiesta
-        if (! is_subclass_of($className, WhatsAppProviderActionInterface::class)) {
-            throw new Exception("Class {$className} does not implement WhatsAppProviderActionInterface.");
-        }
+        $instance = app($enum->actionClass());
+        Assert::isInstanceOf($instance, WhatsAppProviderActionContract::class);
 
-        $instance = app($className);
-        Assert::isInstanceOf($instance, WhatsAppProviderActionInterface::class);
-
-        /** @var WhatsAppProviderActionInterface $instance */
         return $instance;
     }
 }

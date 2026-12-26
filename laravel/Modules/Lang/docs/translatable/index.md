@@ -15,10 +15,10 @@ related:
 
 Questa documentazione descrive l'implementazione e l'utilizzo del pacchetto `spatie/laravel-translatable` nel progetto, un potente strumento per la gestione di contenuti multilingua nei modelli Eloquent.
 ## Indice
-1. [Gestione delle traduzioni mancanti](./gestione-traduzioni-mancanti.md)
-2. [Implementazione nel progetto](./implementazione-nel-progetto.md)
+1. [Gestione delle traduzioni mancanti](../wiki/reference/raccolta-funzionalita-parte-e.md#gestione-traduzioni-mancanti-06921b045e)
+2. [Implementazione nel progetto](../wiki/reference/raccolta-funzionalita-parte-e.md#implementazione-nel-progetto-bfa82ac5fc)
 3. [Best Practices](./best-practices.md)
-4. [Gestione Traduzioni Contenuti JSON](./json-content-translation.md)
+4. [Gestione Traduzioni Contenuti JSON](../wiki/reference/raccolta-funzionalita-parte-e.md#json-content-translation-1c6af3e8eb)
 5. [API e utilizzo comune](#api-e-utilizzo-comune)
 ## Introduzione
 Il pacchetto `spatie/laravel-translatable` consente di salvare traduzioni di attributi dei modelli Eloquent. Le traduzioni vengono archiviate come file JSON, rendendo semplice l'aggiunta o la rimozione di lingue.
@@ -61,7 +61,7 @@ $model->field_name; // Restituisce nella lingua di app()->getLocale()
 ### Rimozione di traduzioni
 $model->forgetTranslation('field_name', 'en');
 ## Gestione Contenuti JSON
-Il sistema supporta anche la traduzione di contenuti JSON per pagine dinamiche. Vedi [Gestione Traduzioni Contenuti JSON](./json-content-translation.md) per dettagli completi.
+Il sistema supporta anche la traduzione di contenuti JSON per pagine dinamiche. Vedi [Gestione Traduzioni Contenuti JSON](../wiki/reference/raccolta-funzionalita-parte-e.md#json-content-translation-1c6af3e8eb) per dettagli completi.
 ### Esempio di Contenuto JSON Traducibile
 ```json
     "title": {

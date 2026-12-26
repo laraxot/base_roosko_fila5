@@ -1,9 +1,9 @@
 ---
-title: "CONTRIBUTING"
+title: "Contributing"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-12-24
 qmd: "CONTRIBUTING"
 issues: []
 discussions: []

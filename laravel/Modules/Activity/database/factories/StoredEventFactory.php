@@ -47,7 +47,7 @@ class StoredEventFactory extends Factory
                     'field1' => $this->faker->word(),
                     'field2' => $this->faker->sentence(),
                 ],
-                'ip_address' => $this->faker->ipv4(),
+                'ip_address' => $this->faker->localIpv4(),
                 'user_agent' => $this->faker->userAgent(),
             ],
             'meta_data' => [

@@ -19,6 +19,21 @@ return [
     ],
     /*
      * |--------------------------------------------------------------------------
+     * | Google Maps: lingua e regione
+     * |--------------------------------------------------------------------------
+     * |
+     * | Solo lingua e regione delle richieste di GetGeocodingDataAction.
+     * | La chiave API non si duplica: resta in api_keys.google_maps
+     * | (geo.config.api_keys.google_maps, env GOOGLE_MAPS_API_KEY).
+     * | Default espliciti italiano / IT. Chiave completa: geo.config.google_maps.
+     * |
+     */
+    'google_maps' => [
+        'language' => 'it',
+        'region' => 'IT',
+    ],
+    /*
+     * |--------------------------------------------------------------------------
      * | Geocoding Driver
      * |--------------------------------------------------------------------------
      * |
@@ -29,7 +44,7 @@ return [
      * | preesistente). Il default "google_maps" non altera il comportamento
      * | a runtime; cambiare GEO_DRIVER nell'env permette di preferire un
      * | altro provider (es. "nominatim", l'unico senza bisogno di API key)
-     * | senza toccare il codice.
+     * | senza toccare il codice. Chiave completa: `geo.config.driver`.
      * |
      * | La mappa chiave→classe resta letterale dentro
      * | GetAddressDataFromFullAddressAction (non qui) perché Larastan
@@ -46,11 +61,34 @@ return [
      * | Comuni JSON
      * |--------------------------------------------------------------------------
      * |
-     * | Percorso del file JSON letto dal modello Sushi Comune. Null = il file
-     * | versionato del modulo (resources/json/comuni.json).
+     * | Percorso del file del catalogo dei comuni, letto da Comune, Region, Province,
+     * | Locality (e ComuneJson via GeoJsonModel) solo attraverso
+     * | GetItalianMunicipalitiesPathAction, l'unico resolver (#146).
+     * | Chiave registrata da GeoServiceProvider (registerConfig di XotBaseServiceProvider):
+     * | `geo.config.comuni_json_path`. Null = il file versionato del modulo
+     * | (resources/json/comuni-istat.json).
      * |
      */
     'comuni_json_path' => null,
+    /*
+     * |----------------------------------------------------------------------
+     * | Perimetri territoriali (#142/#146, decisione D5 2026-12-17)
+     * |----------------------------------------------------------------------
+     * | Modello di default configurabile e reversibile: gerarchia canonica
+     * | catalogo comuni + livelli versionati (territorial_levels), tipi di
+     * | default ato/distretto/bacino/perimetro_rendicontazione, tipi custom
+     * | solo se dichiarati qui, fonte obbligatoria da soggetto competente.
+     * | Nessun perimetro ATO ufficiale e' incluso: le tabelle partono vuote
+     * | e i dati reali li carica chi li possiede con fonte dichiarata
+     * | (GetTerritoryPerimeterPolicyByConfigAction, ImportTerritorialLevelsAction).
+     * | Chiave completa: geo.config.territory_perimeters.
+     */
+    'territory_perimeters' => [
+        'default_types' => ['ato', 'distretto', 'bacino', 'perimetro_rendicontazione'],
+        'custom_types' => [],
+        'source_required' => true,
+        'source_kinds' => ['ente_governo_ambito', 'gestore', 'arera', 'atto_regionale'],
+    ],
     /*
      * |--------------------------------------------------------------------------
      * | Rate Limiting
@@ -149,9 +187,14 @@ return [
         'retry' => [
             'times' => 3,
             'sleep' => 100,
+            // Nomi completi delle eccezioni che il client HTTP di Laravel lancia
+            // davvero: ConnectionException per i guasti di rete, RequestException
+            // per le risposte in errore. I nomi corti cercati sotto
+            // \\GuzzleHttp\\Exception\\ non corrispondevano a nessuna delle due
+            // (ConnectionException li' non esiste) e i retry non scattavano mai.
             'when' => [
-                'ConnectionException',
-                'RequestException',
+                'Illuminate\\Http\\Client\\ConnectionException',
+                'Illuminate\\Http\\Client\\RequestException',
             ],
         ],
     ],

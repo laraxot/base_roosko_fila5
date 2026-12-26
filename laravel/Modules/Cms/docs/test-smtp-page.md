@@ -11,13 +11,17 @@ discussions: []
 
 # Test SMTP in il progetto
 
-![test smtp page](test-smtp-page.jpg)
+> Gli screenshot di questa pagina sono stati rimossi, e non vanno rifatti.
+> Mostravano il form compilato con la configurazione in uso, password SMTP compresa:
+> una cattura finita in tre repository pubblici ha esposto le credenziali di un account
+> Mailtrap (base_quaeris_fila5#284). Da quella issue la password non entra più nello
+> stato del form, ma una pagina che mostra host, porta e utente di un server di posta
+> reale non è comunque qualcosa da pubblicare in un'immagine.
 
 È possibile testare una qualsiasi configurazione SMTP tramite questa pagina di test.
 
-Il sistema rileverà in automatico la configurazione di default, ma si potrà benissimo cambiarla in modo da provarne altre.
-
-![test smtp form](test-smtp-page-form.jpg)
+Il sistema rileverà in automatico la configurazione di default — **tranne la password**,
+che va digitata ogni volta — ma si potrà benissimo cambiarla in modo da provarne altre.
 
 Inserite le varie impostazioni, si potrà verificare il funzionamento di una determinata configurazione email.
 

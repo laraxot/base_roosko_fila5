@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Xot\Filament\Forms\Components;
 
 use Filament\Forms\Components\ViewField;
+use Modules\Xot\Filament\Traits\GetViewByClass;
 
 /**
  * Base class for view field form components.
@@ -16,5 +17,6 @@ use Filament\Forms\Components\ViewField;
  */
 class XotBaseViewField extends ViewField
 {
+    use GetViewByClass;
     // Logica comune futura per i componenti ViewField Xot
 }

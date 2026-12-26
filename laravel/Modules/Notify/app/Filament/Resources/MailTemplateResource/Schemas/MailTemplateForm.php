@@ -14,6 +14,9 @@ use Illuminate\Database\Eloquent\Model;
 use Modules\Notify\Filament\Forms\Components\HtmlLayoutPathSelect;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceForm;
 
+/**
+ * Form schema for database-backed mail templates.
+ */
 class MailTemplateForm extends XotBaseResourceForm
 {
     /**

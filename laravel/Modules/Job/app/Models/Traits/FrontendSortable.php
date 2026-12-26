@@ -20,7 +20,7 @@ trait FrontendSortable
         array $defaultSort = ['name' => 'asc'],
     ): Builder {
         $request = request();
-        $sorted = $request->has('sort_by') && in_array($request->input('sort_by'), $sortableColumns, false);
+        $sorted = $request->has('sort_by') && in_array($request->input('sort_by'), $sortableColumns, true);
 
         /**
          * @var string $sortByRequest

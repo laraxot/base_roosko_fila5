@@ -102,8 +102,8 @@ Tutti i componenti Filament nel modulo sono compatibili con Filament 4.x:
 
 - [README.md](./README.md) - Panoramica modulo e utilizzo
 - [Business Logic Analysis](./business-logic-analysis.md) - Documentazione logica business
-- [Filament Actions Usage](./filament-actions-usage.md) - Guida integrazione Filament
-- [PHPStan Compliance](./phpstan-compliance.md) - Status conformità PHPStan
+- [Filament Actions Usage](wiki/reference/raccolta-interfaccia.md#filament-actions-usage-aa6ebdd4db) - Guida integrazione Filament
+- [PHPStan Compliance](wiki/reference/raccolta-verifiche-parte-b.md#phpstan-compliance-75fe8cc31c) - Status conformità PHPStan
 
 ## Prossimi Passi
 

@@ -7,7 +7,7 @@ declare(strict_types=1);
  * Misurato il 2026-11-18. Solo in discesa: chi corregge una classe la toglie, chi aggiunge una voce lo spiega nella PR.
  * Ogni voce deve stare nel namespace di questo pacchetto (lo verifica ArchitectureTest).
 
- * ADR: Modules/Xot/docs/adr/architecture-tests-pest-arch.md
+ * ADR: Modules/Xot/docs/adr/0020-architecture-tests-pest-arch.md
  */
 
 return [
@@ -17,8 +17,7 @@ return [
     ],
     // md5/sha1/uniqid/rand/extract nel codice di produzione: quasi sempre usi non crittografici (chiavi di cache, id), da rivedere uno per uno; factory e seeder sono esclusi a parte
     'security' => [
-        'Modules\User\Http\Controllers\Auth\EmailVerificationController',
-        'Modules\User\Http\Controllers\Auth\VerifyEmailController',
+        'Modules\User\Actions\Auth\VerifyEmailFromSignedLinkAction',
     ],
     // classi che estendono Filament direttamente invece della base Xot (e una seconda XotBaseRelationManager duplicata)
     'xotbase' => [

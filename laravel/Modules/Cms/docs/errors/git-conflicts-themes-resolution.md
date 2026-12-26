@@ -3,7 +3,7 @@ title: "git conflicts themes resolution"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "git conflicts themes resolution"
 issues: []
 discussions: []
@@ -182,7 +182,7 @@ php artisan view:clear
 
 ## Collegamenti Correlati
 
-- [Documentazione Temi](../temi.md)
+- [Documentazione Temi](../wiki/reference/raccolta-funzionalita-parte-f.md#temi-3a6f165c75)
 - [Gestione Conflitti Git](../../../../docs/git-conflicts-management.md)
 - [Architettura CMS](../../architecture.md)
 - [Best Practices Sviluppo](../best-practices.md)

@@ -12,13 +12,12 @@ use Modules\Cms\Actions\View\GetCmsViewAction;
 
 class GuestLayout extends Component
 {
+    /** @see Modules/Cms/docs/adr/0001-cms-owns-page-resolution.md */
     /**
      * Get the view / contents that represents the component.
      */
     public function render(): View|Htmlable|\Closure|string
     {
-        $view = app(GetCmsViewAction::class)->execute('pub_theme::components.layouts.guest');
-
-        return ViewFacade::make($view);
+        return ViewFacade::make(app(GetCmsViewAction::class)->execute('pub_theme::components.layouts.guest'));
     }
 }

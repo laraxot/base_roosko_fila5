@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\User\Filament\Resources;
 
 use Illuminate\Database\Eloquent\Builder;
+use Modules\User\Actions\Passport\ScopeOauthClientsToViewerAction;
 use Modules\User\Models\OauthPersonalAccessClient;
 use Modules\Xot\Filament\Resources\XotBaseResource;
 
@@ -30,6 +31,6 @@ final class OauthPersonalAccessClientResource extends XotBaseResource
      */
     public static function getEloquentQuery(): Builder
     {
-        return parent::getEloquentQuery()->with(['client']);
+        return app(ScopeOauthClientsToViewerAction::class)->executeForPersonalAccessClients(parent::getEloquentQuery())->with(['client']);
     }
 }

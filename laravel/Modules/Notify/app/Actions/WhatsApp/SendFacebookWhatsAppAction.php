@@ -8,17 +8,23 @@ use Exception;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\ClientException;
 use Illuminate\Support\Facades\Log;
-use Modules\Notify\Contracts\WhatsAppProviderActionInterface;
+use Modules\Notify\Contracts\WhatsAppProviderActionContract;
 use Modules\Notify\Datas\WhatsAppData;
+use Modules\Xot\Actions\Cast\SafeIntCastAction;
 use Spatie\QueueableAction\QueueableAction;
 
 use function Safe\json_decode;
 
-final class SendFacebookWhatsAppAction implements WhatsAppProviderActionInterface
+/**
+ * @see docs/contracts/send-facebook-whatsapp-action.md
+ *
+ * @contract docs/contracts/send-facebook-whatsapp-action.md
+ *
+ * @see Modules/Xot/docs/adr/0046-contracts-suffix-contract-not-interface.md
+ */
+final class SendFacebookWhatsAppAction implements WhatsAppProviderActionContract
 {
     use QueueableAction;
-
-    protected bool $debug;
 
     protected int $timeout;
 
@@ -55,8 +61,8 @@ final class SendFacebookWhatsAppAction implements WhatsAppProviderActionInterfac
         $this->phoneNumberId = $phoneNumberId;
 
         // Parametri a livello di root
-        $this->debug = (bool) config('whatsapp.debug', false);
-        $this->timeout = is_numeric(config('whatsapp.timeout', 30)) ? (int) config('whatsapp.timeout', 30) : 30;
+        $this->timeout = app(SafeIntCastAction::class)
+            ->execute(config('whatsapp.timeout'), 30);
     }
 
     /**
@@ -69,11 +75,11 @@ final class SendFacebookWhatsAppAction implements WhatsAppProviderActionInterfac
      */
     public function execute(WhatsAppData $whatsAppData): array
     {
-        $client = new Client([
+        $client = app(Client::class, ['config' => [
             'timeout' => $this->timeout,
             'headers' => [
                 'Authorization' => 'Bearer '.$this->accessToken,
-                'Content-Type' => 'application/json']]);
+                'Content-Type' => 'application/json']]]);
 
         $endpoint = $this->baseUrl.'/'.$this->phoneNumberId.'/messages';
 

@@ -25,6 +25,8 @@ final class RegisterRuntimePsr4NamespacesAction
             'Themes\\TwentyOne\\' => $base.'/Themes/TwentyOne/app',
             'Themes\\Sixteen\\' => $base.'/Themes/Sixteen/app',
             'Themes\\Sixteen\\Tests\\' => $base.'/Themes/Sixteen/tests',
+            'Themes\\Civic\\' => $base.'/Themes/Civic/app',
+            'Themes\\Civic\\Tests\\' => $base.'/Themes/Civic/tests',
             'Themes\\Two\\' => $base.'/Themes/Two/app',
             'Database\\Seeders\\' => $base.'/database/seeders',
         ];

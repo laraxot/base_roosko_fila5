@@ -7,6 +7,10 @@ namespace Modules\Xot\Actions\Module;
 use Illuminate\Support\Facades\File;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Carica il file di configurazione `{config}.php` della cartella `config` di un modulo e restituisce il suo
+ * array con sole chiavi stringa.
+ */
 class GetModuleConfigAction
 {
     use QueueableAction;

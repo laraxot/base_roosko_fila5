@@ -19,6 +19,23 @@ class RolePolicy extends UserBasePolicy
     use DeniesUndeclaredFilamentAbilities;
 
     /**
+     * Sul ruolo super-admin, acceso o spento, il bypass `user::admin` non vale: aprirne la scheda, o
+     * staccarlo da un utente, lo toglierebbe agli amministratori della piattaforma.
+     */
+    public function before(UserContract $user, string $ability, mixed ...$arguments): ?bool
+    {
+        $role = $arguments[0] ?? null;
+
+        if ($role instanceof Role
+            && \in_array($role->name, Role::SUPER_ADMIN_NAMES, true)
+            && \in_array($ability, ['view', 'update', 'delete', 'detach'], true)) {
+            return $user->hasRole(Role::SUPER_ADMIN);
+        }
+
+        return parent::before($user, $ability);
+    }
+
+    /**
      * Determine whether the user can view any models.
      */
     public function viewAny(UserContract $user): bool
@@ -78,6 +95,16 @@ class RolePolicy extends UserBasePolicy
      * Determine whether the user can delete the model.
      */
     public function delete(UserContract $_user, Role $_role): bool
+    {
+        return false;
+    }
+
+    public function restore(UserContract $_user, Role $_role): bool
+    {
+        return false;
+    }
+
+    public function forceDelete(UserContract $_user, Role $_role): bool
     {
         return false;
     }

@@ -1,11 +1,9 @@
 ---
 title: "BMAD + Second Brain: Session Summary (2026-09-04)"
 type: note
-updated: 2026-10-21
+updated: 2026-12-24
 tags: [docs, user]
 qmd: "bmad + second brain   session summary (2026-09-04) user"
-status: superseded
-superseded_by: bmad-session.md
 ---
 
 # BMAD + Second Brain: Session Summary (2026-09-04)
@@ -36,7 +34,7 @@ superseded_by: bmad-session.md
 ## Verify
 - `Profile::firstOrCreate()` → `id` UUID generato (len=36) ✅
 - PHPStan: `class.notFound` ridotti (test `User` importato)
-- DOC: `Modules/User/docs/BMAD-SECOND-BRAIN.md` creato
+- DOC: `Modules/User/docs/bmad-second-brain.md` creato
 
 ## Learn
 - Non estendere `Filament` diretto → `XotBase` / `LangBase`

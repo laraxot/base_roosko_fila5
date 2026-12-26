@@ -3,15 +3,24 @@
 declare(strict_types=1);
 
 return [
+    'sections' => [
+        'summary' => 'Riepilogo',
+        'technical' => 'Dettagli tecnici',
+    ],
     'fields' => [
-        'id' => ['label' => 'id'],
-        'completed_at' => ['label' => 'completed_at'],
-        'file_name' => ['label' => 'file_name'],
-        'file_path' => ['label' => 'file_path'],
-        'importer' => ['label' => 'importer'],
-        'processed_rows' => ['label' => 'processed_rows'],
-        'total_rows' => ['label' => 'total_rows'],
-        'successful_rows' => ['label' => 'successful_rows'],
-        'user_id' => ['label' => 'user_id'],
+        'id' => ['label' => 'N.'],
+        'file_name' => ['label' => 'File importato'],
+        'subject' => ['label' => 'Dati importati'],
+        'user' => ['label' => 'Avviata da'],
+        'status' => ['label' => 'Esito'],
+        'rows' => ['label' => 'Righe importate / totali'],
+        'failed_rows' => ['label' => 'Righe scartate'],
+        'created_at' => ['label' => 'Avviata il'],
+        'completed_at' => ['label' => 'Conclusa il'],
+        'duration' => ['label' => 'Durata'],
+        'importer' => ['label' => 'Importatore (classe)'],
+        'file_path' => ['label' => 'Percorso del file caricato'],
+        'processed_rows' => ['label' => 'Righe elaborate'],
+        'user_id' => ['label' => 'ID utente'],
     ],
 ];

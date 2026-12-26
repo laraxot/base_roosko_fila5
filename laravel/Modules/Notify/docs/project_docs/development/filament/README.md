@@ -4,7 +4,7 @@ type: index
 tags: [notify, docs, project_docs, development, filament]
 module: Notify
 created: 2026-07-20
-updated: 2026-07-20
+updated: 2026-11-23
 qmd: "notify documentazione project_docs development filament readme filament development guide index readme frontmatter qmd search"
 issues:
   - "https://github.com/laraxot/module_notify_fila5/issues/56"
@@ -13,15 +13,9 @@ discussions:
 related:
   - ../../../README.md
   - ../../../wiki/index.md
-<<<<<<< .merge_file_B0jFHw
-  - ../../../notifications/readme.md
-  - ../../../integrations/readme.md
-  - ../../../templates/readme.md
-=======
   - ../../../notifications/README.md
   - ../../../integrations/README.md
   - ../../../templates/README.md
->>>>>>> .merge_file_qlpoeU
 ---
 # Filament Development Guide
 
@@ -50,7 +44,7 @@ Convenzioni per i form schema in Filament.
 - Proprietà di navigazione
 - Esempi completi
 
-### best-practices.md
+### best-practices-3.md
 Best practices generali per Filament.
 
 **Argomenti:**
@@ -113,8 +107,8 @@ Widget personalizzati in Filament.
 
 ## Collegamenti
 
-- [Resource Rules](./resource-rules.md)
-- [Form Schema Conventions](./form-schema-conventions.md)
+- [Resource Rules](../../../wiki/reference/raccolta-interfaccia.md#resource-rules-18587cad66)
+- [Form Schema Conventions](../../../wiki/reference/raccolta-interfaccia.md#form-schema-conventions-65bdb8b5cb)
 - [Best Practices](./best-practices.md)
 - [Form Components](./form-components.md)
 - [Form Validation](./form-validation.md)
@@ -122,7 +116,7 @@ Widget personalizzati in Filament.
 - [Actions](./actions.md)
 - [Widgets](./widgets.md)
 - [PHPStan](../phpstan/)
-- [Troubleshooting Filament](../../troubleshooting/errors/filament-errors.md)
+- [Troubleshooting Filament](../../../../../Activity/docs/filament-errors.md)
 
 ---
 

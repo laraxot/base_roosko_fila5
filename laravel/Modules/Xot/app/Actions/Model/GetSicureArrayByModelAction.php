@@ -7,6 +7,9 @@ namespace Modules\Xot\Actions\Model;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Converte un modello in array tollerando valori enum non validi.
+ */
 class GetSicureArrayByModelAction
 {
     use QueueableAction;

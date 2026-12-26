@@ -3,7 +3,7 @@ title: "header language selector with flags 1"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "header language selector with flags 1"
 issues: []
 discussions: []
@@ -13,15 +13,9 @@ discussions: []
 
 ## Collegamenti correlati
 - [README modulo Cms](../README.md)
-<<<<<<< .merge_file_0P3lyO
-- [Documentazione User](/laravel/modules/user/docs/header_language_selector_with_flags.md)
-- [Documentazione Sezioni](./sections_structure.md)
-- [Best Practices Chiavi di Traduzione](/laravel/modules/lang/docs/translation_keys_best_practices.md)
-=======
 - [Documentazione User](/laravel/Modules/User/docs/header_language_selector_with_flags.md)
 - [Documentazione Sezioni](./sections_structure.md)
 - [Best Practices Chiavi di Traduzione](/laravel/Modules/Lang/docs/translation_keys_best_practices.md)
->>>>>>> .merge_file_aL6YnL
 - [Collegamenti Documentazione](/docs/collegamenti-documentazione.md)
 
 ## Panoramica

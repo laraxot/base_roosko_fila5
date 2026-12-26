@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Modules\Media\Actions\Image;
 
 use Illuminate\Support\Facades\File;
-use Intervention\Image\Alignment;
 use Intervention\Image\Drivers\Gd\Driver as GdDriver;
 use Intervention\Image\ImageManager as InterventionImageManager;
 use Intervention\Image\Interfaces\ImageInterface;
@@ -17,6 +16,10 @@ use Spatie\QueueableAction\QueueableAction;
  * Perché: chart e conversioni generano più PNG da accorpare in un unico asset pubblico;
  * Intervention v4 espone ImageManager tipizzato (decodePath/createImage/insert/save) senza
  * facade legacy v2.
+ *
+ * @see docs/contracts/merge.md
+ *
+ * @contract docs/contracts/merge.md
  */
 class Merge
 {
@@ -36,15 +39,10 @@ class Merge
         $image1 = $manager->decodePath($path1);
         $image2 = $manager->decodePath($path2);
 
-        $width = max($image1->width(), $image2->width());
-        $height = $image1->height() + $image2->height();
-
-        $canvas = $manager->createImage($width, $height);
-        $canvas->insert($image1, 0, 0, Alignment::TOP_LEFT);
-        $canvas->insert($image2, 0, $image1->height(), Alignment::TOP_LEFT);
+        $image1->insert($image2, 0, 0, 'center');
 
         File::ensureDirectoryExists(dirname($outputPath));
-        $canvas->save($outputPath);
+        $image1->save($outputPath);
 
         return File::exists($outputPath);
     }
@@ -55,19 +53,27 @@ class Merge
      * Questo metodo unisce tutte le immagini in $filenames verticalmente
      * in un'unica immagine, mantenendo la larghezza massima e sommando le altezze.
      *
+     * I percorsi relativi si risolvono sotto `public_path()`, oppure sotto `$baseDirectory` se dato:
+     * Quaeris lo usa per tenere le immagini dei grafici su un disco privato (module_quaeris_fila5#72).
+     *
      * @param  list<string>  $filenames  Array di percorsi relativi (es: 'chart/123-0.png')
      * @param  string  $outputFilename  Nome file output relativo (es: 'chart/123.png')
+     * @param  string|null  $baseDirectory  Cartella assoluta da cui risolvere i nomi; null = `public_path()`
      * @return bool Successo operazione
      */
-    public function execute(array $filenames, string $outputFilename): bool
+    public function execute(array $filenames, string $outputFilename, ?string $baseDirectory = null): bool
     {
+        $resolve = static fn (string $filename): string => $baseDirectory === null
+            ? public_path($filename)
+            : rtrim($baseDirectory, '/').'/'.ltrim($filename, '/');
+
         if ($filenames === []) {
             return false;
         }
 
         if (count($filenames) === 1) {
-            $sourcePath = public_path($filenames[0]);
-            $outputPath = public_path($outputFilename);
+            $sourcePath = $resolve($filenames[0]);
+            $outputPath = $resolve($outputFilename);
             if (! File::exists($sourcePath)) {
                 return false;
             }
@@ -77,9 +83,7 @@ class Merge
             return File::exists($outputPath);
         }
 
-        $absolutePaths = array_map(static function (string $filename): string {
-            return public_path($filename);
-        }, $filenames);
+        $absolutePaths = array_map($resolve, $filenames);
 
         foreach ($absolutePaths as $path) {
             if (! File::exists($path)) {
@@ -108,11 +112,11 @@ class Merge
         $yOffset = 0;
         foreach ($images as $img) {
             $xOffset = (int) (($totalWidth - $img->width()) / 2);
-            $final->insert($img, $xOffset, $yOffset, Alignment::TOP_LEFT);
+            $final->insert($img, $xOffset, $yOffset, 'top-left');
             $yOffset += $img->height();
         }
 
-        $outputPath = public_path($outputFilename);
+        $outputPath = $resolve($outputFilename);
         File::ensureDirectoryExists(dirname($outputPath));
         $final->save($outputPath);
 

@@ -3,7 +3,7 @@ title: "migration structure"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "migration structure"
 issues: []
 discussions: []
@@ -227,4 +227,4 @@ public function tableUpdate(\Closure $next, ?string $table = null): void
 ## Collegamenti
 - [Documentazione XotBaseMigration](../xot/docs/xotbasemigration.md)
 - [Best Practices Migrazioni](./migration_best_practices.md)
-- [Gestione Errori](./error_handling.md)
+- [Gestione Errori](../../../User/docs/error-handling-2.md)

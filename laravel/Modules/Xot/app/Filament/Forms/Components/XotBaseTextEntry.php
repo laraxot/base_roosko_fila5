@@ -22,5 +22,5 @@ use Filament\Infolists\Components\TextEntry;
  */
 class XotBaseTextEntry extends TextEntry
 {
-    // Logica comune futura per i blocchi di sola lettura Xot
+    // ...
 }

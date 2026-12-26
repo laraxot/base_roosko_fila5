@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Activity\Actions\Log;
 
+use Modules\Activity\Datas\LogTailData;
 use Modules\Activity\Datas\LogViewerStateData;
 use Modules\Activity\Enums\LogLevelEnum;
 use Modules\Activity\Exceptions\InvalidLogFileException;
@@ -19,6 +20,13 @@ use function Safe\filemtime;
  *
  * Un file non valido o non leggibile non solleva eccezioni: lo stato ha `error` valorizzato con un messaggio
  * generico (quello dell'eccezione contiene il percorso richiesto e non va mostrato).
+ *
+ * Le voci sono mascherate (PII/segreti, {@see MaskLogPiiAction}) PRIMA di filtro e ricerca:
+ * cercare un'email esatta non deve confermare la sua presenza nel file (oracolo).
+ *
+ * @see docs/contracts/build-log-viewer-state-action.md
+ *
+ * @contract docs/contracts/build-log-viewer-state-action.md
  */
 class BuildLogViewerStateAction
 {
@@ -49,10 +57,25 @@ class BuildLogViewerStateAction
 
         if ($file !== '') {
             try {
-                $resolved = app(ResolveLogFilePathAction::class)->execute($file);
+                $resolved = app(GetLogFilePathAction::class)->execute($file);
                 $tail = app(ReadLogTailAction::class)->execute($resolved->absolutePath, $this->windowBytes($window));
-                $filtered = app(FilterLogEntriesAction::class)->execute(
+                $mask = app(MaskLogPiiAction::class);
+                $parsed = array_map(
+                    static fn ($entry) => $mask->maskEntry($entry),
                     app(ParseLogEntriesAction::class)->execute($tail->content),
+                );
+                // Lo stato porta solo i metadati della coda, mai il contenuto
+                // grezzo: la vista usa size/bytesRead/truncated e le voci
+                // mascherate; un Data serializzato non deve diventare una
+                // seconda via d'uscita per il testo non mascherato (#49).
+                $tail = new LogTailData(
+                    content: '',
+                    size: $tail->size,
+                    bytesRead: $tail->bytesRead,
+                    truncated: $tail->truncated,
+                );
+                $filtered = app(FilterLogEntriesAction::class)->execute(
+                    $parsed,
                     $this->validLevel($level),
                     $search,
                     FilterLogEntriesAction::DEFAULT_LIMIT,
@@ -82,6 +105,7 @@ class BuildLogViewerStateAction
             tail: $tail,
             modifiedAt: $modifiedAt,
             error: $error,
+            piiMasked: app(MaskLogPiiAction::class)->isEnabled(),
         );
     }
 

@@ -25,19 +25,6 @@ use Modules\Xot\Filament\Widgets\XotBaseSchemaWidget;
 class ResetPasswordWidget extends XotBaseSchemaWidget
 {
     /**
-     * @return class-string<UserForm>
-     */
-    protected static function formClass(): string
-    {
-        return UserForm::class;
-    }
-
-    protected static function schemaMethod(): string
-    {
-        return 'getResetPasswordFormSchema';
-    }
-
-    /**
      * Il token arriva dal percorso `/auth/password/{token}`, l'email (se c'e') dal `?email=` del link.
      */
     public function mount(?string $token = null, ?string $email = null): void
@@ -87,10 +74,23 @@ class ResetPasswordWidget extends XotBaseSchemaWidget
         $this->redirect(LaravelLocalization::localizeURL(route('login'), $this->resolveLocale()));
     }
 
+    /**
+     * @return class-string<UserForm>
+     */
+    protected static function formClass(): string
+    {
+        return UserForm::class;
+    }
+
+    protected static function schemaMethod(): string
+    {
+        return 'getResetPasswordFormSchema';
+    }
+
     /** Lingua della pagina, tra quelle supportate: dopo il reset si torna al login nella stessa lingua. */
     private function resolveLocale(): string
     {
-        $locale = trim(app()->getLocale(), '/');
+        $locale = mb_trim(app()->getLocale(), '/');
 
         return in_array($locale, LaravelLocalization::getSupportedLanguagesKeys(), true) ? $locale : 'it';
     }

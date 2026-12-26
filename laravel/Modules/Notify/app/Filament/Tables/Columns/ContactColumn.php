@@ -23,14 +23,10 @@ use Modules\Xot\Filament\Tables\Columns\XotBaseViewColumn;
  * @version 2.0 - REFACTOR COMPLETO
  *
  * @since 2025-01-06
+ * @see docs/notification-channels-implementation.md
  */
 class ContactColumn extends XotBaseViewColumn
 {
-    /**
-     * View Blade per il rendering della colonna
-     */
-    protected string $view = 'notify::filament.tables.columns.contact';
-
     protected function setUp(): void
     {
         parent::setUp();

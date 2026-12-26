@@ -10,6 +10,9 @@ use Modules\Xot\Exports\LazyCollectionExport;
 use Spatie\QueueableAction\QueueableAction;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
+/**
+ * Esporta una `LazyCollection` in Excel tramite `LazyCollectionExport`.
+ */
 class ExportXlsByLazyCollection
 {
     use QueueableAction;

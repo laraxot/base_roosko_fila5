@@ -15,9 +15,10 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 /**
- * Doppio di test per HasMedia con update() — compatibile PHPUnit 11+ (no addMethods).
+ * Doppio di test per un modello con media (Model&HasMedia, come vuole SaveAttachmentsAction): update() e' quello di
+ * Model, i metodi di HasMedia sono qui per poterli simulare — compatibile PHPUnit 11+ (no addMethods).
  */
-abstract class HasMediaTestStub implements HasMedia
+abstract class HasMediaTestStub extends Model implements HasMedia
 {
     /**
      * @param  array<string, mixed>  $attributes
@@ -94,11 +95,17 @@ abstract class HasMediaTestStub implements HasMedia
         throw new \BadMethodCallException(__METHOD__);
     }
 
-    public function registerMediaConversions(?Media $media = null): void {}
+    public function registerMediaConversions(?Media $media = null): void
+    {
+    }
 
-    public function registerMediaCollections(): void {}
+    public function registerMediaCollections(): void
+    {
+    }
 
-    public function registerAllMediaConversions(): void {}
+    public function registerAllMediaConversions(): void
+    {
+    }
 
     public function getMediaCollection(string $collectionName = 'default'): ?MediaCollection
     {

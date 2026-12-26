@@ -3,7 +3,7 @@ title: "📚 DOCS MONITORING SYSTEM - Sistema di Monitoraggio Documentazione"
 type: concept
 tags: [docs, monitoring, system]
 created: 2026-07-14
-updated: 2026-07-14
+updated: 2026-11-23
 qmd: "docs-monitoring-system 📚 docs monitoring system - sistema di monitoraggio documentazione"
 issues: ["https://github.com/provtv/<nome repository>/issues/124"]
 discussions: ["https://github.com/provtv/<nome repository>/discussions/1"]
@@ -14,6 +14,7 @@ related:
   - "./absolute-completion-notify-completamento-assoluto.md"
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions.md"
   - "./action-plan-immediate.md"
 ---
@@ -180,13 +181,13 @@ find . -name "*.md" -exec sed -i 's/Laravel 11/Laravel 12/g' {} \;
 2. **README.md** (moduli principali)
 3. **performance-issues.md** (App, User)
 4. **phpstan-fixes-report.md** (App, User)
-5. **filament_4x_upgrade_report.md** (tutti i moduli)
+5. **filament-4x-upgrade-report-2.md** (tutti i moduli)
 
 ### ⚡ **High Priority**
 1. **API Documentation** (App, User, Geo)
 3. **performance-issues.md** (<nome progetto>, User)
 4. **phpstan-fixes-report.md** (<nome progetto>, User)
-5. **filament_4x_upgrade_report.md** (tutti i moduli)
+5. **filament-4x-upgrade-report-2.md** (tutti i moduli)
 
 ### ⚡ **High Priority**
 1. **API Documentation** (<nome progetto>, User, Geo)

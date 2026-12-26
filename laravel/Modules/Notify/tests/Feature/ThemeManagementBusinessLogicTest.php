@@ -21,7 +21,5 @@ uses(TestCase::class);
  *
  * Quando il tema design token di Notify sara' implementato (migration + colonne nel model),
  * ripristinare il corpo da git: `git -C Modules/Notify show 13f2cb04f:tests/Feature/ThemeManagementBusinessLogicTest.php`.
- *
- * @see Modules/Notify/docs/stories/phpstan-test-wave-notify-b.story.md
  */
 it('theme management business logic')->skip('themes table and Theme design token columns not implemented');

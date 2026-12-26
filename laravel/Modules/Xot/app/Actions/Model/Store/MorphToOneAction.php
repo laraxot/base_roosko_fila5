@@ -10,6 +10,9 @@ use Modules\Xot\Actions\Model\CreateMorphToOneRelatedModelAction;
 use Modules\Xot\Datas\RelationData as RelationDTO;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Crea il modello correlato di una `morphToOne`, delegando a `CreateMorphToOneRelatedModelAction`.
+ */
 class MorphToOneAction
 {
     use QueueableAction;

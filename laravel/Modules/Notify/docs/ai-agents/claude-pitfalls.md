@@ -3,7 +3,7 @@ title: "claude pitfalls"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "claude pitfalls"
 issues: []
 discussions: []
@@ -94,7 +94,7 @@ niente `npm run copy`: `public_html/themes/<Tema>` è un symlink a `../../larave
 ## 🔗 Link
 
 - [Indice CLAUDE](./claude-split-index.md)
-- [critical-rules.md](./critical-rules.md)
-- [CLAUDE.md originale](../../CLAUDE.md)
+- [critical-rules.md](../wiki/reference/raccolta-strumenti.md#critical-rules-3f09418459)
+- [CLAUDE.md originale](../../../Geo/docs/root-md-files/claude.md)
 - [CLAUDE.md originale](../claude.md)
 - [Index principale](./index.md)

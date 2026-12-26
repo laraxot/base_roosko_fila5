@@ -6,23 +6,33 @@ namespace Modules\Activity\Models\Policies;
 
 use Modules\User\Models\Policies\UserBasePolicy;
 use Modules\Xot\Contracts\UserContract;
+use Spatie\Permission\Exceptions\PermissionDoesNotExist;
 
 class SnapshotPolicy extends UserBasePolicy
 {
     /**
-     * Determine whether the user can view any models.
+     * Elenco degli snapshot: chi ha il permesso `snapshot.viewAny`.
+     *
+     * Se il permesso non esiste ancora nel database l'accesso e' negato senza errore,
+     * come in AuthorizeLogAccessAction. `super-admin` e `activity::admin` non arrivano
+     * qui: passano prima da XotBasePolicy::before().
      */
-    // public function viewAny(UserContract $user): bool
-    // {
-    //     return $user->hasPermissionTo('snapshot.viewAny');
-    // }
+    #[\Override]
+    public function viewAny(UserContract $user): bool
+    {
+        try {
+            return $user->hasPermissionTo('snapshot.viewAny');
+        } catch (PermissionDoesNotExist) {
+            return false;
+        }
+    }
 
     /**
      * Determine whether the user can view the model.
      */
     public function view(UserContract $user): bool
     {
-        return $user->hasPermissionTo('snapshot.view');
+        return $user->hasPermissionToOrCreate('snapshot.view');
     }
 
     /**
@@ -30,7 +40,7 @@ class SnapshotPolicy extends UserBasePolicy
      */
     public function create(UserContract $user): bool
     {
-        return $user->hasPermissionTo('snapshot.create');
+        return $user->hasPermissionToOrCreate('snapshot.create');
     }
 
     /**
@@ -38,7 +48,7 @@ class SnapshotPolicy extends UserBasePolicy
      */
     public function update(UserContract $user): bool
     {
-        return $user->hasPermissionTo('snapshot.update');
+        return $user->hasPermissionToOrCreate('snapshot.update');
     }
 
     /**
@@ -46,7 +56,7 @@ class SnapshotPolicy extends UserBasePolicy
      */
     public function delete(UserContract $user): bool
     {
-        return $user->hasPermissionTo('snapshot.delete');
+        return $user->hasPermissionToOrCreate('snapshot.delete');
     }
 
     /**
@@ -54,7 +64,7 @@ class SnapshotPolicy extends UserBasePolicy
      */
     public function restore(UserContract $user): bool
     {
-        return $user->hasPermissionTo('snapshot.restore');
+        return $user->hasPermissionToOrCreate('snapshot.restore');
     }
 
     /**
@@ -62,6 +72,6 @@ class SnapshotPolicy extends UserBasePolicy
      */
     public function forceDelete(UserContract $user): bool
     {
-        return $user->hasPermissionTo('snapshot.forceDelete');
+        return $user->hasPermissionToOrCreate('snapshot.forceDelete');
     }
 }

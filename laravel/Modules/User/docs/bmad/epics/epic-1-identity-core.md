@@ -25,7 +25,7 @@ Epic 1 — "User public surface: un solo login, un solo logout, una sola creazio
 
 ## Perché ora
 
-L'epic nasce dalle duplicazioni elencate in [../brainstorming.md](../brainstorming.md) (A1–A5): ogni entry point duplicato moltiplica traduzioni da allineare, test da mantenere e superficie esposta ad altri moduli. Il modulo ha già 187 file di test: aggiungere un quinto percorso di login non è sostenibile.
+L'epic nasce dalle duplicazioni elencate in [../brainstorming.md](../../wiki/reference/raccolta-storie-e-requisiti.md#brainstorming-7630b6d385) (A1–A5): ogni entry point duplicato moltiplica traduzioni da allineare, test da mantenere e superficie esposta ad altri moduli. Il modulo ha già 187 file di test: aggiungere un quinto percorso di login non è sostenibile.
 
 ## Scope
 
@@ -52,10 +52,10 @@ L'epic nasce dalle duplicazioni elencate in [../brainstorming.md](../brainstormi
 3. **Creazione utente unica**: `app/Actions/User/CreateUserAction.php` è il SSoT; le varianti root e Socialite delegano con dati espliciti. Copertura: `tests/Unit/Actions/User/CreateUserActionTest.php` e `tests/Feature/Actions/Socialite/RegisterOauthUserActionTest.php`.
 4. **Permessi**: una sola `GetPermissionModelAction`; `tests/Unit/SpatiePermissionTeamConfigTest.php` e `tests/Unit/Actions/AdditionalActionsTest.php` verdi.
 5. **Passport**: ogni Resource del cluster `Passport` invoca una Action in `app/Actions/Passport/`, senza logica inline. Copertura: `tests/Feature/Filament/Clusters/Passport/Resources/OauthAccessTokenResourceTest.php`, `tests/Feature/Filament/Clusters/Passport/Pages/PassportDashboardNewCredentialsTest.php`, `tests/Unit/Actions/Passport/*`.
-6. **Migrazioni uniche**: una sola directory sorgente per i tipi del modulo; `_bak` e `_legacy` non vengono applicate. Copertura: `tests/Feature/MigrateDbTest.php`, `tests/Feature/Database/migrations/UserMigrationSyntaxTest.php`.
+6. **Migrazioni uniche**: una sola directory sorgente per i tipi del modulo; `_bak` e `_legacy` non vengono applicate. Copertura: `tests/Feature/MigrateDbTest.php`, `tests/Feature/Database/Migrations/UserMigrationSyntaxTest.php`.
 7. **Traduzioni**: le schermate auth modificate hanno chiavi presenti in tutte e 6 le lingue, senza stringhe hardcoded.
 8. **Qualità**: `./vendor/bin/pint` pulito, PHPStan su `Modules/User` senza regressioni, Pest verde in ambiente non produzione (host `10.100.200.15` escluso).
-9. **Documentazione allineata**: [../architecture.md](../architecture.md) e [../brainstorming.md](../brainstorming.md) aggiornati; esito in `docs/sprint-status.yaml`.
+9. **Documentazione allineata**: [../architecture.md](../../wiki/reference/raccolta-storie-e-requisiti.md#architecture-93fb08bfac) e [../brainstorming.md](../../wiki/reference/raccolta-storie-e-requisiti.md#brainstorming-7630b6d385) aggiornati; esito in `docs/sprint-status.yaml`.
 
 ## Rischi
 
@@ -65,7 +65,7 @@ L'epic nasce dalle duplicazioni elencate in [../brainstorming.md](../brainstormi
 
 ## Tracciabilità
 
-- Epiche di roadmap: [module-roadmap.md](module-roadmap.md) — "Epic A — Contratto e architettura", "Epic C — UX e integrazione".
-- Requisiti: [../prd.md](../prd.md), contesto: [../project-context.md](../project-context.md).
-- Metodo: [bmad-method.md](../../../Xot/docs/bmad-method.md).
-- Stato di avanzamento: story in `../stories/` (non create in questa campagna).
+- Epiche di roadmap: [module-roadmap.md](../../wiki/reference/raccolta-storie-e-requisiti.md#module-roadmap-2025dc0a4b) — "Epic A — Contratto e architettura", "Epic C — UX e integrazione".
+- Requisiti: [../prd.md](../../wiki/reference/raccolta-storie-e-requisiti.md#prd-79802d22a0), contesto: [../project-context.md](../../wiki/reference/raccolta-storie-e-requisiti.md#project-context-ea3f0ed968).
+- Metodo: [bmad-method.md](../../wiki/reference/raccolta-storie-e-requisiti.md#bmad-method-58f06866a8).
+- Stato di avanzamento: story in `../../stories/` (non create in questa campagna).

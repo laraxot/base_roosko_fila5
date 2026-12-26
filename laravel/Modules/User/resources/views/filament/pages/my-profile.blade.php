@@ -15,4 +15,8 @@ declare(strict_types=1);
 
         <x-filament::actions :actions="$this->getUpdatePasswordFormActions()" />
     </form>
+
+    @if ($this->hasMultiFactorAuthenticationSection())
+        {{ $this->multiFactorAuthenticationForm }}
+    @endif
 </x-filament-panels::page>

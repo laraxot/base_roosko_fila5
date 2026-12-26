@@ -34,7 +34,7 @@ class TenantFactory extends Factory
         // produceva slug scollegati dal nome ("Test Tenant" -> "dibbert-zieme-KGEFT7").
         return [
             'id' => (string) Str::ulid(),
-            'name' => $this->faker->company(),
+            'name' => $this->faker->randomElement(['Gestore Test Uno', 'Gestore Test Due', 'Gestore Test Tre']),
         ];
     }
 }

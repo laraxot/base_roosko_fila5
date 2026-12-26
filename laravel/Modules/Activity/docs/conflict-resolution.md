@@ -1,11 +1,12 @@
 ---
+updated: 2026-12-16
 title: "Conflict resolution — Activity PHP markers"
 type: troubleshooting
 module: Activity
 status: active
 qmd: "Activity git conflict markers resolution PHPStan bootstrap QueueableAction Filament"
 related:
-  - ./bmad/stories/phpstan-conflict-markers-bootstrap.story.md
+  - ./stories/0025-phpstan-conflict-markers-bootstrap.story.md
   - ./wiki/concepts/queueable-action-execute-entrypoint.md
   - ./wiki/concepts/schemas-tables-pattern.md
 ---
@@ -39,4 +40,4 @@ Actions Spatie Queueable e Filament XotBase.
 
 ## Backlink
 
-- Story: [phpstan-conflict-markers-bootstrap](./bmad/stories/phpstan-conflict-markers-bootstrap.story.md)
+- Story: [phpstan-conflict-markers-bootstrap](./stories/0025-phpstan-conflict-markers-bootstrap.story.md)

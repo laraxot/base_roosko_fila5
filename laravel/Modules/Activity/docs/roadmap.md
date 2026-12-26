@@ -427,29 +427,36 @@ topic: roadmap
 canonical: ../../../Themes/docs/shared-components/roadmap--Modules.md
 
 See canonical documentation: ../../../Themes/docs/shared-components/roadmap--Modules.md
-- [phpstan-override-fix-roadmap.md](phpstan-override-fix-roadmap.md)
-- [phpstan-roadmap.md](phpstan-roadmap.md) (✅ Completed)
-- [roadmap/00-index.md](roadmap/00-index.md)
-- [roadmap/00-overview.md](roadmap/00-overview.md)
-- [roadmap/01-current-state.md](roadmap/01-current-state.md)
-- [roadmap/01-now.md](roadmap/01-now.md)
-- [roadmap/02-goals.md](roadmap/02-goals.md)
-- [roadmap/02-next.md](roadmap/02-next.md)
-- [roadmap/03-later.md](roadmap/03-later.md)
-- [roadmap/03-workstreams.md](roadmap/03-workstreams.md)
-- [roadmap/04-milestones.md](roadmap/04-milestones.md)
-- [roadmap/04-risks.md](roadmap/04-risks.md)
-- [roadmap/05-risks.md](roadmap/05-risks.md)
+- [phpstan-override-fix-roadmap.md](wiki/reference/raccolta-storie-e-requisiti-parte-b.md#phpstan-override-fix-roadmap-d3918520b9)
+- [phpstan-roadmap.md](wiki/reference/raccolta-storie-e-requisiti-parte-b.md#phpstan-roadmap-e804b07b50) (✅ Completed)
+- [roadmap/00-index.md](wiki/reference/raccolta-storie-e-requisiti-parte-b.md#00-index-a264386d1e)
+- [roadmap/00-overview.md](wiki/reference/raccolta-storie-e-requisiti-parte-b.md#00-overview-dcc3613ee3)
+- [roadmap/01-current-state.md](wiki/reference/raccolta-storie-e-requisiti-parte-b.md#01-current-state-811aadb00c)
+- [roadmap/01-now.md](wiki/reference/raccolta-storie-e-requisiti-parte-b.md#01-now-dee90f209c)
+- [roadmap/02-goals.md](wiki/reference/raccolta-storie-e-requisiti-parte-b.md#02-goals-7e5101f2fd)
+- [roadmap/02-next.md](wiki/reference/raccolta-storie-e-requisiti-parte-b.md#02-next-634f0127ec)
+- [roadmap/03-later.md](wiki/reference/raccolta-storie-e-requisiti-parte-b.md#03-later-7b00a20828)
+- [roadmap/03-workstreams.md](wiki/reference/raccolta-storie-e-requisiti-parte-b.md#03-workstreams-054ff2df00)
+- [roadmap/04-milestones.md](wiki/reference/raccolta-storie-e-requisiti-parte-b.md#04-milestones-43de9a6aa3)
+- [roadmap/04-risks.md](wiki/reference/raccolta-storie-e-requisiti-parte-b.md#04-risks-c98ea1e40c)
+- [roadmap/05-risks.md](wiki/reference/raccolta-storie-e-requisiti-parte-b.md#05-risks-a3c00940d0)
 - [roadmap/README.md](roadmap/README.md)
-- [roadmap/legacy-roadmap.md](roadmap/legacy-roadmap.md)
-- [roadmap/legacy/legacy-roadmap-and-issues.md](roadmap/legacy/legacy-roadmap-and-issues.md)
+- [roadmap/legacy-roadmap.md](wiki/reference/raccolta-storie-e-requisiti-parte-b.md#legacy-roadmap-9e5b0f5a5c)
+- [roadmap/legacy/legacy-roadmap-and-issues.md](wiki/reference/raccolta-storie-e-requisiti-parte-b.md#legacy-roadmap-and-issues-9cb2fc5949)
 - [roadmap/legacy/legacy-roadmap-vision.md](roadmap/legacy/legacy-roadmap-vision.md)
 - [roadmap/legacy/legacy-roadmap-x.md](roadmap/legacy/legacy-roadmap-x.md)
-- [roadmap/phases.md](roadmap/phases.md)
+- [roadmap/phases.md](wiki/reference/raccolta-storie-e-requisiti-parte-b.md#phases-81f59e1e87)
 - [roadmap/quality.md](roadmap/quality.md)
-- [roadmap/tasks/enhanced-activity-filtering.md](roadmap/tasks/enhanced-activity-filtering.md)
-- [roadmap/tasks/gdpr-compliance-enhancement.md](roadmap/tasks/gdpr-compliance-enhancement.md)
-- [roadmap/tasks/realtime-monitoring-dashboard.md](roadmap/tasks/realtime-monitoring-dashboard.md)
-- [roadmap/vision.md](roadmap/vision.md)
+- [roadmap/tasks/enhanced-activity-filtering.md](wiki/reference/raccolta-storie-e-requisiti-parte-b.md#enhanced-activity-filtering-f49eb8b9f7)
+- [roadmap/tasks/gdpr-compliance-enhancement.md](wiki/reference/raccolta-storie-e-requisiti-parte-b.md#gdpr-compliance-enhancement-cca1fa1a54)
+- [roadmap/tasks/realtime-monitoring-dashboard.md](wiki/reference/raccolta-storie-e-requisiti-parte-b.md#realtime-monitoring-dashboard-1765095611)
+- [roadmap/vision.md](wiki/reference/raccolta-storie-e-requisiti-parte-b.md#vision-319851775c)
 - [stabilization-roadmap.md](stabilization-roadmap.md)
-=======
+
+---
+
+## Contenuto unito da `roadmap.md`
+
+# roadmap
+
+Stub alias post-strip data/timestamp. Canonico: [./roadmap.md](./roadmap.md).

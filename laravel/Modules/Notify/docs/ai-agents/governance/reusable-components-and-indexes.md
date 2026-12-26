@@ -3,6 +3,7 @@ title: "reusable components and indexes"
 type: note
 tags: [documentation]
 created: 2026-09-26
+updated: 2026-11-23
 updated: 2026-09-26
 qmd: "reusable components and indexes"
 issues: []
@@ -13,7 +14,7 @@ discussions: []
 
 > Indice: [./00-index.md](./00-index.md)
 > Indice: [./00-index.md](./00-index.md)
-> Policy correlata: [../policies/filament-widget-tables-policy.md](../policies/filament-widget-tables-policy.md)
+> Policy correlata: [../policies/filament-widget-tables-policy.md](../../wiki/reference/raccolta-interfaccia.md#filament-widget-tables-policy-9052cec02c)
 
 ## Visione
 

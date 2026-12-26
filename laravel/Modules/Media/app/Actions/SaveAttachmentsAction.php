@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Media\Actions;
 
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\QueueableAction\QueueableAction;
@@ -13,17 +14,26 @@ use function Safe\file_put_contents;
 use function Safe\tempnam;
 use function Safe\unlink;
 
+/**
+ * Copia gli allegati caricati nelle collezioni Media Library del record e ne salva i percorsi sul record.
+ *
+ * @see docs/contracts/save-attachments-action.md
+ *
+ * @contract docs/contracts/save-attachments-action.md
+ */
 class SaveAttachmentsAction
 {
     use QueueableAction;
 
     /**
-     * Save attachments to media library.
+     * Salva gli allegati nella media library e scrive i loro percorsi sul record.
+     * Il record e' un modello Eloquent con media: update() non e' dichiarato da HasMedia da sola (prima il tipo era
+     * solo HasMedia e funzionava perche' a runtime arriva sempre un Model).
      *
      * @param  array<int, string>  $attachments
      * @param  array<string, mixed>  $data
      */
-    public function execute(HasMedia $record, array $attachments, array $data, string $disk = 'attachments'): void
+    public function execute(Model&HasMedia $record, array $attachments, array $data, string $disk = 'attachments'): void
     {
         $dataAttachments = [];
         $storage = Storage::disk($disk);

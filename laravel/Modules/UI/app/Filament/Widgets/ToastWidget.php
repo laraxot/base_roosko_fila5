@@ -19,9 +19,6 @@ use Modules\Xot\Filament\Widgets\XotBaseSchemaWidget;
  */
 final class ToastWidget extends XotBaseSchemaWidget
 {
-    /** @var view-string */
-    protected string $view;
-
     public function __construct()
     {
         /** @var view-string $view */

@@ -56,6 +56,9 @@ return [
             'helper_text' => '',
             'description' => '',
         ],
+        'recipient' => [
+            'label' => 'recipient',
+        ],
     ],
     'actions' => [
         'send_email' => [
@@ -68,17 +71,12 @@ return [
             'error' => 'Errore durante l\'invio dell\'email',
             'confirmation' => 'L\'email verrà inviata immediatamente',
         ],
-        'logout' => [
-            'icon' => 'logout',
-        ],
         'sendEmail' => [
             'icon' => 'sendEmail',
+            'label' => 'sendEmail',
         ],
         'save' => [
             'icon' => 'save',
-        ],
-        'profile' => [
-            'icon' => 'profile',
         ],
     ],
     'messages' => [

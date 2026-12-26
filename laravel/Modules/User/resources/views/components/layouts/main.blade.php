@@ -12,9 +12,9 @@ declare(strict_types=1);
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="- The platform">
+        <meta name="description" content="- La piattaforma">
         <meta name="keywords" content="">
-        <meta name="author" content="the project">
+        <meta name="author" content="il progetto">
 
         <!-- Favicon -->
         <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">

@@ -81,8 +81,7 @@ class User extends Model {
 - **Enum PHP usato come state**: va migrato a State Class.
 
 ## Docs collegate
-- [.windsurf/rules/model-states.mdc](../../../.windsurf/rules/model-states.mdc)
-- [<nome progetto>/docs/uso-label-filament.mdc](../../<nome progetto>/docs/uso-label-filament.mdc)
+- [Stati del modello](../../model-states-best-practices.md)
 - https://github.com/spatie/laravel-model-states
 
 ---
@@ -108,11 +107,9 @@ class User extends Model {
 - **Valori statici, nessuna logica?** → enum PHP.
 
 ## 5. Collegamenti
-- [.windsurf/rules/model-states.mdc](../../../.windsurf/rules/model-states.mdc)
-- [<nome progetto>/docs/uso-label-filament.mdc](../../<nome progetto>/docs/uso-label-filament.mdc)
+- [Stati del modello](../../model-states-best-practices.md)
 - https://github.com/spatie/laravel-model-states
 
-[← Torna a <nome progetto>/docs](../../<nome progetto>/docs/uso-label-filament.mdc)
 
 # Regola sui Path dei File di Codice nei Moduli Laravel
 
@@ -161,7 +158,6 @@ final class FetchEventsAction
 }
 ```
 
-Vedi anche: [<nome progetto>/docs/queueable-actions-guide.md](../../<nome progetto>/docs/queueable-actions-guide.md)
 
 # Regola Namespace per Actions
 
@@ -176,5 +172,3 @@ namespace Modules\<nome progetto>\Actions\Patient\Calendar;
 // Errato
 namespace Modules\<nome progetto>\App\Actions\Patient\Calendar;
 ```
-
-Vedi anche: <nome progetto>/docs/directory-structure.md

@@ -6,30 +6,26 @@ return [
     'actions' => [
         'create' => [
             'icon' => 'create',
+            'label' => 'Crea',
         ],
         'layout' => [
             'icon' => 'layout',
+            'label' => 'Layout',
         ],
         'delete' => [
             'icon' => 'delete',
+            'label' => 'Elimina',
         ],
         'view' => [
             'icon' => 'view',
+            'label' => 'Visualizza',
         ],
         'edit' => [
             'icon' => 'edit',
+            'label' => 'Modifica',
         ],
     ],
     'fields' => [
-        'id' => [
-            'label' => 'ID',
-        ],
-        'uuid' => [
-            'label' => 'UUID',
-        ],
-        'user_id' => [
-            'label' => 'Utente',
-        ],
         'first_name' => [
             'label' => 'Nome',
         ],
@@ -48,11 +44,20 @@ return [
         'is_active' => [
             'label' => 'Attivo',
         ],
+        'user_id' => [
+            'label' => 'Utente',
+        ],
+        'uuid' => [
+            'label' => 'UUID',
+        ],
         'created_at' => [
             'label' => 'Creato il',
         ],
         'updated_at' => [
             'label' => 'Modificato il',
+        ],
+        'id' => [
+            'label' => 'ID',
         ],
     ],
 ];

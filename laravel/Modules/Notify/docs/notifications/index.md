@@ -4,7 +4,7 @@ type: index
 tags: [notify, docs, notifications]
 module: Notify
 created: 2026-07-20
-updated: 2026-07-20
+updated: 2026-11-23
 qmd: "notify documentazione notifications index indice documentazione notifiche index readme frontmatter qmd search"
 issues:
   - "https://github.com/laraxot/module_notify_fila5/issues/56"
@@ -22,42 +22,26 @@ status: draft
 
 ## Collegamenti Correlati
 - [Indice Documentazione Notify](../index.md)
-<<<<<<< .merge_file_t6bVzk
-- [README Modulo Notify](../readme.md)
-- [Documentazione Generale <nome progetto>](../../../../../../docs/readme.md)
-=======
 - [README Modulo Notify](../README.md)
 - [Documentazione Generale <nome progetto>](../../../../../../docs/README.md)
->>>>>>> .merge_file_yZEwjU
-- [Documentazione Generale <nome progetto>](../../../../../docs/README.md)
 - [Collegamenti Documentazione](../../../../../../docs/collegamenti-documentazione.md)
 
 ## Guida Implementazione
-- [Guida Implementazione Notifiche](./notifications_implementation_guide.md) - Guida generale all'implementazione delle notifiche
-- [Notifiche Multi-Canale](./multi_channel_notifications.md) - Implementazione di notifiche su più canali
-- [Errori Comuni da Evitare](./errori_comuni_da_evitare.md) - Problemi comuni e come evitarli
 
 ## Canali di Notifica
 
 ### SMS
-- [Implementazione SMS Dettagliata](./sms_implementation_details.md) - Dettagli implementativi per il canale SMS
-- [Configurazione Provider SMS](./sms_provider_configuration.md) - Configurazione dei provider SMS
-- [Implementazione Netfun SMS](./netfun_sms_implementation.md) - Implementazione specifica per il provider Netfun
 
 ### Telegram
-- [Guida Notifiche Telegram](./telegram_notifications_guide.md) - Implementazione delle notifiche Telegram
 
 ## Architettura e Pattern
-- [Factory Pattern per Provider](../factory_pattern_analysis.md) - Analisi del pattern Factory per i provider
-- [Provider vs DTO](../channel_vs_dto_provider_selection.md) - Selezione tra provider e DTO
-- [Factory Pattern per Provider](../factory-pattern-analysis.md) - Analisi del pattern Factory per i provider
-- [Provider vs DTO](../channel-vs-dto-provider-selection.md) - Selezione tra provider e DTO
-- [Architettura Provider](../provider_actions_architecture.md) - Architettura delle azioni provider
+- [Factory Pattern per Provider](../wiki/reference/raccolta-architettura.md#factory-pattern-analysis-80d3131a2c) - Analisi del pattern Factory per i provider
+- [Provider vs DTO](../wiki/reference/raccolta-funzionalita.md#channel-vs-dto-provider-selection-57e1d1fd3a) - Selezione tra provider e DTO
 
 ## Documentazione Correlata
-- [Implementazione SMS](../sms_implementation.md) - Panoramica dell'implementazione SMS
-- [Canale WhatsApp](../whatsapp_channel.md) - Documentazione del canale WhatsApp
-- [Canale Telegram](../telegram_channel.md) - Documentazione del canale Telegram
+- [Implementazione SMS](../sms-implementation-2.md) - Panoramica dell'implementazione SMS
+- [Canale WhatsApp](../wiki/reference/raccolta-funzionalita.md#whatsapp-channel-2d8873e12e) - Documentazione del canale WhatsApp
+- [Canale Telegram](../wiki/reference/raccolta-funzionalita.md#telegram-channel-7ed6fdef9d) - Documentazione del canale Telegram
 
 ## Note Importanti
 - <nome progetto> utilizza il pattern Factory per la creazione delle azioni di invio messaggi

@@ -22,7 +22,7 @@ uses(TestCase::class);
  * tetto che **può solo scendere**. Impedisce che un file nuovo aggiunga
  * occorrenze, che è la parte applicabile subito.
  *
- * @see docs/wiki/rules/project-agnostic.md
+ * @see bashscripts/ai/wiki/rules/11-forms/project-agnostic.md
  */
 
 /**
@@ -33,7 +33,7 @@ uses(TestCase::class);
  */
 function hostProjectNames(): array
 {
-    return ['fixcity', '<nome progetto>'];
+    return ['fixcity', 'quaeris'];
 }
 
 /**

@@ -166,6 +166,14 @@ return [
             'helper_text' => '',
             'description' => '',
         ],
+        'values' => [
+            'helper_text' => '',
+        ],
+        'notifiable' => [
+            'name' => [
+                'label' => 'Recipient',
+            ],
+        ],
     ],
     'actions' => [
         'mark_as_read' => [
@@ -210,6 +218,52 @@ return [
             'success_message' => 'Notifica eliminata con successo',
             'error_message' => 'Errore nell\'eliminazione della notifica',
             'confirmation' => 'Sei sicuro di voler eliminare questa notifica? Questa azione non può essere annullata.',
+            'icon' => 'delete',
+        ],
+        'create' => [
+            'icon' => 'create',
+        ],
+        'createAnother' => [
+            'icon' => 'createAnother',
+        ],
+        'save' => [
+            'icon' => 'save',
+        ],
+        'view' => [
+            'icon' => 'view',
+        ],
+        'edit' => [
+            'icon' => 'edit',
+        ],
+        'layout' => [
+            'icon' => 'layout',
+        ],
+        'applyFilters' => [
+            'icon' => 'applyFilters',
+        ],
+        'openFilters' => [
+            'icon' => 'openFilters',
+        ],
+        'resetFilters' => [
+            'icon' => 'resetFilters',
+        ],
+        'applyTableColumnManager' => [
+            'icon' => 'applyTableColumnManager',
+        ],
+        'openColumnManager' => [
+            'icon' => 'openColumnManager',
+        ],
+        'resetColumnManager' => [
+            'icon' => 'resetColumnManager',
+        ],
+        'reorderRecords' => [
+            'icon' => 'reorderRecords',
+        ],
+        'profile' => [
+            'icon' => 'profile',
+        ],
+        'logout' => [
+            'icon' => 'logout',
         ],
     ],
     'messages' => [

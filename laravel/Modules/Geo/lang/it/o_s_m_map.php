@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 return [
     'navigation' => [
-        'label' => 'Navigation Label',
+        'label' => 'Mappa OSM',
         'group' => 'Geo',
     ],
-    'label' => 'O S M Map',
-    'plural_label' => 'O S M Map (Plurale)',
+    'label' => 'Mappa OSM',
+    'plural_label' => 'Mappe OSM',
     'fields' => [
         'id' => [
             'label' => 'Identificativo',
@@ -31,13 +31,20 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea O S M Map',
+            'label' => 'Nuova mappa',
         ],
         'edit' => [
-            'label' => 'Modifica O S M Map',
+            'label' => 'Modifica mappa',
         ],
         'delete' => [
-            'label' => 'Elimina O S M Map',
+            'label' => 'Elimina mappa',
+        ],
+        'profile' => [
+            'label' => 'Profilo',
+        ],
+        'logout' => [
+            'label' => 'Esci',
         ],
     ],
+    'title' => 'Mappa OpenStreetMap',
 ];

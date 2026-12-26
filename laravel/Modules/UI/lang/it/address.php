@@ -40,5 +40,23 @@ return [
             ],
             'label' => 'billing_address',
         ],
+        'x' => [
+            'label' => 'x',
+            'country' => [
+                'label' => 'x.country',
+            ],
+            'street' => [
+                'label' => 'x.street',
+            ],
+            'city' => [
+                'label' => 'x.city',
+            ],
+            'state' => [
+                'label' => 'x.state',
+            ],
+            'zip' => [
+                'label' => 'x.zip',
+            ],
+        ],
     ],
 ];

@@ -75,3 +75,29 @@ related:
 | [.gitkeep](./concepts/.gitkeep) | Concept | - | 2026-04-21 |
 | [composer-lessons-learned](./concepts/composer-lessons-learned.md) | Concept | ThemeComposer syntax error fix + view composer criticality | 2026-04-23 |
 | [header-section-component](./concepts/header-section-component.md) | Concept | **NUOVO**: Section.php component architecture, Blade SSoT, JSON config, Filament Builder | 2026-05-04 |
+
+## Raccolte tematiche
+
+- [Architettura](reference/raccolta-architettura.md) · 34 fonti
+- [Architettura parte a](reference/raccolta-architettura-parte-a.md) · 19 fonti
+- [Conoscenza](reference/raccolta-conoscenza.md) · 29 fonti
+- [Diagnostica](reference/raccolta-diagnostica.md) · 21 fonti
+- [Funzionalita](reference/raccolta-funzionalita.md) · 30 fonti
+- [Funzionalita parte a](reference/raccolta-funzionalita-parte-a.md) · 30 fonti
+- [Funzionalita parte b](reference/raccolta-funzionalita-parte-b.md) · 37 fonti
+- [Funzionalita parte c](reference/raccolta-funzionalita-parte-c.md) · 48 fonti
+- [Funzionalita parte d](reference/raccolta-funzionalita-parte-d.md) · 55 fonti
+- [Funzionalita parte e](reference/raccolta-funzionalita-parte-e.md) · 50 fonti
+- [Funzionalita parte f](reference/raccolta-funzionalita-parte-f.md) · 71 fonti
+- [Interfaccia](reference/raccolta-interfaccia.md) · 58 fonti
+- [Interfaccia parte a](reference/raccolta-interfaccia-parte-a.md) · 48 fonti
+- [Interfaccia parte b](reference/raccolta-interfaccia-parte-b.md) · 53 fonti
+- [Interfaccia parte c](reference/raccolta-interfaccia-parte-c.md) · 58 fonti
+- [Sicurezza](reference/raccolta-sicurezza.md) · 1 fonti
+- [Storie e requisiti](reference/raccolta-storie-e-requisiti.md) · 35 fonti
+- [Storie e requisiti parte a](reference/raccolta-storie-e-requisiti-parte-a.md) · 1 fonti
+- [Storie e requisiti parte b](reference/raccolta-storie-e-requisiti-parte-b.md) · 70 fonti
+- [Storie e requisiti parte c](reference/raccolta-storie-e-requisiti-parte-c.md) · 42 fonti
+- [Strumenti](reference/raccolta-strumenti.md) · 26 fonti
+- [Verifiche](reference/raccolta-verifiche.md) · 68 fonti
+- [Verifiche parte a](reference/raccolta-verifiche-parte-a.md) · 50 fonti

@@ -15,5 +15,5 @@ use Filament\Infolists\Components\TextEntry;
  */
 class XotBasePlaceholder extends TextEntry
 {
-    // Logica comune futura per i placeholder Xot
+    // ...
 }

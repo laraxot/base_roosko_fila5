@@ -11,7 +11,4 @@ use Modules\Xot\Filament\Clusters\XotBaseCluster;
  *
  * ⚠️ IMPORTANTE: Estende XotBaseCluster, MAI Filament\Clusters\Cluster direttamente!
  */
-class Appearance extends XotBaseCluster
-{
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-squares-2x2';
-}
+class Appearance extends XotBaseCluster {}

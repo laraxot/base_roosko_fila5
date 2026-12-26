@@ -8,9 +8,6 @@ class Clock extends XotBaseWidget
 {
     public string $start = '';
 
-    /** @var view-string */
-    protected string $view = 'xot::filament.widgets.clock';
-
     public function begin(): void
     {
         // while ($this->start >= 0) {

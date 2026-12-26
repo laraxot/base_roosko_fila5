@@ -1,15 +1,10 @@
 <?php
 
 declare(strict_types=1);
-/**
- * -WIP.
- */
 
 namespace Modules\Xot\Actions\Filament;
 
-// use Filament\Forms\Commands\Concerns\CanGenerateForms; // Non disponibile in Filament v4
 use Filament\Support\Commands\Concerns\CanReadModelSchemas;
-// use Filament\Tables\Commands\Concerns\CanGenerateTables; // Non disponibile in Filament v4
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\File as LaravelFile;
 use Illuminate\Support\Str;
@@ -21,24 +16,19 @@ use Webmozart\Assert\Assert;
 
 class GenerateTableColumnsByFileAction
 {
-    // use CanGenerateForms; // Non disponibile in Filament v4
-
-    // use CanGenerateImporterColumns;
-    // use CanGenerateTables; // Non disponibile in Filament v4
     use CanReadModelSchemas;
     use QueueableAction;
 
     /**
-     * Genera colonne per tabelle e form Filament basate su un file di risorsa.
-     *
-     * @param  File  $file  Il file della risorsa Filament
+     * Sovrascrive le colonne e lo schema del form con segnaposto TODO.
+     * Usare solo su risorse in fase di generazione per evitare di perdere codice.
      */
     public function execute(File $file): void
     {
         if (! $file->isFile()) {
             return;
         }
-        if (! \in_array($file->getExtension(), ['php'], false)) {
+        if (! \in_array($file->getExtension(), ['php'], true)) {
             return;
         }
         $filename = $file->getPathname();
@@ -105,33 +95,5 @@ class GenerateTableColumnsByFileAction
         }
 
         // */
-    }
-
-    /**
-     * Mostra informazioni di debug su un file.
-     *
-     * @param  File  $file  Il file da analizzare
-     */
-    public function ddFile(File $file): void
-    {
-        // Debug information - commented out for production
-        /*
-        dd([
-            'getRelativePath' => $file->getRelativePath(), // =  ""
-            'getRelativePathname' => $file->getRelativePathname(), //  AssenzeResource.php
-            'getFilenameWithoutExtension' => $file->getFilenameWithoutExtension(), // AssenzeResource
-            // 'getContents' => $file->getContents(),
-            'getPath' => $file->getPath(),
-            'getFilename' => $file->getFilename(), // = AssenzeResource.php
-            'getExtension' => $file->getExtension(), // php
-            'getBasename' => $file->getBasename(), // AssenzeResource.php
-            'getPathname' => $file->getPathname(),
-            'isFile' => $file->isFile(), // true
-            'getRealPath' => $file->getRealPath(),
-            // 'getFileInfo' => $file->getFileInfo(),
-            // 'getPathInfo' => $file->getPathInfo(),
-            'methods' => get_class_methods($file),
-        ]);
-        */
     }
 }

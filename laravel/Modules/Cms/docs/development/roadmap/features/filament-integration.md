@@ -124,8 +124,8 @@ I form avanzati sono implementati utilizzando i componenti Filament:
 
 ## Collegamenti
 - [Roadmap Principale](../../roadmap.md)
-- [Content Management](./content-management.md)
-- [Frontend Integration](./frontend-integration.md)
+- [Content Management](../../../wiki/reference/raccolta-storie-e-requisiti.md#content-management-108c64fa59)
+- [Frontend Integration](../../../wiki/reference/raccolta-storie-e-requisiti.md#frontend-integration-a7ab4b0e13)
 - [XotBaseWidget](../../../xot/docs/filament/widgets/xot-base-widget.md)
 
 ## Collegamenti tra versioni di filament-integration.md

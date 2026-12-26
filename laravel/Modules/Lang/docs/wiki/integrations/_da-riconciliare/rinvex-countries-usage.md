@@ -248,7 +248,7 @@ if ($country) {
 
 ## Related Documentation
 
-- [Translation File Management](translation-file-management.md)
+- [Translation File Management](../../reference/raccolta-funzionalita-parte-e.md#translation-file-management-46c01bb943)
 - [Filament Components](filament.md)
 - [Localization System](laravel-localization.md)
 - [Static Text Translation](static-text-translation.md)

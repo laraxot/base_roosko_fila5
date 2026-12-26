@@ -17,6 +17,7 @@ use Illuminate\Translation\Translator as LaravelTranslator;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 use Mockery;
 use Mockery\MockInterface;
+use Modules\Lang\Actions\GetTransPathAction;
 use Modules\Lang\Actions\SaveTransAction;
 use Modules\Lang\Actions\SyncTranslationsAction;
 use Modules\Lang\Actions\Translation\RecordMissingTranslationAction;
@@ -93,7 +94,7 @@ test('LocaleSwitcherRefresh applyLocale covers string and non-string locale', fu
     Assert::assertSame('en', langLocaleAfterApplying($action, []));
 });
 
-test('TranslatorAdapter coerces non-string loaded values', function (): void {
+test('TranslatorAdapter coerces non-string JSON values', function (): void {
     // Qui c'era `TestCase::forceSqliteTranslations()`, un helper invocato e mai
     // scritto. Non e' stato scritto ma rimosso: il test non tocca il database.
     // Carica le traduzioni da un `ArrayLoader`, scrive la property `loaded` per
@@ -106,7 +107,7 @@ test('TranslatorAdapter coerces non-string loaded values', function (): void {
     $adapter = new TranslatorAdapter($loader, 'it');
     $loaded = new ReflectionProperty(LaravelTranslator::class, 'loaded');
     $loaded->setAccessible(true);
-    // JSON translation path returns non-string/non-array values without notifyMissingKey/DB
+    // Il percorso JSON di Laravel restituisce il valore grezzo (qui un intero): l'adapter lo converte in testo.
     $loaded->setValue($adapter, ['*' => ['*' => ['it' => ['json.int.key' => 99]]]]);
     $this->mockService(RecordMissingTranslationAction::class, static function (MockInterface $mock): void {
         $mock->allows('execute');
@@ -427,32 +428,40 @@ test('NationalFlagSelect casts non-array non-string localized label', function (
     Assert::assertArrayHasKey('IT', $options);
 });
 
-test('NationalFlagSelect finalizeFilteredCountries defensive continue', function (): void {
+test('NationalFlagSelect search ignores malformed country rows', function (): void {
     $this->mockService(AssetAction::class, static function (MockInterface $mock): void {
         $mock->allows(['execute' => '/f.svg']);
     });
     $select = NationalFlagSelectFinalStub::make('c');
     $select->forcedCountries = [
         ['iso_3166_1_alpha2' => 'IT', 'name' => 'Italy'],
-    ];
-    $select->extraFilteredRows = [
         'not-an-array',
-        ['iso_3166_1_alpha2' => null],
-        ['name' => 'NoCode'],
+        ['iso_3166_1_alpha2' => null, 'name' => 'Italian null code'],
+        ['name' => 'Italian no code'],
     ];
     $f = new ReflectionMethod(NationalFlagSelect::class, 'getFilteredCountryOptions');
     $f->setAccessible(true);
     $options = $f->invoke($select, 'ital');
     Assert::assertIsArray($options);
-    Assert::assertArrayHasKey('IT', $options);
+    Assert::assertSame(['IT'], array_keys($options));
 });
 
-test('SaveTransAction early return when persist disabled in unit tests', function (): void {
-    config(['lang.persist_trans_in_tests' => false]);
-    app()->instance(SaveTransAction::class, new SaveTransAction);
-    app(SaveTransAction::class)->execute('lang::should_not_write.nested', 'x');
-    Assert::assertFileDoesNotExist(base_path('Modules/Lang/lang/'.app()->getLocale().'/should_not_write.php'));
-    TestCase::forgetSaveTransActionOverride();
+test('SaveTransAction does not write when save_missing_translations is off', function (): void {
+    // Destinazione temporanea: se l'interruttore non funzionasse il file finirebbe qui,
+    // non in Modules/Lang/lang (un run precedente aveva lasciato it/should_not_write.php nel repo).
+    $target = sys_get_temp_dir().'/should_not_write_'.uniqid().'.php';
+    $this->mockService(GetTransPathAction::class, static function (MockInterface $mock) use ($target): void {
+        $mock->allows(['execute' => $target]);
+    });
+    config(['lang.save_missing_translations' => false]);
+    TestCase::bindRealSaveTransAction();
+
+    try {
+        app(SaveTransAction::class)->execute('lang::should_not_write.nested', 'x');
+        Assert::assertFileDoesNotExist($target);
+    } finally {
+        TestCase::forgetSaveTransActionOverride();
+    }
 });
 
 test('AutoLabelAction static caller covers class-only frame', function (): void {

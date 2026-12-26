@@ -19,7 +19,8 @@ class TicketAssignedNotification extends Notification
     public function __construct(
         public object $ticket, // Object type since a dedicated Ticket model doesn't exist yet
         public User $assignedBy
-    ) {}
+    ) {
+    }
 
     /**
      * @return array<int, string>

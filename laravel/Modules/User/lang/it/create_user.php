@@ -5,30 +5,27 @@ declare(strict_types=1);
 return [
     'fields' => [
         'name' => [
+            'label' => 'Nome',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
-            'label' => 'Nome',
         ],
         'email' => [
+            'label' => 'E-mail',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
-            'label' => 'E-mail',
         ],
         'password' => [
+            'label' => 'Password',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
-            'label' => 'Password',
         ],
     ],
     'actions' => [
         'cancel' => [
             'icon' => 'cancel',
-        ],
-        'logout' => [
-            'icon' => 'logout',
         ],
     ],
     'navigation' => [

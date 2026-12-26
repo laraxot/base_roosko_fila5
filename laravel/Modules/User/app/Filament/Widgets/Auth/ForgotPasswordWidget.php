@@ -20,19 +20,6 @@ use Modules\Xot\Filament\Widgets\XotBaseSchemaWidget;
  */
 class ForgotPasswordWidget extends XotBaseSchemaWidget
 {
-    /**
-     * @return class-string<UserForm>
-     */
-    protected static function formClass(): string
-    {
-        return UserForm::class;
-    }
-
-    protected static function schemaMethod(): string
-    {
-        return 'getForgotPasswordFormSchema';
-    }
-
     /** Vero dopo un invio valido: la vista mostra l'esito neutro in `role="status"`. */
     public bool $sent = false;
 
@@ -60,5 +47,18 @@ class ForgotPasswordWidget extends XotBaseSchemaWidget
 
         $this->sent = true;
         $this->form->fill();
+    }
+
+    /**
+     * @return class-string<UserForm>
+     */
+    protected static function formClass(): string
+    {
+        return UserForm::class;
+    }
+
+    protected static function schemaMethod(): string
+    {
+        return 'getForgotPasswordFormSchema';
     }
 }

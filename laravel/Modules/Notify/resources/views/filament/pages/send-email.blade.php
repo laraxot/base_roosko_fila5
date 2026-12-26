@@ -14,7 +14,10 @@ declare(strict_types=1);
 
         <form wire:submit="sendEmail">
             {{ $this->emailForm }}
-            {{ $error_message ?? '--' }}
+            {{-- Nessun $error_message qui: nessuna delle sei pagine che usano questa vista
+                 (SendEmail, SendEmailPage, TestSmtpPage, SendAwsEmailPage, SendSpatieEmailPage,
+                 SendTelegram) definisce quella proprieta', quindi la riga stampava sempre il
+                 letterale '--'. L'esito dell'invio passa da FilamentNotification. --}}
             <x-filament::actions :actions="$this->getEmailFormActions()" />
 
             <x-filament::loading-indicator class="h-5 w-5" wire:loading wire:target="sendEmail" />

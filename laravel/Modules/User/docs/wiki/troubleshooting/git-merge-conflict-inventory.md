@@ -32,8 +32,8 @@ status: draft
 ## Stato 2026-07-08
 
 - **Rebase abortito** su `dev` (328 pick, 623 file `AA`) — causa: tentativo rebase sopra `laraxot/dev` con storico LFS corrotto.
-- Dopo `git rebase --abort`: **0** marker `<<<<<<<` nei `.md` tracciati (`git grep`).
-- Push risolto con squash → [git-push-lfs-missing-objects](./git-push-lfs-missing-objects.md).
+- Dopo `git rebase --abort`: **0** marcatori di inizio conflitto nei `.md` tracciati (`git grep`).
+- Push risolto con squash → [git-push-lfs-missing-objects](../reference/raccolta-strumenti.md#git-push-lfs-missing-objects-0ef55ad319).
 
 ## Inventario storico (2026-04-28)
 
@@ -47,6 +47,40 @@ File con marker (da risolvere forward-only se riappaiono):
 
 ## Note operative
 
-- Rigenerare lista: `git grep -l '^<<<<<<<' -- '*.md' 'docs/'`
+- Rigenerare lista: `git grep -l '^(<{7})' -- '*.md' 'docs/'`
 - Non risolvere in parallelo senza lock; preferire wiki canonico `docs/wiki/` rispetto a duplicati root `docs/*.md`.
 - Task dedicato marker doc: `docs/tasks/fix-doc-merge-markers.md`
+
+
+---
+
+<!-- Contenuto unito da git-merge-conflict-inventory-.md (rimozione date dai nomi file, issue #64) -->
+
+<!-- recovery from broken basename `git-merge-conflict-inventory-.md` after docs-guardian mass rename -->
+
+Stub: il contenuto utile resta nei path datati ripristinati da HEAD. Questo file evita nomi `*-.md`.
+
+
+
+---
+
+<!-- Contenuto unito da git-merge-conflict-inventory-28.md (rimozione date dai nomi file, issue #64) -->
+
+# Git Conflict Inventory
+
+- Date: 2026-04-28
+- Owner: Modules/User
+- Files with conflict markers: 5
+
+## Files
+
+- docs/archive/historical/volt-folio-logout-error.md
+- docs/archive/historical/volt-folio-logout.md
+- docs/phpstan-fixes-roadmap.md
+- docs/volt-folio-logout-error.md
+- docs/wiki/README.md
+
+## Notes
+
+- Inventory generated from `rg -l "^(<{7}|={7}|>{7})"`.
+- Use this list as a volatile coordination map; re-open each file before editing because other agents may resolve items in parallel.

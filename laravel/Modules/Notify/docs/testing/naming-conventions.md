@@ -3,7 +3,7 @@ title: "naming conventions"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "naming conventions"
 issues: []
 discussions: []
@@ -175,11 +175,7 @@ Modules/Xot/tests/Feature/fixstructuretest.pest.php
 
 ### Riferimenti Interni
 
-<<<<<<< .merge_file_gyZOrK
-- [../quality/phpstan-fixes.md](../phpstan-fixes.md)
-=======
-- [../quality/phpstan-fixes.md](../PHPSTAN-FIXES.md)
->>>>>>> .merge_file_HS67go
+- [../quality/phpstan-fixes.md](../bmad/architecture/phpstan-fixes.md)
 - [../../Modules/Activity/docs/testing-guidelines.md](../../laravel/Modules/Activity/docs/testing-guidelines.md)
 - [../../Modules/Activity/docs/testing-guidelines.md](../../../Activity/docs/testing-guidelines.md)
 - [./test-structure.md](./test-structure.md)

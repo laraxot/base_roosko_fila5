@@ -6,6 +6,13 @@ return [
     'fields' => [
         'mail_template_slug' => [
             'tooltip' => '',
+            'label' => 'mail_template_slug',
+        ],
+        'x' => [
+            'label' => 'x',
+        ],
+        'template_slug' => [
+            'label' => 'template_slug',
         ],
     ],
     'label' => 'Mail Template Select',

@@ -19,8 +19,6 @@ use Modules\Xot\Filament\Widgets\XotBaseSchemaWidget;
  */
 class NotificationsCenterWidget extends XotBaseSchemaWidget
 {
-    protected string $view = 'user::widgets.auth.notifications-center-widget';
-
     /** @var Collection<int, DatabaseNotification|Notification> */
     public Collection $notifications;
 

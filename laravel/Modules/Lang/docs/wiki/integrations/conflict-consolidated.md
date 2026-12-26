@@ -292,9 +292,9 @@ Il file `Modules/Lang/app/Actions/Filament/AutoLabelAction.php` presenta conflit
 
 ## Collegamenti Correlati
 
-- [Filament Translations](../filament-translations.md)
-- [Translation Standards](../translation-standards.md)
-- [Best Practices](../translation-keys-best-practices.md)
+- [Filament Translations](../reference/raccolta-interfaccia.md#filament-translations-75ae805fd0)
+- [Translation Standards](../reference/raccolta-funzionalita-parte-f.md#translation-standards-dce886a952)
+- [Best Practices](../reference/raccolta-conoscenza.md#translation-keys-best-practices-beb0767b93)
 - [PHPStan Level 10 Fixes](../phpstan-level10-fixes.md)
 
 ## Note per Sviluppatori Futuri
@@ -553,9 +553,9 @@ Il file `Modules/Lang/app/Actions/Filament/AutoLabelAction.php` presenta conflit
 
 ## Collegamenti Correlati
 
-- [Filament Translations](../filament-translations.md)
-- [Translation Standards](../translation-standards.md)
-- [Best Practices](../translation-keys-best-practices.md)
+- [Filament Translations](../reference/raccolta-interfaccia.md#filament-translations-75ae805fd0)
+- [Translation Standards](../reference/raccolta-funzionalita-parte-f.md#translation-standards-dce886a952)
+- [Best Practices](../reference/raccolta-conoscenza.md#translation-keys-best-practices-beb0767b93)
 - [PHPStan Level 10 Fixes](../phpstan-level10-fixes.md)
 
 ## Note per Sviluppatori Futuri
@@ -661,10 +661,10 @@ return [
 
 ## Collegamenti Correlati
 
-- [Translation Standards](../translation-standards.md)
+- [Translation Standards](../reference/raccolta-funzionalita-parte-f.md#translation-standards-dce886a952)
 - [PHP Strict Types](../php-strict-types.md)
-- [Translation File Management](../translation-file-management.md)
-- [Best Practices](../translation-keys-best-practices.md)
+- [Translation File Management](../reference/raccolta-funzionalita-parte-e.md#translation-file-management-46c01bb943)
+- [Best Practices](../reference/raccolta-conoscenza.md#translation-keys-best-practices-beb0767b93)
 
 ## Note per Sviluppatori Futuri
 
@@ -752,10 +752,10 @@ return [
 
 ## Collegamenti Correlati
 
-- [Translation Standards](../translation-standards.md)
+- [Translation Standards](../reference/raccolta-funzionalita-parte-f.md#translation-standards-dce886a952)
 - [PHP Strict Types](../php-strict-types.md)
-- [Translation File Management](../translation-file-management.md)
-- [Best Practices](../translation-keys-best-practices.md)
+- [Translation File Management](../reference/raccolta-funzionalita-parte-e.md#translation-file-management-46c01bb943)
+- [Best Practices](../reference/raccolta-conoscenza.md#translation-keys-best-practices-beb0767b93)
 
 ## Note per Sviluppatori Futuri
 
@@ -875,8 +875,8 @@ Il file `Modules/Lang/app/Filament/Resources/TranslationFileResource/Pages/EditT
 
 ## Collegamenti
 
-- [conflict-resolution-autolabelaction.md](conflict-resolution-autolabelaction.md)
-- [conflict-resolution-edit-translation-file.md](conflict-resolution-edit-translation-file.md)
+- [conflict-resolution-autolabelaction.md](../reference/raccolta-architettura.md#conflict-resolution-autolabelaction-baa1f111d3)
+- [conflict-resolution-edit-translation-file.md](../reference/raccolta-diagnostica.md#conflict-resolution-edit-translation-file-d051e2dad8)
 *Ultimo aggiornamento: 29 luglio 2025*
 - [Modules/Lang/docs/](../../docs/)
 - [Modules/Lang/docs/](../docs/)
@@ -974,8 +974,8 @@ Il file `Modules/Lang/app/Filament/Resources/TranslationFileResource/Pages/EditT
 
 ## Collegamenti
 
-- [conflict-resolution-autolabelaction.md](conflict-resolution-autolabelaction.md)
-- [conflict-resolution-edit-translation-file.md](conflict-resolution-edit-translation-file.md)
+- [conflict-resolution-autolabelaction.md](../reference/raccolta-architettura.md#conflict-resolution-autolabelaction-baa1f111d3)
+- [conflict-resolution-edit-translation-file.md](../reference/raccolta-diagnostica.md#conflict-resolution-edit-translation-file-d051e2dad8)
 *Ultimo aggiornamento: 29 luglio 2025*
 - [Modules/Lang/docs/](../../docs/)
 
@@ -1098,10 +1098,10 @@ Il file `Modules/Lang/app/Providers/LangServiceProvider.php` presenta conflitti 
 
 ## Collegamenti Correlati
 
-- [Lang Service Provider](../lang-service-provider.md)
-- [Filament Translations](../filament-translations.md)
-- [Translation Standards](../translation-standards.md)
-- [Best Practices](../translation-keys-best-practices.md)
+- [Lang Service Provider](../reference/raccolta-funzionalita-parte-a.md#lang-service-provider-f93d9299c5)
+- [Filament Translations](../reference/raccolta-interfaccia.md#filament-translations-75ae805fd0)
+- [Translation Standards](../reference/raccolta-funzionalita-parte-f.md#translation-standards-dce886a952)
+- [Best Practices](../reference/raccolta-conoscenza.md#translation-keys-best-practices-beb0767b93)
 
 ## Note per Sviluppatori Futuri
 
@@ -1206,10 +1206,10 @@ Il file `Modules/Lang/app/Providers/LangServiceProvider.php` presenta conflitti 
 
 ## Collegamenti Correlati
 
-- [Lang Service Provider](../lang-service-provider.md)
-- [Filament Translations](../filament-translations.md)
-- [Translation Standards](../translation-standards.md)
-- [Best Practices](../translation-keys-best-practices.md)
+- [Lang Service Provider](../reference/raccolta-funzionalita-parte-a.md#lang-service-provider-f93d9299c5)
+- [Filament Translations](../reference/raccolta-interfaccia.md#filament-translations-75ae805fd0)
+- [Translation Standards](../reference/raccolta-funzionalita-parte-f.md#translation-standards-dce886a952)
+- [Best Practices](../reference/raccolta-conoscenza.md#translation-keys-best-practices-beb0767b93)
 
 ## Note per Sviluppatori Futuri
 
@@ -1409,10 +1409,10 @@ Il file `Modules/Lang/app/Actions/ReadTranslationFileAction.php` presenta confli
 
 ## Collegamenti Correlati
 
-- [Translation Standards](../translation-standards.md)
+- [Translation Standards](../reference/raccolta-funzionalita-parte-f.md#translation-standards-dce886a952)
 - [PHPStan Level 10 Fixes](../phpstan-level10-fixes.md)
-- [Translation File Management](../translation-file-management.md)
-- [Best Practices](../translation-keys-best-practices.md)
+- [Translation File Management](../reference/raccolta-funzionalita-parte-e.md#translation-file-management-46c01bb943)
+- [Best Practices](../reference/raccolta-conoscenza.md#translation-keys-best-practices-beb0767b93)
 
 ## Note per Sviluppatori Futuri
 
@@ -1596,10 +1596,10 @@ Il file `Modules/Lang/app/Actions/ReadTranslationFileAction.php` presenta confli
 
 ## Collegamenti Correlati
 
-- [Translation Standards](../translation-standards.md)
+- [Translation Standards](../reference/raccolta-funzionalita-parte-f.md#translation-standards-dce886a952)
 - [PHPStan Level 10 Fixes](../phpstan-level10-fixes.md)
-- [Translation File Management](../translation-file-management.md)
-- [Best Practices](../translation-keys-best-practices.md)
+- [Translation File Management](../reference/raccolta-funzionalita-parte-e.md#translation-file-management-46c01bb943)
+- [Best Practices](../reference/raccolta-conoscenza.md#translation-keys-best-practices-beb0767b93)
 
 ## Note per Sviluppatori Futuri
 
@@ -1827,9 +1827,9 @@ Quando si lavora sui file di traduzione, non è mai consentito rimuovere chiavi 
 
 ## Collegamenti Correlati
 
-- [Translation Standards](../translation-standards.md)
-- [Translation File Management](../translation-file-management.md)
-- [Best Practices](../translation-keys-best-practices.md)
+- [Translation Standards](../reference/raccolta-funzionalita-parte-f.md#translation-standards-dce886a952)
+- [Translation File Management](../reference/raccolta-funzionalita-parte-e.md#translation-file-management-46c01bb943)
+- [Best Practices](../reference/raccolta-conoscenza.md#translation-keys-best-practices-beb0767b93)
 - [PHP Array Configuration Best Practices](../../Xot/docs/php_array_configuration_best_practices.md)
 - [PHP Array Configuration Best Practices](../../Xot/docs/php_array_configuration_best_practices.md)
 - [PHP Array Configuration Best Practices](../../Xot/docs/php_array_configuration_best_practices.md)
@@ -2043,9 +2043,9 @@ Quando si lavora sui file di traduzione, non è mai consentito rimuovere chiavi 
 
 ## Collegamenti Correlati
 
-- [Translation Standards](../translation-standards.md)
-- [Translation File Management](../translation-file-management.md)
-- [Best Practices](../translation-keys-best-practices.md)
+- [Translation Standards](../reference/raccolta-funzionalita-parte-f.md#translation-standards-dce886a952)
+- [Translation File Management](../reference/raccolta-funzionalita-parte-e.md#translation-file-management-46c01bb943)
+- [Best Practices](../reference/raccolta-conoscenza.md#translation-keys-best-practices-beb0767b93)
 - [PHP Array Configuration Best Practices](../../Xot/docs/php_array_configuration_best_practices.md)
 - [PHP Array Configuration Best Practices](../../Xot/docs/php_array_configuration_best_practices.md)
 - [PHP Array Configuration Best Practices](../../Xot/docs/php_array_configuration_best_practices.md)
@@ -2172,10 +2172,10 @@ Il file `Modules/Lang/app/Actions/WriteTranslationFileAction.php` presenta confl
 
 ## Collegamenti Correlati
 
-- [Translation File Management](../translation-file-management.md)
+- [Translation File Management](../reference/raccolta-funzionalita-parte-e.md#translation-file-management-46c01bb943)
 - [PHPStan Level 10 Fixes](../phpstan-level10-fixes.md)
-- [Translation Standards](../translation-standards.md)
-- [Best Practices](../translation-keys-best-practices.md)
+- [Translation Standards](../reference/raccolta-funzionalita-parte-f.md#translation-standards-dce886a952)
+- [Best Practices](../reference/raccolta-conoscenza.md#translation-keys-best-practices-beb0767b93)
 
 ## Note per Sviluppatori Futuri
 
@@ -2279,10 +2279,10 @@ Il file `Modules/Lang/app/Actions/WriteTranslationFileAction.php` presenta confl
 
 ## Collegamenti Correlati
 
-- [Translation File Management](../translation-file-management.md)
+- [Translation File Management](../reference/raccolta-funzionalita-parte-e.md#translation-file-management-46c01bb943)
 - [PHPStan Level 10 Fixes](../phpstan-level10-fixes.md)
-- [Translation Standards](../translation-standards.md)
-- [Best Practices](../translation-keys-best-practices.md)
+- [Translation Standards](../reference/raccolta-funzionalita-parte-f.md#translation-standards-dce886a952)
+- [Best Practices](../reference/raccolta-conoscenza.md#translation-keys-best-practices-beb0767b93)
 
 ## Note per Sviluppatori Futuri
 
@@ -2601,9 +2601,9 @@ Il file `Modules/Lang/app/Actions/Filament/AutoLabelAction.php` presenta conflit
 
 ## Collegamenti Correlati
 
-- [Filament Translations](../filament-translations.md)
-- [Translation Standards](../translation-standards.md)
-- [Best Practices](../translation-keys-best-practices.md)
+- [Filament Translations](../reference/raccolta-interfaccia.md#filament-translations-75ae805fd0)
+- [Translation Standards](../reference/raccolta-funzionalita-parte-f.md#translation-standards-dce886a952)
+- [Best Practices](../reference/raccolta-conoscenza.md#translation-keys-best-practices-beb0767b93)
 - [PHPStan Level 10 Fixes](../phpstan-level10-fixes.md)
 
 ## Note per Sviluppatori Futuri
@@ -2709,10 +2709,10 @@ return [
 
 ## Collegamenti Correlati
 
-- [Translation Standards](../translation-standards.md)
+- [Translation Standards](../reference/raccolta-funzionalita-parte-f.md#translation-standards-dce886a952)
 - [PHP Strict Types](../php-strict-types.md)
-- [Translation File Management](../translation-file-management.md)
-- [Best Practices](../translation-keys-best-practices.md)
+- [Translation File Management](../reference/raccolta-funzionalita-parte-e.md#translation-file-management-46c01bb943)
+- [Best Practices](../reference/raccolta-conoscenza.md#translation-keys-best-practices-beb0767b93)
 
 ## Note per Sviluppatori Futuri
 
@@ -2832,8 +2832,8 @@ Il file `Modules/Lang/app/Filament/Resources/TranslationFileResource/Pages/EditT
 
 ## Collegamenti
 
-- [conflict-resolution-autolabelaction.md](conflict-resolution-autolabelaction.md)
-- [conflict-resolution-edit-translation-file.md](conflict-resolution-edit-translation-file.md)
+- [conflict-resolution-autolabelaction.md](../reference/raccolta-architettura.md#conflict-resolution-autolabelaction-baa1f111d3)
+- [conflict-resolution-edit-translation-file.md](../reference/raccolta-diagnostica.md#conflict-resolution-edit-translation-file-d051e2dad8)
 - [Modules/Lang/docs/](../docs/)
 
 *Ultimo aggiornamento: 29 luglio 2025*
@@ -2945,10 +2945,10 @@ Il file `Modules/Lang/app/Providers/LangServiceProvider.php` presenta conflitti 
 
 ## Collegamenti Correlati
 
-- [Lang Service Provider](../lang-service-provider.md)
-- [Filament Translations](../filament-translations.md)
-- [Translation Standards](../translation-standards.md)
-- [Best Practices](../translation-keys-best-practices.md)
+- [Lang Service Provider](../reference/raccolta-funzionalita-parte-a.md#lang-service-provider-f93d9299c5)
+- [Filament Translations](../reference/raccolta-interfaccia.md#filament-translations-75ae805fd0)
+- [Translation Standards](../reference/raccolta-funzionalita-parte-f.md#translation-standards-dce886a952)
+- [Best Practices](../reference/raccolta-conoscenza.md#translation-keys-best-practices-beb0767b93)
 
 ## Note per Sviluppatori Futuri
 
@@ -3148,10 +3148,10 @@ Il file `Modules/Lang/app/Actions/ReadTranslationFileAction.php` presenta confli
 
 ## Collegamenti Correlati
 
-- [Translation Standards](../translation-standards.md)
+- [Translation Standards](../reference/raccolta-funzionalita-parte-f.md#translation-standards-dce886a952)
 - [PHPStan Level 10 Fixes](../phpstan-level10-fixes.md)
-- [Translation File Management](../translation-file-management.md)
-- [Best Practices](../translation-keys-best-practices.md)
+- [Translation File Management](../reference/raccolta-funzionalita-parte-e.md#translation-file-management-46c01bb943)
+- [Best Practices](../reference/raccolta-conoscenza.md#translation-keys-best-practices-beb0767b93)
 
 ## Note per Sviluppatori Futuri
 
@@ -3379,9 +3379,9 @@ Quando si lavora sui file di traduzione, non è mai consentito rimuovere chiavi 
 
 ## Collegamenti Correlati
 
-- [Translation Standards](../translation-standards.md)
-- [Translation File Management](../translation-file-management.md)
-- [Best Practices](../translation-keys-best-practices.md)
+- [Translation Standards](../reference/raccolta-funzionalita-parte-f.md#translation-standards-dce886a952)
+- [Translation File Management](../reference/raccolta-funzionalita-parte-e.md#translation-file-management-46c01bb943)
+- [Best Practices](../reference/raccolta-conoscenza.md#translation-keys-best-practices-beb0767b93)
 - [PHP Array Configuration Best Practices](../../Xot/docs/php_array_configuration_best_practices.md)
 
 ## Note per Sviluppatori Futuri
@@ -3502,10 +3502,10 @@ Il file `Modules/Lang/app/Actions/WriteTranslationFileAction.php` presenta confl
 
 ## Collegamenti Correlati
 
-- [Translation File Management](../translation-file-management.md)
+- [Translation File Management](../reference/raccolta-funzionalita-parte-e.md#translation-file-management-46c01bb943)
 - [PHPStan Level 10 Fixes](../phpstan-level10-fixes.md)
-- [Translation Standards](../translation-standards.md)
-- [Best Practices](../translation-keys-best-practices.md)
+- [Translation Standards](../reference/raccolta-funzionalita-parte-f.md#translation-standards-dce886a952)
+- [Best Practices](../reference/raccolta-conoscenza.md#translation-keys-best-practices-beb0767b93)
 
 ## Note per Sviluppatori Futuri
 
@@ -3528,7 +3528,7 @@ Il file `Modules/Lang/app/Actions/WriteTranslationFileAction.php` presenta confl
 
 *Consolidated from: `conflicts-analysis.md`*
 
-title: "Analisi Conflitti - README.md"
+title: "Analisi Conflitti - readme.md"
 module: "Lang"
 type: concept
 tags: [lang, service, helper, text]
@@ -3538,7 +3538,7 @@ qmd: "lang service helper text fix"
 related:
   - "./italian-text-refined-audit-report.md"
 ---
-# Analisi Conflitti - README.md
+# Analisi Conflitti - readme.md
 
 ## Obiettivi Funzionali
 

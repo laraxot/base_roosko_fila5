@@ -29,8 +29,6 @@ uses(TestCase::class);
  *
  * Fuori scopo di proposito: `helpers/` (qui vive la definizione di `dddx()`), `tests/`
  * e i file Blade.
- *
- * @see docs/stories/wave0-repository-recovery-lock-and-debug-calls.story.md
  */
 const DEBUG_FUNCTION_NAMES = ['dd', 'ddd', 'dddx', 'dump', 'ray', 'var_dump'];
 

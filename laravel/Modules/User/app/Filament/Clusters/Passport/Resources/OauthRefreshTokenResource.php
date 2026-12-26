@@ -21,6 +21,7 @@ use Modules\User\Filament\Clusters\Passport;
 use Modules\User\Filament\Clusters\Passport\Resources\OauthRefreshTokenResource\Pages\ListOauthRefreshTokens;
 use Modules\User\Filament\Clusters\Passport\Resources\OauthRefreshTokenResource\Pages\ViewOauthRefreshToken;
 use Modules\User\Models\OauthRefreshToken;
+use Modules\Xot\Actions\User\ScopeRecordsToViewerAction;
 use Modules\Xot\Filament\Resources\XotBaseResource;
 
 class OauthRefreshTokenResource extends XotBaseResource
@@ -95,6 +96,6 @@ class OauthRefreshTokenResource extends XotBaseResource
     #[\Override]
     public static function getEloquentQuery(): Builder
     {
-        return parent::getEloquentQuery()->with(['accessToken']);
+        return app(ScopeRecordsToViewerAction::class)->execute(parent::getEloquentQuery(), relatedOwner: ['foreign_key' => 'access_token_id', 'table' => 'oauth_access_tokens', 'key' => 'id', 'owner_column' => 'user_id', 'owner' => 'user'])->with(['accessToken']);
     }
 }

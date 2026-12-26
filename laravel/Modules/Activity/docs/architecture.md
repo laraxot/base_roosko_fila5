@@ -3,6 +3,24 @@ title: "Activity: architettura (diagramma non allineato al codice)"
 type: reference
 status: stale
 module: Activity
+updated: 2026-12-24
+tags: [activity, architecture, stale]
+qmd: "activity architettura diagramma repositories services projections stale"
+---
+
+# Architecture Documentation
+---
+title: "Activity Module Architecture"
+type: architecture
+tags: [module, architecture, audit]
+created: 2026-07-28
+updated: 2026-07-28
+---
+---
+title: "Activity: architettura (diagramma non allineato al codice)"
+type: reference
+status: stale
+module: Activity
 updated: 2026-10-14
 tags: [activity, architecture, stale]
 qmd: "activity architettura diagramma repositories services projections stale"
@@ -254,8 +272,12 @@ class ActivityPolicy
 
 ### Related Documentation
 
+- [Security](wiki/reference/raccolta-sicurezza.md#security-f6ed156e4b)
+- [Quality](QUALITY.md)
+- [Performance](PERFORMANCE.md)
+- [Testing](wiki/reference/raccolta-verifiche.md#testing-4da5f2fd7b)
+- [Testing](wiki/reference/raccolta-verifiche.md#testing-4da5f2fd7b)
 - [Security](security.md)
 - [Quality](roadmap/quality.md)
 - [Performance](PERFORMANCE.md) _(target mancante, verificato 2026-10-14)_
 - [Testing](testing.md)
-=======

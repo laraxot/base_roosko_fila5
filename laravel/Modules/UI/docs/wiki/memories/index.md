@@ -1,14 +1,13 @@
 ---
+qmd: "ui wiki memories index md"
 title: "Memories Index"
 type: index
 created: 2026-05-11
-updated: 2026-05-11
+updated: 2026-12-24
 tags: [memories, index, on-demand]
 related:
   - ../rules/00-TRIGGER_MAP.md
   - ../rules/on-demand-pattern.md
-status: draft
-qmd: "memories index ui"
 ---
 
 # Memories Index
@@ -36,6 +35,8 @@ Le Memories progettuali vivono qui, nel wiki del Module **UI**, e vengono carica
 
 - La sorgente di verita' per le Memories e' sempre il wiki locale
 - Non embeddare Memories nei prompt di avvio
+- Per Memories globali, consulta il [wiki root](../../docs/wiki/memories/INDEX.md)
+
 - Per Memories globali, consulta il [wiki root](../../docs/wiki/memories/index.md)
 
 ## Aggiungere una Nuova MEMORIES
@@ -44,4 +45,3 @@ Le Memories progettuali vivono qui, nel wiki del Module **UI**, e vengono carica
 2. Aggiungi la voce in `../rules/00-TRIGGER_MAP.md`
 3. Aggiorna questo indice se la Memories e' ricorrente
 4. Committa: `docs: add memories <nome>`
-

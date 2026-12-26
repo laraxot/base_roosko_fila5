@@ -7,7 +7,7 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
-updated: 2026-08-24
+updated: 2026-11-23
 ---
 
 # Documentation Governance Framework
@@ -133,7 +133,7 @@ Gennaio 2025
 This guide covers user authentication implementation.
 
 ## Related
-- [Session Management](session-management.md)
+- [Session Management](session-management-3.md)
 - [Password Reset](password-reset.md)
 
 ---
@@ -436,9 +436,9 @@ jobs:
 
 ## 📚 Related Documents
 
-- [AGENTS.md](../../../agents.md) - Agent guidelines
+- [agents-2.md](../../../agents.md) - Agent guidelines
 - [.windsurfrules](../../../.windsurfrules) - IDE rules
-- [DOCUMENTATION_INDEX.md](../../../docs/DOCUMENTATION_INDEX.md) - Master index
+- [documentation-index.md](../../../docs/documentation-index.md) - Master index
 
 ---
 

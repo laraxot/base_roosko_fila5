@@ -8,6 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Session;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Cancella il modello passato e segnala l'esito in sessione.
+ */
 class DestroyAction
 {
     use QueueableAction;

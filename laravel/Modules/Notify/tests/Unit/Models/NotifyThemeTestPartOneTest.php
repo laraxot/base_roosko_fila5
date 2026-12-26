@@ -4,19 +4,6 @@ declare(strict_types=1);
 
 namespace Modules\Notify\Tests\Unit\Models;
 
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-
 use Modules\Notify\Models\NotifyTheme;
 use Modules\Notify\Tests\TestCase;
 use Modules\Xot\Tests\XotBasePest;

@@ -134,7 +134,7 @@ protected $connection = 'activity';
 
 ### File con 0% Coverage
 
-Vedi [coverage-analysis](coverage-analysis.md) per l'elenco completo dei file che necessitano test.
+Vedi [coverage-analysis](wiki/reference/raccolta-verifiche.md#coverage-analysis-b15066dfa2) per l'elenco completo dei file che necessitano test.
 
 ## Prossimi Passi
 

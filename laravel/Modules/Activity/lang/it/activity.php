@@ -86,8 +86,29 @@ return [
             'label' => 'Ripristina',
             'tooltip' => 'Ripristina stato precedente',
         ],
-        'logout' => [
-            'tooltip' => 'logout',
+        'resetColumnManager' => [
+            'label' => 'resetColumnManager',
+        ],
+        'create' => [
+            'label' => 'create',
+        ],
+        'createAnother' => [
+            'label' => 'createAnother',
+        ],
+        'cancel' => [
+            'label' => 'cancel',
+        ],
+        'add' => [
+            'label' => 'add',
+        ],
+        'delete' => [
+            'label' => 'delete',
+        ],
+        'reorder' => [
+            'label' => 'reorder',
+        ],
+        'applyTableColumnManager' => [
+            'label' => 'applyTableColumnManager',
         ],
     ],
     'messages' => [

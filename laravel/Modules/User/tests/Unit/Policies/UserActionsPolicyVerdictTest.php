@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Contracts\Auth\Access\Authorizable;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Mockery\MockInterface;
 use Modules\User\Models\Policies\UserPolicy;
 use Modules\User\Models\User;
@@ -32,6 +33,7 @@ function userActionsActor(string $id, array $roles): UserContract
         ) !== []
     );
     $user->shouldReceive('getAuthIdentifier')->andReturn($id);
+    userActionsNoTenants($user);
 
     return $user;
 }
@@ -50,8 +52,24 @@ function userActionsTarget(string $id, array $roles): User
         ) !== []
     );
     $user->shouldReceive('getAuthIdentifier')->andReturn($id);
+    userActionsNoTenants($user);
 
     return $user;
+}
+
+/**
+ * Amministratore di piattaforma senza gestore: `tenantKeys()` interroga la
+ * relazione `tenants()`, il doppio risponde con l'insieme vuoto.
+ */
+function userActionsNoTenants(MockInterface $user): void
+{
+    $related = Mockery::mock();
+    $related->shouldReceive('getQualifiedKeyName')->andReturn('customers.id');
+    $relation = Mockery::mock(BelongsToMany::class);
+    $relation->shouldReceive('withoutGlobalScopes')->andReturnSelf();
+    $relation->shouldReceive('getRelated')->andReturn($related);
+    $relation->shouldReceive('pluck')->andReturn(collect([]));
+    $user->shouldReceive('tenants')->andReturn($relation);
 }
 
 function userActionsAllows(UserContract $actor, string $ability, User $target): bool

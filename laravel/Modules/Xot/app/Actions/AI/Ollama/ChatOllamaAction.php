@@ -13,6 +13,9 @@ use Spatie\QueueableAction\QueueableAction;
 
 use function Safe\json_decode;
 
+/**
+ * Invia un messaggio a un'istanza Ollama tramite `/api/chat` e restituisce testo, ragionamento, token e durate.
+ */
 class ChatOllamaAction
 {
     use QueueableAction;

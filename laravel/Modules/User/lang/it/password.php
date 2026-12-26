@@ -30,6 +30,7 @@ return [
             'name' => 'Gestione account',
             'description' => 'Impostazioni e aggiornamento della password',
         ],
+        'icon' => 'password.navigation',
     ],
     'fields' => [
         'password' => [
@@ -79,6 +80,9 @@ return [
         'compromisedThreshold' => [
             'label' => 'Soglia di compromissione',
             'help' => 'Il numero di volte che una password può comparire in data leak prima di essere considerata compromessa',
+        ],
+        'new_password' => [
+            'label' => 'Nuova password',
         ],
     ],
     'actions' => [

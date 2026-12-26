@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Modules\User\Actions\Auth\GetPostLoginUrlAction;
 use Modules\User\Database\Factories\UserFactory;
 use Modules\User\Models\Policies\UserPolicy;
 use Modules\User\Tests\TestCase;
@@ -38,10 +39,12 @@ test('the owner of the configured user class opens the account delete url withou
 });
 
 test('a signed-in user is sent from the auth page to the personal area', function (string $lang, string $page): void {
+    config(['auth.registration_enabled' => true]);
     app()->setLocale($lang);
     $this->actingAs(UserFactory::new()->createOne(['email_verified_at' => now()]));
 
-    $this->get('/'.$lang.'/auth/'.$page)->assertRedirect(url('/'.$lang.'/area-personale'));
+    // la pagina d'arrivo la sceglie il progetto (auth.post_login_path, default /area-personale)
+    $this->get('/'.$lang.'/auth/'.$page)->assertRedirect(app(GetPostLoginUrlAction::class)->execute());
 })->with([
     'it login' => ['it', 'login'],
     'en login' => ['en', 'login'],
@@ -51,6 +54,7 @@ test('a signed-in user is sent from the auth page to the personal area', functio
 ]);
 
 test('a guest still sees the login and register forms', function (string $page): void {
+    config(['auth.registration_enabled' => true]);
     app()->setLocale('it');
 
     $this->get('/it/auth/'.$page)->assertOk();

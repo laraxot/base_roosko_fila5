@@ -36,9 +36,14 @@ class ThemeComposer
             throw new \Exception(sprintf('Invalid config for supportedLocales on line %d in %s', __LINE__, class_basename($this)));
         }
 
-        /** @var array<string, array<array-key, mixed>> $langs */
-        $languages = collect($langs)->map(function (array $item, string $locale): array {
-            // Ensure $item has the required keys
+        // Una voce di config non array (es. `'it' => 'Italiano'`) e' un errore di configurazione:
+        // va segnalato con un messaggio che dice quale locale, non con un TypeError della closure.
+        $languages = collect($langs)->map(function (mixed $item, int|string $locale): array {
+            $locale = (string) $locale;
+            if (! is_array($item)) {
+                throw new \InvalidArgumentException(sprintf('Expected array at locale %s', $locale));
+            }
+
             if (! isset($item['regional'], $item['name'])) {
                 throw new \InvalidArgumentException(sprintf('Expected array with "regional" and "name" keys at locale %s', $locale));
             }
@@ -122,13 +127,25 @@ class ThemeComposer
             throw new \Exception(sprintf('Current language not found on line %d in %s', __LINE__, class_basename($this)));
         }
 
-        // Verifichiamo che il valore del campo sia una stringa o lo convertiamo in modo sicuro
-        $value = $lang->{$field};
-        if (! is_string($value)) {
+        $value = $this->langFieldValue($lang, $field);
+        if ($value === null) {
             return $field === 'id' ? $currentLocale : '';
         }
 
         return $value;
+    }
+
+    /**
+     * Valore testuale di un campo della lingua, null se il campo non esiste.
+     *
+     * Le viste chiamano `currentLang('...')` con nomi scritti a mano: un nome sbagliato
+     * (es. `regional`, che non e' in LangData) dava "Undefined property" e rompeva la pagina.
+     */
+    protected function langFieldValue(LangData $lang, string $field): ?string
+    {
+        $value = $lang->toArray()[$field] ?? null;
+
+        return is_string($value) ? $value : null;
     }
 
     /**

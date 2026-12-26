@@ -1,4 +1,5 @@
 ---
+created: 2026-12-01
 title: "Audit BMAD — User"
 type: audit
 status: review
@@ -9,7 +10,7 @@ qmd: "audit BMAD User sintesi finding P0 P1 PHPStan Pest"
 
 # Audit BMAD — User
 
-SSoT dettagliata: [audits/user-audit.md](./audits/user-audit.md) · scopo: [purpose.md](./purpose.md)
+SSoT dettagliata: [audits/user-audit.md](./audits/user-audit.md) · scopo: [purpose.md](../wiki/reference/raccolta-storie-e-requisiti.md#purpose-700e645eb4)
 
 **In una frase:** chi è chi e cosa può fare: utenti, ruoli, permessi, team, OAuth, accesso ai pannelli.
 
@@ -49,4 +50,4 @@ SSoT dettagliata: [audits/user-audit.md](./audits/user-audit.md) · scopo: [purp
 
 ## Seguito
 
-[epics.md](./epics.md) · [decision-log.md](./decision-log.md) · [story](./stories/module-bmad-audit.story.md) · [piano](./piano-miglioramento.md) · [ECC](../ecc/user-ecc-audit.md)
+[epics.md](../wiki/reference/raccolta-storie-e-requisiti.md#epics-b7fd8ae987) · [decision-log.md](./decision-log.md) · [story](../stories/0247-module-bmad-audit.story.md) · [piano](./piano-miglioramento.md) · [ECC](../ecc/user-ecc-audit.md)

@@ -2,9 +2,11 @@
 
 declare(strict_types=1);
 
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rules\Password;
 use Modules\User\Datas\PasswordData;
-use PHPUnit\Framework\Assert;
 use Modules\User\Tests\TestCase;
+use PHPUnit\Framework\Assert;
 
 use function Safe\file_get_contents;
 
@@ -142,4 +144,46 @@ test('password data has correct strict types declaration', function (): void {
     Assert::assertNotFalse($filename);
 
     expect(file_get_contents($filename))->toContain('declare(strict_types=1);');
+});
+
+/*
+ * Policy applicata, non solo dichiarata (REQ-33, module_quaeris_fila5#76):
+ * il componente password porta la regola, cosi' le azioni di cambio password
+ * che lo usano non accettano password deboli.
+ */
+test('il componente password porta la regola della policy', function (): void {
+    $component = (new PasswordData)->getPasswordFormComponent('new_password');
+
+    $rules = $component->getValidationRules();
+    $passwordRules = array_filter(
+        $rules,
+        static fn (mixed $rule): bool => $rule instanceof Password,
+    );
+
+    expect($passwordRules)->not->toBeEmpty();
+});
+
+test('la regola rifiuta una password debole e accetta una conforme', function (): void {
+    // uncompromised spento solo qui: il controllo chiama il servizio esterno
+    // e il test non deve dipendere dalla rete. I default lo tengono acceso.
+    $policy = new PasswordData(uncompromised: false);
+
+    $weak = Validator::make(
+        ['password' => 'abc'],
+        ['password' => [$policy->getPasswordRule()]],
+    );
+    $strong = Validator::make(
+        ['password' => 'Abcdef1!x'],
+        ['password' => [$policy->getPasswordRule()]],
+    );
+
+    expect($weak->fails())->toBeTrue()
+        ->and($strong->passes())->toBeTrue();
+});
+
+test('getFormSchema segue la policy invece di un minimo fisso', function (): void {
+    $schema = (new PasswordData(min: 12))->getFormSchema();
+
+    expect($schema['password']->getMinLength())->toBe(12)
+        ->and($schema['password_confirmation']->getMinLength())->toBe(12);
 });

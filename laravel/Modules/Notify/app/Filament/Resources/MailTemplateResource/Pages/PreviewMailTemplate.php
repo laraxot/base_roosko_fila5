@@ -16,8 +16,6 @@ class PreviewMailTemplate extends XotBaseResourcePage
 {
     protected static string $resource = MailTemplateResource::class;
 
-    protected string $view = 'notify::filament.resources.mail-template-resource.pages.preview-mail-template';
-
     public function getTitle(): string
     {
         return __('notify::mail.template.preview.title');

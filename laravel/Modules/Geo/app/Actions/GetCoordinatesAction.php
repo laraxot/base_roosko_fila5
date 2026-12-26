@@ -16,6 +16,10 @@ use function Safe\json_decode;
 
 /**
  * Action per ottenere le coordinate geografiche da un indirizzo usando Google Maps Geocoding API.
+ *
+ * @see docs/contracts/get-coordinates-action.md
+ *
+ * @contract docs/contracts/get-coordinates-action.md
  */
 class GetCoordinatesAction
 {
@@ -28,7 +32,7 @@ class GetCoordinatesAction
      */
     public function execute(string $formattedAddress): ?LocationData
     {
-        $apiKey = config('services.google.maps.key');
+        $apiKey = config('geo.config.api_keys.google_maps');
         if (! $apiKey) {
             throw new \RuntimeException('Google Maps API key not found');
         }

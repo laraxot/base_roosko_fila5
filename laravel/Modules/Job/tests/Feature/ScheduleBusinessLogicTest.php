@@ -117,10 +117,8 @@ describe('Schedule Business Logic', function (): void {
             ],
         ]);
 
-        $options = $schedule->getOptions();
-
-        Assert::assertArrayHasKey('verbose', $options);
-        Assert::assertStringContainsString('--queue=default', $options[1]);
+        // opzioni pronte per la riga di comando, nell'ordine: prima i flag, poi quelle con valore
+        Assert::assertSame(['--verbose', '--queue=default'], array_values($schedule->getOptions()));
     });
 
     test('_can_manage_schedule_history_and_logging', function (): void {

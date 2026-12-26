@@ -3,7 +3,7 @@ title: "phase 1 research complete"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "phase 1 research complete"
 issues: []
 discussions: []
@@ -15,58 +15,8 @@ discussions: []
 **Agente**: Researcher (BMAD Mode C - Opzione C)  
 **Status**: 🟢 **RICERCA E PIANIFICAZIONE COMPLETE** → Pronto per ESECUZIONE
 
----
-
-title: "phase 1 research complete"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "phase 1 research complete"
-issues: []
-discussions: []
 ## 📊 CONSUNTIVO LAVORO SVOLTO
-
 ### Documenti Creati (5 principali)
-
-1. **PHASE-1-STRATEGY.md** (22.938 caratteri)
-   - Analisi architettura Design Comuni
-   - Breakdown pagina segnalazioni-elenco
-   - Assessment stato FixCity attuale
-   - 6 gap critici identificati
-   - Strategia esecuzione multi-agente
-   - Pattern traduzioni (corretto: `fixcity::segnalazione.fields.title.label`)
-   - Criteri successo e checklist
-
-2. **GSD-PHASE-1-EXECUTION.md** (19.499 caratteri)
-   - 6 subtask con assegnazione owner
-   - Istruzioni step-by-step per ogni subtask
-   - Expected inputs/outputs
-   - Grafo dipendenze
-   - Timeline (15-60 min per subtask)
-   - Success criteria
-
-3. **bashscripts/docs/html/index.md** (8.531 caratteri)
-   - Documentazione strumenti HTML
-   - Parity scoring (90%+ PASS, <90% WORK)
-   - Troubleshooting guide
-   - Principi design agnostico
-
-4. **bashscripts/html/extract-body-html.py** (4.156 caratteri)
-   - Helper Python per estrarre BODY
-   - Rimuove scripts, styles, noscript
-   - Preserva hierarchy, classes, attributes
-
-5. **laravel/Themes/Sixteen/docs/00-index.md** (12.926 caratteri)
-   - Master index documentazione
-   - Navigazione per topic
-   - Fase progression timeline
-   - Multi-agent coordination guide
-   - Learning path
-
-**TOTALE**: ~63.000 caratteri di documentazione strategica
-
----
 
 ## 🎯 COSA È STATO SCOPERTO
 
@@ -167,9 +117,8 @@ Significa:
 - **Subtask 4**: Verify JSON → ensure all data present
 
 ### Researcher (Te stesso per documentation)
-- **Subtask 2**: Analyze report → create PHASE-1-FINDINGS.md
-- **Subtask 6**: Document completion → create PHASE-1-COMPLETION-REPORT.md
-
+- **subtask 2**: analyze report → create phase-1-findings.md
+- **subtask 6**: document completion → create phase-1-completion-report.md
 ---
 
 ## 🚀 PROSSIMI PASSI - ORDINE ESECUZIONE
@@ -246,17 +195,14 @@ return [
 
 **Leggi in questo ordine**:
 
-<<<<<<< .merge_file_bvZFgj
-1. **[00-INDEX.md](laravel/Themes/Sixteen/docs/00-INDEX.md)** - Master index (sei qui, ma online)
-2. **[PHASE-1-STRATEGY.md](laravel/Themes/Sixteen/docs/PHASE-1-STRATEGY.md)** - Strategia completa (22k chars)
-3. **[GSD-PHASE-1-EXECUTION.md](laravel/Themes/Sixteen/docs/GSD-PHASE-1-EXECUTION.md)** - Piano esecuzione (19k chars)
-4. **[bashscripts/docs/html/INDEX.md](bashscripts/docs/html/INDEX.md)** - Documentazione strumenti
-=======
+1. **[00-INDEX.md](laravel/Themes/Sixteen/docs/00-index.md)** - Master index (sei qui, ma online)
+2. **[PHASE-1-STRATEGY.md](laravel/Themes/Sixteen/docs/phase-1-strategy.md)** - Strategia completa (22k chars)
+3. **[GSD-PHASE-1-EXECUTION.md](laravel/Themes/Sixteen/docs/gsd-phase-1-execution.md)** - Piano esecuzione (19k chars)
+4. **[bashscripts/docs/html/index-2.md](bashscripts/docs/html/index.md)** - Documentazione strumenti
 1. **[00-index.md](laravel/Themes/Sixteen/docs/00-index.md)** - Master index (sei qui, ma online)
-2. **[PHASE-1-STRATEGY.md](laravel/Themes/Sixteen/docs/PHASE-1-STRATEGY.md)** - Strategia completa (22k chars)
-3. **[GSD-PHASE-1-EXECUTION.md](laravel/Themes/Sixteen/docs/GSD-PHASE-1-EXECUTION.md)** - Piano esecuzione (19k chars)
+2. **[PHASE-1-STRATEGY.md](laravel/Themes/Sixteen/docs/phase-1-strategy.md)** - Strategia completa (22k chars)
+3. **[GSD-PHASE-1-EXECUTION.md](laravel/Themes/Sixteen/docs/gsd-phase-1-execution.md)** - Piano esecuzione (19k chars)
 4. **[bashscripts/docs/html/index.md](bashscripts/docs/html/index.md)** - Documentazione strumenti
->>>>>>> .merge_file_dViiYq
 
 ---
 

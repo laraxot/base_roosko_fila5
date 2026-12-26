@@ -15,7 +15,9 @@ class UrlAction
 
     private static ?self $instance = null;
 
-    public function __construct() {}
+    public function __construct()
+    {
+    }
 
     public static function getInstance(): self
     {
@@ -36,5 +38,7 @@ class UrlAction
         return filter_var($url, FILTER_VALIDATE_URL) !== false;
     }
 
-    public function execute(): void {}
+    public function execute(): void
+    {
+    }
 }

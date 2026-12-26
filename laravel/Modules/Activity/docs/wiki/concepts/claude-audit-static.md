@@ -11,8 +11,6 @@ issues:
 discussions:
   - "https://github.com/laraxot/module_activity_fila5/discussions/1"
 related:
-  - ./testing.md
-  - ./ponytail-audit.md
   - ../../../../../../bashscripts/tools/run-claude-audit-module-static.sh
 ---
 

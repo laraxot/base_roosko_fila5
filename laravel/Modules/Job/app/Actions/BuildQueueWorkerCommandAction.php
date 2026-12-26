@@ -19,7 +19,7 @@ class BuildQueueWorkerCommandAction
     {
         $config = JobConfigData::make();
 
-        return ' /usr/local/bin/php '.base_path().'/artisan queue:work'
+        return ' '.escapeshellarg(PHP_BINARY).' '.escapeshellarg(base_path().'/artisan').' queue:work'
             .' --timeout='.$config->timeout_seconds
             .' --sleep='.$config->sleep_seconds
             .' --tries='.$config->max_attempts

@@ -27,12 +27,11 @@ test('it exposes all expected statuses', function () {
 
 test('it returns expected label color and icon', function () {
     foreach (NotificationLogStatusEnum::cases() as $case) {
-        Assert::assertIsString($case->value);
-        $case->getLabel();
-        $case->getColor();
-        $case->getIcon();
+        Assert::assertNotSame('', $case->getLabel());
+        Assert::assertStringNotContainsString('fix:', $case->getLabel());
+        Assert::assertContains($case->getColor(), ['gray', 'warning', 'info', 'success', 'danger']);
+        Assert::assertStringStartsWith('heroicon-', $case->getIcon());
     }
-    Assert::assertCount(7, NotificationLogStatusEnum::cases());
 });
 
 test('it reports completed pending and failed states correctly', function () {

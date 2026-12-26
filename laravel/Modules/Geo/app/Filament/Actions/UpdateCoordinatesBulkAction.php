@@ -5,8 +5,9 @@ declare(strict_types=1);
 namespace Modules\Geo\Filament\Actions;
 
 use Filament\Notifications\Notification;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 use Modules\Geo\Actions\UpdateCoordinatesFromAddressAction;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use Modules\Xot\Filament\Tables\Actions\XotBaseBulkAction;
@@ -44,8 +45,8 @@ class UpdateCoordinatesBulkAction extends XotBaseBulkAction
         $this->label(__('geo::actions.update_coordinates.bulk.label'))
             ->icon('heroicon-o-map-pin')
             ->deselectRecordsAfterCompletion()
-            ->action(function (Collection $records): void {
-                /** @var Collection<int, Model> $records */
+            ->action(function (EloquentCollection $records): void {
+                /** @var EloquentCollection<int, Model> $records */
                 $this->processRecords($records);
             });
     }
@@ -64,11 +65,11 @@ class UpdateCoordinatesBulkAction extends XotBaseBulkAction
     /**
      * Invia le notifiche di risultato all'utente.
      *
-     * @param  \Illuminate\Support\Collection<int, string>  $errorMessages
+     * @param  Collection<int, string>  $errorMessages
      */
     protected function sendNotifications(
         int $successCount,
-        \Illuminate\Support\Collection $errorMessages,
+        Collection $errorMessages,
         int $totalCount,
     ): void {
         $this->notifySuccess($successCount, $totalCount);
@@ -95,9 +96,9 @@ class UpdateCoordinatesBulkAction extends XotBaseBulkAction
     /**
      * Invia la notifica di errore.
      *
-     * @param  \Illuminate\Support\Collection<int, string>  $errorMessages
+     * @param  Collection<int, string>  $errorMessages
      */
-    protected function notifyErrors(\Illuminate\Support\Collection $errorMessages): void
+    protected function notifyErrors(Collection $errorMessages): void
     {
         if ($errorMessages->isNotEmpty()) {
             $errorBody = $errorMessages->take(10)->join("\n");
@@ -119,11 +120,11 @@ class UpdateCoordinatesBulkAction extends XotBaseBulkAction
     /**
      * Elabora i record selezionati aggiornando le coordinate.
      *
-     * @param  Collection<int, Model>  $records
+     * @param  EloquentCollection<int, Model>  $records
      */
-    private function processRecords(Collection $records): void
+    private function processRecords(EloquentCollection $records): void
     {
-        /** @var \Illuminate\Support\Collection<int, string> $errors */
+        /** @var Collection<int, string> $errors */
         $errors = collect();
         $successCount = 0;
         $action = app(UpdateCoordinatesFromAddressAction::class);

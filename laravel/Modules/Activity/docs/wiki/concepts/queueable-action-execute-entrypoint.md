@@ -13,7 +13,7 @@ discussions:
 related:
   - ../../../../docs/QUEUEABLE-ACTION-RULE.md
   - ../../../Xot/docs/queueable-actions.md
-  - ./activity-domain-focus.md
+  - ../reference/raccolta-conoscenza.md#activity-domain-focus-38490dd38b
   - ../../../../../../docs/wiki/rules/no-services-rule.md
 ---
 
@@ -86,14 +86,10 @@ app(ActivityLogger::class)->recordSubject(...);
 ## Riferimenti progetto
 
 - [QUEUEABLE-ACTION-RULE](../../../../docs/QUEUEABLE-ACTION-RULE.md) — regola moduli
-- [Xot queueable-actions](../../../Xot/docs/queueable-actions.md) — pattern DI + queue
+- [Xot queueable-actions](../../queueable-actions.md) — pattern DI + queue
 - [no-services-rule](../../../../../../docs/wiki/rules/no-services-rule.md) — vietati Services
 
 ## Backlink
 
 - [wiki index Activity](../index.md)
-<<<<<<< .merge_file_UpgcYU
-- [ARCHITECTURE.md](../../ARCHITECTURE.md) — overview (in aggiornamento verso Actions-only)
-=======
 - [architecture.md](../../architecture.md) — overview (in aggiornamento verso Actions-only)
->>>>>>> .merge_file_hkxjEw

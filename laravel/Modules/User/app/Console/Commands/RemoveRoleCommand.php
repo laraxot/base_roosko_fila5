@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\User\Console\Commands;
 
 use Illuminate\Console\Command;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Modules\User\Models\Role;
 use Modules\Xot\Contracts\UserContract;
 use Modules\Xot\Datas\XotData;
@@ -39,7 +39,7 @@ class RemoveRoleCommand extends Command
          * @var UserContract $user
          */
         $user = XotData::make()->getUserByEmail($email);
-        /** @var Collection<int, Role> $roles */
+        /** @var EloquentCollection<int, Role> $roles */
         $roles = $user->roles()->get();
         /** @var array<string, string> $opts */
         $opts = $roles->pluck('name', 'name')->toArray();

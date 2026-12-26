@@ -62,11 +62,9 @@ When a task concerns shared interface behavior:
 
 - [[UI Architecture Sources]]
 - `../../README.md`
-<<<<<<< .merge_file_MPxG8l
 - `../../ARCHITECTURE.md`
-- `../../PRODUCT_STRATEGY.md`
-=======
+- `../../product-strategy-2.md`
+
 - `../../architecture.md`
-- `../../product_strategy.md`
->>>>>>> .merge_file_7YRWZG
+- `../../product-strategy-2.md`
 - `../../architecture/structure.md`

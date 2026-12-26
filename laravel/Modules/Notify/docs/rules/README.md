@@ -4,7 +4,7 @@ type: index
 tags: [notify, docs, rules]
 module: Notify
 created: 2026-07-20
-updated: 2026-07-20
+updated: 2026-11-23
 qmd: "notify documentazione rules readme 📜 project rules index index readme frontmatter qmd search"
 issues:
   - "https://github.com/laraxot/module_notify_fila5/issues/56"
@@ -13,15 +13,9 @@ discussions:
 related:
   - ../README.md
   - ../wiki/index.md
-<<<<<<< .merge_file_gaH0Kv
-  - ../notifications/readme.md
-  - ../integrations/readme.md
-  - ../templates/readme.md
-=======
   - ../notifications/README.md
   - ../integrations/README.md
   - ../templates/README.md
->>>>>>> .merge_file_ZBBhr6
 ---
 # 📜 Project Rules Index
 
@@ -43,7 +37,7 @@ This directory contains **mandatory rules** and governance documents for the Not
 
 | Rule | Description | Enforcement |
 |------|-------------|-------------|
-| [`vhost-governance.md`](vhost-governance.md) | Apache vhost configuration rules | ✅ Mandatory |
+| [`vhost-governance.md`](../wiki/reference/raccolta-funzionalita.md#vhost-governance-7563bcc225) | Apache vhost configuration rules | ✅ Mandatory |
 
 **Key Rules**:
 1. Document root MUST be `public_html/`

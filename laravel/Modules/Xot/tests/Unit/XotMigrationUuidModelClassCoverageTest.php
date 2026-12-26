@@ -43,7 +43,9 @@ describe('Xot migration getModelClass and uuid paths', function (): void {
         try {
             new class extends XotBaseMigration
             {
-                public function up(): void {}
+                public function up(): void
+                {
+                }
             };
         } catch (\Throwable $e) {
             Assert::assertNotEmpty($e->getMessage());
@@ -67,7 +69,9 @@ describe('Xot migration getModelClass and uuid paths', function (): void {
         {
             protected ?string $model_class = CacheModel::class;
 
-            public function up(): void {}
+            public function up(): void
+            {
+            }
         };
 
         $isUuid = new ReflectionMethod($migration, 'isUuidColumnType');
@@ -90,7 +94,8 @@ describe('Xot migration getModelClass and uuid paths', function (): void {
                 [
                     'pivot_table' => 'cache_locks',
                     'pivot_fk' => 'key',
-                    'pivot_post_update' => static function (): void {},
+                    'pivot_post_update' => static function (): void {
+                    },
                 ],
             );
         } catch (\Throwable $e) {

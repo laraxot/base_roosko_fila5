@@ -24,21 +24,21 @@ discussions: https://github.com/laraxot/module_gdpr_fila5/discussions
 
 ## 🎯 **Lettura Essenziale**
 1. [README.md](./README.md) - Panoramica completa e Business Logic dei consensi.
-2. [roadmap.md](./roadmap.md) - Qualità del codice e obiettivi di conformità.
-3. [philosophy.md](./philosophy.md) - Privacy by Design e Commandment della compliance.
+2. [roadmap.md](wiki/reference/raccolta-storie-e-requisiti.md#roadmap-51abe96bc4) - Qualità del codice e obiettivi di conformità.
+3. [philosophy.md](wiki/reference/raccolta-conoscenza.md#philosophy-7b0270b522) - Privacy by Design e Commandment della compliance.
 
 ## 🏗️ **Compliance & Consensi**
 - 🗳️ **[Consent Management](./consent-management.md)** - Gestione del ciclo di vita del consenso.
-- 📜 **[Treatments Definition](./gdpr-module-overview.md)** - Configurazione dei trattamenti dati.
-- 🕒 **[Audit Trail](./gdpr-pdf-reports.md)** - Generazione report e tracciabilità eventi.
+- 📜 **[Treatments Definition](wiki/reference/raccolta-interfaccia.md#gdpr-module-overview-ae7f4f071f)** - Configurazione dei trattamenti dati.
+- 🕒 **[Audit Trail](wiki/reference/raccolta-sicurezza.md#gdpr-pdf-reports-a5af0bd255)** - Generazione report e tracciabilità eventi.
 
 ## 📊 **Filament & UI**
-- 🛡️ **[Gdpr Resources](./filament-resources-1.md)** - Gestione trattamenti e consensi nell'admin panel.
-- 🍪 **[Cookie Consent](./cookie-consent.md)** - Implementazione del banner e della preferenza cookie.
+- 🛡️ **[Gdpr Resources](wiki/reference/raccolta-interfaccia.md#filament-resources-6175c283df)** - Gestione trattamenti e consensi nell'admin panel.
+- 🍪 **[Cookie Consent](wiki/topics/cookie-consent.md)** - Implementazione del banner e della preferenza cookie.
 
 ## 🧪 **Qualità e Sviluppo**
-- ✅ **[PHPStan Level 10](./phpstan-analysis-gdpr.md)** - Statistiche di conformità e fix.
-- 🔬 **[Testing Strategy](./testing.md)** - Approccio Pest per la verifica della compliance.
+- ✅ **[PHPStan Level 10](wiki/reference/raccolta-verifiche.md#phpstan-analysis-gdpr-ed5311ebcb)** - Statistiche di conformità e fix.
+- 🔬 **[Testing Strategy](wiki/reference/raccolta-verifiche-parte-a.md#testing-c7f6993de0)** - Approccio Pest per la verifica della compliance.
 - 🧹 **[PHPMD Analysis](./phpmd-report.txt)** - Risoluzione della complessità nei modelli di privacy.
 
 ## 📦 **Pacchetti Composer**
@@ -50,30 +50,24 @@ discussions: https://github.com/laraxot/module_gdpr_fila5/discussions
 ### Product
 | File | Scopo |
 |------|-------|
-<<<<<<< .merge_file_SbS6iO
 | [PRD.md](./PRD.md) | Product Requirements |
-| [PRODUCT_ROADMAP.md](./PRODUCT_ROADMAP.md) | Roadmap |
-| [PRODUCT_STRATEGY.md](./PRODUCT_STRATEGY.md) | Strategy |
-| [PRODUCT_LAUNCH_PLAN.md](./PRODUCT_LAUNCH_PLAN.md) | Launch Plan |
-=======
+| [PRODUCT_ROADMAP.md](wiki/reference/raccolta-storie-e-requisiti.md#product-roadmap-fbc086303a) | Roadmap |
+| [PRODUCT_STRATEGY.md](wiki/reference/raccolta-funzionalita.md#product-strategy-a97632f58f) | Strategy |
+| [PRODUCT_LAUNCH_PLAN.md](wiki/reference/raccolta-funzionalita.md#product-launch-plan-6cdedae209) | Launch Plan |
 | [PRD.md](./prd.md) | Product Requirements |
-| [product_roadmap.md](./PRODUCT_ROADMAP.md) | Roadmap |
-| [product_strategy.md](./PRODUCT_STRATEGY.md) | Strategy |
-| [product_launch_plan.md](./PRODUCT_LAUNCH_PLAN.md) | Launch Plan |
->>>>>>> .merge_file_vnR8LU
+| [product_roadmap.md](wiki/reference/raccolta-storie-e-requisiti.md#product-roadmap-fbc086303a) | Roadmap |
+| [product_strategy.md](wiki/reference/raccolta-funzionalita.md#product-strategy-a97632f58f) | Strategy |
+| [product_launch_plan.md](wiki/reference/raccolta-funzionalita.md#product-launch-plan-6cdedae209) | Launch Plan |
 
 ### Development
 | File | Scopo |
 |------|-------|
-<<<<<<< .merge_file_SbS6iO
 | [GSD_WORKFLOW.md](./GSD_WORKFLOW.md) | GSD Workflow |
-| [SPRINT_PLANNING.md](./SPRINT_PLANNING.md) | Sprint Planning |
-| [USER_RESEARCH.md](./USER_RESEARCH.md) | User Research |
-=======
+| [SPRINT_PLANNING.md](wiki/reference/raccolta-storie-e-requisiti.md#sprint-planning-cdbcc9006c) | Sprint Planning |
+| [USER_RESEARCH.md](wiki/reference/raccolta-funzionalita.md#user-research-dd82419ae9) | User Research |
 | [gsd_workflow.md](./gsd_workflow.md) | GSD Workflow |
-| [sprint_planning.md](./SPRINT_PLANNING.md) | Sprint Planning |
-| [user_research.md](./USER_RESEARCH.md) | User Research |
->>>>>>> .merge_file_vnR8LU
+| [sprint_planning.md](wiki/reference/raccolta-storie-e-requisiti.md#sprint-planning-cdbcc9006c) | Sprint Planning |
+| [user_research.md](wiki/reference/raccolta-funzionalita.md#user-research-dd82419ae9) | User Research |
 
 ## 🔗 **Moduli Correlati**
 - [User](../../User/docs/README.md) - Soggetti dei consensi.
@@ -87,4 +81,4 @@ discussions: https://github.com/laraxot/module_gdpr_fila5/discussions
 
 ## Dependency Intelligence
 
-- [Dependency intelligence](dependency-intelligence.md)
+- [Dependency intelligence](wiki/reference/raccolta-funzionalita-parte-a.md#dependency-intelligence-535a24e29f)

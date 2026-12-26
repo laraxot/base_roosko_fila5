@@ -10,6 +10,9 @@ use Modules\Xot\Datas\RelationData as RelationDTO;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
+/**
+ * Aggiorna i figli di una `morphMany` e li riassocia al padre con `saveMany()`.
+ */
 class MorphManyAction
 {
     use QueueableAction;
@@ -39,7 +42,7 @@ class MorphManyAction
         $models = [];
         foreach ($relationDTO->data as $data) {
             Assert::isArray($data);
-            if (\in_array($keyName, array_keys($data), false)) {
+            if (array_key_exists($keyName, $data)) {
                 /*
                  * $related_id = $data[$keyName];
                  * $row = $related->firstOrCreate([$keyName => $related_id]);

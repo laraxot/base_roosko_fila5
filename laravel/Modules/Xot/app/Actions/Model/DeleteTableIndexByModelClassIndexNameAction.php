@@ -10,6 +10,9 @@ use Illuminate\Support\Facades\Schema;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
+/**
+ * Elimina un indice dalla tabella di un modello, sulla connessione del modello.
+ */
 class DeleteTableIndexByModelClassIndexNameAction
 {
     use QueueableAction;

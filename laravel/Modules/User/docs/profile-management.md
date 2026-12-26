@@ -84,26 +84,12 @@ This document outlines the best practices for managing user profiles within a La
 - Update this document if new profile management functionalities are introduced.
 
 ## Links to Related Documentation
-- [User Module Index](./index.md)
+- [User Module Index](./README.md)
 - [BaseUser Model](./baseuser.md)
 - [Authentication Pages Implementation](./auth-pages-implementation.md)
-- [Routing Best Practices](./routing-best-practices.md)
+- [Routing Best Practices](wiki/reference/raccolta-conoscenza.md#routing-best-practices-febb78cf9a)
 - [Session Management](./session-management.md)
-<<<<<<< .merge_file_qHI7DQ
-- [User Module Index](./INDEX.md)
-=======
-- [User Module Index](./index.md)
->>>>>>> .merge_file_qCXAZ7
 - [BaseUser Model](./baseuser.md)
-- [Authentication Pages Implementation](./auth-pages-implementation.md)
-- [Routing Best Practices](./routing-best-practices.md)
-- [Session Management](./session-management.md)
-<<<<<<< .merge_file_qHI7DQ
-- [User Module Index](./INDEX.md)
-=======
-- [User Module Index](./index.md)
->>>>>>> .merge_file_qCXAZ7
-- [BaseUser Model](./baseuser.md)
-- [Authentication Pages Implementation](./auth_pages_implementation.md)
-- [Routing Best Practices](./routing_best_practices.md)
-- [Session Management](./session_management.md)
+- [Authentication Pages Implementation](wiki/reference/raccolta-strumenti.md#auth-pages-implementation-0f789ca464)
+- [Routing Best Practices](wiki/reference/raccolta-funzionalita.md#routing-best-practices-df094f1a2a)
+- [Session Management](wiki/reference/raccolta-funzionalita.md#session-management-ca26fb5bc0)

@@ -82,8 +82,29 @@ return [
         'primary_domain' => 'Dominio Principale',
         'set_primary' => 'Imposta come Principale',
         'domain_set_primary' => 'Dominio impostato come principale con successo',
-        'logout' => [
-            'icon' => 'logout',
+        'create' => [
+            'label' => 'create',
+        ],
+        'applyTableColumnManager' => [
+            'label' => 'applyTableColumnManager',
+        ],
+        'openColumnManager' => [
+            'label' => 'openColumnManager',
+        ],
+        'resetColumnManager' => [
+            'label' => 'resetColumnManager',
+        ],
+        'createAnother' => [
+            'label' => 'createAnother',
+        ],
+        'cancel' => [
+            'label' => 'cancel',
+        ],
+        'delete' => [
+            'label' => 'delete',
+        ],
+        'save' => [
+            'label' => 'save',
         ],
     ],
     'model' => [

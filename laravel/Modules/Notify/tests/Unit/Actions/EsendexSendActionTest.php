@@ -80,4 +80,11 @@ describe('EsendexSendAction', function () {
         Assert::assertStringContainsString('use Spatie\QueueableAction\QueueableAction', $content);
         Assert::assertStringContainsString('use Webmozart\Assert\Assert', $content);
     });
+
+    it('verifies the TLS certificate and encodes the credentials', function () {
+        $source = \Safe\file_get_contents(dirname(__DIR__, 3).'/app/Actions/EsendexSendAction.php');
+
+        expect($source)->not->toContain('CURLOPT_SSL_VERIFYPEER')
+            ->and($source)->toContain('http_build_query');
+    });
 });

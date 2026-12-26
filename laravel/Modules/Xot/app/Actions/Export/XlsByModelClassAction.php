@@ -15,6 +15,10 @@ use Spatie\QueueableAction\QueueableAction;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Webmozart\Assert\Assert;
 
+/**
+ * Esporta in Excel le righe di un modello, con filtri di uguaglianza, relazioni, colonne da includere/escludere
+ * e callback per riga.
+ */
 class XlsByModelClassAction
 {
     use QueueableAction;

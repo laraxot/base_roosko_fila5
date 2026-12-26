@@ -8,6 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 use Modules\Xot\Datas\RelationData as RelationDTO;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Stub per la creazione di una `hasManyDeep`: non implementato, lancia `LogicException`.
+ */
 class HasManyDeepAction
 {
     use QueueableAction;

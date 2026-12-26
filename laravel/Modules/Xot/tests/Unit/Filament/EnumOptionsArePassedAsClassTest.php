@@ -22,8 +22,6 @@ uses(TestCase::class);
  *
  * È per questo che serve una guardia e non una regola: un errore che non rompe
  * niente non viene trovato da nessun gate esistente.
- *
- * @see docs/wiki/rules/filament-enum-options.md
  */
 
 /**
@@ -90,13 +88,9 @@ test('nessuna classe Filament ricostruisce a mano le options di un enum', functi
 
 test('ogni enum passato a options() come array e dichiarato nella lista dei residui noti', function (): void {
     // `->options(Enum::options())` e `->options(Enum::labels())` sono la stessa
-    // perdita vista dal lato del chiamante. Restano i casi in cui l'enum non
-    // implementa ancora HasLabel: vanno convertiti, non tollerati per sempre.
-    // Ogni riga qui e' debito dichiarato, tracciato da una story.
-    $known = [
-        // Modules/Notify: 3 enum senza HasLabel — story 18.30
-        'Modules/Notify/app/Filament/Clusters/Test/Pages/SendWhatsAppPage.php',
-    ];
+    // perdita vista dal lato del chiamante. Tutti gli enum seguono il prototipo
+    // (EnumsFollowPrototypeTest): non resta alcun caso da tollerare.
+    $known = [];
 
     $found = [];
 

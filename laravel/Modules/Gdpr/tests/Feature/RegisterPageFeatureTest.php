@@ -9,6 +9,10 @@ use PHPUnit\Framework\Assert;
 
 uses(TestCase::class);
 
+beforeEach(function (): void {
+    config(['auth.registration_enabled' => true]);
+});
+
 it('renders the English register page with the texts of the registration form', function (): void {
     // Titolo, sottotitolo e vantaggi della pagina sono del tema ospite; il modulo possiede etichette e consensi del form.
     $response = gdprGet('/en/auth/register');

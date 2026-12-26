@@ -4,24 +4,6 @@ declare(strict_types=1);
 
 namespace Modules\Notify\Tests\Unit\Models;
 
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-
 use Modules\Notify\Database\Factories\ContactFactory;
 use Modules\Notify\Models\Contact;
 use Modules\Notify\Tests\TestCase;
@@ -36,15 +18,14 @@ beforeEach(function (): void {
 });
 
 describe('Contact PartTwo', function (): void {
-    test('_can_find_by_mobile_phone', function (): void {
+    test('_can_find_by_phone_value', function (): void {
         $contact = ContactFactory::new()->createOne([
             'model_type' => 'App\Models\User',
             'model_id' => '123',
             'contact_type' => 'phone',
-            'value' => '+393331234567',
-            'mobile_phone' => '+393331234567']);
+            'value' => '+393331234567', ]);
 
-        $foundContact = Contact::where('mobile_phone', '+393331234567')->first();
+        $foundContact = Contact::where('contact_type', 'phone')->where('value', '+393331234567')->first();
 
         Assert::assertNotNull($foundContact);
         Assert::assertInstanceOf(Contact::class, $foundContact);
@@ -251,8 +232,6 @@ describe('Contact PartTwo', function (): void {
             'value' => 'test@example.com',
             'first_name' => null,
             'last_name' => null,
-            'email' => null,
-            'mobile_phone' => null,
             'verified_at' => null,
             'token' => null]);
 

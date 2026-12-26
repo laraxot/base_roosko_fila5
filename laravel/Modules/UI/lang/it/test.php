@@ -14,4 +14,5 @@ return [
             'icon' => 'save',
         ],
     ],
+    'title' => 'test',
 ];

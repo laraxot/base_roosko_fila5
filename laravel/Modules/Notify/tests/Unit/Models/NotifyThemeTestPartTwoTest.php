@@ -4,28 +4,6 @@ declare(strict_types=1);
 
 namespace Modules\Notify\Tests\Unit\Models;
 
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-
 use Modules\Notify\Models\NotifyTheme;
 use Modules\Notify\Tests\TestCase;
 use Modules\Xot\Tests\XotBasePest;
@@ -208,8 +186,8 @@ describe('Notify Theme PartTwo', function (): void {
                 'priority' => 'medium',
                 'category' => 'maintenance']]);
 
-        $highPriorityThemes = NotifyTheme::whereJsonPath('view_params.priority', 'high')->get();
-        $securityThemes = NotifyTheme::whereJsonPath('view_params.category', 'security')->get();
+        $highPriorityThemes = NotifyTheme::where('view_params->priority', 'high')->get();
+        $securityThemes = NotifyTheme::where('view_params->category', 'security')->get();
 
         Assert::assertCount(1, $highPriorityThemes);
         Assert::assertCount(1, $securityThemes);
@@ -247,7 +225,7 @@ describe('Notify Theme PartTwo', function (): void {
 
         $italianEmailHighPriority = NotifyTheme::where('lang', 'it')
             ->where('type', 'email')
-            ->whereJsonPath('view_params.priority', 'high')
+            ->where('view_params->priority', 'high')
             ->get();
 
         Assert::assertCount(1, $italianEmailHighPriority);

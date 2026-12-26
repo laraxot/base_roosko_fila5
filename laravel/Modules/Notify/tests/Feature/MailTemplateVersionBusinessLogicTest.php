@@ -85,7 +85,8 @@ describe('Mail Template Version Business Logic', function (): void {
     });
 
     test('throws exception when restoring without template', function (): void {
-        $version = MailTemplateVersion::factory()->create([
+        // Non salvata: la chiave esterna su mail_templates impedisce una versione orfana nel database
+        $version = MailTemplateVersion::factory()->make([
             'mail_template_id' => 99999,
             'html_template' => '<p>orfana</p>',
             'version' => 1,

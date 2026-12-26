@@ -15,6 +15,6 @@ discussions: []
 
 - [Hub audit](../../../../../../docs/audit/ponytail-audit.md)
 - [Remediation](../../../../../../docs/project/ponytail-audit-remediation.md)
-- [Findings Job](../../ponytail-audit-over-engineering.md)
+- [Findings Job](../reference/raccolta-verifiche.md#ponytail-audit-over-engineering-3b0962b141)
 
 Aggiornare solo finding e stato specifici di questo modulo.

@@ -7,7 +7,7 @@ type: concept
 sources: ["raw/articles/module-test-location-rule.md"]
 confidence: high
 created: 2026-04-21
-updated: 2026-04-21
+updated: 2026-11-23
 tags: [testing, architecture, laraxot, bounded-context, ddd, modules]
 related:
   - concepts/laraxot-architecture.md
@@ -70,4 +70,4 @@ come `laravel/Modules/<CurrentModule>/tests/Feature/`.
 
 - [[../../docs/wiki/concepts/laraxot-architecture]] — architettura DDD del progetto
 - [[concepts/laraxot-architecture]] — (quando disponibile a livello modulo)
-- Vedi `testing-rules.md` in `docs/` per le regole di testing specifiche del modulo Notify
+- Vedi `testing-rules-2.md` in `docs/` per le regole di testing specifiche del modulo Notify

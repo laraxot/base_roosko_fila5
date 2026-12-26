@@ -12,6 +12,7 @@ use Filament\Actions\ExportBulkAction;
 use Illuminate\Support\Facades\Gate;
 use Modules\User\Filament\Actions\ChangePasswordAction;
 use Modules\User\Filament\Resources\UserResource;
+use Modules\User\Filament\Resources\UserResource\Actions\ResetTwoFactorAction;
 use Modules\Xot\Contracts\UserContract;
 
 class UsersTable extends BaseUsersTable
@@ -29,6 +30,8 @@ class UsersTable extends BaseUsersTable
         return [
             ...parent::getTableActions(),
             'change_password' => ChangePasswordAction::make()
+                ->iconButton(),
+            'reset_two_factor' => ResetTwoFactorAction::make()
                 ->iconButton(),
             'deactivate' => Action::make('deactivate')
                 ->color('danger')

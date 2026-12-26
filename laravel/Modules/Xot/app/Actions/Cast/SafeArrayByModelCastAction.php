@@ -7,6 +7,10 @@ namespace Modules\Xot\Actions\Cast;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Converte gli attributi di un modello in array, con fallback attributo per attributo se la conversione
+ * fallisce.
+ */
 class SafeArrayByModelCastAction
 {
     use QueueableAction;

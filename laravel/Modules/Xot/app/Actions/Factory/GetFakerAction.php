@@ -15,6 +15,8 @@ use Illuminate\Support\Str;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
+ * Restituisce il frammento di codice Faker da usare per una colonna.
+ *
  * @see https://github.com/mpociot/laravel-test-factory-helper/blob/master/src/Console/GenerateCommand.php#L213
  */
 class GetFakerAction

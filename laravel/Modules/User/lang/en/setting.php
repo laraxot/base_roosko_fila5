@@ -27,6 +27,13 @@ return [
             'tooltip' => '',
             'description' => '',
         ],
+        'sso_require_single_tenant' => [
+            'label' => 'Require a single operator for SSO login',
+            'placeholder' => '',
+            'helper_text' => 'Whoever signs in with SSO must belong to exactly one operator: with none, or more than one, the login is refused. Off by default.',
+            'tooltip' => '',
+            'description' => '',
+        ],
     ],
     'actions' => [
         'save' => [

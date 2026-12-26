@@ -9,6 +9,9 @@ use Spatie\QueueableAction\QueueableAction;
 use Spipu\Html2Pdf\Html2Pdf;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
+/**
+ * Variante di `Export\PdfByHtmlAction` con orientamento fisso verticale (`P`) e senza parametro `orientation`.
+ */
 class PdfByHtmlAction_Portrait
 {
     use QueueableAction;

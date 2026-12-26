@@ -12,6 +12,10 @@ use Illuminate\Support\Facades\Validator;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
+/**
+ * Aggiorna un modello (o ne crea/recupera uno dalla chiave) e applica le relazioni presenti nei dati tramite
+ * `Model/Update/RelationAction`.
+ */
 class UpdateAction
 {
     use QueueableAction;

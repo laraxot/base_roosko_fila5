@@ -8,6 +8,9 @@ use Illuminate\Routing\Route;
 use Illuminate\Support\Facades\Route as RouteFacade;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Restituisce i parametri della route corrente come array associativo.
+ */
 class GetRouteParametersAction
 {
     use QueueableAction;

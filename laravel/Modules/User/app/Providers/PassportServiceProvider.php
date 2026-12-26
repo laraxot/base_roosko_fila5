@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Modules\User\Providers;
 
 use Carbon\CarbonInterval;
+use Illuminate\Contracts\Http\Kernel as HttpKernel;
+use Illuminate\Foundation\Http\Kernel;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Passport\AuthCode;
 use Laravel\Passport\Client;
@@ -13,6 +15,7 @@ use Laravel\Passport\Passport;
 use Laravel\Passport\RefreshToken;
 use Laravel\Passport\Token;
 use Modules\User\Datas\UserConfigData;
+use Modules\User\Http\Middleware\EnsureMultiFactorOnPassportInteractionMiddleware;
 use Modules\User\Models\OauthAuthCode;
 use Modules\User\Models\OauthClient;
 use Modules\User\Models\OauthDeviceCode;
@@ -48,6 +51,7 @@ class PassportServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureRoutes();
+        $this->configureMultiFactorChallenge();
         $this->configureTokenExpiration();
         $this->configureModels();
         $this->configurePasswordGrant();
@@ -67,6 +71,20 @@ class PassportServiceProvider extends ServiceProvider
         if (method_exists(Passport::class, 'routes')) {
             Passport::routes();
         }
+    }
+
+    /**
+     * Secondo fattore sulle rotte OAuth con interazione utente. Sta qui e non in `bootstrap/app.php`:
+     * chi installa il modulo ha le rotte Passport, quindi deve avere anche la challenge.
+     * Sul kernel e non sul router: il kernel, quando viene creato, riscrive i gruppi del router.
+     */
+    protected function configureMultiFactorChallenge(): void
+    {
+        $this->callAfterResolving(HttpKernel::class, static function (HttpKernel $kernel): void {
+            if ($kernel instanceof Kernel) {
+                $kernel->appendMiddlewareToGroup('web', EnsureMultiFactorOnPassportInteractionMiddleware::class);
+            }
+        });
     }
 
     /**

@@ -16,25 +16,19 @@ use Modules\Xot\Models\BaseModel;
  * @property-read ProfileContract|null $creator
  * @property-read ProfileContract|null $updater
  *
+ * @see Modules/Notify/docs/contracts/index.md
+ *
  * @method static \Modules\Notify\Database\Factories\NotificationFactory factory($count = null, $state = [])
  * @method static Builder<static>|Notification newModelQuery()
  * @method static Builder<static>|Notification newQuery()
  * @method static Builder<static>|Notification query()
  *
  * @property string $id
- * @property string|null $message
  * @property string $type
  * @property string $notifiable_type
- * @property int $notifiable_id
- * @property string|int|null $tenant_id
- * @property string|int|null $user_id
- * @property string|null $subject_type
- * @property string|int|null $subject_id
- * @property array<int, string>|array<string, mixed>|null $channels
- * @property string|null $status
+ * @property string $notifiable_id
  * @property array<array-key, mixed> $data
  * @property Carbon|null $read_at
- * @property Carbon|null $sent_at
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property string|null $updated_by
@@ -59,37 +53,44 @@ use Modules\Xot\Models\BaseModel;
  */
 class Notification extends BaseModel
 {
+    /**
+     * La tabella `notifications` e' una sola, sulla connessione `user` (contratto
+     * docs/wiki/concepts/notifications-database-contract.md): la stessa di Modules\User\Models\Notification e della
+     * campanella. Prima il modello ereditava `xot` e leggeva un doppione legacy (creato dalla migrazione 2022) con
+     * `notifiable_id` bigint: il pannello Notify era vuoto e gli id uuid degli utenti venivano troncati.
+     */
+    protected $connection = 'user';
+
     /** La chiave e' un UUID char(36): niente auto-increment, altrimenti dopo l'insert l'id diventa '0'. */
     public $incrementing = false;
 
-    /** @var list<string> */
+    /**
+     * Colonne della tabella standard di Laravel `notifications` (la stessa del canale `database` e della campanella).
+     * Messaggio, canali, stato e data d'invio stanno dentro `data`: le colonne `message`, `status`, `channels`, `sent_at`,
+     * `tenant_id`, `user_id`, `subject_*` non sono mai state create da nessuna migrazione.
+     *
+     * @var list<string>
+     */
     protected $fillable = [
-        'message',
+        'id',
         'type',
+        'notifiable_type',
+        'notifiable_id',
+        'data',
         'read_at',
-        'tenant_id',
-        'user_id',
-        'subject_type',
-        'subject_id',
-        'channels',
-        'status',
-        'sent_at',
-        'data'];
+    ];
 
     /**
-     * Get the attributes that should be cast.
-     *
      * @return array<string, string>
      */
     protected function casts(): array
     {
         return [
             'read_at' => 'datetime',
-            'sent_at' => 'datetime',
             'data' => 'array',
-            'channels' => 'array',
             'created_at' => 'datetime',
             'updated_at' => 'datetime',
-            'deleted_at' => 'datetime'];
+            'deleted_at' => 'datetime',
+        ];
     }
 }

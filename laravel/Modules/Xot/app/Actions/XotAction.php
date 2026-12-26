@@ -8,6 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 use Modules\User\Models\Tenant;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Contenitore con `getTenantClass()`.
+ */
 class XotAction
 {
     use QueueableAction;
@@ -20,5 +23,7 @@ class XotAction
         return Tenant::class;
     }
 
-    public function execute(): void {}
+    public function execute(): void
+    {
+    }
 }

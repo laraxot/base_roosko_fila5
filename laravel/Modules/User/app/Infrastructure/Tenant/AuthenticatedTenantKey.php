@@ -39,7 +39,9 @@ use Modules\Xot\Contracts\UserContract;
  */
 final class AuthenticatedTenantKey
 {
-    private function __construct() {}
+    private function __construct()
+    {
+    }
 
     public static function resolve(): string|int|null
     {

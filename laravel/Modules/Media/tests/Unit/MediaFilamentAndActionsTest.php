@@ -7,12 +7,12 @@ namespace Modules\Media\Tests\Unit;
 use Filament\Forms\Components\Field;
 use Filament\Tables\Columns\Column;
 use Mockery;
-use Modules\Media\Actions\Ffmpeg\ResolveMediaExporterAction;
+use Modules\Media\Actions\Ffmpeg\GetMediaExporterAction;
 use Modules\Media\Actions\GenerateTemporaryUploadPathAction;
 use Modules\Media\Filament\Resources\HasMediaResource\Schemas\HasMediaForm;
 use Modules\Media\Filament\Resources\HasMediaResource\Tables\HasMediasTable;
 use Modules\Media\Filament\Resources\MediaResource\Schemas\MediaForm;
-use Modules\Media\Filament\Resources\MediaResource\Tables\MediasTable;
+use Modules\Media\Filament\Resources\MediaResource\Tables\MediaTable;
 use Modules\Media\Filament\Resources\TemporaryUploadResource\Schemas\TemporaryUploadForm;
 use Modules\Media\Filament\Resources\TemporaryUploadResource\Tables\TemporaryUploadsTable;
 use Modules\Media\Models\Media;
@@ -33,9 +33,9 @@ test('MediaForm espone i campi anagrafici del media', function (): void {
     Assert::assertContainsOnlyInstancesOf(Field::class, $schema);
 });
 
-test('TemporaryUploadForm espone file folder e expires_at', function (): void {
+test('TemporaryUploadForm espone solo colonne reali di temporary_uploads', function (): void {
     Assert::assertSame(
-        ['file', 'folder', 'expires_at'],
+        ['file_name', 'mime_type', 'file_size', 'status'],
         array_keys((new TemporaryUploadForm)->getFormSchema()),
     );
 });
@@ -47,7 +47,7 @@ test('HasMediaForm espone una section con name', function (): void {
 });
 
 test('MediasTable e TemporaryUploadsTable espongono colonne indicizzate', function (): void {
-    foreach ([new MediasTable, new TemporaryUploadsTable, new HasMediasTable] as $tabella) {
+    foreach ([new MediaTable, new TemporaryUploadsTable, new HasMediasTable] as $tabella) {
         $colonne = $tabella->getTableColumns();
         Assert::assertNotEmpty($colonne);
         Assert::assertContainsOnlyInstancesOf(Column::class, $colonne);
@@ -75,8 +75,8 @@ test('GenerateTemporaryUploadPathAction costruisce path distinti per purpose', f
     Assert::assertNotSame($original, $responsive);
 });
 
-test('ResolveMediaExporterAction accetta MediaExporter e rifiuta altri tipi', function (): void {
-    $action = new ResolveMediaExporterAction;
+test('GetMediaExporterAction accetta MediaExporter e rifiuta altri tipi', function (): void {
+    $action = new GetMediaExporterAction;
     $exporter = Mockery::mock(MediaExporter::class);
 
     Assert::assertSame($exporter, $action->execute($exporter));

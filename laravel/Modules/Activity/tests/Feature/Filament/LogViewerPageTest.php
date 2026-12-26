@@ -5,13 +5,12 @@ declare(strict_types=1);
 use Filament\Facades\Filament;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Facades\File;
-use Mockery;
+use Illuminate\Support\Facades\URL;
 use Mockery\MockInterface;
 use Modules\Activity\Filament\Pages\LogViewer;
 use Modules\Activity\Tests\TestCase;
 use Modules\Xot\Contracts\UserContract;
 use Spatie\Permission\Exceptions\PermissionDoesNotExist;
-use Throwable;
 
 uses(TestCase::class);
 
@@ -58,11 +57,15 @@ afterEach(function (): void {
     Mockery::close();
 });
 
-it('allows access to super-admins and to users with the log.viewAny permission', function (): void {
+it('allows access to super-admins and, in explicit permission mode, to log.viewAny (D12)', function (): void {
     ($this->actingAsUser)(true);
     expect(LogViewer::canAccess())->toBeTrue();
 
+    // Default D12: il solo permesso non basta.
     ($this->actingAsUser)(false, true);
+    expect(LogViewer::canAccess())->toBeFalse();
+
+    config(['activity.log_viewer.access' => 'super_admin_or_permission']);
     expect(LogViewer::canAccess())->toBeTrue();
 });
 
@@ -156,15 +159,29 @@ it('registers the header actions with string keys', function (): void {
     expect(array_keys($actions))->toBe(['refresh', 'download']);
 });
 
-it('download header action streams via DownloadLogFileAction not Folio URL', function (): void {
+it('points the download header action at the folio get and not a livewire download closure', function (): void {
+    $file = 'reports/252/daily_2026-09-17.log';
     $page = new LogViewer;
-    $page->file = 'reports/252/daily_2026-09-17.log';
+    $page->file = $file;
 
     $actions = (fn (): array => $this->getHeaderActions())->call($page);
     $download = $actions['download'];
+    $expected = URL::query('/api/log-download', ['file' => $file]);
 
-    // Action is wired with a closure action (no ->url Folio mount required in PTVX).
-    expect($download->getName())->toBe('download');
+    expect($download->hasAction())->toBeFalse()
+        ->and($download->getActionFunction())->toBeNull()
+        ->and($download->isLivewireClickHandlerEnabled())->toBeFalse()
+        ->and($download->getLivewireClickHandler())->toBeNull()
+        ->and($download->isDisabled())->toBeFalse()
+        ->and($download->getUrl())->toBe($expected)
+        ->and($expected)->toContain('/api/log-download?')
+        ->and($expected)->toContain('file='.rawurlencode($file));
+
+    $empty = new LogViewer;
+    $empty->file = '';
+    $emptyDownload = (fn (): array => $this->getHeaderActions())->call($empty)['download'];
+
+    expect($emptyDownload->isDisabled())->toBeTrue();
 });
 
 it('renders the tree branch: closed folders hide their files, the selected file is highlighted', function (): void {

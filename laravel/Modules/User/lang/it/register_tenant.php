@@ -186,14 +186,8 @@ return [
             'error' => 'Errore durante il caricamento dei documenti',
         ],
         'register' => [
-            'icon' => 'register',
             'label' => 'Registrati',
-        ],
-        'profile' => [
-            'icon' => 'profile',
-        ],
-        'logout' => [
-            'icon' => 'logout',
+            'icon' => 'register',
         ],
     ],
     'steps' => [

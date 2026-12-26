@@ -12,8 +12,6 @@ use PHPUnit\Framework\Assert;
 
 use function Safe\json_encode;
 
-// Pest legge solo `laravel/tests/Pest.php`: il `pest()->extend()` di `Modules/Gdpr/tests/Pest.php` non viene mai eseguito, quindi
-// senza `uses()` il test gira su un container vuoto (nessun translator, nessun router) e fallisce per un motivo che non e' il cablaggio.
 uses(TestCase::class);
 
 /**

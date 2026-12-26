@@ -3,7 +3,7 @@ title: "roadmap miglioramenti"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "roadmap miglioramenti"
 issues: []
 discussions: []
@@ -11,7 +11,7 @@ discussions: []
 
 # Roadmap — Notify, il modulo che parla con sei canali e con sé stesso 4533 volte
 
-> Numeri misurati: [`docs/cosa-migliorare.md`](cosa-migliorare.md) (80,
+> Numeri misurati: [`docs/cosa-migliorare.md`](wiki/reference/raccolta-funzionalita.md#cosa-migliorare-ba0501b14d) (80,
 > 2026-09-01) — PHPStan 0, PHPMD app/ 191, Code 91.8, Arch 85.7, **823 casi
 > test, coverage 6,3% ⚠**. Questo è il dato che conta più di ogni altro in
 > questo documento: 823 test e quasi nessuna riga toccata. Non è "manca
@@ -24,14 +24,10 @@ markdown in `docs/`**, contro 233 file PHP in `app/`. Un rapporto di quasi 20
 documenti per ogni file di codice. Questo non è un modulo ben documentato, è
 un modulo che ha smesso di distinguere fra scrivere e ricordare. Prova
 diretta, senza bisogno di aprirli: nella sola root di `docs/` convivono
-<<<<<<< .merge_file_3KqL83
-`00-index.md`, `00-index-1.md`, `00-index-2.md` e `00-INDEX.md` — quattro
-=======
 `00-index.md`, `00-index-1.md`, `00-index-2.md` e `00-index.md` — quattro
->>>>>>> .merge_file_EVnqAN
 indici per un unico modulo, nessuno dei quattro probabilmente aggiornato
 dopo la nascita degli altri tre. E poi `absolute-completion.md` insieme ad
-`ABSOLUTE_COMPLETION_100.md`: un modulo che si certifica "completo al 100%"
+`absolute-completion-100.md`: un modulo che si certifica "completo al 100%"
 due volte, con due grafie diverse, è un modulo che non si fida di sé stesso
 abbastanza da cancellare il primo certificato quando scrive il secondo.
 

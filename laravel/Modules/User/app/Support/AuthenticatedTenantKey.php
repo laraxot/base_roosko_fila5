@@ -4,44 +4,44 @@ declare(strict_types=1);
 
 namespace Modules\User\Support;
 
-use Illuminate\Support\Facades\Context;
+use Illuminate\Support\Facades\Auth;
+use Modules\User\Models\Scopes\TenantScope;
+use Modules\User\Models\Traits\InteractsWithTenant;
 use Modules\Xot\Contracts\UserContract;
 
 /**
- * Chiave del tenant dell'utente autenticato, come fallback quando non c'e' un
- * tenant Filament corrente (pannelli operativi senza tenancy: cameriere, cassa,
- * cucina, bar, HACCP).
+ * Risolve la chiave del tenant dell'utente autenticato.
  *
- * Il personale appartiene a un solo ristorante: si prende il primo tenant.
- * Se un domani un utente potra' appartenere a piu' ristoranti, serve una
- * selezione esplicita del ristorante corrente.
+ * Usata da {@see TenantScope} e
+ * {@see InteractsWithTenant} come fallback quando
+ * non c'e' un tenant Filament corrente: i pannelli operativi senza tenancy
+ * vedono comunque solo il proprio tenant.
  *
  * Il risultato e' memoizzato in Context (per richiesta, sicuro sotto Octane)
  * per non ripetere la query su `tenant_user` a ogni apply() dello scope.
+ *
+ * @deprecated Il duplicato canonico e' {@see \Modules\User\Infrastructure\Tenant\AuthenticatedTenantKey}.
  */
 final class AuthenticatedTenantKey
 {
-    private function __construct() {}
-
-    public static function resolve(): string|int|null
+    /**
+     * Chiave (id) del tenant dell'utente autenticato.
+     *
+     * @return int|string|null `null` se non c'e' utente autenticato, se
+     *                         l'utente non ha tenant o se la chiave non e'
+     *                         uno scalare (uuid/stringa o intero).
+     */
+    public static function resolve(): int|string|null
     {
-        $user = auth()->user();
+        $user = Auth::user();
 
         if (! $user instanceof UserContract) {
             return null;
         }
 
-        $authId = $user->getAuthIdentifier();
-        if (! \is_string($authId) && ! \is_int($authId)) {
-            return null;
-        }
-        $userKey = (string) $authId;
+        $tenant = $user->tenants()->first();
+        $key = $tenant?->getKey();
 
-        /** @var string|int|null */
-        return Context::remember('user.authenticated_tenant_key.'.$userKey, static function () use ($user): string|int|null {
-            $key = $user->tenants()->first()?->getKey();
-
-            return \is_string($key) || \is_int($key) ? $key : null;
-        });
+        return is_int($key) || is_string($key) ? $key : null;
     }
 }

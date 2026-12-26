@@ -50,10 +50,23 @@ class ConvertData extends Data implements Wireable
         return Storage::disk($this->disk)->exists($this->file);
     }
 
+    /**
+     * Formato FFmpeg completo: WebM con codec, bitrate (kbps) e `-preset` del DTO.
+     *
+     * Il preset viaggia nei parametri aggiuntivi del formato, cosi' `inFormat()` basta a
+     * portarlo a ffmpeg (prima era un `addFilter('-preset', 'ultrafast')` fisso).
+     *
+     * @see ../../docs/stories/0019-video-convert-phpstan-ignore.story.md
+     */
     public function getFFMpegFormat(): DefaultVideo
     {
         $format = new WebM($this->codec_audio, $this->codec_video);
         $format = $format->setKiloBitrate((int) $this->bitrate);
+        Assert::isInstanceOf($format, DefaultVideo::class);
+        $format = $format->setAdditionalParameters([
+            '-preset',
+            $this->preset,
+        ]);
         Assert::isInstanceOf($format, DefaultVideo::class);
 
         return $format;

@@ -16,6 +16,7 @@ related:
 
 # Epics — Media
 
+## Epics
 Sostituisce il template. Ogni epic nasce da un finding dell'[audit](./audits/media-audit.md); formato: obiettivo, Acceptance (AC), task.
 
 ## E1 — Guard sulle pagine di diagnostica (P1-1, D-4)

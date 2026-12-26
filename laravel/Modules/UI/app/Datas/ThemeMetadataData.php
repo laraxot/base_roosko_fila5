@@ -24,7 +24,8 @@ class ThemeMetadataData extends Data
             'md' => '768px',
             'lg' => '1024px',
         ],
-    ) {}
+    ) {
+    }
 
     /**
      * @throws \InvalidArgumentException se la chiave non esiste

@@ -85,12 +85,6 @@ return [
         'save' => [
             'icon' => 'save',
         ],
-        'profile' => [
-            'icon' => 'profile',
-        ],
-        'logout' => [
-            'icon' => 'logout',
-        ],
         'submit' => [
             'icon' => 'submit',
         ],

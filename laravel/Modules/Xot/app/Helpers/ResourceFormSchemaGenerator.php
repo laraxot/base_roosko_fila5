@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Helpers;
 
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use Webmozart\Assert\Assert;
 
-use function Safe\error_log;
 use function Safe\file_get_contents;
 use function Safe\file_put_contents;
 use function Safe\glob;
@@ -59,7 +59,7 @@ class ResourceFormSchemaGenerator
 
             return true;
         } catch (\Exception $e) {
-            error_log("Error generating form schema for {$resourceClass}: ".$e->getMessage());
+            Log::error("Error generating form schema for {$resourceClass}: ".$e->getMessage());
 
             return false;
         }

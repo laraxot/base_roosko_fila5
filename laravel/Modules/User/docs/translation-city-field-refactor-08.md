@@ -160,7 +160,7 @@ Tutti i file corretti mantengono:
 - [Struttura Completa Campi Traduzione](../../../docs/translation-field-structure-complete.md)
 - [SaluteOra Translation Audit](../../SaluteOra/docs/translation_audit_city_fields.md)
 - [Translation Syntax Fixes](../../../docs/translation_syntax_fixes.md)
-- [User Module Widget Translation Rules](widget-translation-rules.md)
+- [User Module Widget Translation Rules](wiki/reference/raccolta-interfaccia.md#widget-translation-rules-b811beb475)
 
 ## Prevenzione Futura
 

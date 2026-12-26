@@ -13,6 +13,9 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputOption;
 
+/**
+ * Costruisce l'elenco dei comandi Artisan come `CommandData`, per il form di schedulazione.
+ */
 class GetCommandsAction
 {
     use QueueableAction;

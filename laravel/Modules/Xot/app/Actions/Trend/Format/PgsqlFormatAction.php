@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Actions\Trend\Format;
 
+/**
+ * Formato data PostgreSQL per il trend, come `Trend\Adapters\PgsqlAdapter` ma con `InvalidArgumentException`.
+ */
 class PgsqlFormatAction extends BaseFormatAction
 {
     #[\Override]

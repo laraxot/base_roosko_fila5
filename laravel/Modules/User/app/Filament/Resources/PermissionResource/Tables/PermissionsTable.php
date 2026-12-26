@@ -18,7 +18,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\BaseFilter;
 use Filament\Tables\Filters\SelectFilter;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
 use Modules\User\Models\Permission;
@@ -94,7 +94,7 @@ class PermissionsTable extends XotBaseResourceTable
         return [
             'delete' => DeleteBulkAction::make(),
             'attach_role' => BulkAction::make('Attach Role')
-                ->action(static function (Collection $collection, array $data): void {
+                ->action(static function (EloquentCollection $collection, array $data): void {
                     foreach ($collection as $record) {
                         if (method_exists($record, 'roles')) {
                             /** @var BelongsToMany<Role, Permission> $rolesRelation */

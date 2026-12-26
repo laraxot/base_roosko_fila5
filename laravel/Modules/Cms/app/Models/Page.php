@@ -17,6 +17,9 @@ use Modules\Xot\Contracts\ProfileContract;
  *
  * @property string|null $id
  * @property array<array-key, mixed>|null $title
+ * @property array<array-key, mixed>|null $meta_title
+ * @property array<array-key, mixed>|null $meta_description
+ * @property string|null $schema_type
  * @property string|null $slug
  * @property array<array-key, mixed>|null $middleware
  * @property string|null $content
@@ -35,27 +38,29 @@ use Modules\Xot\Contracts\ProfileContract;
  * @property array<string, array<string, mixed>> $translations
  * @property ProfileContract|null $updater
  *
- * @method static Builder<static>|Page newModelQuery()
- * @method static Builder<static>|Page newQuery()
- * @method static Builder<static>|Page query()
- * @method static Builder<static>|Page whereBlocks($value)
- * @method static Builder<static>|Page whereContent($value)
- * @method static Builder<static>|Page whereContentBlocks($value)
- * @method static Builder<static>|Page whereCreatedAt($value)
- * @method static Builder<static>|Page whereCreatedBy($value)
- * @method static Builder<static>|Page whereDescription($value)
- * @method static Builder<static>|Page whereFooterBlocks($value)
- * @method static Builder<static>|Page whereId($value)
+ * @see Modules/Cms/docs/adr/0002-container0-model-allowlist.md
+ *
+ * @method static Builder<static> newModelQuery()
+ * @method static Builder<static> newQuery()
+ * @method static Builder<static> query()
+ * @method static Builder<static> whereBlocks($value)
+ * @method static Builder<static> whereContent($value)
+ * @method static Builder<static> whereContentBlocks($value)
+ * @method static Builder<static> whereCreatedAt($value)
+ * @method static Builder<static> whereCreatedBy($value)
+ * @method static Builder<static> whereDescription($value)
+ * @method static Builder<static> whereFooterBlocks($value)
+ * @method static Builder<static> whereId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Page whereJsonContainsLocale(string $column, string $locale, ?mixed $value, string $operand = '=')
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Page whereJsonContainsLocales(string $column, array<int|string, mixed> $locales, ?mixed $value, string $operand = '=')
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Page whereLocale(string $column, string $locale)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Page whereLocales(string $column, array<int|string, mixed> $locales)
- * @method static Builder<static>|Page whereMiddleware($value)
- * @method static Builder<static>|Page whereSidebarBlocks($value)
- * @method static Builder<static>|Page whereSlug($value)
- * @method static Builder<static>|Page whereTitle($value)
- * @method static Builder<static>|Page whereUpdatedAt($value)
- * @method static Builder<static>|Page whereUpdatedBy($value)
+ * @method static Builder<static> whereMiddleware($value)
+ * @method static Builder<static> whereSidebarBlocks($value)
+ * @method static Builder<static> whereSlug($value)
+ * @method static Builder<static> whereTitle($value)
+ * @method static Builder<static> whereUpdatedAt($value)
+ * @method static Builder<static> whereUpdatedBy($value)
  *
  * @mixin \Eloquent
  */
@@ -68,6 +73,9 @@ class Page extends BaseModelLang
     public array $translatable = [
         'title',
         // 'description',
+        // titolo e descrizione per i motori di ricerca, per lingua (vedi Cms Head); senza, si usano titolo e testo della pagina
+        'meta_title',
+        'meta_description',
         'blocks',
         'content_blocks',
         'sidebar_blocks',
@@ -81,6 +89,9 @@ class Page extends BaseModelLang
         'layout',
         'slug',
         'title',
+        'meta_title',
+        'meta_description',
+        'schema_type',
         'middleware',
         'blocks',
         'content_blocks',
@@ -92,6 +103,10 @@ class Page extends BaseModelLang
     protected array $schema = [
         'id' => 'integer',
         'title' => 'json',
+        'meta_title' => 'json',
+        'meta_description' => 'json',
+        // tipo schema.org della pagina (CollectionPage, AboutPage, ContactPage...): vedi Cms Head
+        'schema_type' => 'string',
         'slug' => 'string',
         'middleware' => 'json',
         'content' => 'string',

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\User\Models;
 
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Notifications\DatabaseNotificationCollection;
 use Illuminate\Support\Carbon;
@@ -40,27 +40,27 @@ use Spatie\SchemalessAttributes\SchemalessAttributesTrait as HasSchemalessAttrib
  * @property SchemalessAttributes $extra
  * @property string $avatar
  * @property ProfileContract|null $creator
- * @property Collection<int, DeviceUser> $deviceUsers
+ * @property EloquentCollection<int, DeviceUser> $deviceUsers
  * @property int|null $device_users_count
  * @property ProfileTeam|DeviceProfile|null $pivot
- * @property Collection<int, Device> $devices
+ * @property EloquentCollection<int, Device> $devices
  * @property int|null $devices_count
  * @property string|null $first_name
  * @property string|null $full_name
  * @property string|null $last_name
  * @property MediaCollection<int, Media> $media
  * @property int|null $media_count
- * @property Collection<int, DeviceUser> $mobileDeviceUsers
+ * @property EloquentCollection<int, DeviceUser> $mobileDeviceUsers
  * @property int|null $mobile_device_users_count
- * @property Collection<int, Device> $mobileDevices
+ * @property EloquentCollection<int, Device> $mobileDevices
  * @property int|null $mobile_devices_count
  * @property DatabaseNotificationCollection<int, DatabaseNotification> $notifications
  * @property int|null $notifications_count
- * @property Collection<int, Permission> $permissions
+ * @property EloquentCollection<int, Permission> $permissions
  * @property int|null $permissions_count
- * @property Collection<int, Role> $roles
+ * @property EloquentCollection<int, Role> $roles
  * @property int|null $roles_count
- * @property Collection<int, Team> $teams
+ * @property EloquentCollection<int, Team> $teams
  * @property int|null $teams_count
  * @property ProfileContract|null $updater
  * @property UserContract|null $user

@@ -34,7 +34,7 @@ class MorphToManyAction
         Assert::isInstanceOf($relation, MorphToMany::class);
         $data = $relationDTO->data;
 
-        if (\in_array('to', array_keys($data), false) || \in_array('from', array_keys($data), false)) {
+        if (array_key_exists('to', $data) || array_key_exists('from', $data)) {
             if (! isset($data['to'])) {
                 $data['to'] = [];
             }

@@ -3,7 +3,7 @@ title: "filament components 1"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "filament components 1"
 issues: []
 discussions: []
@@ -143,20 +143,16 @@ Filament offre una vasta gamma di componenti Blade riutilizzabili. Di seguito i 
 ## Collegamenti Bidirezionali
 - [README](README.md) - Documentazione principale del modulo
 - [Integrazione Filament](filament-integration.md) - Integrazione con Filament
-- [Form Filament](filament-forms.md) - Sistema di form Filament
-- [Widget](filament-widgets-in-blade.md) - Utilizzo dei widget in Blade
+- [Form Filament](wiki/reference/raccolta-interfaccia-parte-b.md#filament-forms-ba84d9ab89) - Sistema di form Filament
+- [Widget](wiki/reference/raccolta-interfaccia-parte-b.md#filament-widgets-in-blade-a5311f3e6e) - Utilizzo dei widget in Blade
 - [Personalizzazioni](filament-personalizzazioni-avanzate.md) - Personalizzazioni avanzate
-- [Resources](filament-resources.md) - Gestione delle resources
-- [Blade Components](filament-blade-components.md) - Componenti Blade personalizzati
+- [Resources](wiki/reference/raccolta-interfaccia-parte-b.md#filament-resources-6175c283df) - Gestione delle resources
+- [Blade Components](wiki/reference/raccolta-interfaccia-parte-a.md#filament-blade-components-09188d181f) - Componenti Blade personalizzati
 
 ## Vedi Anche
 - [Modulo UI](../../UI/docs/README.md) - Componenti UI riutilizzabili
 - [Modulo Xot](../../Xot/docs/README.md) - Classi base Filament personalizzate
-<<<<<<< .merge_file_fgvRw8
 - [Modulo Theme](../theme/docs/readme.md) - Personalizzazione temi Filament
-=======
-- [Modulo Theme](../theme/docs/README.md) - Personalizzazione temi Filament
->>>>>>> .merge_file_VgdGf6
 - [Convenzioni Namespace](convenzioni-namespace-filament.md) - Convenzioni di namespace
 - [Documentazione Filament](https://filamentphp.com/docs) - Documentazione ufficiale
 ## Collegamenti tra versioni di filament-components.md

@@ -14,6 +14,8 @@ use Illuminate\Support\Facades\Process;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Translation\ArrayLoader;
 use Illuminate\Translation\Translator;
+use Livewire\Features\SupportTesting\Testable as TestableLivewire;
+use Livewire\Livewire;
 use Mockery\Expectation;
 use Mockery\ExpectationDirector;
 use Mockery\LegacyMockInterface;
@@ -21,7 +23,7 @@ use Mockery\MockInterface;
 use Modules\User\Database\Factories\TenantFactory;
 use Modules\User\Database\Factories\UserFactory;
 use Modules\User\Models\Tenant;
-use Modules\Xot\Actions\Testing\ResolveSharedSqlitePathAction;
+use Modules\Xot\Actions\Testing\GetSharedSqlitePathAction;
 use Modules\Xot\Contracts\UserContract;
 use Modules\Xot\Database\Factories\ModuleFactory;
 use Modules\Xot\Datas\XotData;
@@ -107,6 +109,24 @@ abstract class XotBaseTestCase extends BaseTestCase
     }
 
     /**
+     * Avvia un componente Livewire in test con tipo ritornato certo.
+     *
+     * @template T of \Livewire\Component
+     *
+     * @param  class-string<T>  $component
+     * @return TestableLivewire<T>
+     */
+    public function livewireTest(string $component): TestableLivewire
+    {
+        $testable = Livewire::test($component);
+        if (! $testable instanceof TestableLivewire) {
+            throw new \RuntimeException('Livewire::test deve restituire Testable');
+        }
+
+        return $testable;
+    }
+
+    /**
      * @template T of object
      *
      * @param  class-string<T>  $class
@@ -180,7 +200,9 @@ abstract class XotBaseTestCase extends BaseTestCase
      * I figli che `use RefreshDatabase` lo riattivano — quel trait e' vietato
      * (vedi Fixcity REGOLA_DATI_SACRI / TestDatabaseGuard).
      */
-    protected function refreshDatabase(): void {}
+    protected function refreshDatabase(): void
+    {
+    }
 
     protected function setUp(): void
     {
@@ -228,6 +250,13 @@ abstract class XotBaseTestCase extends BaseTestCase
         }
 
         parent::tearDown();
+
+        // Laravel/Testbench impostano Model::$dispatcher nel setUp e non lo tolgono mai: dopo il flush dell'app
+        // resta un dispatcher con le sottoscrizioni ma senza i binding del container. Il primo modello avviato in un
+        // test puro (senza app) emette eloquent.booting, il dispatcher prova a costruire l'EventSubscriber di
+        // spatie/event-sourcing e fallisce lasciando il modello "in boot": cadono tutti i test successivi
+        // (story Xot 0415). Il setUp del prossimo test Laravel lo reimposta.
+        Model::unsetEventDispatcher();
     }
 
     protected static function generateUniqueEmail(): string
@@ -292,7 +321,7 @@ abstract class XotBaseTestCase extends BaseTestCase
      */
     public static function sharedSqlitePath(): string
     {
-        return app(ResolveSharedSqlitePathAction::class)->execute();
+        return app(GetSharedSqlitePathAction::class)->execute();
     }
 
     /**
@@ -403,5 +432,83 @@ abstract class XotBaseTestCase extends BaseTestCase
     public function expectThrowableMessageMatches(string $pattern): void
     {
         $this->expectExceptionMessageMatches($pattern);
+    }
+
+    /**
+     * Pest `uses()->group('…')` non sempre riempie `$this->groups()` (PHPUnit @internal).
+     * Rileva `group('…')` / `group("…")` nel file sorgente del test.
+     *
+     * Naming: sempre camelCase `fileDeclaresGroup` (mai `test_file_declares_group` /
+     * `testFileDeclaresGroup`) — evita method.notFound / method.unused su PHPStan.
+     */
+    protected function fileDeclaresGroup(?string $testFile, string $group): bool
+    {
+        if ($testFile === null || ! is_file($testFile)) {
+            return false;
+        }
+
+        $contents = \Safe\file_get_contents($testFile);
+
+        return str_contains($contents, "group('{$group}')")
+            || str_contains($contents, "group(\"{$group}\")");
+    }
+
+    /**
+     * Path del file Pest corrente (`$__filename`) o Reflection del TestCase.
+     */
+    protected function resolvePestTestFile(): ?string
+    {
+        $class = static::class;
+
+        if (property_exists($class, '__filename')) {
+            $filename = $class::$__filename;
+            if (is_string($filename) && $filename !== '') {
+                return $filename;
+            }
+        }
+
+        $file = (new \ReflectionClass($this))->getFileName();
+
+        return $file !== false ? $file : null;
+    }
+
+    /**
+     * Connessioni su cui DatabaseTransactions apre (e annulla) la transazione, per tutti i moduli.
+     *
+     * - si saltano le connessioni non configurate nel progetto (prima "connection not configured");
+     * - una sola transazione per connessione fisica: i nomi di modulo (`blog`, `user`...) possono puntare alla stessa
+     *   istanza, e due livelli aperti impediscono i callback "dopo il commit";
+     * - c'e' sempre anche la connessione di default.
+     *
+     * @return list<string>
+     */
+    protected function connectionsToTransact()
+    {
+        $default = config('database.default');
+        $wanted = property_exists($this, 'connectionsToTransact') && is_array($this->connectionsToTransact)
+            ? $this->connectionsToTransact
+            : [];
+        $wanted = array_values(array_filter([...$wanted, is_string($default) ? $default : null], 'is_string'));
+
+        $database = $this->app?->make('db');
+        if (! $database instanceof DatabaseManager) {
+            return array_values(array_unique($wanted));
+        }
+
+        $names = [];
+        $seen = [];
+        foreach ($wanted as $name) {
+            if (config('database.connections.'.$name) === null) {
+                continue;
+            }
+            $id = spl_object_id($database->connection($name));
+            if (isset($seen[$id])) {
+                continue;
+            }
+            $seen[$id] = true;
+            $names[] = $name;
+        }
+
+        return $names;
     }
 }

@@ -15,6 +15,7 @@ use Modules\User\Tests\TestCase;
 uses(TestCase::class);
 
 beforeEach(function (): void {
+    config(['auth.registration_enabled' => true]);
     /* @var TestCase $this */
     config(['activitylog.enabled' => false]);
 
@@ -60,6 +61,25 @@ describe('RegisterWidget FO', function (): void {
         $this->assertAuthenticated();
 
         $this->assertDatabaseHasRow(User::class, ['email' => $email]);
+    });
+
+    test('blocks submission of a mounted form after registration is closed', function (): void {
+        $email = 'closed-registration-'.uniqid('', true).'@example.test';
+        $component = Livewire::test(RegisterWidget::class)
+            ->fillForm([
+                'first_name' => 'Mario',
+                'last_name' => 'Rossi',
+                'email' => $email,
+                'password' => 'Password1!Secure',
+                'password_confirmation' => 'Password1!Secure',
+            ]);
+
+        config(['auth.registration_enabled' => false]);
+
+        $component->call('save')->assertStatus(404);
+
+        expect(Auth::check())->toBeFalse()
+            ->and(User::query()->where('email', $email)->exists())->toBeFalse();
     });
 
     test('rejects invalid email without creating user', function (): void {

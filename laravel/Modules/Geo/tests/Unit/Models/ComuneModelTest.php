@@ -13,7 +13,7 @@ use PHPUnit\Framework\Assert;
 use function Safe\json_encode;
 
 /*
- * Comune e' un modello Sushi letto da `geo.comuni_json_path` (default: resources/json/comuni.json del modulo).
+ * Comune e' un modello Sushi letto da `geo.config.comuni_json_path` (default: resources/json/comuni-istat.json del modulo, via GetItalianMunicipalitiesPathAction).
  * Ogni test punta il modello a un fixture temporaneo, cosi' create/update/delete non riscrivono il JSON versionato.
  * regione/provincia/cap sono cast `array` (formato {codice, nome}, lo stesso usato da Address::getRegione()).
  */
@@ -56,19 +56,19 @@ function comuneModelFixturePath(): string
     return storage_path('framework/testing/geo/comuni-model-test.json');
 }
 
-uses(\Modules\Geo\Tests\TestCase::class);
+uses(TestCase::class);
 
 beforeEach(function (): void {
     File::ensureDirectoryExists(\dirname(comuneModelFixturePath()));
     File::put(comuneModelFixturePath(), json_encode(comuneModelFixtures(), JSON_PRETTY_PRINT));
-    config(['geo.comuni_json_path' => comuneModelFixturePath()]);
+    config(['geo.config.comuni_json_path' => comuneModelFixturePath()]);
     // Sushi crea la tabella in-memory al boot del modello: forza un nuovo boot sul fixture.
     Model::clearBootedModels();
 });
 
 afterEach(function (): void {
     File::delete(comuneModelFixturePath());
-    config(['geo.comuni_json_path' => null]);
+    config(['geo.config.comuni_json_path' => null]);
     Model::clearBootedModels();
 });
 
@@ -237,8 +237,11 @@ describe('Comune model JSON filters', function (): void {
             'provincia' => ['codice' => 'MI', 'nome' => 'Milano'],
             'nome' => 'Bresso',
             'cap' => ['20091'],
-            'lat' => 45.5389,
-            'lng' => 9.1900,
+            // Campi del catalogo vero (`comuni-istat.json`). Prima qui c'erano `lat` e `lng`,
+            // che il catalogo non ha (module_quaeris_fila5#139).
+            'sigla' => 'MI',
+            'codiceCatastale' => 'B162',
+            'popolazione' => 26000,
         ]);
 
         Assert::assertNotNull($comune);
@@ -247,8 +250,8 @@ describe('Comune model JSON filters', function (): void {
         Assert::assertSame('Lombardia', $comune->regione['nome'] ?? null);
         Assert::assertSame(['20091'], $comune->cap);
         Assert::assertNotNull(Comune::findByNome('Bresso'));
-        Assert::assertSame(45.5389, $comune->lat);
-        Assert::assertSame(9.1900, $comune->lng);
+        Assert::assertSame('MI', $comune->sigla);
+        Assert::assertSame('B162', $comune->codiceCatastale);
     });
 
     test('updates an existing comune', function (): void {

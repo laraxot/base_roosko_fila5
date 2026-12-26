@@ -20,6 +20,10 @@ use function Safe\set_time_limit;
 
 /**
  * Streams video content from storage with HTTP range support.
+ *
+ * @see docs/contracts/stream-video-action.md
+ *
+ * @contract docs/contracts/stream-video-action.md
  */
 class StreamVideoAction
 {
@@ -58,19 +62,23 @@ class StreamVideoAction
      */
     private function initialize(string $disk, string $path, ?Media $media): void
     {
-        // P0: guest non puo' streamare; ownership obbligatorio quando $media e' noto.
-        if (! Auth::check()) {
+        $user = Auth::user();
+        if ($user === null) {
             abort(401, 'Authentication required to stream media');
         }
-
-        $user = Auth::user();
         if (! $user instanceof UserContract) {
             abort(403, 'Unauthorized to stream this media');
         }
 
-        if ($media !== null
-            && $media->created_by != $user->getAuthIdentifier()
-            && ! $user->hasRole('super-admin')) {
+        $userId = $user->getAuthIdentifier();
+        $ownsFile = $media !== null
+            && $media->exists
+            && (is_string($userId) || is_int($userId))
+            && $media->created_by === (string) $userId
+            && $media->disk === $disk
+            && $media->getPathRelativeToRoot() === $path;
+
+        if (! $ownsFile && ! $user->hasRole('super-admin')) {
             abort(403, 'Unauthorized to stream this media');
         }
 
@@ -98,8 +106,8 @@ class StreamVideoAction
     {
         ob_end_clean();
         header('Content-Type: '.$this->mime);
-        header('Cache-Control: max-age=2592000, public');
-        header('Expires: '.gmdate('D, d M Y H:i:s', time() + 2592000).' GMT');
+        header('Cache-Control: private, no-store');
+        header('X-Content-Type-Options: nosniff');
         header('Last-Modified: '.gmdate('D, d M Y H:i:s', $this->fileModifiedTime).' GMT');
 
         $this->end = $this->size - 1;

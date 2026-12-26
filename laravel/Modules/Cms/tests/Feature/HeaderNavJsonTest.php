@@ -5,9 +5,17 @@ declare(strict_types=1);
 namespace Modules\Cms\Tests\Feature;
 
 use Illuminate\Support\Facades\File;
+use Modules\Cms\Tests\TestCase;
 use Modules\Tenant\Actions\Config\GetTenantFilePathAction;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use PHPUnit\Framework\Assert;
+
+// Senza questo binding le closure di `test()`/`it()` restano legate a
+// PHPUnit\Framework\TestCase, cioe' a un caso di test SENZA applicazione
+// Laravel: `app()`, `config()` e le facade non si risolvono. Era la causa di
+// 94 fallimenti «Target class [config] does not exist» nel modulo
+// (base_quaeris_fila5#228).
+uses(TestCase::class);
 
 /**
  * @return array<string, mixed>
@@ -22,6 +30,12 @@ function headerNavConfig(): array
     $decoded = File::json($path);
     if (! is_array($decoded)) {
         cmsSkipTest('header.json is not a valid JSON object: '.$path);
+    }
+
+    // `sections.primary_nav` e' l'header Design Comuni (HeaderNavBlock, temi per la PA). Un tenant che
+    // compone l'header a blocchi (`blocks.{lingua}`, es. Predict) non ha queste voci: i test non hanno oggetto.
+    if (! is_array(data_get($decoded, 'sections.primary_nav'))) {
+        cmsSkipTest('header.json has no sections.primary_nav (Design Comuni header): this tenant builds the header from blocks.');
     }
 
     /** @var array<string, mixed> $config */

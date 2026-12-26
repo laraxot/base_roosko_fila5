@@ -3,7 +3,7 @@ title: "responsive email templates"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "responsive email templates"
 issues: []
 discussions: []
@@ -197,19 +197,14 @@ I template nella directory `mail-layouts` supportano variabili Blade:
 
 ## Riferimenti e Approfondimenti
 
-<<<<<<< .merge_file_MfvrPA
-- [Guida ai Layout Email](./MAIL_LAYOUTS_GUIDE.md)
-- [Email Best Practices](./mail-templates/EMAIL_BEST_PRACTICES.md)
-=======
-- [Guida ai Layout Email](./mail_layouts_guide.md)
-- [Email Best Practices](./mail-templates/email_best_practices.md)
->>>>>>> .merge_file_CAiLV7
-- [HTML Email Compatibility](mail-templates/html_email_compatibility.md)
-- [MailPace Integration](mail-templates/mailpace_templates_integration.md)
-- [Guida ai Layout Email](./mail_layouts_guide.md)
-- [Email Best Practices](./mail-templates/email_best_practices.md)
-- [HTML Email Compatibility](./mail-templates/html_email_compatibility.md)
-- [MailPace Integration](./mail-templates/mailpace_templates_integration.md)
+- [Guida ai Layout Email](wiki/reference/raccolta-interfaccia.md#mail-layouts-guide-788395919f)
+- [Email Best Practices](wiki/reference/raccolta-funzionalita.md#email-best-practices-297f559c98)
+- [HTML Email Compatibility](wiki/reference/raccolta-funzionalita.md#html-email-compatibility-1f2147326a)
+- [MailPace Integration](wiki/reference/raccolta-funzionalita.md#mailpace-templates-integration-0fd66a1410)
+- [Guida ai Layout Email](wiki/reference/raccolta-interfaccia.md#mail-layouts-guide-788395919f)
+- [Email Best Practices](wiki/reference/raccolta-funzionalita.md#email-best-practices-297f559c98)
+- [HTML Email Compatibility](wiki/reference/raccolta-funzionalita.md#html-email-compatibility-1f2147326a)
+- [MailPace Integration](wiki/reference/raccolta-funzionalita.md#mailpace-templates-integration-0fd66a1410)
 # Responsive Email Templates - Guida Completa
 
 ## Introduzione
@@ -395,16 +390,11 @@ I template nella directory `mail-layouts` supportano variabili Blade:
 
 ## Riferimenti e Approfondimenti
 
-<<<<<<< .merge_file_MfvrPA
-- [Guida ai Layout Email](./MAIL_LAYOUTS_GUIDE.md)
-- [Email Best Practices](./mail-templates/EMAIL_BEST_PRACTICES.md)
-=======
-- [Guida ai Layout Email](./mail_layouts_guide.md)
-- [Email Best Practices](./mail-templates/email_best_practices.md)
->>>>>>> .merge_file_CAiLV7
-- [HTML Email Compatibility](mail-templates/html_email_compatibility.md)
-- [MailPace Integration](mail-templates/mailpace_templates_integration.md)
-- [Guida ai Layout Email](./mail_layouts_guide.md)
-- [Email Best Practices](./mail-templates/email_best_practices.md)
-- [HTML Email Compatibility](./mail-templates/html_email_compatibility.md)
-- [MailPace Integration](./mail-templates/mailpace_templates_integration.md)
+- [Guida ai Layout Email](wiki/reference/raccolta-interfaccia.md#mail-layouts-guide-788395919f)
+- [Email Best Practices](wiki/reference/raccolta-funzionalita.md#email-best-practices-297f559c98)
+- [HTML Email Compatibility](wiki/reference/raccolta-funzionalita.md#html-email-compatibility-1f2147326a)
+- [MailPace Integration](wiki/reference/raccolta-funzionalita.md#mailpace-templates-integration-0fd66a1410)
+- [Guida ai Layout Email](wiki/reference/raccolta-interfaccia.md#mail-layouts-guide-788395919f)
+- [Email Best Practices](wiki/reference/raccolta-funzionalita.md#email-best-practices-297f559c98)
+- [HTML Email Compatibility](wiki/reference/raccolta-funzionalita.md#html-email-compatibility-1f2147326a)
+- [MailPace Integration](wiki/reference/raccolta-funzionalita.md#mailpace-templates-integration-0fd66a1410)

@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Tests\Unit\Actions\File;
 
+use Exception;
 use Modules\Xot\Actions\File\AssetAction;
 use Modules\Xot\Actions\File\AssetPathAction;
 use Modules\Xot\Actions\File\GetModulePathAction;
+use Modules\Xot\Datas\XotData;
 use Modules\Xot\Tests\TestCase;
 use Nwidart\Modules\Facades\Module;
 use PHPUnit\Framework\Assert;
@@ -39,7 +41,7 @@ it('returns path if asset already exists in public folder', function (): void {
             unlink($absolute);
         }
     }
-});
+})->group('FILE-ASSET-INV-2');
 
 /**
  * public_html/assets/<module> is a symlink to Modules/<Module>/public, so the asset is served from
@@ -57,7 +59,9 @@ it('resolves a module asset to its public url without copying anything into publ
 
     app()->instance(GetModulePathAction::class, new class($moduleRoot) extends GetModulePathAction
     {
-        public function __construct(private string $modulePath) {}
+        public function __construct(private string $modulePath)
+        {
+        }
 
         public function execute(string $module): string
         {
@@ -67,14 +71,14 @@ it('resolves a module asset to its public url without copying anything into publ
 
     try {
         $result = app(AssetAction::class)->execute('XotAssetTest::css/style.css');
-Assert::assertStringContainsString('assets/xotassettest/css/style.css', $result);
+        Assert::assertStringContainsString('assets/xotassettest/css/style.css', $result);
         Assert::assertFileDoesNotExist($dest, 'the asset must be served through the symlink, never copied');
     } finally {
         if (is_file($resourceFile)) {
             unlink($resourceFile);
         }
     }
-});
+})->group('FILE-ASSET-INV-5');
 
 it('does not throw when public assets dir is a plain file left by a checkout without symlinks', function (): void {
     $moduleRoot = sys_get_temp_dir().'/xot_mod_'.uniqid('', true);
@@ -87,7 +91,9 @@ it('does not throw when public assets dir is a plain file left by a checkout wit
 
     app()->instance(GetModulePathAction::class, new class($moduleRoot) extends GetModulePathAction
     {
-        public function __construct(private string $modulePath) {}
+        public function __construct(private string $modulePath)
+        {
+        }
 
         public function execute(string $module): string
         {
@@ -106,6 +112,45 @@ it('does not throw when public assets dir is a plain file left by a checkout wit
             }
         }
     }
+})->group('FILE-ASSET-INV-5');
+
+/**
+ * Senza namespace `modulo::` l'asset appartiene al tema attivo (pub_theme fuori dal pannello admin):
+ * l'URL passa dal symlink public_html/themes/<Tema>.
+ */
+it('resolves an asset without namespace to the public theme url', function (): void {
+    $theme = XotData::make()->pub_theme;
+
+    $result = app(AssetAction::class)->execute('css/xot-theme-asset-'.uniqid().'.css');
+
+    Assert::assertStringContainsString('themes/'.$theme.'/css/xot-theme-asset-', $result);
+});
+
+it('fails when a module asset exists neither in public nor in resources', function (): void {
+    $moduleRoot = sys_get_temp_dir().'/xot_mod_missing_'.uniqid('', true);
+
+    app()->instance(GetModulePathAction::class, new class($moduleRoot) extends GetModulePathAction
+    {
+        public function __construct(private string $modulePath)
+        {
+        }
+
+        public function execute(string $module): string
+        {
+            return $this->modulePath;
+        }
+    });
+
+    $path = 'XotMissingTest::css/missing.css';
+
+    if (isRunningTestBench()) {
+        Assert::assertSame($path, app(AssetAction::class)->execute($path));
+
+        return;
+    }
+
+    expect(fn (): string => app(AssetAction::class)->execute($path))
+        ->toThrow(Exception::class, 'not Exists');
 });
 
 it('calculates asset path correctly in AssetPathAction', function (): void {
@@ -118,7 +163,7 @@ it('calculates asset path correctly in AssetPathAction', function (): void {
     $result = $action->execute('User::js/app.js');
 
     Assert::assertSame('/path/to/User/resources/js/app.js', $result);
-});
+})->group('FILE-ASSETPATH-INV-2');
 
 it('resolves a public URL path to a file under the document root', function (): void {
     $action = app(AssetPathAction::class);

@@ -4,7 +4,7 @@ type: ecc-audit
 status: review
 updated: 2026-11-16
 module: Lang
-qmd: "ECC audit Lang checklist security-review clean-code verification-loop inventario misurato finding tracker chiavi mancanti test coverage"
+qmd: "ECC audit Lang verification security testing laravel checklist security-review clean-code verification-loop inventario misurato finding tracker chiavi mancanti test coverage"
 related:
   - ./00-index.md
   - ../bmad/audits/lang-audit.md

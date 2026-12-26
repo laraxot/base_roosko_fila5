@@ -96,11 +96,13 @@ return [
             'description' => '',
         ],
         'toggleColumns' => [
+            'label' => 'toggleColumns',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'reorderRecords' => [
+            'label' => 'reorderRecords',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -161,6 +163,18 @@ return [
                 'success' => 'Jobs puliti con successo',
                 'error' => 'Errore durante la pulizia dei jobs',
             ],
+        ],
+        'create' => [
+            'label' => 'Nuovo',
+        ],
+        'applyTableColumnManager' => [
+            'label' => 'Applica colonne',
+        ],
+        'openColumnManager' => [
+            'label' => 'Colonne',
+        ],
+        'resetColumnManager' => [
+            'label' => 'Reimposta',
         ],
     ],
     'messages' => [

@@ -3,6 +3,7 @@ title: "claude split index"
 type: note
 tags: [documentation]
 created: 2026-09-26
+updated: 2026-11-23
 updated: 2026-09-26
 qmd: "claude split index"
 issues: []
@@ -25,7 +26,7 @@ discussions: []
 
 ## 🔗 Collegamento all'Originale
 
-- [CLAUDE.md originale](../../CLAUDE.md) - File completo (deprecated)
+- [CLAUDE.md originale](../../../Geo/docs/root-md-files/claude.md) - File completo (deprecated)
 - [Index principale](./index.md)
 
 ## Modifiche Migliorative

@@ -3,14 +3,17 @@
 declare(strict_types=1);
 
 use Illuminate\Contracts\Auth\Authenticatable;
+use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Testing\TestResponse;
 use Modules\Gdpr\Database\Factories\ConsentFactory;
 use Modules\Gdpr\Models\Consent;
 use Modules\Gdpr\Tests\TestCase;
 use PHPUnit\Framework\Assert;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 
 /**
  * Helper Pest/PHPStan — modulo Gdpr.
@@ -134,15 +137,19 @@ function gdprAssertThrows(string $exceptionClass, callable $callback): void
  */
 function gdprAssertDoesNotThrow(string $exceptionClass, callable $callback): void
 {
+    $unexpected = null;
+
     try {
         $callback();
     } catch (Throwable $e) {
-        if ($e instanceof $exceptionClass) {
-            Assert::fail('Unexpected '.$exceptionClass.': '.$e->getMessage());
+        if (! $e instanceof $exceptionClass) {
+            throw $e;
         }
-
-        throw $e;
+        $unexpected = $e;
     }
+
+    // "Non lancia" e' la verifica stessa: un'asserzione reale, cosi' PHPUnit non segna il test come "risky"
+    Assert::assertNull($unexpected, 'Unexpected '.$exceptionClass.': '.$unexpected?->getMessage());
 }
 
 /**
@@ -154,4 +161,61 @@ function assertFillableContains(array $fields, array $fillable): void
     foreach ($fields as $field) {
         Assert::assertContains($field, $fillable, "Fillable should contain {$field}");
     }
+}
+
+/*
+ * Test indipendenti dal progetto (issue #244, story gdpr-tests-project-independence).
+ * Il modulo Gdpr e' condiviso: la pagina di registrazione, i testi e le lingue cambiano da progetto a progetto.
+ * Un test che controlla il testo di un progetto (es. LaravelPizza) va saltato, con il motivo, negli altri.
+ */
+
+/**
+ * Vero se la pagina risponde 200 e contiene il testo (contenuto grezzo, HTML compreso).
+ * Il risultato e' in cache per tutto il processo: la pagina non cambia fra un test e l'altro.
+ */
+function gdprPageShows(string $uri, string $text): bool
+{
+    /** @var array<string, string|null> $pages */
+    static $pages = [];
+    if (! array_key_exists($uri, $pages)) {
+        $response = gdprGet($uri);
+        $pages[$uri] = $response->getStatusCode() === 200 ? (string) $response->getContent() : null;
+    }
+
+    return $pages[$uri] !== null && str_contains($pages[$uri], $text);
+}
+
+function gdprSkipUnlessPageShows(string $uri, string $text): void
+{
+    if (! gdprPageShows($uri, $text)) {
+        gdprTest()->markTestSkipped("{$uri} non mostra «{$text}»: la pagina di questo progetto e' diversa (test scritto per un altro progetto).");
+    }
+}
+
+/**
+ * La registrazione e' un componente Livewire: un POST classico sulla pagina esiste solo se il progetto lo prevede.
+ */
+function gdprSkipUnlessAcceptsPost(string $uri): void
+{
+    try {
+        Route::getRoutes()->match(Request::create($uri, 'POST'));
+    } catch (HttpException) {
+        gdprTest()->markTestSkipped("{$uri} non accetta POST: la registrazione passa dal componente Livewire.");
+    }
+}
+
+function gdprSkipUnlessLocale(string $locale): void
+{
+    $supported = config('laravellocalization.supportedLocales');
+    if (! is_array($supported) || ! array_key_exists($locale, $supported)) {
+        gdprTest()->markTestSkipped("La lingua {$locale} non e' attiva in questo progetto.");
+    }
+}
+
+function gdprRawEventValue(string $eventId, string $column): string
+{
+    $value = DB::connection('gdpr')->table('gdpr_events')->where('id', $eventId)->value($column);
+    Assert::assertIsString($value, "gdpr_events.{$column} deve essere salvato come stringa (cifrata).");
+
+    return $value;
 }

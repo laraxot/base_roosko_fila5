@@ -126,7 +126,6 @@ class XotBaseStatsOverview extends Widget
 - Errori JavaScript
 - Tempi di caricamento
 ## Collegamenti tra versioni di README.md
-<<<<<<< .merge_file_wnBRDH
 * [README.md](bashscripts/docs/readme.md)
 * [README.md](bashscripts/docs/it/readme.md)
 * [README.md](docs/laravel-app/phpstan/readme.md)
@@ -203,7 +202,7 @@ class XotBaseStatsOverview extends Widget
 * [README.md](../../../cms/docs/components/readme.md)
 * [README.md](../../../../themes/two/docs/readme.md)
 * [README.md](../../../../themes/one/docs/readme.md)
-=======
+
 * [README.md](bashscripts/docs/README.md)
 * [README.md](bashscripts/docs/it/README.md)
 * [README.md](docs/laravel-app/phpstan/README.md)
@@ -247,20 +246,20 @@ class XotBaseStatsOverview extends Widget
 * [README.md](../../../xot/docs/phpstan/README.md)
 * [README.md](../../../xot/docs/exceptions/README.md)
 * [README.md](../../../Xot/docs/README.md)
-* [README.md](../../../Xot/docs/standards/readme.md)
+* [README.md](../../../Xot/docs/wiki/reference/raccolta-funzionalita.md#readme-c3185c252e)
 * [README.md](../../../xot/docs/conventions/README.md)
 * [README.md](../../../xot/docs/development/README.md)
 * [README.md](../../../dental/docs/README.md)
 * [README.md](../../../user/docs/phpstan/README.md)
-* [README.md](../../../User/docs/readme.md)
-* [README.md](../../../User/docs/readme.md)
+* [README.md](../../../User/docs/README.md)
+* [README.md](../../../User/docs/README.md)
 * [README.md](../../../ui/docs/phpstan/README.md)
 * [README.md](../README.md)
 * [README.md](README.md)
 * [README.md](../../../ui/docs/themes/README.md)
 * [README.md](../../../ui/docs/components/README.md)
 * [README.md](../../../lang/docs/phpstan/README.md)
-* [README.md](../../../Lang/docs/readme.md)
+* [README.md](../../../Lang/docs/README.md)
 * [README.md](../../../job/docs/phpstan/README.md)
 * [README.md](../../../Job/docs/README.md)
 * [README.md](../../../media/docs/phpstan/README.md)
@@ -280,4 +279,3 @@ class XotBaseStatsOverview extends Widget
 * [README.md](../../../Cms/docs/components/README.md)
 * [README.md](../../../../themes/two/docs/README.md)
 * [README.md](../../../../themes/one/docs/README.md)
->>>>>>> .merge_file_iiHOSW

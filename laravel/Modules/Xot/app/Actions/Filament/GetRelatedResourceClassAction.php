@@ -27,8 +27,7 @@ use Spatie\QueueableAction\QueueableAction;
  * applicare la stessa risalita di namespace risolverebbe la Resource
  * proprietaria, non quella della relazione.
  *
- * @see Modules/Xot/docs/app/Actions/Filament/GetRelatedResourceClassAction.php.md
- * @see Modules/Xot/docs/stories/xotbasemanagerelatedrecords-convention-over-configuration.story.md
+ * @see Modules/Xot/docs/xotbase-extension-rules.md
  */
 class GetRelatedResourceClassAction
 {

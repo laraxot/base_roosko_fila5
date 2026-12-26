@@ -9,9 +9,14 @@ use Illuminate\Foundation\Support\Providers\RouteServiceProvider;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Route;
+use Laravel\Mcp\Server;
 
 /**
  * Class XotBaseRouteServiceProvider.
+ *
+ * Carica `routes/web.php` e `routes/api.php` di ogni modulo: devono esistere in tutti i moduli, anche con il solo
+ * `<?php` (e `declare(strict_types=1);`) quando il modulo non espone route. Niente `require` di un file vuoto di
+ * un altro modulo.
  */
 abstract class XotBaseRouteServiceProvider extends RouteServiceProvider
 {
@@ -39,6 +44,22 @@ abstract class XotBaseRouteServiceProvider extends RouteServiceProvider
     {
         $this->mapApiRoutes();
         $this->mapWebRoutes();
+        $this->mapAiRoutes();
+    }
+
+    /**
+     * `routes/ai.php` del modulo, se c'e': server MCP (`Mcp::web()` / `Mcp::local()` di laravel/mcp).
+     * Nessun prefisso ne' middleware di gruppo: ogni server dichiara il suo (auth, throttle).
+     */
+    protected function mapAiRoutes(): void
+    {
+        $file = $this->module_dir.'/../../routes/ai.php';
+        // senza laravel/mcp installato (es. install --no-dev su un lock vecchio) niente server, non un errore fatale
+        if (! is_file($file) || ! class_exists(Server::class)) {
+            return;
+        }
+
+        Route::group([], $file);
     }
 
     /**

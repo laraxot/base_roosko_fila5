@@ -15,6 +15,7 @@ use Modules\User\Actions\Login\RecordLoginPulseAction;
 use Modules\User\Contracts\HasAuthentications;
 use Modules\User\Contracts\UserContract;
 use Modules\User\Models\DeviceUser;
+use Modules\Xot\Http\Middleware\EnsureMultiFactorChallengePassedMiddleware;
 
 class LoginListener
 {
@@ -35,6 +36,13 @@ class LoginListener
      */
     public function handle(Login $event): void
     {
+        // Un login nuovo (password, SSO, registrazione, reset) non eredita la verifica MFA di
+        // una sessione precedente sullo stesso browser: il segno lo rimette solo il login del
+        // pannello dopo il codice, o il set-up dopo l'enrollment
+        // (laraxot/module_quaeris_fila5#84/#191, ADR Xot 0049). L'evento gira prima che
+        // `XotBaseLogin` segni la sessione, quindi il login del pannello non viene annullato.
+        EnsureMultiFactorChallengePassedMiddleware::forgetSessionVerification();
+
         // Session::flash('login-success', 'Hello ' . $event->user->name . ', welcome back!');
         $user = $event->user;
 

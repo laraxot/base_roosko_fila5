@@ -56,5 +56,5 @@ protected $connection = null;
 - [fix01](prompts/fix01.txt)
 
 - [basemodel-connection-religion (canon Xot)](../../Xot/docs/wiki/concepts/basemodel-connection-religion.md)- [fix01](prompts/fix01.txt)
-- [database-connections](database-connections.md)
-- [testing-testcase-database-connection-fix](testing-testcase-database-connection-fix.md)
+- [database-connections](wiki/reference/raccolta-architettura.md#database-connections-2314aebb91)
+- [testing-testcase-database-connection-fix](wiki/reference/raccolta-verifiche-parte-d.md#testing-testcase-database-connection-fix-e9bff7812a)

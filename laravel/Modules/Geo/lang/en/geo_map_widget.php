@@ -5,10 +5,10 @@ declare(strict_types=1);
 return [
     'sections' => [
         'description' => [
-            'description' => 'Lit port of the original farmshops.eu behaviour and visual language.',
+            'description' => 'Points, zones and categories of the geographic dataset, with clustering and heatmap.',
         ],
         'title' => [
-            'title' => 'farmshops.eu Replica',
+            'title' => 'Places map',
         ],
     ],
     'stats' => [
@@ -24,5 +24,15 @@ return [
         'categories' => [
             'label' => 'Categories',
         ],
+    ],
+    'popup' => [
+        'address' => 'Address',
+        'open_on' => 'This place on',
+        'opening_hours' => 'Opening hours',
+        'more_data' => 'More data',
+        'unknown' => 'Not given',
+        'probably_open' => 'Probably open now',
+        'probably_closed' => 'Probably closed now',
+        'place' => 'Place',
     ],
 ];

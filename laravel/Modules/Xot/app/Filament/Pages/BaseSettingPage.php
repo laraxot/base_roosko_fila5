@@ -12,7 +12,7 @@ use Filament\Schemas\Schema;
 use Illuminate\Support\Str;
 use Modules\Tenant\Actions\Config\GetTenantConfigArrayAction;
 use Modules\Tenant\Actions\Config\SaveTenantConfigAction;
-use Modules\Xot\Actions\Config\ResolveModuleConfigDataAction;
+use Modules\Xot\Actions\Config\GetModuleConfigDataAction;
 use Modules\Xot\Filament\Traits\NavigationLabelTrait;
 use Modules\Xot\Filament\Traits\SuperAdminOnlyTrait;
 use Spatie\LaravelData\Data;
@@ -35,8 +35,6 @@ use Webmozart\Assert\Assert;
  * Si legge il file del tenant, non `config()`: con `config:cache` attivo un salvataggio non
  * sarebbe visibile fino al prossimo `config:cache`.
  *
- * @see laravel/Modules/Xot/docs/stories/base-setting-page.story.md
- *
  * @property Schema $form
  */
 abstract class BaseSettingPage extends XotBasePage
@@ -44,30 +42,35 @@ abstract class BaseSettingPage extends XotBasePage
     use NavigationLabelTrait;
     use SuperAdminOnlyTrait;
 
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-cog-6-tooth';
-
     // URL uguale in ogni pannello: /{modulo}/admin/setting (default Filament: setting-page).
     protected static ?string $slug = 'setting';
-
-    protected string $view = 'xot::filament.pages.base-setting';
 
     /**
      * Nome del file di configurazione, senza `.php`: `Progressioni` => `progressioni`.
      */
     public static function getConfigName(): string
     {
+        // Il nome del file lo decide la Data (puo' ridefinirlo: Activity usa `activitylog`, letto anche dal pacchetto).
+        $class = GetModuleConfigDataAction::dataClassFor(static::class);
+        if ($class !== null && method_exists($class, 'tenantConfigName')) {
+            $name = $class::tenantConfigName();
+            if (is_string($name) && $name !== '') {
+                return $name;
+            }
+        }
+
         return Str::lower(static::getModuleName());
     }
 
     /**
      * `Modules\{Modulo}\Datas\{Modulo}ConfigData`, stessa regola dei componenti condivisi
-     * (ResolveModuleConfigDataAction).
+     * (GetModuleConfigDataAction).
      *
      * @return class-string<Data>
      */
     public static function getConfigDataClass(): string
     {
-        $class = ResolveModuleConfigDataAction::dataClassFor(static::class);
+        $class = GetModuleConfigDataAction::dataClassFor(static::class);
         Assert::notNull($class, static::class.': manca la Data di configurazione Modules\\'.static::getModuleName().'\\Datas\\'.static::getModuleName().'ConfigData');
 
         return $class;

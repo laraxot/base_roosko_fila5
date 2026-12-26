@@ -5,23 +5,26 @@ declare(strict_types=1);
 namespace Modules\User\Filament\Resources\UserResource\Schemas;
 
 use Carbon\CarbonInterface;
+use Closure;
 use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\CheckboxList;
-use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
-use Filament\Schemas\Components\Grid;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Component as SchemaComponent;
+use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\HtmlString;
 use Illuminate\Validation\Rules\Password;
 use Livewire\Component as LivewireComponent;
 use Modules\User\Filament\Forms\Components\UserSection;
 use Modules\User\Filament\Resources\UserResource\Pages\CreateUser;
+use Modules\User\Models\Role;
 use Modules\User\Models\User;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceForm;
@@ -42,7 +45,7 @@ class UserForm extends XotBaseResourceForm
             'main' => Grid::make(1)
                 ->schema([
                     'worker' => UserSection::make('worker')
-                        ->heading('Identity')
+                        ->heading(static fn (): string => (string) __('user::user_section.heading'))
                         ->description('Who this person is. The display name is shown across the panel.')
                         ->icon('heroicon-o-user')
                         ->schema([
@@ -71,7 +74,7 @@ class UserForm extends XotBaseResourceForm
                                 ->password()
                                 ->revealable()
                                 ->autocomplete('new-password')
-                                ->helperText(fn ($livewire) => $livewire instanceof CreateUser
+                                ->helperText(fn (LivewireComponent $livewire) => $livewire instanceof CreateUser
                                     ? 'Temporary password: the user must change it at first sign-in. Use 12+ characters mixing upper and lower case, digits and symbols.'
                                     : 'Leave empty to keep the current password.')
                                 ->dehydrateStateUsing(function (?string $state): ?string {
@@ -84,13 +87,32 @@ class UserForm extends XotBaseResourceForm
                                 ->required(fn (LivewireComponent $livewire) => $livewire instanceof CreateUser)
                                 ->columnSpanFull(),
                         ]),
+                    // I ruoli li cambia solo chi amministra gli utenti: un admin di
+                    // gestore che modifica se stesso (update su se stesso e' concesso)
+                    // non deve potersi assegnare ruoli, super-admin compreso (#104).
                     'access' => Section::make('Access')
                         ->description('Roles decide which areas of the panel this user can open. Pick one or more.')
                         ->icon('heroicon-o-shield-check')
+                        ->visible(static fn (): bool => Role::mayManageRoles(Auth::user()))
                         ->schema([
                             CheckboxList::make('roles')
-                                ->relationship('roles', 'name')
-                                ->getOptionLabelFromRecordUsing(static fn (Model $record): string => \Modules\User\Models\Role::displayName(SafeStringCastAction::cast($record->getAttribute('name'))))
+                                ->relationship(
+                                    'roles',
+                                    'name',
+                                    static fn (Builder $query): Builder => Role::restrictAssignableBy($query, Auth::user()),
+                                )
+                                ->getOptionLabelFromRecordUsing(static fn (Model $record): string => Role::displayName(SafeStringCastAction::cast($record->getAttribute('name'))))
+                                // Il form e' controllato dal client: gli id inviati si
+                                // rivalidano sul server, come in AttachRoleAction.
+                                ->rule(static fn (): Closure => static function (string $attribute, mixed $value, Closure $fail): void {
+                                    $ids = is_array($value) ? array_values(array_filter($value, static fn (mixed $id): bool => is_int($id) || is_string($id))) : [];
+                                    $assignable = Role::restrictAssignableBy(Role::query(), Auth::user())
+                                        ->whereKey($ids)
+                                        ->count();
+                                    if ($assignable !== count($ids)) {
+                                        $fail('One or more selected roles cannot be assigned by your account.');
+                                    }
+                                })
                                 ->columns(['default' => 1, 'sm' => 2])
                                 ->bulkToggleable(),
                         ]),

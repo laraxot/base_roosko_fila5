@@ -3,7 +3,10 @@
 declare(strict_types=1);
 
 use Modules\Cms\Models\Conf;
+use Modules\Cms\Tests\TestCase;
 use PHPUnit\Framework\Assert;
+
+uses(TestCase::class);
 
 test('Conf model can be instantiated', function () {
     Assert::assertSame(Conf::class, (new Conf)::class);
@@ -30,5 +33,5 @@ test('Conf model uses Sushi trait', function () {
     $reflection = new ReflectionClass(Conf::class);
     $traits = $reflection->getTraitNames();
 
-    Assert::assertTrue(in_array(Sushi\Sushi::class, $traits));
+    Assert::assertTrue(in_array(Sushi\Sushi::class, $traits, true));
 });

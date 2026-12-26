@@ -24,22 +24,18 @@ related:
 - [Documentazione centrale](../../../../docs/README.md)
 - [Collegamenti documentazione](../../../docs/collegamenti-documentazione.md)
 - [README modulo User](./README.md)
-- [Convenzioni Path](./path-conventions.md)
+- [Convenzioni Path](wiki/reference/raccolta-funzionalita.md#path-conventions-d8d1cf82c2)
 - [Struttura moduli](../../../docs/architecture/modules-structure.md)
-- [Logout Page Fix](./logout-page-fix.md)
+- [Logout Page Fix](wiki/reference/raccolta-funzionalita.md#logout-page-fix-0fffb0797c)
 - [Documentazione centrale](../../../../docs/README.md)
 - [Collegamenti documentazione](../../../../docs/collegamenti-documentazione.md)
-<<<<<<< .merge_file_hMKt5Q
-- [README modulo User](./readme.md)
-=======
 - [README modulo User](./README.md)
->>>>>>> .merge_file_O3Fpwa
-- [Convenzioni Path](./path-conventions-user.md)
+- [Convenzioni Path](wiki/reference/raccolta-funzionalita.md#path-conventions-user-5f86453620)
 - [Struttura moduli](../../../../docs/architecture/modules-structure.md)
-- [Logout Page Fix](./logout-page-fix.md)
-- [Convenzioni Path](./path_conventions.md)
+- [Logout Page Fix](wiki/reference/raccolta-funzionalita.md#logout-page-fix-0fffb0797c)
+- [Convenzioni Path](wiki/reference/raccolta-funzionalita.md#path-conventions-a032c62c0f)
 - [Struttura moduli](../../../docs/architecture/modules-structure.md)
-- [Logout Page Fix](./logout_page_fix.md)
+- [Logout Page Fix](wiki/reference/raccolta-funzionalita.md#logout-page-fix-ad42a1ec73)
 
 ## Posizione Corretta
 Il file `logout.blade.php` deve essere posizionato in:

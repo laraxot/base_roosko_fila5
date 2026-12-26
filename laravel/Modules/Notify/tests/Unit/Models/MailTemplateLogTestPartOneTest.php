@@ -4,20 +4,6 @@ declare(strict_types=1);
 
 namespace Modules\Notify\Tests\Unit\Models;
 
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-
 use Modules\Notify\Models\MailTemplateLog;
 use Modules\Notify\Tests\TestCase;
 use Modules\Xot\Tests\XotBasePest;
@@ -83,15 +69,9 @@ describe('Mail Template Log PartOne', function (): void {
     test('_has_correct_casts', function (): void {
         $log = new MailTemplateLog;
 
+        // La tabella dei log non ha uuid ne' soft delete: solo i cast delle sue colonne
         $expectedCasts = [
             'id' => 'string',
-            'uuid' => 'string',
-            'created_at' => 'datetime',
-            'updated_at' => 'datetime',
-            'deleted_at' => 'datetime',
-            'updated_by' => 'string',
-            'created_by' => 'string',
-            'deleted_by' => 'string',
             'data' => 'array',
             'metadata' => 'array',
             'sent_at' => 'datetime',

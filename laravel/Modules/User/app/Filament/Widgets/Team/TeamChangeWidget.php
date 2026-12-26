@@ -13,6 +13,7 @@ use Livewire\Features\SupportRedirects\Redirector;
 use Modules\User\Contracts\HasTeamsContract;
 use Modules\User\Contracts\TeamContract;
 use Modules\User\Events\TeamSwitched;
+use Modules\Xot\Actions\View\GetViewByClassAction;
 use Modules\Xot\Contracts\UserContract;
 use Modules\Xot\Datas\XotData;
 use Modules\Xot\Filament\Widgets\XotBaseWidget;
@@ -26,8 +27,6 @@ use Webmozart\Assert\Assert;
 class TeamChangeWidget extends XotBaseWidget
 {
     protected static bool $isDiscovered = false;
-
-    protected string $view = 'user::filament.widgets.team.change';
 
     /** @var list<array{id: int|string, name: string}> */
     public array $teams = [];
@@ -98,7 +97,7 @@ class TeamChangeWidget extends XotBaseWidget
     public function render(): View
     {
         /** @var view-string $viewName */
-        $viewName = 'user::filament.widgets.team.change';
+        $viewName = app(GetViewByClassAction::class)->execute(self::class);
 
         if ($this->teams === []) {
             $viewName = 'ui::livewire.empty';

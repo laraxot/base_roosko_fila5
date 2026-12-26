@@ -20,8 +20,6 @@ class Logo extends XotBasePage
     /** @var array<string, mixed>|null */
     public ?array $logoData = [];
 
-    protected string $view = 'user::filament.clusters.appearance.pages.logo';
-
     protected static ?string $cluster = Appearance::class;
 
     protected static ?int $navigationSort = 1;

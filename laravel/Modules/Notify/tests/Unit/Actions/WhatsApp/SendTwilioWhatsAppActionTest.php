@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\Notify\Tests\Unit\Actions\WhatsApp;
 
 use Modules\Notify\Actions\WhatsApp\SendTwilioWhatsAppAction;
-use Modules\Notify\Contracts\WhatsAppProviderActionInterface;
+use Modules\Notify\Contracts\WhatsAppProviderActionContract;
 use Modules\Notify\Datas\WhatsAppData;
 use Modules\Notify\Tests\TestCase;
 use Modules\Xot\Tests\XotBasePest;
@@ -20,11 +20,11 @@ describe('SendTwilioWhatsAppAction', function () {
         Assert::assertTrue($reflection->isInstantiable());
     });
 
-    it('implements WhatsAppProviderActionInterface', function () {
+    it('implements WhatsAppProviderActionContract', function () {
         $reflection = new \ReflectionClass(SendTwilioWhatsAppAction::class);
         $interfaces = $reflection->getInterfaceNames();
 
-        Assert::assertContains(WhatsAppProviderActionInterface::class, $interfaces);
+        Assert::assertContains(WhatsAppProviderActionContract::class, $interfaces);
     });
 
     it('has execute method with correct signature', function () {
@@ -67,7 +67,7 @@ describe('SendTwilioWhatsAppAction', function () {
         $content = TestCase::notifyReflectionSource(new \ReflectionClass(SendTwilioWhatsAppAction::class));
 
         Assert::assertStringContainsString('declare(strict_types=1)', $content);
-        Assert::assertStringContainsString('use Modules\\Notify\\Contracts\\WhatsAppProviderActionInterface;', $content);
+        Assert::assertStringContainsString('use Modules\\Notify\\Contracts\\WhatsAppProviderActionContract;', $content);
         Assert::assertStringContainsString('use Modules\\Notify\\Datas\\WhatsAppData;', $content);
         Assert::assertStringContainsString('use Spatie\\QueueableAction\\QueueableAction;', $content);
     });
@@ -75,13 +75,6 @@ describe('SendTwilioWhatsAppAction', function () {
     it('uses QueueableAction trait', function () {
         $traits = class_uses(SendTwilioWhatsAppAction::class);
         Assert::assertArrayHasKey('Spatie\QueueableAction\QueueableAction', $traits);
-    });
-
-    it('has protected debug property', function () {
-        $reflection = new \ReflectionClass(SendTwilioWhatsAppAction::class);
-        $property = $reflection->getProperty('debug');
-
-        Assert::assertTrue($property->isProtected());
     });
 
     it('has protected timeout property', function () {

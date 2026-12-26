@@ -137,14 +137,14 @@ Tutti i modelli attivi hanno le factory corrispondenti.
 
 ### Documentazione Correlata
 - [CMS Architecture](./cms_architecture.md)
-- [Page Management](./page_management.md)
+- [Page Management](wiki/reference/raccolta-funzionalita-parte-d.md#page-management-0f78c59276)
 - [Menu System](./menu_system.md)
 - [SEO Optimization](./seo_optimization.md)
 
 ### Moduli Collegati
 - [SaluteOra Module](../../saluteora/docs/modelli_factory_seeder_analisi.md) - Contenuti medici
-- [User Module](../../User/docs/modelli_factory_seeder_analisi.md) - Pagine utente
-- [Lang Module](../../Lang/docs/modelli_factory_seeder_analisi.md) - Contenuti multilingua
+- [User Module](../../User/docs/wiki/reference/raccolta-strumenti.md#modelli-factory-seeder-analisi-c46c4fa77f) - Pagine utente
+- [Lang Module](../../Lang/docs/wiki/reference/raccolta-architettura.md#modelli-factory-seeder-analisi-c46c4fa77f) - Contenuti multilingua
 - [Media Module](../../Media/docs/modelli_factory_seeder_analisi.md) - Media contenuti
 
 *Ultimo aggiornamento: Gennaio 2025*

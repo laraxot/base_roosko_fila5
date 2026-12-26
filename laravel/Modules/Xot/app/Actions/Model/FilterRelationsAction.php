@@ -8,6 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Webmozart\Assert\Assert;
 
+/**
+ * Indicizza un elenco di relazioni Eloquent per nome breve del modello correlato.
+ */
 class FilterRelationsAction
 {
     /**

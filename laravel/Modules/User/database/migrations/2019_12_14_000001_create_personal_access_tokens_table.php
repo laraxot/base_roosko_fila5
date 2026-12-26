@@ -15,7 +15,8 @@ return new class extends XotBaseMigration
         $this->tableCreate(
             function (Blueprint $table) {
                 $table->uuid('id')->primary();
-                $table->morphs('tokenable');
+                // id utente UUID: tokenable_id stringa (vedi 2026_11_18_000001_update_personal_access_tokens_table)
+                $table->uuidMorphs('tokenable');
                 $table->string('name');
                 $table->string('token', 64)->unique();
                 $table->text('abilities')->nullable();

@@ -19,7 +19,8 @@ class CheckOtpExpiredRule implements ValidationRule
 
     public function __construct(
         private UserContract $user,
-    ) {}
+    ) {
+    }
 
     /**
      * Run the validation rule.
@@ -29,20 +30,31 @@ class CheckOtpExpiredRule implements ValidationRule
      */
     public function validate(string $_attribute, mixed $_value, \Closure $fail): void
     {
+        $expiresAt = $this->resolveExpiration();
+        if (! $expiresAt instanceof \DateTimeInterface || now()->greaterThan($expiresAt)) {
+            $fail($this->message);
+        }
+    }
+
+    /**
+     * La scadenza scritta da `SendOtpByUserAction` in `otp_expires_at`
+     * (module_quaeris_fila5#119). Per gli OTP inviati prima di quella colonna resta il calcolo
+     * di prima, `updated_at + otp_expiration_minutes`: approssimato, perche' qualunque update
+     * dell'utente sposta `updated_at`.
+     */
+    private function resolveExpiration(): ?\DateTimeInterface
+    {
+        $otpExpiresAt = $this->user->getAttribute('otp_expires_at');
+        if ($otpExpiresAt instanceof \DateTimeInterface) {
+            return $otpExpiresAt;
+        }
+
         $updatedAt = $this->user->getAttribute('updated_at');
         if (! $updatedAt instanceof Carbon) {
-            $fail($this->message);
-
-            return;
+            return null;
         }
 
-        $pwd_data = PasswordData::make();
-        $otpExpirationMinutes = $pwd_data->otp_expiration_minutes;
-        $otp_expires_at = $updatedAt->addMinutes($otpExpirationMinutes);
-
-        if (now()->greaterThan($otp_expires_at)) {
-            $fail($this->message);
-        }
+        return $updatedAt->copy()->addMinutes(PasswordData::make()->otp_expiration_minutes);
     }
 
     /**

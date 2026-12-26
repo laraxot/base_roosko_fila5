@@ -16,7 +16,8 @@ use function Laravel\Folio\render;
  * non autenticato si risponde 403 invece di reindirizzare a una rotta di login che qui potrebbe non esistere.
  *
  * Risposte: 403 se non autorizzato, 404 se il file non e' valido (fuori da storage/logs, non .log, inesistente),
- * altrimenti il file in streaming (BinaryFileResponse, letto a blocchi dal disco).
+ * altrimenti il file in streaming, mascherato PII riga per riga salvo disattivazione esplicita
+ * (DownloadLogFileAction / MaskLogPiiAction, #49).
  */
 render(function (Request $request) {
     abort_unless(app(AuthorizeLogAccessAction::class)->execute($request->user()), 403);

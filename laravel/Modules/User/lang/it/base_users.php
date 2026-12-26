@@ -9,9 +9,6 @@ return [
         ],
     ],
     'fields' => [
-        'id' => [
-            'label' => 'ID',
-        ],
         'name' => [
             'label' => 'Nome',
         ],
@@ -53,6 +50,9 @@ return [
         ],
         'updated_at' => [
             'label' => 'Modificato il',
+        ],
+        'id' => [
+            'label' => 'ID',
         ],
     ],
 ];

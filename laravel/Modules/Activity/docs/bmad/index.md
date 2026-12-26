@@ -1,4 +1,6 @@
 ---
+created: 2026-12-01
+updated: 2026-12-16
 title: Activity — indice BMAD
 type: index
 tags: [docs, bmad, activity]
@@ -10,12 +12,12 @@ qmd: "Activity indice BMAD documentazione"
 ## Canonico
 
 - [Indice del pack audit (00-index)](./00-index.md)
-- [Audit profondo](./audits/activity-audit.md)
+- [Audit profondo](../stories/0008-activity-audit.md)
 - [README BMAD](./README.md)
 - [Architettura](./architecture/)
 - [Brainstorming](./brainstorming/)
 - [Epiche](./epics/)
-- [Stories](./stories/)
+- [Stories](../stories/)
 - [Wiki del modulo](../wiki/)
 
 ## Legacy da consultare, non da estendere

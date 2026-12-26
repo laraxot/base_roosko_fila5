@@ -10,18 +10,24 @@ use Modules\Job\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 use Spatie\QueueableAction\QueueableAction;
 
-uses(\Modules\Job\Tests\TestCase::class);
+/*
+ * Le Action dello scheduler seguono la convenzione del progetto: istanziabili, `execute()`, `QueueableAction`.
+ * Il file era stato salvato su una sola riga con i marcatori di un merge irrisolto: PHPStan non riusciva a leggerlo.
+ */
+uses(TestCase::class);
 
-describe('Schedule Actions', function () {
-    it('GetActiveSchedulesAction uses QueueableAction and has execute method', function () {
+describe('Schedule Actions', function (): void {
+    it('GetActiveSchedulesAction uses QueueableAction and has execute method', function (): void {
         $reflection = new \ReflectionClass(GetActiveSchedulesAction::class);
+
         Assert::assertTrue($reflection->isInstantiable());
         Assert::assertTrue($reflection->hasMethod('execute'));
         Assert::assertContains(QueueableAction::class, $reflection->getTraitNames());
     });
 
-    it('ClearScheduleCacheAction uses QueueableAction and has execute method', function () {
+    it('ClearScheduleCacheAction uses QueueableAction and has execute method', function (): void {
         $reflection = new \ReflectionClass(ClearScheduleCacheAction::class);
+
         Assert::assertTrue($reflection->isInstantiable());
         Assert::assertTrue($reflection->hasMethod('execute'));
         Assert::assertContains(QueueableAction::class, $reflection->getTraitNames());

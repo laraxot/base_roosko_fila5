@@ -27,7 +27,7 @@ Su filesystem case-insensitive (Windows, macOS default), file con nomi che diffe
 
 ```
 ❌ ERRATO - Duplicati case-insensitive:
-- README.md e README.md
+- readme.md e readme.md
 - Activity.php e activity.php
 - listrecords.md e listrecords.md
 ```
@@ -53,7 +53,7 @@ Su filesystem case-insensitive (Windows, macOS default), file con nomi che diffe
 
 ```
 ✅ CORRETTO:
-- README.md (maiuscolo - convenzione universale)
+- readme.md (maiuscolo - convenzione universale)
 - roadmap.md (maiuscolo - convenzione universale)
 - CHANGELOG.md (maiuscolo - convenzione universale)
 - LICENSE.md (maiuscolo - convenzione universale)
@@ -103,7 +103,7 @@ find Modules -type f \( -name "*.php" -o -name "*.md" \) -exec bash -c '
 
 **Elimina il file che NON rispetta le convenzioni:**
 
-1. **README.md vs README.md** → Elimina `README.md`
+1. **readme.md vs readme.md** → Elimina `readme.md`
 2. **Activity.php vs activity.php** → Elimina `activity.php`
 3. **listrecords.md vs listrecords.md** → Elimina `listrecords.md`
 4. **roadmap.md vs roadmap.md** → Elimina `roadmap.md` (tranne se contiene info diverse)

@@ -8,6 +8,9 @@ use Illuminate\View\View;
 use Spatie\QueueableAction\QueueableAction;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
+/**
+ * Renderizza una `View` Laravel e delega la conversione a `Export\PdfByHtmlAction`.
+ */
 class PdfByViewAction
 {
     use QueueableAction;

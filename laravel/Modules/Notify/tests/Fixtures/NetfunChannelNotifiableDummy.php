@@ -29,9 +29,13 @@ final class NetfunChannelNotifiableDummy extends Model implements CanThemeNotifi
         return $this;
     }
 
-    public function sendEmailCallback(): void {}
+    public function sendEmailCallback(): void
+    {
+    }
 
-    public function sendSmsCallback(): void {}
+    public function sendSmsCallback(): void
+    {
+    }
 
     public function increase(string $what, array $data): void
     {

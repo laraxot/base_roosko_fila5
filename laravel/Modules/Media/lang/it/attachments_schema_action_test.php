@@ -6,12 +6,24 @@ return [
     'fields' => [
         'invoice' => [
             'tooltip' => '',
+            'label' => 'Invoice',
+            'placeholder' => '',
+            'helper_text' => '',
+            'description' => '',
         ],
         'contract' => [
             'tooltip' => '',
+            'label' => 'Contract',
+            'placeholder' => '',
+            'helper_text' => '',
+            'description' => '',
         ],
         'receipt' => [
             'tooltip' => '',
+            'label' => 'Receipt',
+            'placeholder' => '',
+            'helper_text' => '',
+            'description' => '',
         ],
     ],
     'label' => 'Attachments Schema Action Test',

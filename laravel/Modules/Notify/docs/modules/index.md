@@ -4,7 +4,7 @@ type: index
 tags: [notify, docs, modules]
 module: Notify
 created: 2026-07-20
-updated: 2026-07-20
+updated: 2026-11-23
 qmd: "notify documentazione modules index 📦 moduli del sistema index readme frontmatter qmd search"
 issues:
   - "https://github.com/laraxot/module_notify_fila5/issues/56"
@@ -13,15 +13,9 @@ discussions:
 related:
   - ../README.md
   - ../wiki/index.md
-<<<<<<< .merge_file_RAJMeP
-  - ../notifications/readme.md
-  - ../integrations/readme.md
-  - ../templates/readme.md
-=======
   - ../notifications/README.md
   - ../integrations/README.md
   - ../templates/README.md
->>>>>>> .merge_file_x1hdFm
 ---
 # 📦 Moduli del Sistema
 
@@ -44,7 +38,7 @@ related:
 **Path**: `Modules/Fixcity/`  
 **Responsabilità**: Core della piattaforma di segnalazioni  
 **Status**: ✅ Attivo - Modulo principale  
-**Docs**: [📖 Fixcity Docs](../../Modules/Fixcity/docs/links.md)
+**Docs**: [📖 Fixcity Docs](../../../Gdpr/docs/links-2.md)
 
 - Gestione segnalazioni cittadini
 - Workflow amministrativo
@@ -282,8 +276,8 @@ docs/
 ## 🔗 Collegamenti Principali
 
 - [Analisi PHPStan](../phpstan.md)
-- [Contratti del Sistema](../contracts.md)
-- [Modelli di Dominio](../models.md)
+- [Contratti del Sistema](../wiki/reference/raccolta-architettura.md#contracts-6a37823011)
+- [Modelli di Dominio](../wiki/reference/raccolta-architettura.md#models-cb88311801)
 - [Temi e Frontend](../themes/index.md)
 
 ---

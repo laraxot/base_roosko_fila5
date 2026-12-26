@@ -25,7 +25,7 @@ use Modules\User\Actions\Auth\BuildActiveUserProviderAction;
 use Modules\User\Actions\Auth\BuildApiLoginLimitAction;
 use Modules\User\Actions\Auth\BuildPasswordResetUrlAction;
 use Modules\User\Actions\Auth\EnsureResetPasswordMailTemplateAction;
-use Modules\User\Actions\Auth\ResolveNotifiableEmailAction;
+use Modules\User\Actions\Auth\GetNotifiableEmailAction;
 use Modules\User\Datas\PasswordData;
 use Modules\User\Models\BaseUser;
 use Modules\User\Models\Policies\UserPolicy;
@@ -57,37 +57,49 @@ class UserServiceProvider extends XotBaseServiceProvider
     public function register(): void
     {
         parent::register();
+        $this->registerSocialiteConfig();
         $this->registerActiveUserProvider();
         // $this->registerTeamModelBindings();
     }
 
+    /*
+     * Retention dei log di accesso e di attivita' (REQ-27, module_quaeris_fila5#165):
+     * sta in `laravel/routes/console.php`, non qui.
+     *
+     * Qui c'era un `registerRetentionSchedules()` che schedulava gli stessi due comandi,
+     * `model:prune` su `AuthenticationLog` e `activitylog:clean`, chiamato da `boot()`.
+     * Erano quindi schedulati **due volte**, e la copia che stava qui era quella rotta:
+     *
+     * - `activitylog:clean` senza `['--force' => true]`. Il comando di Spatie chiede
+     *   conferma, e dallo scheduler non c'e' nessuno che risponda: non cancellava niente
+     *   e scriveva la domanda in `storage/logs/activitylog-clean.log`. La retention che
+     *   la issue chiedeva non era attiva, pur sembrando configurata.
+     * - senza `onOneServer()`: su piu' di un server lo stesso prune girava N volte.
+     * - il commento accanto diceva «solo se il comando e' registrato nel progetto», ma
+     *   nel codice non c'era alcuna condizione del genere.
+     *
+     * La versione in `routes/console.php` ha `--force`, `onOneServer()` e orari fissi
+     * (04:00 e 04:15), e quella e' la sola che resta.
+     *
+     * Per un altro progetto che monti questo modulo: la retention va schedulata nel suo
+     * `routes/console.php`. Non si rimette qui, perche' un modulo che schedula da se'
+     * non si puo' disattivare dall'applicazione che lo usa, e qualunque host che abbia
+     * gia' la propria riga si ritroverebbe di nuovo il doppione.
+     */
     public function registerMailsNotification(): void
     {
         // Vendor contract: toMailUsing callback receives mixed $notifiable.
         ResetPassword::toMailUsing(function (mixed $notifiable, string $token): SpatieEmail {
-            /*
-             * return (new MailMessage)
-             * ->template('user::notifications.email')
-             * ->subject(__('user::reset_password.password_reset_subject'))
-             * ->line(__('user::reset_password.password_cause_of_email'))
-             * ->action(__('user::reset_password.reset_password'), url(route('password.reset', $token, false)))
-             * ->line(__('user::reset_password.password_if_not_requested'))
-             * ->line(__('user::reset_password.thank_you_for_using_app'))
-             * ->salutation(__('user::reset_password.regards'));
-             */
             Assert::isInstanceOf($notifiable, Model::class);
-            // Il template `reset-password` non e' seminato: SpatieEmail lo creerebbe con il testo di registrazione (DCP-285, D-05).
             app(EnsureResetPasswordMailTemplateAction::class)->execute();
             $email = new SpatieEmail($notifiable, EnsureResetPasswordMailTemplateAction::SLUG);
-            $emailAddress = app(ResolveNotifiableEmailAction::class)->execute($notifiable);
+            $emailAddress = app(GetNotifiableEmailAction::class)->execute($notifiable);
             $email->mergeData([
                 'token' => $token,
-                // Radice da `app.url`, non dall'header Host della richiesta (SEC-007); email precompilata nella pagina.
                 'reset_password_url' => app(BuildPasswordResetUrlAction::class)->execute($token, $emailAddress),
             ]);
 
             if ($emailAddress === null) {
-                // Un reset password senza destinatario non arriva a nessuno: va registrato per trovare il modello senza email.
                 Log::error('SpatieEmail: Destinatario email non trovato', [
                     'notifiable_class' => $notifiable::class,
                     'notifiable_id' => $notifiable->id ?? 'unknown',
@@ -101,20 +113,6 @@ class UserServiceProvider extends XotBaseServiceProvider
             return $email;
         });
 
-        /*
-         * $salutation = __('user::verify_email.salutation', ['app_name' => $app_name]);
-         * VerifyEmail::toMailUsing(function (object $notifiable, string $url) use ($salutation): MailMessage {
-         * return (new MailMessage)
-         * ->template('user::notifications.email')
-         * ->subject(__('user::verify_email.subject'))
-         * ->greeting(__('user::verify_email.greeting'))
-         * ->line(__('user::verify_email.line1'))
-         * ->action(__('user::verify_email.action'), $url)
-         * ->line(__('user::verify_email.line2'))
-         * ->salutation($salutation);
-         * });
-         */
-        // Vendor contract: toMailUsing callback receives mixed $notifiable.
         VerifyEmail::toMailUsing(function (mixed $notifiable, string $url): SpatieEmail {
             Assert::isInstanceOf($notifiable, Model::class);
             $email = new SpatieEmail($notifiable, 'verify-email');
@@ -122,7 +120,7 @@ class UserServiceProvider extends XotBaseServiceProvider
                 'verification_url' => $url,
             ]);
 
-            $emailAddress = app(ResolveNotifiableEmailAction::class)->execute($notifiable);
+            $emailAddress = app(GetNotifiableEmailAction::class)->execute($notifiable);
 
             if ($emailAddress !== null) {
                 $email->to($emailAddress);
@@ -132,11 +130,6 @@ class UserServiceProvider extends XotBaseServiceProvider
         });
     }
 
-    /**
-     * Accesso a Pulse solo al super-admin (SEC-010). Il percorso si cambia con `PULSE_PATH` (config/pulse.php): una `Config::set`
-     * a runtime arriva dopo la registrazione della route e non ha effetto. La gate predefinita del pacchetto ammette tutti in
-     * ambiente `local`, ospiti compresi, e viene definita in `boot()` di Pulse: si ridefinisce a fine avvio, dopo tutti i provider.
-     */
     public function registerPulse(): void
     {
         $this->app->booted(static function (): void {
@@ -154,14 +147,20 @@ class UserServiceProvider extends XotBaseServiceProvider
     }
 
     /**
-     * Sostituisce il driver `eloquent` dei provider utenti con quello che esclude gli account cancellati (SEC-05).
-     * Il driver custom ha la precedenza su quello del framework (`AuthManager::createUserProvider`), quindi vale per ogni
-     * `config/<tenant>/auth.php` e per la guard `api` di Passport. Dettagli in {@see BuildActiveUserProviderAction}.
+     * `config('socialite.*')` (allowlist domini, registrazione, ruolo minimo SSO) letto dalle Action Socialite.
+     *
+     * Sta qui e non in SocialiteServiceProvider: quello eredita DeferrableProvider da Laravel Socialite e
+     * viene caricato solo quando si risolve la Factory, cioe' dopo che le Action hanno gia' letto il config
+     * (risultato: `socialite.default_role` null e utente SSO senza ruoli). Xot carica lo stesso file anche
+     * come `user.socialite.*`.
      */
+    protected function registerSocialiteConfig(): void
+    {
+        $this->mergeConfigFrom(__DIR__.'/../../config/socialite.php', 'socialite');
+    }
+
     protected function registerActiveUserProvider(): void
     {
-        // In register(), non in boot(): se un altro modulo risolve una guard durante il proprio boot, AuthManager la
-        // tiene in cache con il provider di serie e gli account cancellati entrerebbero ancora (revisione 2026-11-10).
         $install = static function (AuthManager $auth): void {
             $auth->provider('eloquent', static function (Application $app, array $config): EloquentUserProvider {
                 $model = $config['model'] ?? null;
@@ -171,7 +170,6 @@ class UserServiceProvider extends XotBaseServiceProvider
 
                 return app(BuildActiveUserProviderAction::class)->execute($hasher, $model);
             });
-            // Guard gia' create con il provider di serie: le ricrea al prossimo uso.
             $auth->forgetGuards();
         };
 
@@ -190,36 +188,18 @@ class UserServiceProvider extends XotBaseServiceProvider
         });
     }
 
-    /**
-     * Limiter nominato `user-login` per `POST /api/user/login` (D-08, DCP-282): soglie e messaggio in {@see BuildApiLoginLimitAction}.
-     */
     protected function registerApiLoginRateLimiter(): void
     {
         RateLimiter::for('user-login', static fn (Request $request): Limit => app(BuildApiLoginLimitAction::class)->execute($request));
     }
 
-    /**
-     * Registra i widget Livewire auth per le viste Blade/Folio.
-     * In Livewire v4, i componenti si auto-scoprono dal namespace Livewire.
-     * Se necessario registrare manualmente, usare Livewire::component(name, class).
-     * I widget qui sono usati via @livewire(Class::class) nelle view, che funziona con auto-discovery.
-     */
     protected function registerLivewireAuthWidgets(): void
     {
-        // Livewire v4 auto-discovers components from configured namespaces
-        // Manual registration with Livewire::component() would be needed only for non-standard paths
-        // The widgets (LoginWidget, RegisterWidget, etc.) are auto-discovered
+        // Livewire v4 auto-discovers components
     }
 
-    /**
-     * Register policies (excluding OAuth ones which are handled by PassportServiceProvider).
-     */
     protected function registerPolicies(): void
     {
-        // OAuth policies are handled by PassportServiceProvider.
-        // La scoperta automatica trova UserPolicy solo per Modules\User\Models\User: la classe di autenticazione reale
-        // (es. Modules\Fixcity\Models\User) non ne aveva nessuna e Filament, senza policy, consente tutto. Gate::policy
-        // vale anche per le sottoclassi (DCP-285, D-06).
         Gate::policy(BaseUser::class, UserPolicy::class);
     }
 }

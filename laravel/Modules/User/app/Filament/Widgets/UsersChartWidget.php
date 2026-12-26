@@ -6,7 +6,7 @@ namespace Modules\User\Filament\Widgets;
 
 use Flowframe\Trend\Trend;
 use Illuminate\Support\Carbon;
-use Modules\User\Models\AuthenticationLog;
+use Modules\User\Actions\Activity\ScopeAuthenticationLogsToViewerAction;
 use Modules\Xot\Filament\Widgets\XotBaseChartWidget;
 use Webmozart\Assert\Assert;
 
@@ -64,8 +64,17 @@ final class UsersChartWidget extends XotBaseChartWidget
             return [];
         }
 
+        // `Trend::query()` e non `Trend::model()`: il secondo parte da `AuthenticationLog::query()`
+        // nuda e conta gli accessi di **tutti** i gestori. Il grafico e' in un pannello che un
+        // gestore apre, e il numero di accessi giornalieri degli altri gestori non e' fra le
+        // «informazioni aggregate espressamente previste» di REQ-17 — e' il volume di attivita'
+        // di un concorrente. Stessa restrizione della tabella e della risorsa
+        // (module_quaeris_fila5#165, #76).
         // Limitare a massimo 1000 record per evitare problemi di memoria
-        $data = Trend::model(AuthenticationLog::class)
+        // Solo gli accessi che chi guarda puo' vedere (module_quaeris_fila5#165): lo stesso filtro
+        // di RecentLoginsWidget. `Trend::query()` e non `Trend::model()`, perche' il secondo riparte
+        // dal model e butta via la restrizione.
+        $data = Trend::query(app(ScopeAuthenticationLogsToViewerAction::class)->execute())
             ->dateColumn('login_at')
             ->between(
                 start: $startDate,

@@ -11,31 +11,35 @@ use Modules\User\Database\Factories\UserFactory;
 use Modules\User\Models\User;
 
 /**
- * Helper Pest/PHPStan — modulo Activity.
+ * Helper Pest/PHPStan — modulo Activity. Caricato da composer (autoload-dev.files): il tests/Pest.php del
+ * modulo non viene letto da Pest. Le funzioni hanno la guardia function_exists (PestHelpers.php e' una copia storica).
  *
  * @see Modules/Platform/tests/PestHelpers.php
  */
+if (! function_exists('activityCreateUser')) {
+    /**
+     * @param  array<string, mixed>  $attributes
+     */
+    function activityCreateUser(array $attributes = []): User
+    {
+        $user = UserFactory::new()->createOne($attributes);
+        assert($user instanceof UserContract);
 
-/**
- * @param  array<string, mixed>  $attributes
- */
-function activityCreateUser(array $attributes = []): User
-{
-    $user = UserFactory::new()->createOne($attributes);
-    assert($user instanceof UserContract);
-
-    return $user;
+        return $user;
+    }
 }
 
-/**
- * @param  array<string, mixed>  $attributes
- */
-function activityCreateActivity(array $attributes = []): Activity
-{
-    $activity = ActivityFactory::new()->createOne($attributes);
-    assert($activity instanceof Activity);
+if (! function_exists('activityCreateActivity')) {
+    /**
+     * @param  array<string, mixed>  $attributes
+     */
+    function activityCreateActivity(array $attributes = []): Activity
+    {
+        $activity = ActivityFactory::new()->createOne($attributes);
+        assert($activity instanceof Activity);
 
-    return $activity;
+        return $activity;
+    }
 }
 
 // Anche in Modules/User/tests/Helpers.php: tests/Pest.php li carica entrambi.

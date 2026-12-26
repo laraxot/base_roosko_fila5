@@ -10,12 +10,12 @@ discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
 related:
   - "./architecture-rules.md"
   - "./architecture.md"
-  - "./component-registration.md"
-  - "./readme.md"
+  - "../wiki/reference/raccolta-interfaccia.md#component-registration-1cce033f7f"
+  - "./README.md"
   - "./structure.md"
-  - "./testing-structure.md"
-  - "./user-gdpr-decoupling.md"
-  - "./user-gdpr-oupling.md"
+  - "../wiki/reference/raccolta-verifiche.md#testing-structure-1b52fe3671"
+  - "../wiki/reference/raccolta-strumenti.md#user-gdpr-decoupling-ee07f8444a"
+  - "../wiki/reference/raccolta-strumenti.md#user-gdpr-oupling-ca9c0ade92"
 ---
 
 # Struttura delle Blade di Autenticazione con Volt

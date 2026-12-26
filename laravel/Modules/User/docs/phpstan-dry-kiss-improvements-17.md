@@ -226,7 +226,7 @@ When creating new models in User module:
 
 ## Related Documentation
 
-- [Model Inheritance Rules](./model-inheritance-rules.md)
+- [Model Inheritance Rules](wiki/reference/raccolta-strumenti.md#model-inheritance-rules-d0b6f34963)
 - [PHPStan Level 10 Full Analysis (Xot Module)](../../Xot/docs/phpstan-level-10-dry-kiss-analysis-2025-10-17.md)
 - [DRY/KISS Model Refactoring 2025-10-15](../../Xot/docs/dry-kiss-model-refactoring-2025-10-15.md)
 

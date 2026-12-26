@@ -11,6 +11,9 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Elenca le viste `.blade.php` che stanno nella stessa cartella della vista indicata, inclusa la vista stessa.
+ */
 class GetViewsSiblingsAndSelfAction
 {
     use QueueableAction;

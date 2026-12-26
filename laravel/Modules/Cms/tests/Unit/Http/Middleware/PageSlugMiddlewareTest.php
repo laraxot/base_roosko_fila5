@@ -8,8 +8,12 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Route;
 use Mockery\MockInterface;
 use Modules\Cms\Http\Middleware\PageSlugMiddleware;
+use Modules\Cms\Models\Page;
+use Modules\Cms\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 use Symfony\Component\HttpFoundation\Response;
+
+uses(TestCase::class);
 
 /**
  * @param  array<int, mixed>  $args
@@ -31,6 +35,27 @@ function setProtected(object $object, string $property, mixed $value): void
     $target->setValue($object, $value);
 }
 
+/**
+ * Middleware che conosce solo le pagine CMS indicate: il test non dipende dai contenuti di un tema o di un altro progetto.
+ *
+ * @param  list<string>  $slugs
+ */
+function pageSlugMiddlewareWithPages(array $slugs): PageSlugMiddleware
+{
+    return new class($slugs) extends PageSlugMiddleware
+    {
+        /**
+         * @param  list<string>  $slugs
+         */
+        public function __construct(private readonly array $slugs) {}
+
+        protected function findPageBySlug(string $slug): ?Page
+        {
+            return \in_array($slug, $this->slugs, true) ? new Page : null;
+        }
+    };
+}
+
 test('handle returns next response when cms page slug cannot be resolved', function (): void {
     $request = Request::create('/test', 'GET');
     $middleware = new PageSlugMiddleware;
@@ -40,10 +65,10 @@ test('handle returns next response when cms page slug cannot be resolved', funct
     Assert::assertSame(200, $response->getStatusCode());
 
     Assert::assertSame('ok', $response->getContent());
-});
+})->group('CMS-PAGE-SLUG-INV-5');
 
 test('resolveCmsPageSlug prefers folio route name when it matches a cms page', function (): void {
-    $middleware = new PageSlugMiddleware;
+    $middleware = pageSlugMiddlewareWithPages(['tickets.create']);
     $request = Request::create('/it/tickets/create', 'GET');
     $request->setRouteResolver(static function () use ($request) {
         return new Route(['GET'], '/it/tickets/create', static fn (): string => 'ok')
@@ -57,7 +82,7 @@ test('resolveCmsPageSlug prefers folio route name when it matches a cms page', f
 });
 
 test('resolveCmsPageSlug builds container0.slug0 for nested folio pages', function (): void {
-    $middleware = new PageSlugMiddleware;
+    $middleware = pageSlugMiddlewareWithPages(['tickets.view']);
     $request = Request::create('/it/tickets/foo', 'GET');
     $request->setRouteResolver(static function () use ($request) {
         $route = new Route(['GET'], '/it/{container0}/{slug0}', static fn (): string => 'ok');
@@ -83,7 +108,7 @@ test('handle wraps non-response next value into 500 response when slug is not a 
     Assert::assertSame(500, $response->getStatusCode());
 
     Assert::assertSame('Internal Server Error', $response->getContent());
-});
+})->group('CMS-PAGE-SLUG-INV-9');
 
 test('parseMiddleware splits name and parameters', function (): void {
     $middleware = new PageSlugMiddleware;
@@ -125,7 +150,7 @@ test('executeMiddlewareChain returns 500 when final closure does not return resp
     Assert::assertSame(500, $response->getStatusCode());
 
     Assert::assertSame('Internal Server Error', $response->getContent());
-});
+})->group('CMS-PAGE-SLUG-INV-9');
 
 test('executeMiddlewareChain treats the web group as already applied by the folio stack', function (): void {
     $middleware = new PageSlugMiddleware;
@@ -139,7 +164,7 @@ test('executeMiddlewareChain treats the web group as already applied by the foli
 
     Assert::assertSame(200, $response->getStatusCode());
     Assert::assertSame('reached', $response->getContent());
-});
+})->group('CMS-PAGE-SLUG-INV-5');
 
 test('executeMiddlewareChain refuses an unresolvable middleware name with a clear message', function (): void {
     $middleware = new PageSlugMiddleware;
@@ -154,4 +179,24 @@ test('executeMiddlewareChain refuses an unresolvable middleware name with a clea
         ['auht'],
         fn (Request $req): Response => new Response('must not be reached', 200),
     ]))->toThrow(InvalidArgumentException::class, "'auht'");
+})->group('CMS-PAGE-SLUG-INV-2');
+
+test('resolveCmsPageSlug resolves one-segment folio pages so their middleware applies', function (): void {
+    // /it/{container0}: la pagina e' '{c}.index' oppure '{c}'. Prima nessun candidato: l'auth di
+    // pagine come /it/profile non veniva applicato e si aprivano da ospite.
+    $middleware = pageSlugMiddlewareWithPages(['profile', 'predicts', 'predicts.index']);
+
+    foreach (['profile' => 'profile', 'predicts' => 'predicts.index'] as $container0 => $expected) {
+        $request = Request::create('/it/'.$container0, 'GET');
+        $request->setRouteResolver(static function () use ($request, $container0) {
+            $route = new Route(['GET'], '/it/{container0}', static fn (): string => 'ok');
+            $route->name('container0.index');
+            $route->bind($request);
+            $route->setParameter('container0', $container0);
+
+            return $route;
+        });
+
+        Assert::assertSame($expected, invokeProtected($middleware, 'resolveCmsPageSlug', [$request]));
+    }
 });

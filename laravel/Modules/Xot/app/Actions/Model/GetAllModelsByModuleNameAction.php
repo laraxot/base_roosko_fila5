@@ -12,6 +12,9 @@ use Illuminate\Support\Str;
 use Nwidart\Modules\Facades\Module;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Elenca le classi modello di un modulo leggendo `app/Models`.
+ */
 class GetAllModelsByModuleNameAction
 {
     use QueueableAction;

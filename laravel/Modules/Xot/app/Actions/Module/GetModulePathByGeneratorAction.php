@@ -8,6 +8,10 @@ use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\File;
 use Nwidart\Modules\Exceptions\ModuleNotFoundException;
 
+/**
+ * Restituisce il percorso di una cartella di un modulo, risolto dalla chiave
+ * `modules.paths.generator.{generatorPath}.path` della configurazione nwidart.
+ */
 class GetModulePathByGeneratorAction
 {
     public function execute(string $moduleName, string $generatorPath): string

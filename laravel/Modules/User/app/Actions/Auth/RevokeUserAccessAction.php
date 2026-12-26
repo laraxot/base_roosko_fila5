@@ -17,6 +17,10 @@ use Spatie\QueueableAction\QueueableAction;
  * con `deleted_at` valorizzato; qui si revocano anche i token, cosi' restano inutilizzabili anche se `deleted_at` venisse azzerato
  * (ripristino da back office) e il registro dei token dice il vero. Le sessioni web aperte su altri dispositivi cadono alla richiesta
  * successiva, perche' il provider non trova piu' l'utente.
+ *
+ * @see docs/contracts/oauth-client-e-token.md
+ *
+ * @contract docs/contracts/oauth-client-e-token.md
  */
 final class RevokeUserAccessAction
 {
@@ -48,9 +52,15 @@ final class RevokeUserAccessAction
 
         // getRememberToken() casts a NULL column to '', never null. Come SessionGuard::cycleRememberToken (logout) si ruota il token
         // invece di azzerarlo: setRememberToken() accetta solo stringhe e il vecchio cookie "ricordami" smette di valere allo stesso modo.
+        // Si scrive SOLO la colonna del token, senza save(): questa Action gira anche dentro l'evento `updated` di BaseUser
+        // (disattivazione), dove l'originale non e' ancora sincronizzato; un save() annidato ri-salverebbe `is_active` come
+        // cambiato, rilancerebbe `updated` e quindi questa Action, all'infinito (memoria esaurita). Evita anche di salvare per
+        // sbaglio altre modifiche non ancora salvate sul modello.
         if ($user->getRememberToken() !== '') {
+            $column = $user->getRememberTokenName();
             $user->setRememberToken(Str::random(60));
-            $user->save();
+            $user->newQueryWithoutScopes()->whereKey($user->getKey())->update([$column => $user->getRememberToken()]);
+            $user->syncOriginalAttribute($column);
         }
 
         return \count($tokenIds);

@@ -66,7 +66,7 @@
                         'indigo' => 'group-hover:border-indigo-600',
                         default => 'group-hover:border-[#1E5A96]',
                     };
-                @php
+                @endphp
                 
                 <article class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border-2 border-gray-100 {{ $borderColor }} group">
                     @if(!empty($article['image']))

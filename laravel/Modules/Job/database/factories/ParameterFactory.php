@@ -27,7 +27,7 @@ class ParameterFactory extends Factory
     {
         return [
             // 'id' => $this->faker->randomNumber(5, false),
-            'name' => fake()->name,
+            'name' => fake()->randomElement(['Parametro Test Uno', 'Parametro Test Due']),
             'value' => fake()->word,
         ];
     }

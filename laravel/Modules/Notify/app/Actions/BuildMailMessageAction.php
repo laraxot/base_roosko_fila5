@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Notify\Actions;
 
+use Exception;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Messages\MailMessage;
 use Modules\Notify\Actions\NotifyTheme\Get;
@@ -13,6 +14,11 @@ use Spatie\QueueableAction\QueueableAction;
 
 use function Safe\mb_convert_encoding;
 
+/**
+ * @see docs/contracts/build-mail-message-action.md
+ *
+ * @contract docs/contracts/build-mail-message-action.md
+ */
 class BuildMailMessageAction
 {
     use QueueableAction;
@@ -34,11 +40,17 @@ class BuildMailMessageAction
 
         /** @var NotifyThemeData $theme */
         $theme = app(Get::class)->execute($name, $type, $view_params);
-        /** @var view-string $view_html */
         $view_html = 'notify::email';
-        // dddx([$theme, $view_params]);
-        /** @var string $fromAddress */
-        $fromAddress = $theme->view_params['from_email'] ?? $theme->from_email;
+        // Senza questo fallback il mittente puo' essere null (NotifyThemeData::$from_email e'
+        // ?string e view_params puo' non avere la chiave), e MailMessage::from() vuole una string:
+        // l'annotazione @var string che c'era prima nascondeva il caso a PHPStan, lasciando
+        // passare un TypeError a runtime. Se manca anche mail.from.address e' un errore di
+        // configurazione, e va detto qui invece di arrivare rotto a Symfony Mailer.
+        $fromAddressCandidate = $theme->view_params['from_email'] ?? $theme->from_email ?? config('mail.from.address');
+        if (! is_string($fromAddressCandidate) || $fromAddressCandidate === '') {
+            throw new Exception('Mittente email assente: valorizzare from_email sul tema "'.$name.'" oppure mail.from.address');
+        }
+        $fromAddress = $fromAddressCandidate;
         /** @var string|null $fromName */
         $fromName = $theme->view_params['from'] ?? $theme->from;
         /** @var string $subject */

@@ -12,6 +12,16 @@ $labels = [
     'use_location' => __('geo::coordinate-picker.use_my_location'),
     'locating' => __('geo::coordinate-picker.locating'),
     'location_unavailable' => __('geo::coordinate-picker.location_unavailable'),
+    'location_approximate' => __('geo::coordinate-picker.location_approximate'),
+
+    'location_off' => __('geo::coordinate-picker.location_off'),
+
+    'location_timeout' => __('geo::coordinate-picker.location_timeout'),
+
+    'location_in_app' => __('geo::coordinate-picker.location_in_app'),
+
+    'location_blocked_app' => __('geo::coordinate-picker.location_blocked_app'),
+    'geo_blocked' => __('geo::coordinate-picker.location_blocked'),
     'search' => __('geo::coordinate-picker.search'),
     'search_placeholder' => __('geo::coordinate-picker.search_placeholder'),
     'close_search' => __('geo::coordinate-picker.close_search'),

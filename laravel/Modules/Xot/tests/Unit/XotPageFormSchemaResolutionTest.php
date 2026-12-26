@@ -26,7 +26,6 @@ test('senza override getFormSchema restituisce schema vuoto', function (): void 
     {
         protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-document';
 
-        protected string $view = 'xot::filament.pages.base';
     };
 
     $method = new ReflectionMethod($fixture, 'resolveFormSchemaForXotPage');

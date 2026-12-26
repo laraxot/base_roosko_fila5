@@ -3,7 +3,7 @@ title: "database seeding"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "database seeding"
 issues: []
 discussions: []
@@ -233,12 +233,8 @@ php bashscripts/database/seeding/<nome progetto>-1000-records.php
 
 ## Collegamenti e Riferimenti
 
-<<<<<<< .merge_file_SCvxux
-- [README BashScripts](../bashscripts/readme.md)
-=======
-- [README BashScripts](../bashscripts/README.md)
->>>>>>> .merge_file_jvsHGC
-- [Quick Start Seeding](../bashscripts/database/seeding/quick_start.md)
+- [README BashScripts](../../../../bashscripts/README.md)
+- [Quick Start Seeding](wiki/reference/raccolta-architettura.md#quick-start-767ada09cf)
 - [Documentazione Modulo <nome progetto>](../laravel/Modules/<nome progetto>/docs/)
 - [Documentazione Modulo <nome modulo>](../laravel/Modules/<nome modulo>/docs/)
 - [Documentazione Modulo <nome progetto>](../laravel/Modules/<nome progetto>/docs/)

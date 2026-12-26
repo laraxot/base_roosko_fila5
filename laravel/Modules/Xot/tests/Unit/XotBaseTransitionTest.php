@@ -48,7 +48,9 @@ describe('XotBaseTransition', function (): void {
         {
             public static string $name = 'test_transition';
 
-            public function sendRecipientNotification(RecordNotificationData $recipient, array $data): void {}
+            public function sendRecipientNotification(RecordNotificationData $recipient, array $data): void
+            {
+            }
         };
 
         $transition->sendNotifications();
@@ -97,7 +99,9 @@ describe('XotBaseTransition', function (): void {
                 ];
             }
 
-            public function sendRecipientNotification(RecordNotificationData $recipient, array $data): void {}
+            public function sendRecipientNotification(RecordNotificationData $recipient, array $data): void
+            {
+            }
         };
 
         $transition->sendNotifications();

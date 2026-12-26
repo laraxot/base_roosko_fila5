@@ -19,5 +19,6 @@ final class FilteredLogEntriesData extends Data
     public function __construct(
         public readonly array $entries,
         public readonly int $total,
-    ) {}
+    ) {
+    }
 }

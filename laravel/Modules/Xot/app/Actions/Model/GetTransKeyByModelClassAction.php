@@ -7,6 +7,9 @@ namespace Modules\Xot\Actions\Model;
 use Illuminate\Support\Str;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Costruisce la chiave di traduzione `modulo::chiave-kebab` da un FQCN di modello.
+ */
 class GetTransKeyByModelClassAction
 {
     use QueueableAction;

@@ -19,16 +19,19 @@ uses(TestCase::class);
 
 describe('Auth Components Tests', function (): void {
     test('auth components exist and work correctly', function (): void {
-        // Test existing auth components
-        expect(View::exists('components.auth-session-status'))->toBeTrue();
+        // componenti del modulo: devono esserci in ogni progetto
         expect(View::exists('user::components.auth-header'))->toBeTrue();
         expect(View::exists('user::components.auth-session-status'))->toBeTrue();
+        // copia nell'app (resources/views/components): solo nei progetti che la pubblicano
+        skipUnlessView('components.auth-session-status');
+        expect(View::exists('components.auth-session-status'))->toBeTrue();
     });
 
     test('auth layout components exist and work correctly', function (): void {
-        // Test auth layout components that actually exist
-        expect(View::exists('components.layouts.auth'))->toBeTrue();
         expect(View::exists('user::layouts.auth'))->toBeTrue();
+        // layout dell'app: solo nei progetti che lo hanno
+        skipUnlessView('components.layouts.auth');
+        expect(View::exists('components.layouts.auth'))->toBeTrue();
     });
 
     test('login page loads correctly', function (): void {
@@ -44,7 +47,8 @@ describe('Auth Components Tests', function (): void {
     });
 
     test('auth-session-status component renders correctly', function (): void {
-        // Test the existing auth-session-status component rendering
+        // Copia del componente nell'app: solo nei progetti che la pubblicano
+        skipUnlessView('components.auth-session-status');
         /** @var view-string $view */
         $view = 'components.auth-session-status';
         $html = View::make($view, ['status' => 'Test status'])->render();

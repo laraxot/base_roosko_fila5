@@ -8,6 +8,10 @@ use Modules\Gdpr\Tests\TestCase;
 
 uses(TestCase::class);
 
+beforeEach(function (): void {
+    config(['auth.registration_enabled' => true]);
+});
+
 it('can render registration page', function (): void {
     $response = gdprGet('/en/auth/register');
     $response->assertStatus(200);

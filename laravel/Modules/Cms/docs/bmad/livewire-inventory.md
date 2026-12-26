@@ -11,11 +11,11 @@ module: Cms
 status: approved
 track: campaign
 related:
-  - ./livewire-widget-conversion.md
-  - ./livewire-widget-project-context.md
-  - ./livewire-widget-decision-log.md
-  - ./livewire-widget-epics.md
-  - ../stories/12.1.cms-page-show-not-widget.story.md
+  - ../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-conversion-0245a07aa2
+  - ../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-project-context-17f32edc3e
+  - ../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-decision-log-ffde0d1b90
+  - ../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-epics-84ca95e082
+  - ../stories/0008-cms-page-show-not-widget.story.md
   - ../../../User/docs/bmad/livewire-inventory.md
 ---
 
@@ -94,22 +94,22 @@ Il documento originale del 2026-08-25 (ora rinominato in `livewire-widget-conver
 
 ## Verdetto
 
-Nessuna story di implementazione: zero candidati reali nei Cluster A/B. Resta valida come gate anti-scope-creep la story [12.1](../stories/12.1.cms-page-show-not-widget.story.md), aggiornata in questo audit con le citazioni file:riga raccolte qui.
+Nessuna story di implementazione: zero candidati reali nei Cluster A/B. Resta valida come gate anti-scope-creep la story [12.1](../stories/0008-cms-page-show-not-widget.story.md), aggiornata in questo audit con le citazioni file:riga raccolte qui.
 
 ## Riferimenti correlati (non SSoT, coerenti col verdetto)
 
 Questi file, scritti nella stessa campagna, non vanno duplicati né usati come fonte primaria: puntano tutti qui.
 
-- [livewire-widget-conversion.md](./livewire-widget-conversion.md) — puntatore al canone
-- [livewire-widget-architecture.md](./livewire-widget-architecture.md)
-- [livewire-widget-brainstorming.md](./livewire-widget-brainstorming.md)
-- [livewire-widget-decision-log.md](./livewire-widget-decision-log.md)
-- [livewire-widget-epics.md](./livewire-widget-epics.md)
-- [livewire-widget-prd.md](./livewire-widget-prd.md)
-- [livewire-widget-product-brief.md](./livewire-widget-product-brief.md)
-- [livewire-widget-project-context.md](./livewire-widget-project-context.md)
-- [livewire-widget-tech-spec.md](./livewire-widget-tech-spec.md)
-- [livewire-widget-ux.md](./livewire-widget-ux.md)
+- [livewire-widget-conversion.md](../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-conversion-0245a07aa2) — puntatore al canone
+- [livewire-widget-architecture.md](../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-architecture-e6c9bc4da1)
+- [livewire-widget-brainstorming.md](../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-brainstorming-c8b308bfea)
+- [livewire-widget-decision-log.md](../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-decision-log-ffde0d1b90)
+- [livewire-widget-epics.md](../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-epics-84ca95e082)
+- [livewire-widget-prd.md](../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-prd-33d155a459)
+- [livewire-widget-product-brief.md](../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-product-brief-c720f95d37)
+- [livewire-widget-project-context.md](../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-project-context-17f32edc3e)
+- [livewire-widget-tech-spec.md](../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-tech-spec-ad798516f2)
+- [livewire-widget-ux.md](../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-ux-66994ff207)
 
 ## Successo
 

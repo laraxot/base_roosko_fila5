@@ -31,6 +31,10 @@ return [
         'download' => [
             'label' => 'Download file',
         ],
+        'logout' => [
+            'tooltip' => '',
+            'icon' => 'logout',
+        ],
     ],
     'messages' => [
         'no_files' => 'No log files found in storage/logs.',
@@ -41,6 +45,7 @@ return [
         'file_info' => ':size, last modified :date',
         'partial_read' => 'Only the last :read of :size were read. Search and filters apply to this part: use "Download file" for the complete file or widen "Part to read".',
         'entry_omitted' => '... :count characters omitted in the middle: use "Download file" for the full text ...',
-        'sensitive' => 'Warning: logs may contain personal data (emails, phone numbers) and other confidential information.',
+        'sensitive' => 'Warning: masking is disabled, logs may contain personal data (emails, phone numbers) and other confidential information.',
+        'masked' => 'Personal data and secrets (emails, phone numbers, tokens) are masked on this page and in the download. Masking is pattern-based: still treat logs as confidential.',
     ],
 ];

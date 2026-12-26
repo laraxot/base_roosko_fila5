@@ -4,10 +4,11 @@ type: analysis
 status: active
 module: Notify
 created: 2026-11-18
+updated: 2026-11-23
 updated: 2026-11-18
 related:
   - ./email-setup.md
-  - ./DELIVERABILITY-INDEX.md
+  - ./deliverability-index.md
   - ./best-practices.md
 qmd: "mailjet sinch email transazionali send api v3.1 webhook event api sandbox spf dkim dmarc gdpr ue laravel mailer symfony mailjet-mailer"
 ---
@@ -85,8 +86,8 @@ Il modulo resta agnostico: non sa cosa sia una prenotazione. Il progetto ascolta
 
 ```php
 'mailjet' => [
-    'key' => env('MAILJET_APIKEY_PUBLIC'),
-    'secret' => env('MAILJET_APIKEY_PRIVATE'),
+    'key' => env('MJ_APIKEY_PUBLIC', env('MAILJET_APIKEY_PUBLIC')),
+    'secret' => env('MJ_APIKEY_PRIVATE', env('MAILJET_APIKEY_PRIVATE')),
     'sandbox' => env('MAILJET_SANDBOX', false),
     'scheme' => env('MAILJET_SCHEME', 'api'),   // api | smtp
 ],
@@ -97,8 +98,9 @@ Il modulo resta agnostico: non sa cosa sia una prenotazione. Il progetto ascolta
 ```dotenv
 MAIL_MAILER=mailjet
 MAIL_FROM_ADDRESS=prenotazioni@dominio-verificato.it
-MAILJET_APIKEY_PUBLIC=...
-MAILJET_APIKEY_PRIVATE=...
+# nomi ufficiali dell'SDK Mailjet (github.com/mailjet/mailjet-apiv3-php); MAILJET_APIKEY_* resta come fallback
+MJ_APIKEY_PUBLIC=...
+MJ_APIKEY_PRIVATE=...
 MAILJET_WEBHOOK_TOKEN=una-stringa-lunga-casuale
 ```
 

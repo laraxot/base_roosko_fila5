@@ -27,7 +27,8 @@ class OauthAuthCodeFactory extends Factory
             'id' => $this->faker->sha256(),
             'user_id' => User::factory(),
             'client_id' => OauthClient::factory(),
-            'scopes' => $this->faker->randomElements(['read', 'write'], $this->faker->numberBetween(1, 2)),
+            // Passport salva gli scope come JSON testuale (AuthCode non ha cast 'array')
+            'scopes' => \Safe\json_encode($this->faker->randomElements(['read', 'write'], $this->faker->numberBetween(1, 2))),
             'revoked' => $this->faker->boolean(5),
             'expires_at' => $this->faker->dateTimeBetween('now', '+10 minutes'),
         ];

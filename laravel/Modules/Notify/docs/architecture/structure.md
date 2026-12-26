@@ -4,6 +4,7 @@ type: concept
 tags: [notify, docs, architecture, structure]
 module: Notify
 created: 2026-07-20
+updated: 2026-11-23
 updated: 2026-07-20
 qmd: "notify documentazione architecture structure modulo notify frontmatter qmd search"
 issues:
@@ -56,8 +57,8 @@ Il file `routes/web.php` del modulo Notify **deve essere vuoto**:
 > - Mantiene il modulo riutilizzabile e conforme alle best practice
 
 **Collegamenti:**
-- [database-mail.md](database-mail.md#regola-sulle-rotte)
-- [grapesjs-filament.md](grapesjs-filament.md#regola-sulle-rotte)
+- [database-mail-2.md](database-mail-2.md#regola-sulle-rotte)
+- [grapesjs-filament-2.md](grapesjs-filament-2.md#regola-sulle-rotte)
 
 ## Struttura delle directory
 
@@ -446,8 +447,8 @@ tests/Unit
 ---
 
 ## Collegamenti correlati
-- [Regola sulle rotte vuote in database-mail.md](database-mail.md#regola-sulle-rotte)
-- [Regola sulle rotte vuote in grapesjs-filament.md](grapesjs-filament.md#regola-sulle-rotte)
+- [Regola sulle rotte vuote in database-mail-2.md](database-mail-2.md#regola-sulle-rotte)
+- [Regola sulle rotte vuote in grapesjs-filament-2.md](grapesjs-filament-2.md#regola-sulle-rotte)
 ### Versione HEAD
 
 
@@ -456,7 +457,6 @@ tests/Unit
 
 ## Collegamenti tra versioni di structure.md
 * [structure.md](bashscripts/docs/structure.md)
-<<<<<<< .merge_file_3hy0S1
 * [structure.md](../../../gdpr/docs/structure.md)
 * [structure.md](../../../notify/docs/structure.md)
 * [structure.md](../../../xot/docs/structure.md)
@@ -472,23 +472,21 @@ tests/Unit
 * [structure.md](../../../cms/docs/structure.md)
 * [structure.md](../../../cms/docs/themes/structure.md)
 * [structure.md](../../../cms/docs/components/structure.md)
-=======
-* [structure.md](../../../Gdpr/docs/structure.md)
-* [structure.md](../structure.md)
+* [structure.md](../../../Gdpr/docs/wiki/reference/raccolta-funzionalita-parte-c.md#structure-762facfb81)
+* [structure.md](../wiki/reference/raccolta-funzionalita.md#structure-762facfb81)
 * [structure.md](../../../xot/docs/structure.md)
 * [structure.md](../../../xot/docs/base/structure.md)
 * [structure.md](../../../xot/docs/config/structure.md)
-* [structure.md](../../../User/docs/structure.md)
+* [structure.md](../../../User/docs/wiki/reference/raccolta-funzionalita.md#structure-762facfb81)
 * [structure.md](../../../ui/docs/structure.md)
 * [structure.md](../../../Lang/docs/structure.md)
-* [structure.md](../../../Job/docs/structure.md)
+* [structure.md](../../../Job/docs/wiki/reference/raccolta-funzionalita-parte-c.md#structure-762facfb81)
 * [structure.md](../../../Media/docs/structure.md)
 * [structure.md](../../../Tenant/docs/structure.md)
 * [structure.md](../../../Activity/docs/structure.md)
 * [structure.md](../../../cms/docs/structure.md)
 * [structure.md](../../../Cms/docs/themes/structure.md)
 * [structure.md](../../../Cms/docs/components/structure.md)
->>>>>>> .merge_file_IPXMfb
 
 
 ---

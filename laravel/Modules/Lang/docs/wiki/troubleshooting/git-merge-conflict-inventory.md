@@ -22,7 +22,7 @@ related:
 - docs/module-analysis.md
 - docs/module.md
 - docs/translatable/json-content-translation.md
-- docs/wiki/README.md
+- docs/wiki/readme.md
 
 ## Notes
 

@@ -10,6 +10,11 @@ namespace Modules\User\Actions\Socialite;
 use Illuminate\Support\Arr;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * @see docs/contracts/socialite-provider.md
+ *
+ * @contract docs/contracts/socialite-provider.md
+ */
 class GetProviderScopesAction
 {
     use QueueableAction;

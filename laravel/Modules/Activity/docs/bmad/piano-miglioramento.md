@@ -6,14 +6,14 @@ updated: 2026-11-16
 module: Activity
 qmd: "piano miglioramento Activity P1 P2 audit trail append-only redazione test sequenza criteri completamento"
 related:
-  - ./audits/activity-audit.md
+  - ./audits/0008-activity-audit.md
   - ./epics.md
   - ./decision-log.md
 ---
 
 # Piano di miglioramento — Activity
 
-Derivato dall'[audit profondo](./audits/activity-audit.md). Nessun P0 emerso dal codice; i P1 riguardano l'integrità del registro.
+Derivato dall'[audit profondo](../stories/0008-activity-audit.md). Nessun P0 emerso dal codice; i P1 riguardano l'integrità del registro.
 Epic e AC: [epics.md](./epics.md).
 
 ## P1 (ordine di esecuzione)

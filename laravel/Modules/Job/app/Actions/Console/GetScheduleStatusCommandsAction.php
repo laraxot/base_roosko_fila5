@@ -6,6 +6,9 @@ namespace Modules\Job\Actions\Console;
 
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Lista fissa dei comandi di schedulazione mostrabili nel pannello.
+ */
 final class GetScheduleStatusCommandsAction
 {
     use QueueableAction;

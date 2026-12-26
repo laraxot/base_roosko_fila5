@@ -9,6 +9,7 @@ use Modules\Notify\Database\Factories\NotifyThemeableFactory;
 use Modules\Notify\Database\Factories\NotifyThemeFactory;
 use Modules\Notify\Models\NotifyThemeable;
 use Modules\Notify\Tests\TestCase;
+use Modules\User\Database\Factories\UserFactory;
 use PHPUnit\Framework\Assert;
 
 uses(TestCase::class);
@@ -102,6 +103,7 @@ describe('Notify Themeable Business Logic', function () {
             'updated_by' => 'admin@'.notifyThemeableTestDomain()]);
 
         Assert::assertSame('developer@'.notifyThemeableTestDomain(), $themeable->created_by);
+        // In creazione un valore esplicito resta (il trait riempie solo i campi vuoti)
         Assert::assertSame('admin@'.notifyThemeableTestDomain(), $themeable->updated_by);
         Assert::assertNotNull($themeable->created_at);
         Assert::assertNotNull($themeable->updated_at);
@@ -149,13 +151,15 @@ describe('Notify Themeable Business Logic', function () {
 
         Assert::assertSame($oldTheme->id, $themeable->notify_theme_id);
         Assert::assertSame('Tema Vecchio', TestCase::notifyThemeForThemeable($themeable)->subject);
+        $admin = UserFactory::new()->createOne();
+        $this->actingAs($admin);
         $themeable->update([
-            'notify_theme_id' => $newTheme->id,
-            'updated_by' => 'admin@'.notifyThemeableTestDomain()]);
+            'notify_theme_id' => $newTheme->id]);
 
         Assert::assertSame($newTheme->id, $themeable->notify_theme_id);
         Assert::assertSame('Tema Nuovo', TestCase::notifyThemeForThemeable($themeable)->subject);
-        Assert::assertSame('admin@'.notifyThemeableTestDomain(), $themeable->updated_by);
+        // updated_by lo scrive il trait Updater con l'utente collegato: non si puo' impostare a mano
+        Assert::assertSame($admin->id, $themeable->updated_by);
     });
 
     it('can handle empty or null values gracefully', function () {
@@ -230,12 +234,14 @@ describe('Notify Themeable Business Logic', function () {
 
         Assert::assertNotNull($themeable->notify_theme_id);
         Assert::assertSame($theme->id, $themeable->notify_theme_id);
+        $admin = UserFactory::new()->createOne();
+        $this->actingAs($admin);
         $themeable->update([
-            'notify_theme_id' => null,
-            'updated_by' => 'admin@'.notifyThemeableTestDomain()]);
+            'notify_theme_id' => null]);
 
         Assert::assertNull($themeable->notify_theme_id);
-        Assert::assertSame('admin@'.notifyThemeableTestDomain(), $themeable->updated_by);
+        // updated_by lo scrive il trait Updater con l'utente collegato: non si puo' impostare a mano
+        Assert::assertSame($admin->id, $themeable->updated_by);
     });
 
     it('can manage audit trail', function () {
@@ -247,10 +253,13 @@ describe('Notify Themeable Business Logic', function () {
 
         Assert::assertSame('developer@'.notifyThemeableTestDomain(), $themeable->created_by);
         Assert::assertNotNull($themeable->created_at);
+        $admin = UserFactory::new()->createOne();
+        $this->actingAs($admin);
         $themeable->update([
-            'updated_by' => 'admin@'.notifyThemeableTestDomain()]);
+            'notify_theme_id' => NotifyThemeFactory::new()->createOne()->id]);
 
-        Assert::assertSame('admin@'.notifyThemeableTestDomain(), $themeable->updated_by);
+        // updated_by lo scrive il trait Updater con l'utente collegato: non si puo' impostare a mano
+        Assert::assertSame($admin->id, $themeable->updated_by);
         Assert::assertNotNull($themeable->updated_at);
         Assert::assertTrue($themeable->created_at->lte($themeable->updated_at));
     });

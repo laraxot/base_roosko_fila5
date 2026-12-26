@@ -110,17 +110,17 @@ Prima di fare commit dei documenti:
 
 ### Da Modules/Lang/project_docs/ a docs/ nella root
 ```markdown
-[Documentazione Principale](../../../project_docs/README.md)
-[Documentazione Principale](../../../../docs/project/README.md)
-[Documentazione Principale](../../../../docs/project/README.md)
+[Documentazione Principale](../../../project_docs/readme.md)
+[Documentazione Principale](../../../../docs/project/readme.md)
+[Documentazione Principale](../../../../docs/project/readme.md)
 ---
 ```
 
 ### Da Modules/Lang/project_docs/ a un altro file nella stessa cartella
 ```markdown
-[Best Practices](translation-keys-best-practices.md)
-[Best Practices](translation-keys-best-practices.md)
-[Best Practices](translation-keys-best-practices.md)
+[Best Practices](../../reference/raccolta-conoscenza.md#translation-keys-best-practices-beb0767b93)
+[Best Practices](../../reference/raccolta-conoscenza.md#translation-keys-best-practices-beb0767b93)
+[Best Practices](../../reference/raccolta-conoscenza.md#translation-keys-best-practices-beb0767b93)
 ---
 [Best Practices](TRANSLATION_KEYS_BEST_PRACTICES.md)
 ```
@@ -229,7 +229,7 @@ Prima di fare commit dei documenti:
 
 ### Da Modules/Lang/docs/ a docs/ nella root
 ```markdown
-[Documentazione Principale](../../../docs/README.md)
+[Documentazione Principale](../../../docs/readme.md)
 [Documentazione Principale](../../../../docs/README.md)
 [Documentazione Principale](../../../../docs/README.md)
 ---
@@ -237,9 +237,9 @@ Prima di fare commit dei documenti:
 
 ### Da Modules/Lang/docs/ a un altro file nella stessa cartella
 ```markdown
-[Best Practices](translation-keys-best-practices.md)
-[Best Practices](translation-keys-best-practices.md)
-[Best Practices](translation-keys-best-practices.md)
+[Best Practices](../../reference/raccolta-conoscenza.md#translation-keys-best-practices-beb0767b93)
+[Best Practices](../../reference/raccolta-conoscenza.md#translation-keys-best-practices-beb0767b93)
+[Best Practices](../../reference/raccolta-conoscenza.md#translation-keys-best-practices-beb0767b93)
 ---
 [Best Practices](TRANSLATION_KEYS_BEST_PRACTICES.md)
 ```

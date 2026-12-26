@@ -4,7 +4,7 @@ type: index
 tags: [notify, docs, ai-agents, split]
 module: Notify
 created: 2026-07-20
-updated: 2026-07-20
+updated: 2026-11-23
 qmd: "notify documentazione ai agents split index ai agents documentation index index readme frontmatter qmd search"
 issues:
   - "https://github.com/laraxot/module_notify_fila5/issues/56"
@@ -33,13 +33,10 @@ This directory contains split documentation files for AI assistants used in the 
 
 **Original Files** (kept for backward compatibility):
 - [`AGENTS.md`](../../../../AGENTS.md): 5349 lines, comprehensive BMad agents + tasks
-- [`docs/CLAUDE.md`](../../../../docs/CLAUDE.md): 833 lines, Laravel Boost guidelines
 - [`qwen.md`](../../../../qwen.md): 47 lines, Qwen output language rules
 - [`laravel/gemini.md`](../../../../laravel/gemini.md): 581 lines, Gemini-specific rules
 - [`AGENTS.md`](../../../../../AGENTS.md): 5349 lines, comprehensive BMad agents + tasks
 - [`docs/CLAUDE.md`](../../claude.md): 833 lines, Laravel Boost guidelines
-- [`qwen.md`](../../../../qwen.md): 47 lines, Qwen output language rules
-- [`laravel/gemini.md`](../../../../../gemini.md): 581 lines, Gemini-specific rules
 
 ---
 
@@ -47,16 +44,16 @@ This directory contains split documentation files for AI assistants used in the 
 
 | Agent | ID | File | Lines |
 |-------|----|----|----|
-| UX Expert | ux-expert | [agents/ux-expert.md](agents/ux-expert.md) | ~66 |
-| Scrum Master | sm | [agents/scrum-master.md](agents/scrum-master.md) | ~62 |
-| Test Architect & QA Advisor | qa | [agents/test-architect.md](agents/test-architect.md) | ~84 |
-| Product Owner | po | [agents/product-owner.md](agents/product-owner.md) | ~76 |
-| Product Manager | pm | [agents/product-manager.md](agents/product-manager.md) | ~81 |
-| Full Stack Developer | dev | [agents/full-stack-developer.md](agents/full-stack-developer.md) | ~78 |
-| BMad Master Orchestrator | bmad-orchestrator | [agents/bmad-orchestrator.md](agents/bmad-orchestrator.md) | ~144 |
-| BMad Master Task Executor | bmad-master | [agents/bmad-master.md](agents/bmad-master.md) | ~107 |
-| Architect | architect | [agents/architect.md](agents/architect.md) | ~82 |
-| Business Analyst | analyst | [agents/business-analyst.md](agents/business-analyst.md) | ~85 |
+| UX Expert | ux-expert | [agents/ux-expert.md](../../wiki/reference/raccolta-interfaccia.md#ux-expert-4d0473ea35) | ~66 |
+| Scrum Master | sm | [agents/scrum-master.md](../../wiki/reference/raccolta-strumenti.md#scrum-master-42094271a7) | ~62 |
+| Test Architect & QA Advisor | qa | [agents/test-architect.md](../../wiki/reference/raccolta-interfaccia.md#test-architect-ab490aafdd) | ~84 |
+| Product Owner | po | [agents/product-owner.md](../../wiki/reference/raccolta-strumenti.md#product-owner-d933eb0433) | ~76 |
+| Product Manager | pm | [agents/product-manager.md](../../wiki/reference/raccolta-strumenti.md#product-manager-9790862cc1) | ~81 |
+| Full Stack Developer | dev | [agents/full-stack-developer.md](../../wiki/reference/raccolta-strumenti.md#full-stack-developer-c8a4863147) | ~78 |
+| BMad Master Orchestrator | bmad-orchestrator | [agents/bmad-orchestrator.md](../../wiki/reference/raccolta-storie-e-requisiti.md#bmad-orchestrator-60d57080c2) | ~144 |
+| BMad Master Task Executor | bmad-master | [agents/bmad-master.md](../../wiki/reference/raccolta-storie-e-requisiti.md#bmad-master-d775ec11eb) | ~107 |
+| Architect | architect | [agents/architect.md](../../wiki/reference/raccolta-architettura.md#architect-a1958c9961) | ~82 |
+| Business Analyst | analyst | [agents/business-analyst.md](../../wiki/reference/raccolta-strumenti.md#business-analyst-3267091ae0) | ~85 |
 
 **See Also**: [BMad Agents Directory](agents/)
 
@@ -96,7 +93,6 @@ This directory contains split documentation files for AI assistants used in the 
 
 ## Laravel Boost (CLAUDE.md)
 
-Split from [`docs/CLAUDE.md`](../../../../docs/CLAUDE.md):
 Split from [`docs/CLAUDE.md`](../../claude.md):
 
 | Section | File | Lines |
@@ -120,12 +116,11 @@ Split from [`docs/CLAUDE.md`](../../claude.md):
 ## Gemini Rules
 
 Split from [`laravel/gemini.md`](../../../../laravel/gemini.md):
-Split from [`laravel/gemini.md`](../../../../../gemini.md):
 
 | Section | File | Lines |
 |---------|----|----|
 | Gemini Core Rules | [gemini/core-rules.md](gemini/core-rules.md) | ~200 |
-| Gemini Project Context | [gemini/project-context.md](gemini/project-context.md) | ~200 |
+| Gemini Project Context | [gemini/project-context.md](../project-context.md) | ~200 |
 | Gemini Project Context | [gemini/project-context.md](../project-context.md) | ~200 |
 | Gemini Development Rules | [gemini/development-rules.md](gemini/development-rules.md) | ~180 |
 
@@ -144,11 +139,11 @@ Split from [`laravel/gemini.md`](../../../../../gemini.md):
 ## Cross-References
 
 ### Related Documentation
-- [BMad Method Setup](../../bmad/setup-guide.md)
+- [BMad Method Setup](../../wiki/reference/raccolta-storie-e-requisiti.md#setup-guide-44acebc671)
 - [Project Configuration](../../docs/project/configuration.md)
 - [Module Docs Index](../../docs/modules/index.md)
-- [BMad Method Setup](../../bmad/setup-guide.md)
-- [Project Configuration](../../project/configuration.md)
+- [BMad Method Setup](../../wiki/reference/raccolta-storie-e-requisiti.md#setup-guide-44acebc671)
+- [Project Configuration](../../wiki/reference/raccolta-strumenti.md#configuration-f42403b296)
 - [Module Docs Index](../../modules/index.md)
 - [Theme Docs Index](../../docs/themes/index.md)
 - [AI Workflow](../../docs/project/ai-workflow/)
@@ -156,15 +151,11 @@ Split from [`laravel/gemini.md`](../../../../../gemini.md):
 ### Bidirectional Links
 - ← Back to [Project Root](../../)
 - ← Back to [Docs Index](../../docs/README.md)
-- ← Back to [AGENTS.md](../../../../AGENTS.md) (original)
-- ← Back to [AGENTS.md](../../../../AGENTS.md) (original)
-- ← Back to [CLAUDE.md](../../../../docs/CLAUDE.md) (original)
+- ← Back to [agents-2.md](../../../../agents-2.md) (original)
 - ← Back to [gemini.md](../../../../laravel/gemini.md) (original)
 - ← Back to [Docs Index](../../README.md)
 - ← Back to [AGENTS.md](../../../../../AGENTS.md) (original)
-- ← Back to [AGENTS.md](../../../../../AGENTS.md) (original)
 - ← Back to [CLAUDE.md](../../claude.md) (original)
-- ← Back to [gemini.md](../../../../../gemini.md) (original)
 - ← Back to [qwen.md](../../../../qwen.md) (original)
 
 ---
@@ -190,3 +181,22 @@ Split from [`laravel/gemini.md`](../../../../../gemini.md):
 |------|--------|--------|
 | 2026-04-11 | Initial split of AGENTS.md, CLAUDE.md, gemini.md | Qwen |
 | 2026-04-11 | Initial split of AGENTS.md, CLAUDE.md, gemini.md | Qwen |
+
+## Contenuto fuso da `index.md`
+
+This directory contains split documentation files for AI assistants used in the Notify project. Each file is focused on a specific area to improve readability and maintainability.
+- [`AGENTS.md`](../../../../agents.md) — 5349 lines, comprehensive BMad agents + tasks
+- [`docs/CLAUDE.md`](../../../../docs/claude.md) — 833 lines, Laravel Boost guidelines
+- [`QWEN.md`](../../../../qwen.md) — 47 lines, Qwen output language rules
+- [`laravel/GEMINI.md`](../../../../laravel/gemini.md) — 581 lines, Gemini-specific rules
+- [`AGENTS.md`](../../../../agents.md) — 5349 lines, comprehensive BMad agents + tasks
+- [`docs/CLAUDE.md`](../../../../docs/claude.md) — 833 lines, Laravel Boost guidelines
+- [`qwen.md`](../../../../qwen.md) — 47 lines, Qwen output language rules
+- [`laravel/gemini.md`](../../../../laravel/gemini.md) — 581 lines, Gemini-specific rules
+Split from [`docs/CLAUDE.md`](../../../../docs/claude.md):
+| [QWEN.md](../../../../qwen.md) | 47 | Too small to split — kept as single file |
+- [BMad Method Setup](../../docs/bmad/setup-guide.md)
+- ← Back to [agents.md](../../../../agents.md) (original)
+- ← Back to [CLAUDE.md](../../../../docs/claude.md) (original)
+- ← Back to [AGENTS.md](../../../../agents.md) (original)
+- ← Back to [CLAUDE.md](../../../../docs/claude.md) (original)

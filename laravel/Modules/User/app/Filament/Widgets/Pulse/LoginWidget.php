@@ -7,8 +7,10 @@ namespace Modules\User\Filament\Widgets\Pulse;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterval;
 use Filament\Widgets\ChartWidget;
+use Illuminate\Support\Facades\Auth;
 use Laravel\Pulse\Contracts\Storage;
 use Modules\User\Actions\Login\GetLoginHistoryAction;
+use Modules\Xot\Contracts\UserContract;
 
 class LoginWidget extends ChartWidget
 {
@@ -39,11 +41,25 @@ class LoginWidget extends ChartWidget
 
     protected function getData(): array
     {
-        if (in_array($this->filter, self::PULSE_FILTERS, true)) {
+        /*
+         * Gli aggregati Pulse non hanno dimensione gestore: sono i numeri di
+         * tutti. Li vede solo il super-admin, come la dashboard Pulse
+         * (`viewPulse`); per gli altri gli stessi intervalli si calcolano dal
+         * registro ristretto al visualizzatore (REQ-27,
+         * module_quaeris_fila5#165).
+         */
+        if (in_array($this->filter, self::PULSE_FILTERS, true) && $this->viewerIsSuperAdmin()) {
             return $this->pulseData();
         }
 
         return $this->historyData();
+    }
+
+    private function viewerIsSuperAdmin(): bool
+    {
+        $viewer = Auth::user();
+
+        return $viewer instanceof UserContract && $viewer->hasRole('super-admin');
     }
 
     /**
@@ -51,8 +67,14 @@ class LoginWidget extends ChartWidget
      */
     private function historyData(): array
     {
-        // 'all' (default) = storico completo in bucket mensili.
+        // 'all' (default) = storico completo in bucket mensili. Gli intervalli
+        // Pulse arrivano qui solo per chi non e' super-admin: bucket orari dal
+        // registro filtrato, non aggregati globali.
         [$since, $granularity] = match ($this->filter) {
+            '1h' => [CarbonImmutable::now('UTC')->subHour(), 'hour'],
+            '6h' => [CarbonImmutable::now('UTC')->subHours(6), 'hour'],
+            '24h' => [CarbonImmutable::now('UTC')->subDay(), 'hour'],
+            '7d' => [CarbonImmutable::now('UTC')->subDays(7), 'day'],
             '30g' => [CarbonImmutable::now('UTC')->subDays(30), 'day'],
             '1a' => [CarbonImmutable::now('UTC')->subYear(), 'day'],
             default => [null, 'month'],

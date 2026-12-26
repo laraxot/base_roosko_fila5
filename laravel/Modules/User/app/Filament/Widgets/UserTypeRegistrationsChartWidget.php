@@ -6,12 +6,23 @@ namespace Modules\User\Filament\Widgets;
 
 use Flowframe\Trend\Trend;
 use Flowframe\Trend\TrendValue;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
+use Livewire\Attributes\Locked;
+use Modules\Xot\Actions\User\GetUserIdsVisibleToViewerAction;
+use Modules\Xot\Contracts\UserContract;
 use Modules\Xot\Filament\Widgets\XotBaseChartWidget;
 
 final class UserTypeRegistrationsChartWidget extends XotBaseChartWidget
 {
-    /** @var class-string */
+    /**
+     * Classe modello impostata dal server al montaggio: senza `#[Locked]` il
+     * client Livewire la sostituiva con qualunque modello e il grafico ne
+     * contava le righe di ogni gestore (#163, #72, REQ-17).
+     *
+     * @var class-string
+     */
+    #[Locked]
     public string $model;
 
     protected ?string $heading = null;
@@ -51,7 +62,25 @@ final class UserTypeRegistrationsChartWidget extends XotBaseChartWidget
         }
 
         try {
-            $data = Trend::model($this->model)
+            // `Trend::query()` su una query gia' ristretta, non `Trend::model()`:
+            // il modello utente non ha scope per gestore, quindi il conteggio
+            // sommava le registrazioni di tutti i gestori. Modello non utente o
+            // nessun utente visibile: niente grafico, fail-closed.
+            if (! is_subclass_of($this->model, Model::class) || ! is_subclass_of($this->model, UserContract::class)) {
+                return ['datasets' => [['label' => '', 'data' => []]], 'labels' => []];
+            }
+
+            $visibleUserIds = app(GetUserIdsVisibleToViewerAction::class)->execute();
+            if ($visibleUserIds === []) {
+                return ['datasets' => [['label' => '', 'data' => []]], 'labels' => []];
+            }
+
+            $query = $this->model::query();
+            if ($visibleUserIds !== null) {
+                $query->whereIn($query->getModel()->getQualifiedKeyName(), $visibleUserIds);
+            }
+
+            $data = Trend::query($query)
                 ->between(
                     start: $startDate,
                     end: $endDate,

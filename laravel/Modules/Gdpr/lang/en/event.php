@@ -55,16 +55,19 @@ return [
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
+            'label' => 'Toggle Columns',
         ],
         'reorderRecords' => [
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
+            'label' => 'Reorder',
         ],
         'resetFilters' => [
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
+            'label' => 'Reset filters',
         ],
     ],
     'event_types' => [
@@ -76,4 +79,48 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'actions' => [
+        'create' => [
+            'label' => 'Create event',
+        ],
+        'edit' => [
+            'label' => 'Edit event',
+        ],
+        'delete' => [
+            'label' => 'Delete event',
+        ],
+        'applyFilters' => [
+            'label' => 'Apply filters',
+        ],
+        'resetFilters' => [
+            'label' => 'Reset filters',
+        ],
+        'openFilters' => [
+            'label' => 'Filters',
+        ],
+        'applyTableColumnManager' => [
+            'label' => 'Apply columns',
+        ],
+        'openColumnManager' => [
+            'label' => 'Choose columns',
+        ],
+        'resetColumnManager' => [
+            'label' => 'Reset columns',
+        ],
+        'reorderRecords' => [
+            'label' => 'Reorder',
+        ],
+        'profile' => [
+            'label' => 'Profile',
+        ],
+        'logout' => [
+            'label' => 'Log out',
+        ],
+        'createAnother' => [
+            'label' => 'Create & create another',
+        ],
+        'cancel' => [
+            'label' => 'Cancel',
+        ],
+    ],
 ];

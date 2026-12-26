@@ -8,17 +8,13 @@ qmd: "console-commands-philosophy-2 filosofia dei comandi console - modulo user"
 issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
 discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
 related:
-  - "./assign-module-command.md"
-  - "./change-password-command.md"
-  - "./console-commands-philosophy-1-1.md"
+  - "../wiki/reference/raccolta-funzionalita.md#assign-module-command-f039f349d7"
+  - "../wiki/reference/raccolta-strumenti.md#change-password-command-fbd1c93ba9"
+  - "../wiki/reference/raccolta-conoscenza.md#console-commands-philosophy-50436fdaba"
   - "./console-commands-philosophy.md"
   - "./console-commands-philosophy.md"
-  - "./console-commands.md"
-<<<<<<< .merge_file_luqasE
-  - "./readme.md"
-=======
+  - "../wiki/reference/raccolta-funzionalita.md#console-commands-5b077782a7"
   - "./README.md"
->>>>>>> .merge_file_hdpmuL
 ---
 
 # Filosofia dei Comandi Console - Modulo User
@@ -463,13 +459,9 @@ private function getPasswordLegacy(): string
 
 ## Collegamenti
 - [README Comandi Console](README.md)
-<<<<<<< .merge_file_luqasE
-- [README Comandi Console](readme.md)
-=======
 - [README Comandi Console](README.md)
->>>>>>> .merge_file_hdpmuL
-- [ChangePasswordCommand](change-password-command.md)
-- [AssignModuleCommand](assign-module-command.md)
+- [ChangePasswordCommand](../wiki/reference/raccolta-strumenti.md#change-password-command-fbd1c93ba9)
+- [AssignModuleCommand](../wiki/reference/raccolta-funzionalita.md#assign-module-command-f039f349d7)
 - [Testing Strategy](../testing/console-commands-testing.md)
 - [Security Guidelines](../security/console-commands-security.md)
 

@@ -9,8 +9,6 @@ use Modules\Xot\Models\Cache as CacheModel;
 
 final class XotWidgetFormHost extends XotBaseWidget
 {
-    protected string $view = 'xot::filament.widgets.base';
-
     public function getFormSchema(): array
     {
         return [];

@@ -11,9 +11,9 @@ issues:
 discussions:
   - https://github.com/provtv/base_ptv_fila5/discussions/204
 related:
-  - "../../multi-org-sync-laraxot-provtv.md"
-  - "../../git-multi-org-sync-handoff.md"
-  - "../../second-brain.md"
+  - "../reference/raccolta-funzionalita-parte-a.md#multi-org-sync-laraxot-provtv-95a6ff3265"
+  - "../reference/raccolta-strumenti.md#git-multi-org-sync-handoff-caa8b356a5"
+  - "../reference/raccolta-funzionalita-parte-b.md#second-brain-b687e71ed3"
   - "../../../../UI/docs/wiki/troubleshooting/git-push-lfs-missing-objects.md"
 status: draft
 ---
@@ -86,6 +86,6 @@ Verifica sessione: entrambi **Everything up-to-date**. Niente LFS in questo modu
 
 ## Cross-reference
 
-- Multi-org: [../../multi-org-sync-laraxot-provtv.md](../../multi-org-sync-laraxot-provtv.md)
-- Handoff: [../../git-multi-org-sync-handoff.md](../../git-multi-org-sync-handoff.md)
+- Multi-org: [../../multi-org-sync-laraxot-provtv.md](../reference/raccolta-funzionalita-parte-a.md#multi-org-sync-laraxot-provtv-95a6ff3265)
+- Handoff: [../../git-multi-org-sync-handoff.md](../reference/raccolta-strumenti.md#git-multi-org-sync-handoff-caa8b356a5)
 - LFS / `--no-thin` (UI SSoT): [../../../../UI/docs/wiki/troubleshooting/git-push-lfs-missing-objects.md](../../../../UI/docs/wiki/troubleshooting/git-push-lfs-missing-objects.md)

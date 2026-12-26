@@ -6,10 +6,11 @@ namespace Modules\User\Models;
 
 // // use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Notifications\DatabaseNotificationCollection;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use Modules\Media\Models\Media;
 use Modules\User\Models\Traits\IsProfileTrait;
@@ -27,9 +28,9 @@ use Spatie\SchemalessAttributes\SchemalessAttributesTrait;
  * @property string $uuid
  * @property \Spatie\SchemalessAttributes\SchemalessAttributes $extra
  * @property string $avatar
- * @property Collection<int, DeviceUser> $deviceUsers
+ * @property EloquentCollection<int, DeviceUser> $deviceUsers
  * @property int|null $device_users_count
- * @property Collection<int, Device> $devices
+ * @property EloquentCollection<int, Device> $devices
  * @property int|null $devices_count
  * @property string|null $first_name
  * @property string|null $full_name
@@ -37,15 +38,15 @@ use Spatie\SchemalessAttributes\SchemalessAttributesTrait;
  * @property string|null $lang
  * @property MediaCollection<int, Media> $media
  * @property int|null $media_count
- * @property Collection<int, DeviceUser> $mobileDeviceUsers
+ * @property EloquentCollection<int, DeviceUser> $mobileDeviceUsers
  * @property int|null $mobile_device_users_count
- * @property Collection<int, Device> $mobileDevices
+ * @property EloquentCollection<int, Device> $mobileDevices
  * @property int|null $mobile_devices_count
  * @property DatabaseNotificationCollection<int, DatabaseNotification> $notifications
  * @property int|null $notifications_count
- * @property Collection<int, Permission> $permissions
+ * @property EloquentCollection<int, Permission> $permissions
  * @property int|null $permissions_count
- * @property Collection<int, Role> $roles
+ * @property EloquentCollection<int, Role> $roles
  * @property int|null $roles_count
  * @property UserContract|null $user
  * @property string|null $user_name
@@ -62,7 +63,7 @@ use Spatie\SchemalessAttributes\SchemalessAttributesTrait;
  *
  * @mixin \Eloquent
  */
-// @see Modules/Xot/docs/spatie-schemaless-attributes.md
+// @see Modules/Xot/docs/models.md
 abstract class BaseProfile extends BaseModel implements ProfileContract
 {
     use HasChildren;
@@ -210,12 +211,56 @@ abstract class BaseProfile extends BaseModel implements ProfileContract
         });
     }
 
+    /** @var array<string, bool> chiave "connessione.tabella" → l'id è una stringa (UUID/ULID) */
+    private static array $stringKeyByTable = [];
+
+    /**
+     * Tipo della chiave preso dalla colonna vera: i progetti creano `profiles` con id intero o UUID (es. una migrazione
+     * di progetto con HasUuids). Con 'int' fisso un UUID "01a1c9ab-…" diventava 1 e i link "modifica" portavano a 404.
+     */
+    /**
+     * Senza tipo di ritorno, come in Eloquent: i figli che usano HasUuids/HasUlids ridefiniscono questo metodo con la
+     * firma del trait, e una firma più stretta qui li farebbe fallire (errore fatale al caricamento della classe).
+     *
+     * @return string
+     */
+    #[\Override]
+    public function getKeyType()
+    {
+        return $this->hasStringKey() ? 'string' : 'int';
+    }
+
+    /** @return bool */
+    #[\Override]
+    public function getIncrementing()
+    {
+        return ! $this->hasStringKey();
+    }
+
+    private function hasStringKey(): bool
+    {
+        $default = config('database.default');
+        $connection = $this->getConnectionName() ?? (\is_string($default) ? $default : '');
+        $cacheKey = $connection.'.'.$this->getTable();
+
+        if (! \array_key_exists($cacheKey, self::$stringKeyByTable)) {
+            try {
+                $type = Schema::connection($connection)->getColumnType($this->getTable(), $this->getKeyName());
+                self::$stringKeyByTable[$cacheKey] = \in_array($type, ['varchar', 'char', 'string', 'uuid', 'guid', 'text'], true);
+            } catch (\Throwable) {
+                // Tabella non ancora migrata o database irraggiungibile: comportamento storico (intero).
+                self::$stringKeyByTable[$cacheKey] = false;
+            }
+        }
+
+        return self::$stringKeyByTable[$cacheKey];
+    }
+
     /** @return array<string, string> */
     #[\Override]
     protected function casts(): array
     {
         return [
-            'id' => 'integer',
             'uuid' => 'string',
             'created_at' => 'datetime',
             'updated_at' => 'datetime',

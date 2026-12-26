@@ -85,7 +85,7 @@ $labelStyle = 'display:block;font-size:.875rem;font-weight:500;margin-bottom:.25
             </x-filament::section>
 
     <x-filament::section>
-        <p style="font-size:.8125rem;opacity:.75;margin-bottom:.75rem;">{{ __('activity::log_viewer.messages.sensitive') }}</p>
+        <p style="font-size:.8125rem;opacity:.75;margin-bottom:.75rem;">{{ __($state->piiMasked ? 'activity::log_viewer.messages.masked' : 'activity::log_viewer.messages.sensitive') }}</p>
 
         @if ($state->error !== null)
             <p style="color:rgb(var(--danger-600, 220 38 38));">{{ $state->error }}</p>

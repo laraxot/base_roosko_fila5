@@ -8,9 +8,9 @@ discussions: []
 type: overview
 module: Lang
 sources:
-  - ../../../docs/translations-system.md
-  - ../../../docs/filosofia-modulo-lang.md
-  - ../../../docs/mcamara-laravel-localization-governance.md
+  - ../reference/raccolta-funzionalita-parte-g.md#translations-system-8c630b8497
+  - ../reference/raccolta-funzionalita-parte-a.md#filosofia-modulo-lang-fe9b8bb27b
+  - ../reference/raccolta-funzionalita-parte-c.md#mcamara-laravel-localization-governance-1826f3395c
 confidence: high
 updated: 2026-04-15
 ---
@@ -161,5 +161,5 @@ Modules/<Name>/lang/
 - `docs/filosofia-modulo-lang.md` — AutoLabelAction, LangBase classes, key pattern
 - `docs/mcamara-laravel-localization-governance.md` — regole URL, routing, anti-pattern
 - `docs/enum-translation-pattern.md` — traduzione degli Enum
-- `docs/translation-preservation-rules.md` — regole per non perdere traduzioni
+- `docs/translation-preservation.md` — regole per non perdere traduzioni
 - `docs/architecture.md` — architettura completa del modulo

@@ -15,6 +15,4 @@ use Modules\Xot\Filament\Traits\SuperAdminOnlyTrait;
 class Test extends XotBaseCluster
 {
     use SuperAdminOnlyTrait;
-
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-squares-2x2';
 }

@@ -2,41 +2,47 @@
 
 declare(strict_types=1);
 
+// Finestra "Assegna un ruolo" (Utenti → modifica → Organizzazione → icona catena): AttachRoleAction.
 return [
     'fields' => [
         'recordId' => [
             'tooltip' => '',
+            'label' => 'Ruolo',
         ],
         'team_id' => [
             'tooltip' => '',
             'label' => 'Team',
+            'helper_text' => 'Facoltativo: lascia vuoto se il ruolo vale per tutto il sito.',
             'placeholder' => 'team_id',
-            'helper_text' => 'team_id',
             'description' => 'team_id',
         ],
     ],
     'actions' => [
         'submit' => [
             'icon' => 'submit',
+            'label' => 'Collega',
         ],
         'attachAnother' => [
             'icon' => 'attachAnother',
+            'label' => 'Collega e aggiungine un altro',
         ],
         'cancel' => [
             'icon' => 'cancel',
+            'label' => 'Annulla',
         ],
     ],
     'navigation' => [
-        'name' => 'Attach Role',
-        'plural' => 'Attach Role',
+        'name' => 'Assegna un ruolo',
+        'plural' => 'Assegna un ruolo',
         'group' => [
-            'name' => 'General',
-            'description' => 'General Settings',
+            'name' => 'Generale',
+            'description' => 'Impostazioni generali',
         ],
-        'label' => 'Attach Role',
+        'label' => 'Assegna un ruolo',
         'sort' => 1,
         'icon' => 'heroicon-o-collection',
     ],
-    'label' => 'Attach Role',
-    'plural_label' => 'Attach Role (Plurale)',
+    'label' => 'Assegna un ruolo',
+    'plural_label' => 'Assegna un ruolo',
+    'heading' => 'Assegna un ruolo',
 ];

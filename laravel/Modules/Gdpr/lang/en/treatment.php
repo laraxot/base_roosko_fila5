@@ -78,4 +78,52 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'actions' => [
+        'create' => [
+            'label' => 'Create treatment',
+        ],
+        'edit' => [
+            'label' => 'Edit treatment',
+        ],
+        'delete' => [
+            'label' => 'Delete treatment',
+        ],
+        'logout' => [
+            'tooltip' => '',
+            'icon' => 'logout',
+            'label' => 'Log out',
+        ],
+        'profile' => [
+            'tooltip' => 'Profile',
+            'icon' => 'profile',
+            'label' => 'Profile',
+        ],
+        'applyFilters' => [
+            'label' => 'Apply filters',
+        ],
+        'resetFilters' => [
+            'label' => 'Reset filters',
+        ],
+        'openFilters' => [
+            'label' => 'Filters',
+        ],
+        'applyTableColumnManager' => [
+            'label' => 'Apply columns',
+        ],
+        'openColumnManager' => [
+            'label' => 'Choose columns',
+        ],
+        'resetColumnManager' => [
+            'label' => 'Reset columns',
+        ],
+        'reorderRecords' => [
+            'label' => 'Reorder',
+        ],
+        'createAnother' => [
+            'label' => 'Create & create another',
+        ],
+        'cancel' => [
+            'label' => 'Cancel',
+        ],
+    ],
 ];

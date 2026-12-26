@@ -8,6 +8,10 @@ use Modules\Xot\Datas\PdfData;
 use Spatie\QueueableAction\QueueableAction;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
+/**
+ * Converte HTML in PDF tramite `PdfData` e restituisce download o percorso. Namespace `Pdf` (duplicato di
+ * `Export\PdfByHtmlAction`).
+ */
 class PdfByHtmlAction
 {
     use QueueableAction;

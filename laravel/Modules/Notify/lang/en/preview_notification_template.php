@@ -11,4 +11,10 @@ return [
             'title' => 'Text version',
         ],
     ],
+    'navigation' => [
+        'label' => 'Notification template preview',
+        'group' => 'Notification template preview',
+        'icon' => 'Anteprima template notifica',
+        'sort' => 35,
+    ],
 ];

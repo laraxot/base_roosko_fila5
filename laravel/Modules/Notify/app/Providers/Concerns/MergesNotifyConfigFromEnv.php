@@ -23,6 +23,30 @@ trait MergesNotifyConfigFromEnv
         $this->mergeChannelConfig('sms', $envConfig);
         $this->mergeChannelConfig('whatsapp', $envConfig);
         $this->mergeChannelConfig('telegram', $envConfig);
+        $this->mirrorChannelConfigToRoot('sms');
+        $this->mirrorChannelConfigToRoot('whatsapp');
+    }
+
+    /**
+     * Espone `notify.<canale>.*` anche come `<canale>.*`.
+     *
+     * Le Action SMS/WhatsApp, `SpatieEmail::buildSmsFrom()` e `RecordNotification` leggono
+     * `config('sms.from')`, `config('sms.drivers.netfun.token')`, `config('whatsapp.from')`...,
+     * ma il file del modulo e' montato sotto `notify.` e nessun `laravel/config/sms.php`
+     * esiste: quelle chiavi erano sempre null (#424). I valori gia' presenti alla radice
+     * (un eventuale `laravel/config/sms.php` di progetto) vincono. Telegram e' escluso:
+     * `telegram.*` appartiene a irazasyed/telegram-bot-sdk.
+     */
+    protected function mirrorChannelConfigToRoot(string $channel): void
+    {
+        $moduleConfig = config('notify.'.$channel);
+        if (! is_array($moduleConfig)) {
+            return;
+        }
+
+        $rootConfig = config($channel);
+
+        Config::set($channel, array_replace_recursive($moduleConfig, is_array($rootConfig) ? $rootConfig : []));
     }
 
     /**

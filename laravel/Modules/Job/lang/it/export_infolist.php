@@ -3,15 +3,24 @@
 declare(strict_types=1);
 
 return [
+    'sections' => [
+        'summary' => 'Riepilogo',
+        'technical' => 'Dettagli tecnici',
+    ],
     'fields' => [
-        'id' => ['label' => 'id'],
-        'completed_at' => ['label' => 'completed_at'],
-        'file_disk' => ['label' => 'file_disk'],
-        'file_name' => ['label' => 'file_name'],
-        'exporter' => ['label' => 'exporter'],
-        'processed_rows' => ['label' => 'processed_rows'],
-        'total_rows' => ['label' => 'total_rows'],
-        'successful_rows' => ['label' => 'successful_rows'],
-        'user_id' => ['label' => 'user_id'],
+        'id' => ['label' => 'N.'],
+        'file_name' => ['label' => 'File esportato'],
+        'subject' => ['label' => 'Dati esportati'],
+        'user' => ['label' => 'Avviata da'],
+        'status' => ['label' => 'Esito'],
+        'rows' => ['label' => 'Righe esportate / totali'],
+        'failed_rows' => ['label' => 'Righe non esportate'],
+        'created_at' => ['label' => 'Avviata il'],
+        'completed_at' => ['label' => 'Conclusa il'],
+        'duration' => ['label' => 'Durata'],
+        'exporter' => ['label' => 'Esportatore (classe)'],
+        'file_disk' => ['label' => 'Disco'],
+        'processed_rows' => ['label' => 'Righe elaborate'],
+        'user_id' => ['label' => 'ID utente'],
     ],
 ];

@@ -13,6 +13,8 @@ use Modules\Notify\Channels\SmsChannel;
 use Modules\Notify\Datas\SmsData;
 use Modules\Notify\Emails\SpatieEmail;
 
+use function Safe\preg_match;
+
 class RecordNotification extends Notification implements ShouldQueue
 {
     use Queueable;
@@ -23,6 +25,13 @@ class RecordNotification extends Notification implements ShouldQueue
     /** @var array<int, array{path?: string, data?: mixed, as?: string|null, mime?: string|null}> */
     public array $attachments = [];
 
+    /**
+     * Header di posta aggiuntivi (es. `X-MJ-CustomID` per Mailjet), applicati solo al canale mail.
+     *
+     * @var array<string, string>
+     */
+    protected array $mailHeaders = [];
+
     protected Model $record;
 
     protected string $slug;
@@ -31,6 +40,17 @@ class RecordNotification extends Notification implements ShouldQueue
     {
         $this->record = $record;
         $this->slug = Str::slug($slug);
+    }
+
+    /**
+     * Attese in secondi fra i tentativi in coda. Senza attesa il worker riprova subito: con l'invio in blocco il provider
+     * (Resend: 10 richieste al secondo) respinge di nuovo e il messaggio si perde dopo 3 tentativi (14/12/2026, 6 email).
+     *
+     * @return array<int, int>
+     */
+    public function backoff(): array
+    {
+        return [10, 60, 300];
     }
 
     /**
@@ -44,6 +64,16 @@ class RecordNotification extends Notification implements ShouldQueue
     public function getRecord(): Model
     {
         return $this->record;
+    }
+
+    /**
+     * Slug del MailTemplate con cui e' stata costruita la notifica.
+     * Serve ai listener che devono verificare che la notifica in coda
+     * sia quella attesa (es. guard solleciti Quaeris, #19).
+     */
+    public function getSlug(): string
+    {
+        return $this->slug;
     }
 
     /**
@@ -87,6 +117,10 @@ class RecordNotification extends Notification implements ShouldQueue
         $email = $email->mergeData($this->data);
 
         $email = $email->addAttachments($this->attachments);
+
+        if ($this->mailHeaders !== []) {
+            $email = $email->withMailHeaders($this->mailHeaders);
+        }
 
         // Set recipient for envelope() method in SpatieEmail
         // Note: Laravel's Notification system handles recipient routing via Notification::route(),
@@ -154,6 +188,59 @@ class RecordNotification extends Notification implements ShouldQueue
         }
 
         return SmsData::from($smsDataArray);
+    }
+
+    /**
+     * Header di posta aggiuntivi da mettere sul messaggio mail (non sugli SMS).
+     *
+     * Ammessi solo nomi `X-...` (lettere, cifre, trattini) e valori di una riga sola,
+     * non vuoti, al massimo 255 caratteri: un CR/LF nel valore aprirebbe l'header
+     * injection, un nome standard (From, To, Subject...) cambierebbe il messaggio.
+     * Le coppie non ammesse sono scartate (quaeris-tv/base_quaeris_fila5#607:
+     * `X-MJ-CustomID` collega gli eventi del webhook Mailjet al lotto di inviti).
+     *
+     * @param  array<array-key, mixed>  $headers
+     * @return $this
+     */
+    public function withMailHeaders(array $headers): self
+    {
+        $this->mailHeaders = array_merge($this->mailHeaders, self::sanitizeMailHeaders($headers));
+
+        return $this;
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function getMailHeaders(): array
+    {
+        return $this->mailHeaders;
+    }
+
+    /**
+     * Filtro puro degli header ammessi (vedi withMailHeaders()).
+     *
+     * @param  array<array-key, mixed>  $headers
+     * @return array<string, string>
+     */
+    public static function sanitizeMailHeaders(array $headers): array
+    {
+        $clean = [];
+        foreach ($headers as $name => $value) {
+            if (! \is_string($name) || ! \is_string($value)) {
+                continue;
+            }
+            if (preg_match('/^X-[A-Za-z0-9][A-Za-z0-9-]{0,62}$/', $name) !== 1) {
+                continue;
+            }
+            $value = trim($value);
+            if ($value === '' || \strlen($value) > 255 || preg_match('/[\x00-\x1F\x7F]/', $value) === 1) {
+                continue;
+            }
+            $clean[$name] = $value;
+        }
+
+        return $clean;
     }
 
     /**

@@ -2,13 +2,15 @@
 
 declare(strict_types=1);
 
+// Etichette della tabella utenti (UsersTable / BaseUsersTable).
+
 return [
     'fields' => [
         'name' => [
-            'label' => 'Nome e cognome',
+            'label' => 'Nome',
         ],
         'email' => [
-            'label' => 'Email',
+            'label' => 'E-mail',
         ],
         'first_name' => [
             'label' => 'Nome',
@@ -20,7 +22,7 @@ return [
             'label' => 'Attivo',
         ],
         'email_verified_at' => [
-            'label' => 'Email verificata il',
+            'label' => 'E-mail verificata il',
         ],
         'is_otp' => [
             'label' => 'Password temporanea',
@@ -29,7 +31,7 @@ return [
             'label' => 'Lingua',
         ],
         'current_team_id' => [
-            'label' => 'Team corrente',
+            'label' => 'Team attuale',
         ],
         'type' => [
             'label' => 'Tipo',
@@ -38,7 +40,7 @@ return [
             'label' => 'Stato',
         ],
         'password_expires_at' => [
-            'label' => 'Scadenza password',
+            'label' => 'Password scade il',
         ],
         'id' => [
             'label' => 'ID',
@@ -47,17 +49,17 @@ return [
             'label' => 'Creato il',
         ],
         'updated_at' => [
-            'label' => 'Aggiornato il',
+            'label' => 'Modificato il',
         ],
     ],
     'actions' => [
         'create' => [
-            'label' => 'Nuovo utente',
+            'label' => 'create',
             'icon' => 'create',
             'tooltip' => 'create',
         ],
         'delete' => [
-            'label' => 'Elimina',
+            'label' => 'delete',
             'icon' => 'delete',
             'tooltip' => 'delete',
         ],
@@ -67,21 +69,21 @@ return [
         ],
         'deactivate' => [
             'label' => 'Disattiva',
-            'tooltip' => 'Toglie l\'accesso: l\'utente viene eliminato (ripristinabile dal cestino)',
+            'tooltip' => 'deactivate',
             'icon' => 'deactivate',
         ],
         'edit' => [
-            'label' => 'Modifica',
+            'label' => 'edit',
             'tooltip' => 'edit',
             'icon' => 'edit',
         ],
         'view' => [
-            'label' => 'Apri',
+            'label' => 'view',
             'tooltip' => 'view',
             'icon' => 'view',
         ],
         'verify_email' => [
-            'label' => 'Segna email verificata',
+            'label' => 'Verifica e-mail',
             'tooltip' => 'verify_email',
             'icon' => 'verify_email',
         ],

@@ -4,7 +4,7 @@ type: index
 tags: [notify, docs, github]
 module: Notify
 created: 2026-07-20
-updated: 2026-07-20
+updated: 2026-11-23
 qmd: "notify documentazione github readme github issues & discussions - laraxot platform index readme frontmatter qmd search"
 issues:
   - "https://github.com/laraxot/module_notify_fila5/issues/56"
@@ -76,14 +76,9 @@ Alcuni file di documentazione facevano riferimento a directory del database con 
 - [ ] Xot
 
 #### References
-- [Database Naming Convention](../conventions/database-naming.md)
-<<<<<<< .merge_file_PnaNQB
-=======
-- [AGENTS.md](../../AGENTS.md)
->>>>>>> .merge_file_VNv7Xd
-- [AGENTS.md](../../AGENTS.md)
-- [Database Naming Convention](../conventions/database-naming.md)
-- [AGENTS.md](../agents.md)
+- [Database Naming Convention](../wiki/reference/raccolta-architettura.md#database-naming-3312f4ba94)
+- [AGENTS.md](../../agents.md)
+- [Database Naming Convention](../wiki/reference/raccolta-architettura.md#database-naming-3312f4ba94)
 - [AGENTS.md](../agents.md)
 
 ---

@@ -4,12 +4,17 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Filament\Resources\Tables;
 
+use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
+use Filament\Actions\CreateAction;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
+use Modules\Xot\Filament\Resources\Pages\XotBaseListRecords;
 use Modules\Xot\Filament\Resources\XotBaseResource;
 use Modules\Xot\Filament\Traits\HasXotTable;
+use Modules\Xot\Tests\Unit\Filament\ListPageHasOneCreateButtonTest;
 use Webmozart\Assert\Assert;
 
 /**
@@ -20,7 +25,27 @@ use Webmozart\Assert\Assert;
  */
 abstract class XotBaseResourceTable
 {
-    use HasXotTable;
+    use HasXotTable {
+        getTableHeaderActions as private xotTableHeaderActions;
+    }
+
+    /**
+     * Le azioni sopra la tabella, senza "Nuovo": nell'elenco della risorsa c'e' gia' quello dell'intestazione della
+     * pagina, con l'etichetta del modulo e il ritorno al record. Il doppione compariva in tutti gli elenchi di tutti i
+     * pannelli (visto negli screenshot dei manuali, 2026-12-01).
+     *
+     * @see XotBaseListRecords::getHeaderActions()
+     * @see ListPageHasOneCreateButtonTest
+     *
+     * @return array<int|string, Action|ActionGroup>
+     */
+    public function getTableHeaderActions(): array
+    {
+        return array_filter(
+            $this->xotTableHeaderActions(),
+            static fn (mixed $action): bool => ! $action instanceof CreateAction,
+        );
+    }
 
     public static function configure(Table $table): Table
     {

@@ -3,13 +3,42 @@ title: "vite build configuration"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
-qmd: "vite build configuration"
-issues: []
+updated: 2026-12-23
+qmd: "vite build configuration npm ci npm run build manifest geo-map-widget coordinate-picker asset modulo"
+issues: [114, 1284]
 discussions: []
 ---
 
 # Geo Module Vite Build Configuration
+
+## Come si costruiscono oggi gli asset di Geo (valido dal 2026-12-08)
+
+1. `cd laravel/Modules/Geo && npm ci && npm run build` (dipendenze del modulo, non della root).
+2. L'output va in `Modules/Geo/public/` (`assets/*.js|css|png` + `manifest.json`) ed e' **versionato**:
+   il server di produzione non compila.
+3. `public_html/assets/geo` e' un symlink a quella cartella (`php artisan xot:module-link`).
+4. Il pannello Geo (`Providers/Filament/AdminPanelProvider`) registra con `FilamentAsset` ogni
+   componente letto dal manifest (`Vite::asset(..., 'assets/geo')`): `coordinate-picker-lit.js` e
+   `widgets/geo-map-widget.js` (mappa della dashboard).
+
+### Correzioni del 2026-12-23 (#1284)
+
+- **Gli asset compilati non erano davvero versionati.** La regola `assets/` del `.gitignore` della
+  radice non era ancorata e ignorava anche `Modules/Geo/public/assets`: nel repository c'era solo
+  `manifest.json`, che puntava a file assenti. Ora la regola e' `/assets/` e i file compilati sono
+  committati insieme al manifest. Dopo ogni `npm run build` vanno committati entrambi.
+- **leaflet.markercluster 2.x.** L'aggiornamento di Dependabot ha portato un modulo ES che non
+  distribuisce piu' `dist/MarkerCluster.css` (la build si fermava li') e non aggiunge
+  `L.markerClusterGroup` a Leaflet. `widgets/geo-map-widget.js` importa `{ MarkerClusterGroup }` e
+  prende il CSS delle animazioni da `resources/css/MarkerCluster.css` (copia del modulo); l'alias
+  verso il file sparito e' stato tolto da `vite.config.js`. Gli altri file sotto
+  `resources/js/components/` che importano ancora `dist/MarkerCluster.css` non sono tra gli
+  `input` della build: se tornano in uso vanno aggiornati allo stesso modo.
+- Guardia: `tests/Unit/Build/GeoMapWidgetMarkerClusterTest.php`.
+
+Ogni componente JS usato da una vista va **sia** in `input` di `vite.config.js` **sia** registrato nel
+pannello: la mappa della dashboard mancava da entrambi e la pagina mostrava un riquadro vuoto (#114).
+`GeoMapWidgetTest` controlla manifest, file compilato e registrazione.
 
 > **Obsoleto: `npm run copy` non esiste piu' (2026-11-11).** Gli asset dei temi
 > arrivano nella document root con un symlink, non con una copia. Per il
@@ -218,7 +247,7 @@ Modules/{Nome}/
 │   ├── js/
 │   │   └── components/
 │   └── css/
-└── public/          # Build output (gitignored)
+└── public/          # Build output (versionato: manifest + assets/, #1284)
 ```
 
 ### Vite Config Template

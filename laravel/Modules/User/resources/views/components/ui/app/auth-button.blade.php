@@ -8,6 +8,15 @@ declare(strict_types=1);
     $locale = app()->getLocale();
     $profileUrl = url($locale . '/profile');
     $dashboardUrl = Route::has('filament.pages.dashboard') ? route('filament.pages.dashboard') : null;
+    // Niente permesso inventato (#104, quattordicesimo giro): qui c'era
+    // un permesso access-admin mai seminato nel catalogo, quindi il link
+    // non compariva per nessuno (super-admin a parte). L'accesso al
+    // pannello lo decide canAccessPanel(), come nel menu pannelli.
+    $adminPanel = \Filament\Facades\Filament::getPanel('admin', false);
+    $canAccessDashboard = $dashboardUrl !== null
+        && $user instanceof \Filament\Models\Contracts\FilamentUser
+        && $adminPanel !== null
+        && $user->canAccessPanel($adminPanel);
 @endphp
 
 @auth
@@ -27,7 +36,7 @@ declare(strict_types=1);
                                 <span>{{ __('user::auth.auth_button.profile') }}</span>
                             </a>
                         </li>
-                        @if($dashboardUrl && auth()->user()->can('access-admin'))
+                        @if($canAccessDashboard)
                         <li>
                             <a class="dropdown-item list-item" href="{{ $dashboardUrl }}">
                                 <span>{{ __('user::auth.auth_button.dashboard') }}</span>

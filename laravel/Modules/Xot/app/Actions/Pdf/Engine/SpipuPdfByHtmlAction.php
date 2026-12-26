@@ -9,6 +9,9 @@ use Spatie\QueueableAction\QueueableAction;
 use Spipu\Html2Pdf\Html2Pdf;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
+/**
+ * Engine PDF basato su `spipu/html2pdf`; corpo identico a `SpatiePdfByHtmlAction`.
+ */
 class SpipuPdfByHtmlAction
 {
     use QueueableAction;

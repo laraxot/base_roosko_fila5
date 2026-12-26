@@ -3,7 +3,8 @@ title: "code quality"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
+updated: 2026-11-23
 qmd: "code quality"
 issues: []
 discussions: []
@@ -51,9 +52,5 @@ bash laravel/tools/phpmd.sh laravel text phpmd.xml --exclude vendor,node_modules
 **Di ritorno:**
 - → [CLAUDE.md - Code Quality](../../CLAUDE.md)
 - → [AGENTS.md - Quality Checks](../../AGENTS.md#quality-checks-obbligatori-dopo-ogni-modifica)
-<<<<<<< .merge_file_fksyeM
-- → [agents.md - Quality Checks](../../agents.md#quality-checks-obbligatori-dopo-ogni-modifica)
-=======
 - → [AGENTS.md - Quality Checks](../../AGENTS.md#quality-checks-obbligatori-dopo-ogni-modifica)
->>>>>>> .merge_file_BroCym
 - → [INDEX](index.md)

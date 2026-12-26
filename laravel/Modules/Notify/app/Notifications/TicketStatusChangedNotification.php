@@ -20,7 +20,8 @@ class TicketStatusChangedNotification extends Notification
         public Model $ticket,
         public string $oldStatus,
         public string $newStatus
-    ) {}
+    ) {
+    }
 
     /**
      * @return list<string>

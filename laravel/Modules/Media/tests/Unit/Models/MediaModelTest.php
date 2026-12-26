@@ -66,11 +66,12 @@ describe('Media Model', function (): void {
         expect((new \ReflectionClass(Media::class))->hasMethod('getEntryConversionsAttribute'))->toBeTrue();
     });
 
-    it('casts id to string', function (): void {
+    it('casts id to integer', function (): void {
+        // `media.id` e' un bigint autoincrement (tabella di spatie/laravel-medialibrary), non un uuid
         $model = new Media;
 
         $casts = $model->getCasts();
-        expect($casts['id'] ?? null)->toBe('string');
+        expect($casts['id'] ?? null)->toBe('integer');
     });
 
     it('casts uuid to string', function (): void {

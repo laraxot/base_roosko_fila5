@@ -17,7 +17,7 @@ uses(TestCase::class)->group('no-xot-db');
  * nella cartella sbagliata, Vite scrive il manifest dove nessuno lo legge, e gli asset
  * tornano 404 in produzione senza un solo errore nei log.
  *
- * @see docs/wiki/rules/public-path-public-html.md
+ * @see docs/wiki/concepts/public-path-public-html.md
  */
 it('risolve public_path() su public_html, non su laravel/public', function (): void {
     expect(public_path())->toEndWith(DIRECTORY_SEPARATOR.'public_html');

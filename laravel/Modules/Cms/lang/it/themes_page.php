@@ -16,4 +16,9 @@ return [
             'message' => 'Spiacenti, nessun tema trovato: creane uno nuovo',
         ],
     ],
+    'notifications' => [
+        'saved' => [
+            'title' => 'Tema attivato',
+        ],
+    ],
 ];

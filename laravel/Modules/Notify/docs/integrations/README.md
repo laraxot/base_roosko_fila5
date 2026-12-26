@@ -13,15 +13,9 @@ discussions:
 related:
   - ../README.md
   - ../wiki/index.md
-<<<<<<< .merge_file_XFEMzo
-  - ../notifications/readme.md
-  - readme.md
-  - ../templates/readme.md
-=======
   - ../notifications/README.md
   - README.md
   - ../templates/README.md
->>>>>>> .merge_file_kA6XuC
 ---
 # Integrazioni
 

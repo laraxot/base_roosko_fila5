@@ -139,4 +139,4 @@ php artisan vendor:publish --tag=laravel-translations
 Poi modificare i file in `lang/vendor/{package}/{locale}/`.
 
 ## Console Commands
-- **Console Commands**: Non registrarli mai manualmente, sono autoregistrati da XotBaseServiceProvider ([vedi](./lang-service-provider.md), [filosofia](./PHILOSOPHY.md))
+- **Console Commands**: Non registrarli mai manualmente, sono autoregistrati da XotBaseServiceProvider ([vedi](../../reference/raccolta-funzionalita-parte-a.md#lang-service-provider-f93d9299c5), [filosofia](./PHILOSOPHY.md))

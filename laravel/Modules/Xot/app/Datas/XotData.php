@@ -14,6 +14,9 @@ use Modules\User\Contracts\TeamContract;
 use Modules\User\Contracts\TenantContract;
 use Modules\Xot\Contracts\ProfileContract;
 use Modules\Xot\Contracts\UserContract;
+use Modules\Xot\Enums\MultiFactorAuthenticationModeEnum;
+use Spatie\LaravelData\Attributes\WithCast;
+use Spatie\LaravelData\Casts\EnumCast;
 use Spatie\LaravelData\Concerns\WireableData;
 use Spatie\LaravelData\Data;
 use Webmozart\Assert\Assert;
@@ -52,6 +55,17 @@ class XotData extends Data implements Wireable
 
     public bool $login_verified = false;
 
+    /**
+     * Autenticazione a due fattori nei pannelli Filament: `disabled` | `optional` | `required` (chiave omonima in xra.php).
+     * Default `required`: chi non la configura resta come l'upstream del 2026-12-01.
+     *
+     * @see Modules/Xot/docs/adr/0047-mfa-mode-per-domain.md
+     */
+    // Cast esplicito: `make()` gira anche durante la registrazione dei provider, prima che laravel-data carichi i cast
+    // globali, e la stringa di xra.php finirebbe cruda nell'enum («Cannot assign string to property»).
+    #[WithCast(EnumCast::class)]
+    public MultiFactorAuthenticationModeEnum $multi_factor_authentication = MultiFactorAuthenticationModeEnum::Required;
+
     public bool $force_ssl = false;
 
     public bool $disable_frontend_dynamic_route = false;
@@ -81,6 +95,8 @@ class XotData extends Data implements Wireable
     private static ?self $instance = null;
 
     private ?ProfileContract $profile = null;
+
+    private ?string $profileUserId = null;
 
     public static function make(): self
     {
@@ -125,7 +141,7 @@ class XotData extends Data implements Wireable
     public function getUserByEmail(string $email): UserContract
     {
         $user_class = $this->getUserClass();
-        $userInstance = new $user_class();
+        $userInstance = new $user_class;
         if (! in_array('email', $userInstance->getFillable(), true)) {
             throw new \Exception("Attribute 'email' not found in model ".$userInstance::class);
         }
@@ -310,12 +326,16 @@ class XotData extends Data implements Wireable
 
     public function getProfileModel(): ProfileContract
     {
-        if ($this->profile !== null) {
+        $user_id = (string) authId();
+        // XotData è statico (una sola istanza per processo): il profilo tenuto in memoria vale solo
+        // per l'utente che l'ha caricato. Prima, cambiando utente nello stesso processo (test, code,
+        // Octane) si riceveva il profilo dell'utente precedente.
+        if ($this->profile !== null && $this->profileUserId === $user_id) {
             return $this->profile;
         }
 
-        $user_id = (string) authId();
-        $this->profile = $this->getProfileModelByUserId((string) $user_id);
+        $this->profileUserId = $user_id;
+        $this->profile = $this->getProfileModelByUserId($user_id);
         Assert::implementsInterface(
             $this->profile,
             ProfileContract::class,
@@ -374,11 +394,17 @@ class XotData extends Data implements Wireable
     public function getMailHtmlLayoutPath(string $key = ''): string
     {
         $themePath = base_path('Themes/'.$this->pub_theme.'/resources/mail-layouts/'.$key);
-        if ($key === '' || is_file($themePath)) {
-            return $themePath;
+        $notifyPath = base_path('Modules/Notify/resources/mail-layouts/'.$key);
+
+        // Senza chiave serve la cartella (HtmlLayoutPathSelect ne elenca i file): un tema senza mail-layouts
+        // usa quella di Notify, altrimenti «Nuovo modello e-mail» va in errore leggendo una cartella inesistente.
+        if ($key === '') {
+            return is_dir($themePath) || ! is_dir($notifyPath) ? $themePath : $notifyPath;
         }
 
-        $notifyPath = base_path('Modules/Notify/resources/mail-layouts/'.$key);
+        if (is_file($themePath)) {
+            return $themePath;
+        }
 
         return is_file($notifyPath) ? $notifyPath : $themePath;
     }

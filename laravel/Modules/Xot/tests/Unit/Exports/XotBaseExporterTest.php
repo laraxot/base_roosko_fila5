@@ -18,7 +18,6 @@ use Modules\Xot\Exports\Jobs\XotPrepareCsvExport;
 use Modules\Xot\Exports\XotBaseExporter;
 use Modules\Xot\Tests\TestCase;
 use OpenSpout\Common\Entity\Cell\EmptyCell;
-use OpenSpout\Common\Entity\Cell\FormulaCell;
 use OpenSpout\Common\Entity\Cell\NumericCell;
 use OpenSpout\Common\Entity\Cell\StringCell;
 use PHPUnit\Framework\Assert;
@@ -138,8 +137,8 @@ describe('XotBaseExporter — celle xlsx tipizzate come PhpSpreadsheet (export_x
         Assert::assertInstanceOf(EmptyCell::class, XotBaseExporterStub::xlsxCell(''));
     });
 
-    test('prefisso = resta formula su entrambi i canali (parita\', non protezione)', function (): void {
-        Assert::assertInstanceOf(FormulaCell::class, XotBaseExporterStub::xlsxCell('=1+1'));
+    test('prefisso = resta testo su entrambi i canali: mai una formula', function (): void {
+        Assert::assertInstanceOf(StringCell::class, XotBaseExporterStub::xlsxCell('=1+1'));
         Assert::assertInstanceOf(StringCell::class, XotBaseExporterStub::xlsxCell('='));
     });
 
@@ -158,14 +157,19 @@ describe('XotBaseExporter — celle xlsx tipizzate come PhpSpreadsheet (export_x
 });
 
 describe('XotBaseExporter — review 5.165: overflow, testo lungo, UTF-8, CRLF', function (): void {
-    test('intero oltre int64 e\' float come 0 + $value in PhpSpreadsheet, non saturato a PHP_INT_MAX', function (): void {
+    test('intero oltre 15 nove resta stringa come in PhpSpreadsheet, ne\' saturato a PHP_INT_MAX ne\' arrotondato da float', function (): void {
         $over = XotBaseExporterStub::xlsxCell('9223372036854775808');
         $negOver = XotBaseExporterStub::xlsxCell('-99999999999999999999');
 
-        Assert::assertInstanceOf(NumericCell::class, $over);
-        Assert::assertSame(0 + '9223372036854775808', $over->getValue());
-        Assert::assertInstanceOf(NumericCell::class, $negOver);
-        Assert::assertSame(-1.0E+20, $negOver->getValue());
+        Assert::assertInstanceOf(StringCell::class, $over);
+        Assert::assertSame('9223372036854775808', $over->getValue());
+        Assert::assertInstanceOf(StringCell::class, $negOver);
+        Assert::assertSame('-99999999999999999999', $negOver->getValue());
+    });
+
+    test('il confine e\' 999999999999999: sotto numero, sopra stringa (DefaultValueBinder::FIFTEEN_NINES)', function (): void {
+        Assert::assertInstanceOf(NumericCell::class, XotBaseExporterStub::xlsxCell('999999999999999'));
+        Assert::assertInstanceOf(StringCell::class, XotBaseExporterStub::xlsxCell('1000000000000000'));
     });
 
     test('testo oltre 32767 caratteri troncato come DataType::checkString (OpenSpout lancerebbe)', function (): void {

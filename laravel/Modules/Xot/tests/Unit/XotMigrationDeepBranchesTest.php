@@ -51,8 +51,18 @@ describe('Xot migration deep branches', function (): void {
         {
             protected ?string $model_class = CacheModel::class;
 
+            public function __construct()
+            {
+                parent::__construct();
+                $this->model->setConnection('sqlite');
+            }
+
             public function up(): void {}
         };
+
+        Assert::assertTrue($migration->isIntegerColumn('id'));
+        Assert::assertFalse($migration->isIntegerColumn('uuid'));
+        Assert::assertFalse($migration->isIntegerColumn('missing'));
 
         // isUuidColumnType + backfill
         $isUuid = new ReflectionMethod($migration, 'isUuidColumnType');

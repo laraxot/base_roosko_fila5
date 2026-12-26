@@ -5,28 +5,23 @@ declare(strict_types=1);
 namespace Modules\Activity\Traits;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\MorphMany;
-use Modules\Activity\Models\Snapshot;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Modules\Activity\Models\StoredEvent;
 
 /**
+ * The parent model's key identifies the Spatie aggregate.
+ *
  * @phpstan-require-extends Model
  */
 trait HasEvents
 {
-    /**
-     * @return MorphMany<StoredEvent, $this>
-     */
-    public function storedEvents(): MorphMany
-    {
-        return $this->morphMany(StoredEvent::class, 'aggregate');
-    }
+    use HasSnapshots;
 
     /**
-     * @return MorphMany<Snapshot, $this>
+     * @return HasMany<StoredEvent, $this>
      */
-    public function snapshots(): MorphMany
+    public function storedEvents(): HasMany
     {
-        return $this->morphMany(Snapshot::class, 'aggregate');
+        return $this->hasMany(StoredEvent::class, 'aggregate_uuid');
     }
 }

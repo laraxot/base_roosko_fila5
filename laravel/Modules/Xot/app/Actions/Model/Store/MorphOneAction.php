@@ -12,6 +12,9 @@ use Webmozart\Assert\Assert;
 
 use function Safe\json_decode;
 
+/**
+ * Crea o aggiorna il figlio di una `morphOne`.
+ */
 class MorphOneAction
 {
     use QueueableAction;

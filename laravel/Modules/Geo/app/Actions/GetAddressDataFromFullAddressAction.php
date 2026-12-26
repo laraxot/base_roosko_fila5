@@ -18,6 +18,10 @@ use Spatie\QueueableAction\QueueableAction;
 
 /**
  * Classe per ottenere i dati dell'indirizzo utilizzando diversi servizi di geocoding.
+ *
+ * @see docs/contracts/get-address-data-from-full-address-action.md
+ *
+ * @contract docs/contracts/get-address-data-from-full-address-action.md
  */
 class GetAddressDataFromFullAddressAction
 {
@@ -36,6 +40,7 @@ class GetAddressDataFromFullAddressAction
      *
      * @param  string  $fullAddress  L'indirizzo da cercare
      * @return AddressData|null I dati dell'indirizzo trovato, null se nessun provider risponde
+     * @return AddressData|null I dati dell'indirizzo trovato, null se nessun provider risponde
      *
      * @throws \RuntimeException Se la richiesta fallisce o l'indirizzo non viene trovato
      */
@@ -51,7 +56,7 @@ class GetAddressDataFromFullAddressAction
         // stesso scope del try/catch che lo consuma: passarlo attraverso un
         // metodo (anche con `@return class-string<...>` esplicito) o per
         // config() lo fa degradare a `mixed` quando letto dentro un blocco
-        // try. `geo.driver` resta comunque l'unico punto di configurazione
+        // try. `geo.config.driver` resta comunque l'unico punto di configurazione
         // per scegliere il provider preferito, da env, senza toccare codice.
         $services = [
             'google_maps' => GetAddressFromGoogleMapsAction::class,
@@ -63,7 +68,7 @@ class GetAddressDataFromFullAddressAction
             'opencage' => GetAddressFromOpenCageAction::class,
         ];
 
-        $preferred = config('geo.driver');
+        $preferred = config('geo.config.driver');
         if (\is_string($preferred) && \array_key_exists($preferred, $services)) {
             $preferredClass = $services[$preferred];
             unset($services[$preferred]);

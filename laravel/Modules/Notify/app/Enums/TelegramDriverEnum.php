@@ -4,64 +4,53 @@ declare(strict_types=1);
 
 namespace Modules\Notify\Enums;
 
-use Modules\Xot\Actions\Cast\SafeStringCastAction;
+use Filament\Support\Contracts\HasColor;
+use Filament\Support\Contracts\HasIcon;
+use Filament\Support\Contracts\HasLabel;
+use Modules\Notify\Actions\Telegram\SendBotmanTelegramAction;
+use Modules\Notify\Actions\Telegram\SendNutgramTelegramAction;
+use Modules\Notify\Actions\Telegram\SendOfficialTelegramAction;
+use Modules\Notify\Contracts\TelegramProviderActionContract;
 use Modules\Xot\Traits\EnumTrait;
 
 /**
- * Enum per i driver Telegram supportati
+ * Driver Telegram: un case per ogni `Actions\Telegram\Send{Driver}TelegramAction` esistente.
  *
- * Questo enum centralizza la gestione dei driver Telegram disponibili
- * e fornisce metodi helper per ottenere le opzioni e le etichette.
+ * Prima i case (`telegram`, `botapi`, `laravel-telegram`) non corrispondevano a nessuna Action e
+ * `TelegramActionFactory` leggeva `telegram.default` dal config dell'SDK (`mybot`): nessun
+ * driver era risolvibile. Il default sta in `notify.telegram.default`.
+ *
+ * @see ../../docs/adr/0006-test-cluster-sends-synchronously-from-enums.md
  */
-enum TelegramDriverEnum: string
+enum TelegramDriverEnum: string implements HasColor, HasIcon, HasLabel
 {
     use EnumTrait;
 
-    case TELEGRAM = 'telegram';
-    case BOTAPI = 'botapi';
-    case LARAVEL_TELEGRAM = 'laravel-telegram';
+    case OFFICIAL = 'official';
+    case NUTGRAM = 'nutgram';
+    case BOTMAN = 'botman';
 
     /**
-     * Restituisce le opzioni per il componente Select di Filament
-     *
-     * @return array<string, string>
+     * @return class-string<TelegramProviderActionContract>
      */
-    public static function options(): array
+    public function actionClass(): string
     {
-        return [
-            self::TELEGRAM->value => 'Telegram',
-            self::BOTAPI->value => 'Bot API',
-            self::LARAVEL_TELEGRAM->value => 'Laravel Telegram'];
+        return match ($this) {
+            self::OFFICIAL => SendOfficialTelegramAction::class,
+            self::NUTGRAM => SendNutgramTelegramAction::class,
+            self::BOTMAN => SendBotmanTelegramAction::class,
+        };
     }
 
-    /**
-     * Restituisce le etichette localizzate per il componente Select di Filament
-     *
-     * @return array<string, string>
-     */
-    public static function labels(): array
-    {
-        return [
-            self::TELEGRAM->value => SafeStringCastAction::cast(__('notify::telegram.drivers.telegram')),
-            self::BOTAPI->value => SafeStringCastAction::cast(__('notify::telegram.drivers.botapi')),
-            self::LARAVEL_TELEGRAM->value => SafeStringCastAction::cast(__('notify::telegram.drivers.laravel_telegram'))];
-    }
-
-    /**
-     * Verifica se un driver è supportato
-     */
     public static function isSupported(string $driver): bool
     {
-        return in_array($driver, array_column(self::cases(), 'value'), strict: true);
+        return self::tryFrom($driver) !== null;
     }
 
-    /**
-     * Restituisce il driver predefinito dal file di configurazione
-     */
     public static function getDefault(): self
     {
-        $default = config('telegram.default', self::TELEGRAM->value);
+        $default = config('notify.telegram.default');
 
-        return self::from(is_string($default) ? $default : self::TELEGRAM->value);
+        return (is_string($default) ? self::tryFrom($default) : null) ?? self::OFFICIAL;
     }
 }

@@ -8,12 +8,12 @@ qmd: "baseuser baseuser"
 issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
 discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
 related:
-  - "./base-classes-hierarchy.md"
-  - "./readme.md"
-  - "./team.md"
-  - "./teampermission.md"
-  - "./xotbaivot-migration.md"
-  - "./xotbasepivot-migration.md"
+  - "../wiki/reference/raccolta-strumenti.md#base-classes-hierarchy-0b4eaf015d"
+  - "./README.md"
+  - "../wiki/reference/raccolta-strumenti.md#team-19c7938703"
+  - "../wiki/reference/raccolta-strumenti.md#teampermission-72cf1ecd42"
+  - "../wiki/reference/raccolta-strumenti.md#xotbaivot-migration-b87841b208"
+  - "../wiki/reference/raccolta-strumenti.md#xotbasepivot-migration-158f170e2d"
 ---
 
 # BaseUser

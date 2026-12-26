@@ -48,4 +48,7 @@ use Illuminate\Support\Carbon;
  *
  * @mixin Model
  */
-interface ModelContract {}
+interface ModelContract
+{
+    // ...
+}

@@ -1,6 +1,7 @@
 <?php
 
 declare(strict_types=1);
+use Modules\Job\Models\Frequency;
 use Modules\Job\Models\Result;
 use Modules\Job\Models\Task;
 use Modules\Job\Tests\TestCase;
@@ -108,9 +109,9 @@ it('can manage task frequencies', function (): void {
         'interval' => json_encode(['day' => 'monday', 'time' => '09:00']),
     ]);
 
-    Assert::assertCount(2, $task->frequencies);
-    Assert::assertTrue($task->frequencies->contains($frequency1));
-    Assert::assertTrue($task->frequencies->contains($frequency2));
+    // confronto per chiave: contains()/is() confrontano anche il nome della connessione, e la connessione `job`
+    // e' un alias della predefinita (TenantServiceProvider): il record riletto risulta su `mysql` (issue #255)
+    Assert::assertEqualsCanonicalizing([$frequency1->getKey(), $frequency2->getKey()], $task->frequencies->modelKeys());
 });
 
 it('can handle task notifications', function (): void {

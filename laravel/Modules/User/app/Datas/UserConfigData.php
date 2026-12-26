@@ -31,4 +31,10 @@ class UserConfigData extends Data
 
     /** Abilita il password grant di Passport (prima `config('user.passport.enable_password_grant', true)`). */
     public bool $passport_enable_password_grant = true;
+
+    /**
+     * Il login SSO e' ammesso solo per chi appartiene a **un solo** tenant (gestore): nessuno, o piu' di uno, e' rifiutato
+     * (`false` = nessun controllo, comportamento di sempre; laraxot/module_quaeris_fila5#84, REQ-17).
+     */
+    public bool $sso_require_single_tenant = false;
 }

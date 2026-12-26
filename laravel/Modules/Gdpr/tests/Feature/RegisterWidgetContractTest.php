@@ -16,6 +16,10 @@ use function Safe\preg_match_all;
 
 uses(TestCase::class);
 
+beforeEach(function (): void {
+    config(['auth.registration_enabled' => true]);
+});
+
 /*
  * Cosa possiede il modulo nella registrazione, indipendentemente dal tema che ospita la pagina.
  *

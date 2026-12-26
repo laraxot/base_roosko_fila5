@@ -7,6 +7,7 @@ return [
         'icon' => 'heroicon-o-document-text',
         'group' => 'Monitorización',
         'label' => 'Registro',
+        'sort' => 64,
     ],
     'title' => 'Registro del sistema',
     'tree' => [
@@ -40,6 +41,7 @@ return [
         'file_info' => ':size, última modificación :date',
         'partial_read' => 'Solo se han leído los últimos :read de :size. La búsqueda y los filtros se aplican a esta parte: usa «Descargar el archivo» para obtenerlo completo o amplía «Parte a leer».',
         'entry_omitted' => '... :count caracteres omitidos en el centro: usa «Descargar el archivo» para el texto completo ...',
-        'sensitive' => 'Atención: los registros pueden contener datos personales (correos electrónicos, teléfonos) y otra información confidencial.',
+        'sensitive' => 'Atención: enmascaramiento desactivado, los registros pueden contener datos personales (correos electrónicos, teléfonos) y otra información confidencial.',
+        'masked' => 'Los datos personales y secretos (correos, teléfonos, tokens) se enmascaran en esta página y en la descarga. El enmascaramiento es por patrones: trata igualmente los registros como confidenciales.',
     ],
 ];

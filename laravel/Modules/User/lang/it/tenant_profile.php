@@ -7,18 +7,9 @@ return [
         'save' => [
             'icon' => 'save',
         ],
-        'profile' => [
-            'icon' => 'profile',
-        ],
-        'billing' => [
-            'icon' => 'billing',
-        ],
         'register' => [
-            'icon' => 'register',
             'label' => 'Registrati',
-        ],
-        'logout' => [
-            'icon' => 'logout',
+            'icon' => 'register',
         ],
     ],
     'navigation' => [

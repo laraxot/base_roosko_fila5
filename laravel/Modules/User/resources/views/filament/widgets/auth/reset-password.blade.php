@@ -9,26 +9,18 @@ declare(strict_types=1);
     <link rel="stylesheet" href="{{ asset('css/filament/filament/app.css') }}">
 @endpush
 
+{{-- Titolo e introduzione sono della pagina che monta il widget: qui solo il modulo. --}}
 <div class="space-y-6">
-    <div class="text-center">
-        <h2 class="text-2xl font-bold tracking-tight">
-            {{ __('user::auth.reset_password.title.text') }}
-        </h2>
-        <p class="mt-2 text-sm text-gray-600">
-            {{ __('user::auth.reset_password.subtitle.text') }}
-        </p>
-    </div>
-
     <form wire:submit="resetPassword" class="space-y-6">
         {{ $this->form }}
 
-        <div>
-            <x-filament::button
-                type="submit"
-                class="w-full"
-            >
-                {{ __('user::auth.reset_password.submit.text') }}
-            </x-filament::button>
-        </div>
+        <button type="submit" wire:loading.attr="disabled" wire:target="resetPassword" class="min-h-[44px] w-full rounded-lg bg-primary-700 px-4 py-3 font-semibold text-white hover:bg-primary-800 disabled:opacity-50">
+            <span wire:loading.remove wire:target="resetPassword">{{ __('user::password_recovery.reset_submit') }}</span>
+            <span wire:loading wire:target="resetPassword">{{ __('user::password_recovery.saving') }}</span>
+        </button>
     </form>
+
+    <a href="{{ route('password.request') }}" class="inline-flex min-h-[44px] items-center text-sm font-medium text-primary-800 underline underline-offset-4">
+        {{ __('user::password_recovery.request_new') }}
+    </a>
 </div>

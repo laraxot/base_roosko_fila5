@@ -6,9 +6,10 @@ namespace Modules\Notify\Actions;
 
 use Exception;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Notification as NotificationFacade;
-use Modules\Notify\Enums\NotificationStatusEnum;
+use Illuminate\Support\Str;
 use Modules\Notify\Exceptions\NotificationTemplateNotFoundException;
 use Modules\Notify\Models\Notification as NotificationModel;
 use Modules\Notify\Models\NotificationTemplate;
@@ -17,6 +18,10 @@ use Spatie\QueueableAction\QueueableAction;
 
 /**
  * Action per l'invio di notifiche multi-canale.
+ *
+ * @see docs/contracts/send-notification-action.md
+ *
+ * @contract docs/contracts/send-notification-action.md
  */
 class SendNotificationAction
 {
@@ -130,6 +135,10 @@ class SendNotificationAction
     }
 
     /**
+     * Canale `database` con il sistema di notifiche di Laravel: la riga finisce nella tabella standard `notifications`
+     * (la stessa della campanella), con l'id del destinatario cosi' com'e'. Prima si scriveva il modello a mano, con
+     * colonne inesistenti (`message`, `status`, `channels`, `sent_at`) e l'id UUID trasformato in null: l'insert falliva.
+     *
      * @param  array{subject: string, body_html: string|null, body_text: string|null}  $compiled
      * @param  array<string, mixed>  $data
      * @param  array<string, mixed>  $options
@@ -140,35 +149,56 @@ class SendNotificationAction
         array $compiled,
         array $data,
         array $options,
-    ): NotificationModel {
+    ): ?NotificationModel {
         $bodyHtml = $compiled['body_html'];
         $message = $compiled['body_text'] ?? ($bodyHtml !== null ? strip_tags($bodyHtml) : '');
-        /** @var int|string|null $recipientKey */
-        $recipientKey = $recipient->getKey();
-        /** @var int|string|null $userId */
-        $userId = $recipient->getAttribute('user_id');
 
-        $notification = new NotificationModel;
-        $notification->forceFill([
-            'type' => is_string($template->type) && $template->type !== '' ? $template->type : 'generic',
-            'message' => $message,
-            'notifiable_type' => $recipient->getMorphClass(),
-            'notifiable_id' => $this->normalizeModelKey($recipientKey),
-            'user_id' => $this->normalizeModelKey($userId),
-            'channels' => ['database'],
-            'status' => NotificationStatusEnum::SENT->value,
-            'sent_at' => now(),
-            'data' => [
-                'subject' => $compiled['subject'],
-                'body_html' => $bodyHtml,
-                'body_text' => $compiled['body_text'],
-                'template_code' => $template->code,
-                'template_id' => $template->getKey(),
-                'payload' => $data,
-                'options' => $options]]);
-        $notification->save();
+        $notification = new GenericNotification($compiled['subject'], $message, ['database'], [
+            'body_html' => $bodyHtml,
+            'body_text' => $compiled['body_text'],
+            'template_code' => $template->code,
+            'template_id' => $template->getKey(),
+            'template_type' => $template->type,
+            'payload' => $data,
+            'options' => $options]);
 
-        return $notification;
+        // Laravel invia una copia della notifica: l'id va deciso qui per ritrovare la riga
+        $id = (string) Str::uuid();
+        $notification->id = $id;
+
+        // Subito, non in coda: la riga in `notifications` deve esserci quando l'azione risponde (campanella)
+        if (method_exists($recipient, 'notifyNow')) {
+            $recipient->notifyNow($notification);
+        } else {
+            NotificationFacade::sendNow($recipient, $notification);
+        }
+
+        return $this->findStored($recipient, $id);
+    }
+
+    /**
+     * La riga scritta dal canale `database`: Laravel usa l'id della notifica come chiave e la salva tramite la relazione
+     * `notifications()` del destinatario, che puo' stare su un'altra connessione (gli utenti: `user`). Il modello
+     * restituito e' legato a quella connessione. Con Notification::fake() la riga non c'e': null.
+     */
+    private function findStored(Model $recipient, string $id): ?NotificationModel
+    {
+        if (! method_exists($recipient, 'notifications')) {
+            return NotificationModel::query()->find($id);
+        }
+
+        $relation = $recipient->notifications();
+        if (! $relation instanceof Relation) {
+            return null;
+        }
+        $row = $relation->getQuery()->whereKey($id)->first();
+        if (! $row instanceof Model) {
+            return null;
+        }
+
+        $stored = (new NotificationModel)->newFromBuilder($row->getAttributes(), $row->getConnectionName());
+
+        return $stored instanceof NotificationModel ? $stored : null;
     }
 
     /**
@@ -198,22 +228,6 @@ class SendNotificationAction
         $subject = $compiled['subject'];
 
         NotificationFacade::send($recipient, new GenericNotification($subject, $message, ['sms'], $options));
-
-        return null;
-    }
-
-    /**
-     * Chiavi Eloquent sono int|string; null per chiavi assenti.
-     */
-    protected function normalizeModelKey(int|string|null $value): ?int
-    {
-        if (is_int($value)) {
-            return $value;
-        }
-
-        if (is_string($value) && is_numeric($value)) {
-            return (int) $value;
-        }
 
         return null;
     }

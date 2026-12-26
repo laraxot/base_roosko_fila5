@@ -27,7 +27,7 @@ class JobBatchFactory extends Factory
     {
         return [
             'id' => fake()->word,
-            'name' => fake()->name,
+            'name' => fake()->randomElement(['Lotto Test Uno', 'Lotto Test Due']),
             'total_jobs' => fake()->randomNumber(5, false),
             'pending_jobs' => fake()->randomNumber(5, false),
             'failed_jobs' => fake()->randomNumber(5, false),

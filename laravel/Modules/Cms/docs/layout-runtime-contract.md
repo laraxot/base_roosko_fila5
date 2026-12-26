@@ -56,5 +56,5 @@ Per replicare Design Comuni pagina per pagina, il markup comune deve stare in un
 ## Collegamenti
 
 - [README.md](./README.md)
-- [design-comuni-page-census.md](./design-comuni-page-census.md)
+- [design-comuni-page-census.md](wiki/reference/raccolta-interfaccia-parte-a.md#design-comuni-page-census-ac7cd8e22e)
 - [../../Themes/Sixteen/docs/layout-runtime-contract.md](../../../Themes/Sixteen/docs/layout-runtime-contract.md)

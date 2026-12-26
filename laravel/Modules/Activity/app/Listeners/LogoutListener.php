@@ -11,6 +11,11 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Request;
 use Modules\Activity\Models\Activity;
 
+/**
+ * Records a logout in the append-only activity log.
+ *
+ * @see Modules/Activity/Models/Activity
+ */
 class LogoutListener
 {
     /**
@@ -32,12 +37,10 @@ class LogoutListener
         // Handle session duration if last_login_at is available
         // Assuming last_login_at is a Casted Carbon instance or string
         if (isset($event->user->last_login_at)) {
-            /** @var mixed $lastLoginRaw */
             $lastLoginRaw = $event->user->last_login_at;
 
             // Type narrowing for $lastLoginRaw
             if (is_string($lastLoginRaw) || $lastLoginRaw instanceof DateTimeInterface) {
-                /** @var Carbon $lastLogin */
                 $lastLogin = Carbon::parse($lastLoginRaw);
                 $properties['session_duration'] = abs(now()->diffInSeconds($lastLogin));
             }
@@ -62,7 +65,7 @@ class LogoutListener
             $activity->causer()->associate($event->user);
         }
 
-        $activity->properties = $properties;
+        $activity->setAttribute('properties', $properties);
         $activity->save();
     }
 }

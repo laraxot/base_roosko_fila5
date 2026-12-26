@@ -13,7 +13,7 @@ use Mockery\MockInterface;
 use Modules\User\Models\Tenant;
 use Modules\User\Tests\TestCase;
 
-uses(\Modules\User\Tests\TestCase::class);
+uses(TestCase::class);
 
 class TenantTest extends TestCase
 {
@@ -256,21 +256,33 @@ class TenantTest extends TestCase
         static::assertSame($darkTenant->id, $darkThemeTenants->firstOrFail()->id);
     }
 
-    public function test_resolve_route_binding_query_preserve_slug_per_has_slug(): void
+    /**
+     * Builder finto che registra ogni `where($campo, $valore)` ricevuto e restituisce se stesso, come la catena reale.
+     *
+     * @param  list<array{string, string|int}>  $calls  riempito per riferimento
+     * @return Builder<Model>&MockInterface
+     */
+    private function recordingWhereQuery(array &$calls): Builder
     {
-        $tenant = new Tenant;
-
-        /** @var list<array{string, string|int}> $calls */
-        $calls = [];
         /** @var Builder<Model>&MockInterface $query */
         $query = \Mockery::mock(Builder::class);
         $query->shouldReceive('where')->andReturnUsing(
-            function ($field, $value) use (&$calls, $query) {
+            function (string $field, string|int $value) use (&$calls, $query): Builder {
                 $calls[] = [$field, $value];
 
                 return $query;
             }
         );
+
+        return $query;
+    }
+
+    public function test_resolve_route_binding_query_preserve_slug_per_has_slug(): void
+    {
+        $tenant = new Tenant;
+
+        $calls = [];
+        $query = $this->recordingWhereQuery($calls);
 
         $result = $tenant->resolveRouteBindingQuery($query, 'my-tenant', 'slug');
 
@@ -282,17 +294,8 @@ class TenantTest extends TestCase
     {
         $tenant = new Tenant;
 
-        /** @var list<array{string, string|int}> $calls */
         $calls = [];
-        /** @var Builder<Model>&MockInterface $query */
-        $query = \Mockery::mock(Builder::class);
-        $query->shouldReceive('where')->andReturnUsing(
-            function ($field, $value) use (&$calls, $query) {
-                $calls[] = [$field, $value];
-
-                return $query;
-            }
-        );
+        $query = $this->recordingWhereQuery($calls);
 
         $result = $tenant->resolveRouteBindingQuery($query, 'not-a-uuid', 'id');
 
@@ -306,17 +309,8 @@ class TenantTest extends TestCase
 
         $uuid = (string) Str::uuid();
 
-        /** @var list<array{string, string|int}> $calls */
         $calls = [];
-        /** @var Builder<Model>&MockInterface $query */
-        $query = \Mockery::mock(Builder::class);
-        $query->shouldReceive('where')->andReturnUsing(
-            function ($field, $value) use (&$calls, $query) {
-                $calls[] = [$field, $value];
-
-                return $query;
-            }
-        );
+        $query = $this->recordingWhereQuery($calls);
 
         $result = $tenant->resolveRouteBindingQuery($query, $uuid, 'id');
 

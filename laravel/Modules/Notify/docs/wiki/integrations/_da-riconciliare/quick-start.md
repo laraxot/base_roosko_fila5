@@ -501,11 +501,11 @@ Ogni modulo ha la sua documentazione in `Modules/ModuleName/docs/`:
 ## 🔗 LINK UTILI
 
 ### Documentazione
-- **[Indice Documentazione](./documentation-index.md)**
-- **[Roadmap Status](../../../roadmap-status-summary.md)**
-- **[Documentation Status](../../../project_docs/documentation-status.md)**
-- **[Roadmap Status](../../../roadmap-status-summary.md)**
-- **[Documentation Status](../../../project_docs/documentation-status.md)**
+- **[Indice Documentazione](../../reference/raccolta-conoscenza.md#documentation-index-3222a641c2)**
+- **[Roadmap Status](../../reference/raccolta-storie-e-requisiti.md#roadmap-status-summary-2afc651fda)**
+- **[Documentation Status](../../reference/raccolta-funzionalita.md#documentation-status-1eb4469891)**
+- **[Roadmap Status](../../reference/raccolta-storie-e-requisiti.md#roadmap-status-summary-2afc651fda)**
+- **[Documentation Status](../../reference/raccolta-funzionalita.md#documentation-status-1eb4469891)**
 
 ### Framework
 - **[Laravel Docs](https://laravel.com/docs/11.x)**

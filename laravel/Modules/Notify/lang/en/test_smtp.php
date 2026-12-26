@@ -5,9 +5,7 @@ declare(strict_types=1);
 return [
     'navigation' => [
         'label' => 'SMTP Test',
-        'group' => [
-            'label' => 'Send',
-        ],
+        'group' => 'Notifications',
         'icon' => 'heroicon-o-envelope',
         'sort' => '50',
     ],
@@ -16,21 +14,33 @@ return [
             'label' => 'SMTP Host',
             'placeholder' => 'Enter SMTP host (e.g. smtp.gmail.com)',
             'help' => 'SMTP server address for sending emails',
+            'tooltip' => '',
+            'helper_text' => '',
+            'description' => '',
         ],
         'port' => [
             'label' => 'Port',
             'placeholder' => 'Enter port (e.g. 587 for TLS, 465 for SSL)',
             'help' => 'SMTP server port (587 for TLS, 465 for SSL, 25 for unencrypted)',
+            'tooltip' => '',
+            'helper_text' => '',
+            'description' => '',
         ],
         'username' => [
             'label' => 'Username',
             'placeholder' => 'Enter username for authentication',
             'help' => 'Username for SMTP authentication (often the email address)',
+            'tooltip' => '',
+            'helper_text' => '',
+            'description' => '',
         ],
         'password' => [
             'label' => 'Password',
             'placeholder' => '••••••••',
             'help' => 'Password for SMTP authentication (can be an app-specific password)',
+            'tooltip' => '',
+            'helper_text' => '',
+            'description' => '',
         ],
         'encryption' => [
             'label' => 'Encryption',
@@ -41,6 +51,9 @@ return [
                 'ssl' => 'SSL (Secure Sockets Layer)',
                 'none' => 'No encryption',
             ],
+            'tooltip' => '',
+            'helper_text' => '',
+            'description' => '',
         ],
         'from_email' => [
             'label' => 'Sender Email',
@@ -51,6 +64,9 @@ return [
             'label' => 'Sender Name',
             'placeholder' => 'Sender name',
             'help' => 'Name that will appear as the sender of the test email',
+            'tooltip' => '',
+            'helper_text' => '',
+            'description' => '',
         ],
         'to' => [
             'label' => 'Recipient',
@@ -67,6 +83,42 @@ return [
             'placeholder' => '<h1>SMTP Test</h1><p>This is a test email to verify the SMTP configuration.</p>',
             'help' => 'HTML content of the test email (optional)',
         ],
+        'id' => [
+            'label' => 'ID',
+            'tooltip' => '',
+            'helper_text' => '',
+            'description' => '',
+        ],
+        'name' => [
+            'label' => 'Name',
+            'tooltip' => '',
+            'helper_text' => '',
+            'description' => '',
+        ],
+        'from_address' => [
+            'label' => 'Sender address',
+            'tooltip' => '',
+            'helper_text' => '',
+            'description' => '',
+        ],
+        'status' => [
+            'label' => 'Status',
+            'tooltip' => '',
+            'helper_text' => '',
+            'description' => '',
+        ],
+        'last_tested_at' => [
+            'label' => 'Last test on',
+            'tooltip' => '',
+            'helper_text' => '',
+            'description' => '',
+        ],
+        'created_at' => [
+            'label' => 'Created on',
+            'tooltip' => '',
+            'helper_text' => '',
+            'description' => '',
+        ],
     ],
     'actions' => [
         'send' => [
@@ -81,6 +133,12 @@ return [
             'success' => 'SMTP connection established successfully',
             'error' => 'Unable to establish SMTP connection',
             'tooltip' => 'Test only the connection without sending email',
+        ],
+        'send_test_email' => [
+            'label' => 'Send test email',
+        ],
+        'save' => [
+            'icon' => 'save',
         ],
     ],
     'messages' => [
@@ -104,4 +162,6 @@ return [
         'to_valid' => 'Recipient email must be a valid address',
         'subject_required' => 'Email subject is required',
     ],
+    'label' => 'SMTP test',
+    'plural_label' => 'SMTP test',
 ];

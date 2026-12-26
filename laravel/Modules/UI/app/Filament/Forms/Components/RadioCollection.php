@@ -10,8 +10,6 @@ use Modules\Xot\Filament\Forms\Components\XotBaseField;
 
 final class RadioCollection extends XotBaseField
 {
-    protected string $view = 'ui::filament.forms.components.radio-collection';
-
     /**
      * Callback per ottenere gli studi.
      */

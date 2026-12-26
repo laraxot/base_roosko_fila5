@@ -37,4 +37,14 @@ class JobBatchPolicy extends JobBasePolicy
     {
         return false;
     }
+
+    public function restore(UserContract $_user, JobBatch $_jobBatch): bool
+    {
+        return false;
+    }
+
+    public function forceDelete(UserContract $_user, JobBatch $_jobBatch): bool
+    {
+        return false;
+    }
 }

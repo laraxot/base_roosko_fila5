@@ -9,7 +9,7 @@ created: 2026-07-14
 updated: 2026-07-14
 qmd: "merge conflict task list"
 related:
-  - "./webm.md"
+  - "wiki/reference/raccolta-funzionalita-parte-b.md#webm-fb8ae4fe9f"
 ---
 # Documentation Merge Conflict Task List
 
@@ -23,13 +23,8 @@ related:
 
 ## COMPLETE (12 DOCS)
 - [x] `Modules/Sixteen/docs/html-parity-body-policy.md` - Added lint rule
-<<<<<<< .merge_file_GPsnzS
-- [x] `Modules/Notify/Modules/Xot/docs/INDEX.md` - Added missing index references
-- [x] `Modules/LegacyDomain/docs/docs/INDEX.md` - Added DRY/KISS requirements
-=======
 - [x] `Modules/Notify/Modules/Xot/docs/index.md` - Added missing index references
 - [x] `Modules/LegacyDomain/docs/docs/index.md` - Added DRY/KISS requirements
->>>>>>> .merge_file_ZI1lq4
 
 ## BOUNDARY CASES (0)
 ---

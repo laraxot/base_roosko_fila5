@@ -15,7 +15,7 @@ return [
             'description' => 'Gestione dell\'invio di notifiche SMS',
         ],
         'label' => 'Invio SMS',
-        'icon' => 'heroicon-o-chat-bubble-left-right',
+        'icon' => 'heroicon-o-device-phone-mobile',
         'sort' => 15,
     ],
     'fields' => [
@@ -56,10 +56,22 @@ return [
         ],
         'template_slug' => [
             'description' => 'template_slug',
-            'helper_text' => 'template_slug',
+            'helper_text' => 'Usa lo sms_template del MailTemplate; altrimenti scrivi il testo qui sotto.',
             'placeholder' => 'template_slug',
-            'label' => 'template_slug',
+            'label' => 'Template (facoltativo)',
             'tooltip' => '',
+        ],
+        'recipient' => [
+            'label' => 'Destinatario',
+            'helper_text' => 'Formato internazionale, es. +393401234567.',
+        ],
+        'from' => [
+            'label' => 'Mittente',
+            'helper_text' => 'Max 11 caratteri. Vuoto = mittente del template o di config/sms.php.',
+        ],
+        'body' => [
+            'label' => 'Testo',
+            'helper_text' => '',
         ],
     ],
     'actions' => [
@@ -81,6 +93,15 @@ return [
             'icon' => 'save',
             'tooltip' => 'save',
         ],
+        'profile' => [
+            'label' => 'Profilo',
+        ],
+        'logout' => [
+            'label' => 'Esci',
+        ],
+        'sendSMS' => [
+            'label' => 'sendSMS',
+        ],
     ],
     'messages' => [
         'success' => 'SMS inviato con successo',
@@ -93,6 +114,22 @@ return [
         'page' => [
             'title' => 'Test Invio SMS',
             'description' => 'Utilizza questo form per testare l\'invio di messaggi SMS tramite diversi provider.',
+        ],
+    ],
+    'diagnostics' => [
+        'title' => 'Configurazione SMS',
+        'default_driver' => 'Driver predefinito: :driver',
+        'queue' => 'Coda: :queue',
+        'default_driver_missing' => 'ATTENZIONE: il driver predefinito ":driver" non è in SmsDriverEnum.',
+        'pending_jobs' => 'ATTENZIONE: :count notifiche ferme in coda (nessun queue worker attivo?). Questa pagina invia senza coda.',
+    ],
+    'notifications' => [
+        'sent' => [
+            'title' => 'SMS accettato dal provider',
+            'body' => 'Destinatario: :recipient · driver: :driver · risposta: :response',
+        ],
+        'error' => [
+            'title' => 'Invio SMS non riuscito',
         ],
     ],
 ];

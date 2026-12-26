@@ -9,13 +9,16 @@ qmd: "folio filesystem routing no web.php pages name middleware folio:list Folio
 issues:
   - https://github.com/laraxot/base_fixcity_fila5/issues/289
 related:
-  - ../../folio-routing-locale.md
+  - ../reference/raccolta-funzionalita-parte-b.md#folio-routing-locale-a0c8bf54af
   - laravel-folio-module-dependency.md
   - folio-volt-static-mount-contract.md
-  - ../troubleshooting/folio-route-not-found.md
+  - ../reference/raccolta-diagnostica.md#folio-route-not-found-3eb3ec7dd8
   - ../../../../../Themes/Sixteen/docs/wiki/concepts/fo-folio-routing-zen.md
   - ../../../../../../docs/wiki/memories/folio-no-web-routes-religion.md
+status: draft
 ---
+
+> **Correzione 2026-10-30.** Gli esempi `route('notifications')` e `pages/notifications/` di questo documento sono superati: le pagine CMS (area personale, ticket, FAQ) si linkano con `route('container0.view', ['container0' => 'area-personale', 'slug0' => 'notifiche'])` e `route('container0.index', ['container0' => '...'])` (nome generico, valori nei parametri). Vedi `docs/wiki/memories/translation-protocol-memory-aid.md` §2 e `docs/wiki/rules/folio-named-routes-route-helper.md` nel repo root.
 
 # Folio — routing filesystem, mai web.php FO
 
@@ -139,7 +142,7 @@ cd laravel && php artisan folio:list
 php artisan route:cache   # Folio registra named route (doc Laravel)
 ```
 
-Se `RouteNotFoundException` persiste con sorgente già corretto → [folio-route-not-found.md](../troubleshooting/folio-route-not-found.md).
+Se `RouteNotFoundException` persiste con sorgente già corretto → [folio-route-not-found.md](../reference/raccolta-diagnostica.md#folio-route-not-found-3eb3ec7dd8).
 
 
 ## Audit: `folio:list` ≠ `route:list`
@@ -163,7 +166,7 @@ Se `RouteNotFoundException` persiste con sorgente già corretto → [folio-route
 
 ## Collegamenti
 
-- [Folio e locale](../../folio-routing-locale.md)
+- [Folio e locale](../reference/raccolta-funzionalita-parte-b.md#folio-routing-locale-a0c8bf54af)
 - [Zen routing Sixteen](../../../../../Themes/Sixteen/docs/wiki/concepts/fo-folio-routing-zen.md)
 - [Header named routes](../../../../../Themes/Sixteen/docs/wiki/concepts/fo-folio-named-routes-header.md)
-- [Notifiche User](../../../../User/docs/wiki/concepts/notifications-folio-page.md)
+- [Notifiche User](../../../../User/docs/wiki/reference/raccolta-conoscenza.md#notifications-folio-page-782bf10671)

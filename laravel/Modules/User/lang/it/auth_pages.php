@@ -61,5 +61,8 @@ return [
         'send_link' => [
             'description' => 'Invia il link per reimpostare la password',
         ],
+        'send_failed' => [
+            'text' => "Non siamo riusciti a inviare l'email. Riprova tra qualche minuto.",
+        ],
     ],
 ];

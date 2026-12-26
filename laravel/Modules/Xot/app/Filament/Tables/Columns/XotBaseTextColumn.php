@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Xot\Filament\Tables\Columns;
 
 use Filament\Tables\Columns\TextColumn as FilamentTextColumn;
+use Modules\Xot\Filament\Traits\GetViewByClass;
 
 /**
  * Base class for text columns.
@@ -14,4 +15,7 @@ use Filament\Tables\Columns\TextColumn as FilamentTextColumn;
  *
  * @method static static make(string $name) Create a new instance of the column
  */
-abstract class XotBaseTextColumn extends FilamentTextColumn {}
+abstract class XotBaseTextColumn extends FilamentTextColumn
+{
+    use GetViewByClass;
+}

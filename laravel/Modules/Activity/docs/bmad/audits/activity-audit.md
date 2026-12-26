@@ -1,4 +1,5 @@
 ---
+created: 2026-12-01
 title: "Audit approfondito modulo Activity"
 type: audit
 status: review
@@ -12,7 +13,7 @@ related:
   - ../architecture.md
   - ../epics.md
   - ../../ecc/activity-ecc-audit.md
-  - ../stories/module-bmad-audit.story.md
+  - ../../stories/0031-module-bmad-audit.story.md
 ---
 
 # Audit approfondito — Activity
@@ -142,7 +143,7 @@ contenere segreti e deve registrare davvero gli eventi che dichiara di registrar
 |---|---|
 | PHPStan `Modules/Activity` (`php -d memory_limit=2G ./vendor/bin/phpstan analyse Modules/Activity --no-progress`) | **0 errori** (`[OK] No errors`, 2026-11-16) |
 | Pest `Modules/Activity/tests` (via `bashscripts/tools/pest-scratch-db.sh`, DB scratch, host 127.0.0.1) | **parziale**: suite completa non terminata (timeout 900 s, load ≈ 50; 16 pass e 40 ⨯ allo stop, non riproducibili in isolamento: `BaseModelBusinessLogicTest` 21 pass, `ActivityManagementTest` 4 pass); causa dei ⨯ non determinata |
-| Pest `Modules/Activity/tests/Feature` (stesso script, run separata dopo i fix della [story](../stories/module-bmad-audit.story.md)) | **0 failed / 181 passed / 9 skipped** (~660 s) |
+| Pest `Modules/Activity/tests/Feature` (stesso script, run separata dopo i fix della [story](../../stories/0031-module-bmad-audit.story.md)) | **0 failed / 181 passed / 9 skipped** (~660 s) |
 
 Pest non è stato lanciato con il DB di test condiviso (`10.100.200.53`): è stato usato lo script
 di scratch DB del repo, che crea e distrugge database usa-e-getta con sola struttura. Nessun
@@ -154,5 +155,5 @@ Vedi [piano-miglioramento.md](../piano-miglioramento.md) e le epic in [epics.md]
 
 ## Riferimenti
 
-- [Sintesi e gate](../audit.md) · [ECC](../../ecc/activity-ecc-audit.md) · [Story](../stories/module-bmad-audit.story.md)
+- [Sintesi e gate](../audit.md) · [ECC](../../ecc/activity-ecc-audit.md) · [Story](../../stories/0031-module-bmad-audit.story.md)
 - [Architettura](../architecture.md) · [Decision log](../decision-log.md) · [Brainstorming](../brainstorming.md)

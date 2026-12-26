@@ -7,6 +7,15 @@ return [
         'blocks' => [
             'tooltip' => '',
         ],
+        'content_blocks' => [
+            'label' => 'Content blocks',
+        ],
+        'sidebar_blocks' => [
+            'label' => 'Sidebar blocks',
+        ],
+        'footer_blocks' => [
+            'label' => 'Footer blocks',
+        ],
     ],
     'navigation' => [
         'label' => 'Missing Navigation Label',

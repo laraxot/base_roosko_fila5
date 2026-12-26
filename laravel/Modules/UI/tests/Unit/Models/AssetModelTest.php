@@ -4,97 +4,52 @@ declare(strict_types=1);
 
 namespace Modules\UI\Tests\Unit\Models;
 
-use Modules\UI\Models\Asset;
+use Modules\UI\Models\BaseModel;
 use Modules\UI\Tests\TestCase;
 use PHPUnit\Framework\Assert;
+use ReflectionClass;
 
 use function Safe\file_get_contents;
-
-/*
- * Asset is an OPTIONAL model that is NOT part of the UI module artifact set
- * (no Models/Asset.php, no AssetFactory, no create_assets_table migration).
- * These tests skip at runtime via the class_exists() guard below. The inline
- * phpstan-ignore annotations are required because PHPStan analyses the body
- * statically regardless of the runtime skip. Per docs/wiki/rules/no-phpstan-probe-models.md
- * we do NOT create a fake probe model just to satisfy the analyser: we annotate
- * the real (skipped) test with a justification instead. When the Asset model +
- * AssetFactory are actually added, switch these calls to the typed model usage
- * (see CategoryModelTest) and drop the ignores.
- */
+use function Safe\glob;
 
 uses(TestCase::class);
 
-beforeEach(function (): void {
-    /* @var \Modules\UI\Tests\TestCase $this */
-    if (! class_exists('Modules\UI\Models\Asset')) {
-        Assert::markTestSkipped('Asset model is not part of the UI module artifact set.');
+test('the optional Asset model has a consistent set of persistence artifacts', function (): void {
+    $root = dirname(__DIR__, 3);
+    $class = 'Modules\\UI\\Models\\Asset';
+    $migrations = glob($root.'/database/migrations/*_create_assets_table.php');
+
+    if (! class_exists($class)) {
+        Assert::assertFileDoesNotExist($root.'/app/Models/Asset.php');
+        Assert::assertFileDoesNotExist($root.'/database/factories/AssetFactory.php');
+        Assert::assertFileDoesNotExist($root.'/database/seeders/AssetSeeder.php');
+        Assert::assertSame([], $migrations);
+
+        return;
     }
-});
 
-describe('Asset Model', function (): void {
-    test('can be instantiated', function (): void {
-        /** @phpstan-ignore-next-line class.notFound (Asset model absent from artifact set) */
-        $asset = new Asset;
-        /* @phpstan-ignore-next-line class.notFound (Asset model absent from artifact set) */
-        Assert::assertInstanceOf(Asset::class, $asset);
-    });
+    Assert::assertCount(1, $migrations);
+    Assert::assertFileExists($root.'/database/factories/AssetFactory.php');
+    Assert::assertFileExists($root.'/database/seeders/AssetSeeder.php');
+    Assert::assertTrue(is_subclass_of($class, BaseModel::class));
 
-    test('has fillable attributes', function (): void {
-        $expected = ['name', 'type', 'path', 'theme_id', 'is_minified', 'is_compressed', 'order', 'should_bundle'];
+    $asset = new $class;
+    Assert::assertInstanceOf(BaseModel::class, $asset);
+    Assert::assertSame('assets', $asset->getTable());
+    foreach (['name', 'type', 'path', 'theme_id', 'is_minified', 'is_compressed', 'order', 'should_bundle'] as $field) {
+        Assert::assertContains($field, $asset->getFillable());
+    }
 
-        /** @phpstan-ignore-next-line class.notFound (Asset model absent from artifact set) */
-        $asset = new Asset;
-        foreach ($expected as $field) {
-            /* @phpstan-ignore-next-line class.notFound, argument.type (Asset model absent from artifact set) */
-            Assert::assertTrue(in_array($field, $asset->getFillable()));
-        }
-    });
+    $casts = $asset->getCasts();
+    foreach (['is_minified', 'is_compressed', 'should_bundle'] as $flag) {
+        Assert::assertSame('boolean', $casts[$flag]);
+    }
+    Assert::assertSame('integer', $casts['order']);
 
-    test('has casts defined', function (): void {
-        /** @phpstan-ignore-next-line class.notFound (Asset model absent from artifact set) */
-        $asset = new Asset;
-        /**
-         * @var array<string, string> $casts
-         *
-         * @phpstan-ignore-next-line class.notFound (Asset model absent from artifact set)
-         */
-        $casts = $asset->getCasts();
-        Assert::assertSame('boolean', $casts['is_minified']);
-        Assert::assertSame('boolean', $casts['is_compressed']);
-        Assert::assertSame('integer', $casts['order']);
-        Assert::assertSame('boolean', $casts['should_bundle']);
-    });
-
-    test('has theme relationship', function (): void {
-        /** @phpstan-ignore-next-line class.notFound (Asset model absent from artifact set) */
-        $reflection = new \ReflectionClass(Asset::class);
-        Assert::assertTrue($reflection->hasMethod('theme'));
-    });
-
-    test('has correct table name', function (): void {
-        /** @phpstan-ignore-next-line class.notFound (Asset model absent from artifact set) */
-        $asset = new Asset;
-        /* @phpstan-ignore-next-line class.notFound (Asset model absent from artifact set) */
-        Assert::assertSame('assets', $asset->getTable());
-    });
-
-    test('has model base class', function (): void {
-        /* @phpstan-ignore-next-line class.notFound (Asset model absent from artifact set) */
-        Assert::assertTrue(is_a(Asset::class, 'Modules\UI\Models\BaseModel', true));
-    });
-
-    test('uses strict types', function (): void {
-        /** @phpstan-ignore-next-line class.notFound (Asset model absent from artifact set) */
-        $reflection = new \ReflectionClass(Asset::class);
-        $fileName = $reflection->getFileName();
-        Assert::assertNotFalse($fileName);
-        $content = file_get_contents($fileName);
-        Assert::assertStringContainsString('declare(strict_types=1);', $content);
-    });
-
-    test('has correct namespace', function (): void {
-        /** @phpstan-ignore-next-line class.notFound (Asset model absent from artifact set) */
-        $reflection = new \ReflectionClass(Asset::class);
-        Assert::assertSame('Modules\UI\Models', $reflection->getNamespaceName());
-    });
+    $reflection = new ReflectionClass($asset);
+    Assert::assertTrue($reflection->hasMethod('theme'));
+    Assert::assertSame('Modules\\UI\\Models', $reflection->getNamespaceName());
+    $source = $reflection->getFileName();
+    Assert::assertSame($root.'/app/Models/Asset.php', $source);
+    Assert::assertStringContainsString('declare(strict_types=1);', file_get_contents($source));
 });

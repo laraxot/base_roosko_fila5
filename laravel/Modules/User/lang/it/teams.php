@@ -36,20 +36,23 @@ return [
             'description' => 'Data e ora dell\'ultima modifica al team',
             'tooltip' => '',
         ],
-        'id' => [
-            'label' => 'ID',
-        ],
-        'uuid' => [
-            'label' => 'UUID',
-        ],
-        'user_id' => [
-            'label' => 'Utente',
+        'users_count' => [
+            'label' => 'Utenti',
         ],
         'slug' => [
             'label' => 'Codice',
         ],
         'description' => [
             'label' => 'Descrizione',
+        ],
+        'user_id' => [
+            'label' => 'Utente',
+        ],
+        'uuid' => [
+            'label' => 'UUID',
+        ],
+        'id' => [
+            'label' => 'ID',
         ],
     ],
     'actions' => [
@@ -73,6 +76,7 @@ return [
         ],
         'layout' => [
             'icon' => 'layout',
+            'label' => 'layout',
         ],
     ],
     'messages' => [

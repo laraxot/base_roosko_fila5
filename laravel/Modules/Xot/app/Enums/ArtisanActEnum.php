@@ -4,7 +4,11 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Enums;
 
+use Filament\Support\Contracts\HasColor;
+use Filament\Support\Contracts\HasIcon;
+use Filament\Support\Contracts\HasLabel;
 use Modules\Xot\Actions\Artisan\HandleArtisanActRequestAction;
+use Modules\Xot\Traits\EnumTrait;
 
 /**
  * Valori ammessi del parametro legacy `act` che
@@ -12,8 +16,10 @@ use Modules\Xot\Actions\Artisan\HandleArtisanActRequestAction;
  *
  * I valori backed sono ESATTAMENTE le stringhe accettate oggi: sono l'API di chi invoca `act`.
  */
-enum ArtisanActEnum: string
+enum ArtisanActEnum: string implements HasColor, HasIcon, HasLabel
 {
+    use EnumTrait;
+
     case Migrate = 'migrate';
     case RouteList = 'routelist';
     case RouteListView = 'routelist1';

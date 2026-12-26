@@ -84,11 +84,9 @@ class RouteServiceProvider extends ServiceProvider
             $langs = array_keys($locales);
         }
 
-        if (in_array(request()->segment(1), $langs, false)) {
-            $lang = request()->segment(1);
-            if ($lang !== null) {
-                app()->setLocale($lang);
-            }
+        if (in_array(request()->segment(1), $langs, true)) {
+            $lang = (string) request()->segment(1);
+            app()->setLocale($lang);
         }
 
         URL::defaults([

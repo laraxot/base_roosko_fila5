@@ -10,6 +10,10 @@ return [
             'token' => null,
             'base_url' => 'https://api.smsfactor.com']],
 
+    // Chiave di configurazione senza lettori: nessuna Action SMS la consulta piu'. Era copiata in
+    // una proprieta' `$debug` che nessun ramo leggeva (`grep 'this->debug' app/` -> 0), quindi il
+    // flag non aveva effetto e la proprieta' e' stata rimossa (#800). La chiave resta per non
+    // rompere gli .env esistenti: chi vuole una modalita' simulazione deve prima implementarla.
     'debug' => false,
     'queue' => 'default',
     'retry' => [

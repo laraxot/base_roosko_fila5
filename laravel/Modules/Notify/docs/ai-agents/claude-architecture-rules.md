@@ -179,6 +179,6 @@ class MeetupServiceProvider extends XotBaseServiceProvider
 ## 🔗 Link
 
 - [Indice CLAUDE](./claude-split-index.md)
-- [critical-rules.md](./critical-rules.md)
-- [CLAUDE.md originale](../../CLAUDE.md)
+- [critical-rules.md](../wiki/reference/raccolta-strumenti.md#critical-rules-3f09418459)
+- [CLAUDE.md originale](../../../Geo/docs/root-md-files/claude.md)
 - [Index principale](./index.md)

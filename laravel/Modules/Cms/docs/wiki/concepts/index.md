@@ -20,13 +20,13 @@ Concetti Cms. On-demand: `qmd search` · [trigger map](/docs/wiki/rules/00-TRIGG
 - [laravel-folio-module-dependency](laravel-folio-module-dependency.md) — pacchetto `laravel/folio`
 - [folio-volt-static-mount-contract](folio-volt-static-mount-contract.md) — `FolioVoltServiceProvider` + Volt
 - [folio-page-shell-pattern](folio-page-shell-pattern.md) — shell pagina Folio
-- [folio-routing-locale](../../folio-routing-locale.md) — `Folio::path()->uri($locale)` + mcamara
+- [folio-routing-locale](../reference/raccolta-funzionalita-parte-b.md#folio-routing-locale-a0c8bf54af) — `Folio::path()->uri($locale)` + mcamara
 
 ## Troubleshooting FO
 
-- [folio-route-not-found](../troubleshooting/folio-route-not-found.md) — `RouteNotFoundException`, area-personale, cache
+- [folio-route-not-found](../reference/raccolta-diagnostica.md#folio-route-not-found-3eb3ec7dd8) — `RouteNotFoundException`, area-personale, cache
 
 ## Owner pagine per modulo (cross-link)
 
-- User: [folio-pages-owner-pattern](../../../../User/docs/wiki/concepts/folio-pages-owner-pattern.md)
+- User: [folio-pages-owner-pattern](../../../../User/docs/wiki/reference/raccolta-strumenti.md#folio-pages-owner-pattern-a95208b0a6)
 - Sixteen header: [fo-folio-named-routes-header](../../../../../Themes/Sixteen/docs/wiki/concepts/fo-folio-named-routes-header.md)

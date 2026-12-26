@@ -21,18 +21,14 @@ related:
 # Implementazione del Selettore di Lingua e Avatar Utente nell'Header
 
 ## Collegamenti correlati
-<<<<<<< .merge_file_KdvNnU
-- [README modulo User](./readme.md)
-=======
 - [README modulo User](./README.md)
->>>>>>> .merge_file_l6js4X
-- [Convenzioni Path](./path-conventions-user.md)
+- [Convenzioni Path](wiki/reference/raccolta-funzionalita.md#path-conventions-user-5f86453620)
 - [Volt Folio Logout](./volt-folio-logout-2.md)
 - [Implementazione Logout](./logout-blade-implementation-2.md)
 - [README modulo User](./README.md)
-- [Convenzioni Path](./path-conventions.md)
-- [Volt Folio Logout](./volt-folio-logout.md)
-- [Implementazione Logout](./logout-blade-implementation.md)
+- [Convenzioni Path](wiki/reference/raccolta-funzionalita.md#path-conventions-d8d1cf82c2)
+- [Volt Folio Logout](wiki/reference/raccolta-funzionalita.md#volt-folio-logout-6a210aaedb)
+- [Implementazione Logout](wiki/reference/raccolta-interfaccia.md#logout-blade-implementation-8746aec8e1)
 
 ## Panoramica
 

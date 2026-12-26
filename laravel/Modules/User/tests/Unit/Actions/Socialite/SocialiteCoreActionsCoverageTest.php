@@ -69,7 +69,9 @@ test('retrieves oauth user from socialite driver', function (): void {
 
     $driver = new class($oauthUser)
     {
-        public function __construct(private SocialiteUserContract $oauthUser) {}
+        public function __construct(private SocialiteUserContract $oauthUser)
+        {
+        }
 
         public function user(): SocialiteUserContract
         {
@@ -93,7 +95,9 @@ test('returns null and dispatches invalid state event when socialite state is in
 
     $driver = new class($exception)
     {
-        public function __construct(private InvalidStateException $exception) {}
+        public function __construct(private InvalidStateException $exception)
+        {
+        }
 
         public function user(): never
         {

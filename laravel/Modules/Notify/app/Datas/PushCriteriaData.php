@@ -26,5 +26,6 @@ final class PushCriteriaData extends Data
         public ?string $platform = null,
         public ?array $tags = null,
         public ?string $segment = null,
-    ) {}
+    ) {
+    }
 }

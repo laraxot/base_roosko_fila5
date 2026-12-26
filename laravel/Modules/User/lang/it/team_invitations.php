@@ -24,17 +24,11 @@ return [
         ],
     ],
     'fields' => [
-        'id' => [
-            'label' => 'ID',
-        ],
-        'uuid' => [
-            'label' => 'UUID',
+        'email' => [
+            'label' => 'E-mail',
         ],
         'team_id' => [
             'label' => 'Team',
-        ],
-        'email' => [
-            'label' => 'E-mail',
         ],
         'role' => [
             'label' => 'Ruolo',
@@ -53,6 +47,12 @@ return [
         ],
         'deleted_at' => [
             'label' => 'Eliminato il',
+        ],
+        'id' => [
+            'label' => 'ID',
+        ],
+        'uuid' => [
+            'label' => 'UUID',
         ],
         'updated_by' => [
             'label' => 'Modificato da',

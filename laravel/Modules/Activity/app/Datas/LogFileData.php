@@ -19,7 +19,8 @@ final class LogFileData extends Data
         public readonly string $directory,
         public readonly int $size,
         public readonly int $modifiedAt,
-    ) {}
+    ) {
+    }
 
     /**
      * Percorsi delle cartelle che contengono il file, dalla piu' esterna: `a/b/c.log` => `['a', 'a/b']`.

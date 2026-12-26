@@ -3,7 +3,7 @@ title: "Theme Documentation Master Index"
 type: concept
 tags: [themes, documentation, index]
 created: 2026-07-14
-updated: 2026-07-14
+updated: 2026-11-23
 qmd: "themes-documentation-index theme documentation master index"
 issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
 discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
@@ -44,10 +44,10 @@ Connects all theme docs with bidirectional links and visual architecture.
 **Core Documentation:**
 - [00-index-1.md](../laravel/Themes/Sixteen/docs/00-index-1.md) - Start here
 - [Design Comuni Integration](../laravel/Themes/Sixteen/docs/design-comuni-integration.md)
-- [Component Catalog](../laravel/Themes/Sixteen/docs/COMPONENT_CATALOG.md)
+- [Component Catalog](../laravel/Themes/Sixteen/docs/component_catalog.md)
 - [Layout Architecture](../laravel/Themes/Sixteen/docs/layout-hierarchy.md)
 - [Design Comuni Integration](../../../Themes/Sixteen/docs/design-comuni-integration.md)
-- [Component Catalog](../laravel/Themes/Sixteen/docs/COMPONENT_CATALOG.md)
+- [Component Catalog](../laravel/Themes/Sixteen/docs/component_catalog.md)
 - [Layout Architecture](../../../Themes/Sixteen/docs/layout-hierarchy.md)
 
 **Directory Structure:**
@@ -346,7 +346,7 @@ Typography:
 
 | File | Purpose | View |
 |------|---------|------|
-| `COMPONENT_CATALOG.md` | All 47 components listed | [View](../laravel/Themes/Sixteen/docs/COMPONENT_CATALOG.md) |
+| `COMPONENT_CATALOG.md` | All 47 components listed | [View](../laravel/Themes/Sixteen/docs/component_catalog.md) |
 | `components/navigation.md` | Navigation components | [View](../laravel/Themes/Sixteen/docs/components/navigation.md) |
 | `components/forms.md` | Form components | [View](../laravel/Themes/Sixteen/docs/components/forms.md) |
 | `components/blocks.md` | Content blocks | [View](../laravel/Themes/Sixteen/docs/components/blocks.md) |
@@ -365,11 +365,7 @@ Typography:
 
 | File | Purpose | View |
 |------|---------|------|
-<<<<<<< .merge_file_OXHt5d
-| `guides/getting-started.md` | Theme setup | [View](getting-started.md) |
-=======
-| `guides/getting-started.md` | Theme setup | [View](GETTING-STARTED.md) |
->>>>>>> .merge_file_Jwf9Hs
+| `guides/getting-started.md` | Theme setup | [View](wiki/reference/raccolta-funzionalita.md#getting-started-f007f6cb65) |
 | `guides/adding-components.md` | Create new component | [View](../laravel/Themes/Sixteen/docs/guides/adding-components.md) |
 | `guides/styling-guide.md` | Styling best practices | [View](../laravel/Themes/Sixteen/docs/guides/styling-guide.md) |
 | `guides/responsive-design.md` | Mobile-first approach | [View](../laravel/Themes/Sixteen/docs/guides/responsive-design.md) |
@@ -483,8 +479,8 @@ public_html/assets/
 - **Architecture Diagrams:** [architecture-diagrams.md](architecture-diagrams.md)
 - **Module Docs Index:** [module-docs-index.md](module-docs-index.md)
 - **Master Index:** [00-index-1.md](../laravel/Themes/Sixteen/docs/00-index-1.md)
-- **Code Quality:** [CODE_QUALITY_STANDARDS.md](CODE_QUALITY_STANDARDS.md)
-- **Framework Rules:** [../laravel/CLAUDE.md](../laravel/CLAUDE.md)
+- **Code Quality:** [CODE_QUALITY_STANDARDS.md](code_quality_standards.md)
+- **Framework Rules:** [../laravel/CLAUDE.md](../laravel/claude.md)
 - **Framework Rules:** [../laravel/CLAUDE.md](../../../claude.md)
 
 ---

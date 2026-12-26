@@ -3,31 +3,29 @@ title: "gemini split index"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
+updated: 2026-11-23
 qmd: "gemini split index"
 issues: []
 discussions: []
 ---
 
-# gemini.md Split Index
+# gemini-2.md Split Index
 
-> Documentazione gemini.md spezzata in file più piccoli.
+> Documentazione gemini-2.md spezzata in file più piccoli.
 
-## 📚 File da gemini.md
+## 📚 File da gemini-2.md
 
 | File | Contenuto |
 |------|-----------|
-| [gemini-overview.md](./gemini-overview.md) | Panoramica progetto |
-| [gemini-super-mucca.md](./gemini-super-mucca.md) | Metodologia "Super Mucca" |
-| [gemini-translation-rules.md](./gemini-translation-rules.md) | Gestione traduzioni |
-| [gemini-dependencies.md](./gemini-dependencies.md) | Gestione dipendenze |
-| [gemini-action-patterns.md](./gemini-action-patterns.md) | Action execution rules |
+| [gemini-overview.md](../wiki/reference/raccolta-interfaccia.md#gemini-overview-739ba283da) | Panoramica progetto |
+| [gemini-super-mucca.md](../wiki/reference/raccolta-strumenti.md#gemini-super-mucca-c0951a811e) | Metodologia "Super Mucca" |
+| [gemini-translation-rules.md](../wiki/reference/raccolta-strumenti.md#gemini-translation-rules-c1002a796a) | Gestione traduzioni |
+| [gemini-dependencies.md](../wiki/reference/raccolta-strumenti.md#gemini-dependencies-7671555d3a) | Gestione dipendenze |
+| [gemini-action-patterns.md](../wiki/reference/raccolta-architettura.md#gemini-action-patterns-772fd72c14) | Action execution rules |
 
 ## 🔗 Collegamento
 
-<<<<<<< .merge_file_kSoAGb
-- [GEMINI.md originale](../../GEMINI.md)
-=======
-- [gemini.md originale](../../gemini.md)
->>>>>>> .merge_file_hUCEX8
+- [GEMINI.md originale](../../gemini.md)
+- [GEMINI.md originale](../../gemini.md)
 - [Index principale](./index.md)

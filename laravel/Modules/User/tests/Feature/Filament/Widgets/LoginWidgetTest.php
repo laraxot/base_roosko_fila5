@@ -34,21 +34,23 @@ test('it has correct form schema', function (): void {
 test('it can authenticate user', function (): void {
     skipUnlessUsersTableReady();
 
+    // email unica: il DB di test è condiviso, un indirizzo fisso collide con righe lasciate da altre suite
+    $email = 'login-'.bin2hex(random_bytes(5)).'@example.com';
     $user = User::factory()->create([
-        'email' => 'test@example.com',
+        'email' => $email,
         'password' => Hash::make('password123'),
     ]);
 
     $widget = new LoginWidget;
     $widget->form->fill([
-        'email' => 'test@example.com',
+        'email' => $email,
         'password' => 'password123',
         'remember' => true,
     ]);
 
     $widget->save();
 
-    // FixCity usa Modules\Fixcity\Models\User via XotData: l'istanza auth puo'
+    // Il progetto usa la propria classe utente via XotData (es. Predict\Models\User): l'istanza auth puo'
     // essere la sottoclasse del progetto anche se la factory e' Modules\User\Models\User.
     expect(auth()->check())->toBeTrue();
     expect(SafeStringCastAction::cast(auth()->id()))->toBe(SafeStringCastAction::cast($user->getKey()));

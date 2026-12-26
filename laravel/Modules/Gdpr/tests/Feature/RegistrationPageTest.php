@@ -9,6 +9,10 @@ use Modules\User\Database\Factories\UserFactory;
 
 uses(TestCase::class);
 
+beforeEach(function (): void {
+    config(['auth.registration_enabled' => true]);
+});
+
 // ---------------------------------------------------------------------------
 // Page rendering tests
 // ---------------------------------------------------------------------------

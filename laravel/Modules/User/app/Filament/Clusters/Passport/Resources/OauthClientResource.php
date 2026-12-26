@@ -7,9 +7,11 @@ namespace Modules\User\Filament\Clusters\Passport\Resources;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 use Laravel\Passport\Passport as LaravelPassport;
+use Modules\User\Actions\Passport\ScopeOauthClientsToViewerAction;
 use Modules\User\Filament\Clusters\Passport;
 use Modules\User\Filament\Clusters\Passport\Resources\OauthClientResource\Pages\CreateOauthClient;
 use Modules\User\Filament\Clusters\Passport\Resources\OauthClientResource\Pages\EditOauthClient;
@@ -69,9 +71,10 @@ class OauthClientResource extends XotBaseResource
     {
         return [
             'index' => ListOauthClients::route('/'),
+            // 'create' prima di '/{record}': altrimenti /create viene letto come id di un record (404).
+            'create' => CreateOauthClient::route('/create'),
             'view' => ViewOauthClient::route('/{record}'),
             'edit' => EditOauthClient::route('/{record}/edit'),
-            'create' => CreateOauthClient::route('/create'),
         ];
     }
 
@@ -91,5 +94,18 @@ class OauthClientResource extends XotBaseResource
     protected static function getResourceFormComponents(): array
     {
         return [];
+    }
+
+    /**
+     * Il pannello del modulo non ha tenancy e il ruolo admin bypassa le
+     * policy: senza questa restrizione la lista mostrava le righe di ogni
+     * gestore (laraxot/module_quaeris_fila5#163, #72, REQ-17).
+     *
+     * @return Builder<Model>
+     */
+    #[\Override]
+    public static function getEloquentQuery(): Builder
+    {
+        return app(ScopeOauthClientsToViewerAction::class)->execute(parent::getEloquentQuery());
     }
 }

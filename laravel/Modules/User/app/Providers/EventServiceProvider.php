@@ -8,10 +8,12 @@ use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Logout;
 use Illuminate\Auth\Events\OtherDeviceLogout;
+use Illuminate\Auth\Events\PasswordReset;
 use Modules\User\Listeners\FailedLoginListener;
 use Modules\User\Listeners\LoginListener;
 use Modules\User\Listeners\LogoutListener;
 use Modules\User\Listeners\OtherDeviceLogoutListener;
+use Modules\User\Listeners\PasswordResetListener;
 use Modules\Xot\Providers\XotBaseEventServiceProvider;
 use SocialiteProviders\Auth0\Auth0ExtendSocialite;
 use SocialiteProviders\Manager\SocialiteWasCalled;
@@ -42,6 +44,10 @@ class EventServiceProvider extends XotBaseEventServiceProvider
         ],
         OtherDeviceLogout::class => [
             OtherDeviceLogoutListener::class,
+        ],
+        // Reset password = recovery: revoca token e sessioni altrui (#84/#76).
+        PasswordReset::class => [
+            PasswordResetListener::class,
         ],
     ];
 

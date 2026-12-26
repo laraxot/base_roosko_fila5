@@ -14,7 +14,7 @@ discussions: []
 ## Documentazione Dettagliata
 
 - [Gestione Assets](./assets.md)
-- [Riutilizzabilità](./reusability.md)
+- [Riutilizzabilità](../wiki/reference/raccolta-interfaccia-parte-c.md#reusability-cbb395fdf3)
 
 ## Struttura Standard
 

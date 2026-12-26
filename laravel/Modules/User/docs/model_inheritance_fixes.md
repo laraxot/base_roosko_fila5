@@ -1,3 +1,12 @@
+---
+title: "Correzioni Ereditarietà Modelli - Modulo User"
+type: note
+status: draft
+updated: 2026-12-24
+tags: [docs, user]
+qmd: "correzioni ereditarietà modelli - modulo user user"
+---
+
 # Correzioni Ereditarietà Modelli - Modulo User
 
 ## Data Implementazione
@@ -187,19 +196,8 @@ cd /var/www/_bases/base_quaeris_fila4_mono/laravel/Modules/User
 
 ## Collegamenti
 
-- [Analisi Completa](./model_inheritance_analysis.md)
-
-- [Analisi Completa](./model_inheritance_analysis.md)
+- [Analisi Completa](wiki/reference/raccolta-strumenti.md#model-inheritance-analysis-10f91afae7)
 - [Regole Qualità Codice](../../../.windsurf/rules/code-quality.md)
 - [BaseModel](../app/Models/BaseModel.php)
 - [BasePivot](../app/Models/BasePivot.php)
 - [BaseMorphPivot](../app/Models/BaseMorphPivot.php)
-
-
----
-
-## Contenuto assorbito da `model_inheritance_fixes.md`
-
-# Documento unificato
-
-Questo file era un duplicato esatto che differiva solo per maiuscole/minuscole, in violazione della regola no-case-only-variations. Il contenuto canonico si trova in [model_inheritance_fixes.md](./model_inheritance_fixes.md).

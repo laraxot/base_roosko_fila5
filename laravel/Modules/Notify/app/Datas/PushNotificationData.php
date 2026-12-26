@@ -37,5 +37,6 @@ final class PushNotificationData extends Data
         public ?bool $requireInteraction = null,
         /** Solo Web Push. */
         public ?bool $silent = null,
-    ) {}
+    ) {
+    }
 }

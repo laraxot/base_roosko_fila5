@@ -389,7 +389,7 @@ related:
 Il modulo Lang presenta un approccio **monolitico** con violazione dei principi KISS:
 
 #### Situazione Attuale:
-- **README.md**: 918 righe in singolo file
+- **readme.md**: 918 righe in singolo file
 - **Monolithic structure**: Tutto concentrato in un documento
 - **Information overload**: Troppo contenuto senza separazione logica
 - **Poor navigation**: Difficile trovare informazioni specifiche
@@ -413,7 +413,7 @@ DOPO: 8 file focalizzati (<150 righe ciascuno)
 #### Nuova Struttura:
 ```
 docs/
-├── README.md (overview <100 righe)
+├── readme.md (overview <100 righe)
 ├── quick-start.md (setup rapido)
 ├── configuration.md (configurazione completa)
 ├── usage-guide.md (utilizzo base)
@@ -455,7 +455,7 @@ php artisan lang:install
 - [Quick Start](quick-start.md)
 - [Configuration](configuration.md)
 - [Usage Guide](usage-guide.md)
-- [Translation Management](translation-management.md)
+- [Translation Management](../reference/raccolta-funzionalita-parte-e.md#translation-management-e8c2607011)
 - [Best Practices](best-practices.md)
 - [API Reference](api-reference.md)
 

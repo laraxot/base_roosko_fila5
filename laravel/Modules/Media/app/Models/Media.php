@@ -39,7 +39,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media as SpatieMedia;
  * @method static Builder<static> ordered()
  * @method static Builder<static> query()
  *
- * @property int $id
+ * @property string $id
  * @property string $model_type
  * @property string $model_id
  * @property string|null $uuid
@@ -141,7 +141,7 @@ class Media extends SpatieMedia
     protected function casts(): array
     {
         return [
-            'id' => 'string',
+            'id' => 'integer', // bigint autoincrement (tabella media di spatie), non uuid
             'uuid' => 'string',
             'created_at' => 'datetime',
             'updated_at' => 'datetime',

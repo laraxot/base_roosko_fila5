@@ -62,6 +62,6 @@ Nei componenti Filament:
 
 ## Vedi anche
 
-- [laravel12-lang-path-rule](../concepts/laravel12-lang-path-rule.md)
+- [laravel12-lang-path-rule](../reference/raccolta-conoscenza-parte-a.md#laravel12-lang-path-rule-fc6a31d3bd)
 - [schema-conventions](../../../../../docs/wiki/rules/schema-conventions.md)
 - [filament-rules-summary](../../../../../docs/wiki/rules/filament-rules-summary.md)

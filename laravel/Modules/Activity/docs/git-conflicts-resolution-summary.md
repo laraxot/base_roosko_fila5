@@ -53,7 +53,7 @@ Tutti i file risolti rispettano:
 ## Collegamenti
 
 - [Documentazione Root Activity](../../../../docs/modules/activity.md)
-- [Event Sourcing Architecture](./event-sourcing.md)
+- [Event Sourcing Architecture](wiki/reference/raccolta-funzionalita-parte-a.md#event-sourcing-af5d5c03b3)
 - [Prediction Market Use Cases](./use_cases/prediction_market/index.md)
 
 ---

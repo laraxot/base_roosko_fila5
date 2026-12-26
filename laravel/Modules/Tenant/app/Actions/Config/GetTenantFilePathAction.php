@@ -9,6 +9,10 @@ use InvalidArgumentException;
 use Modules\Tenant\Actions\GetTenantNameAction;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Calcola il percorso di un file di configurazione o contenuto del tenant corrente. È il punto di isolamento
+ * dei file tra tenant.
+ */
 class GetTenantFilePathAction
 {
     use QueueableAction;

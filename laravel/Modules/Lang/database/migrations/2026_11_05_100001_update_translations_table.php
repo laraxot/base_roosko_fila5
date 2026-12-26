@@ -14,7 +14,7 @@ use Modules\Xot\Database\Migrations\XotBaseMigration;
  * XotBaseMigration::convertUserIdToUuidIfLegacyBigint (idempotente e con
  * guardia sui dati legacy).
  *
- * @see Modules/Lang/docs/migrations.md
+ * @see Modules/Lang/docs/wiki/reference/raccolta-architettura.md#migrations-e1c370534d
  */
 return new class extends XotBaseMigration
 {

@@ -37,7 +37,8 @@ final class ArticleData extends Data
             'show_date' => true,
             'show_reading_time' => true,
         ],
-    ) {}
+    ) {
+    }
 
     /**
      * Create a new instance of ArticleData with default values.

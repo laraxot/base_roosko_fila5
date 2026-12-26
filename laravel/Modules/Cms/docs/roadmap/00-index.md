@@ -15,17 +15,17 @@ discussions: []
 
 ## Indice
 
-- [Stato attuale](status.md)
-- [Tasks](tasks.md)
-- [Visione e fasi](phases.md)
+- [Stato attuale](../wiki/reference/raccolta-storie-e-requisiti-parte-b.md#status-1968d137be)
+- [Tasks](../wiki/reference/raccolta-storie-e-requisiti-parte-b.md#tasks-331e7c80d7)
+- [Visione e fasi](../wiki/reference/raccolta-storie-e-requisiti-parte-b.md#phases-81f59e1e87)
 
 ## Dettaglio
 
-- [Current State](01-current-state.md)
-- [Goals](02-goals.md)
-- [Workstreams](03-workstreams.md)
-- [Milestones](04-milestones.md)
-- [Risks](05-risks.md)
+- [Current State](../wiki/reference/raccolta-storie-e-requisiti-parte-b.md#01-current-state-811aadb00c)
+- [Goals](../wiki/reference/raccolta-storie-e-requisiti-parte-b.md#02-goals-7e5101f2fd)
+- [Workstreams](../wiki/reference/raccolta-storie-e-requisiti-parte-b.md#03-workstreams-054ff2df00)
+- [Milestones](../wiki/reference/raccolta-storie-e-requisiti-parte-b.md#04-milestones-43de9a6aa3)
+- [Risks](../wiki/reference/raccolta-storie-e-requisiti-parte-b.md#05-risks-a3c00940d0)
 
 ## Metriche rapide
 

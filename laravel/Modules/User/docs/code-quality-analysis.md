@@ -1,12 +1,11 @@
 ---
 title: "Code Quality Analysis - User Module"
 type: note
-updated: 2026-10-07
+updated: 2026-12-24
 tags: [docs, user]
 qmd: "code quality analysis - user module user"
-status: superseded
-superseded_by: code-quality-analysis.md
 ---
+
 # Code Quality Analysis - User Module
 
 ## 🚨 Critical Issues Identified
@@ -313,8 +312,8 @@ public function getTableColumns(): array
 
 ## 📚 Related Documentation
 
-- [authentication_performance_optimization.md](./performance/authentication_performance_optimization.md)
-- [optimization-analysis.md](./optimization-analysis.md)
+- [AUTHENTICATION-PERFORMANCE-OPTIMIZATION.md](./performance/AUTHENTICATION-PERFORMANCE-OPTIMIZATION.md)
+- [optimization-analysis.md](wiki/reference/raccolta-funzionalita.md#optimization-analysis-ef2845b0e8)
 - [phpstan-compliance.md](./phpstan-compliance.md)
 
 This analysis provides a comprehensive roadmap for improving code quality in the User module while maintaining security and functionality.

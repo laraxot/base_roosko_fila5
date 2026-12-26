@@ -97,4 +97,4 @@ issues: []
 discussions: []
 **Documentazione Correlata**
 
-- [Documentazione principale della homepage](gestione-homepage.md)
+- [Documentazione principale della homepage](wiki/reference/raccolta-funzionalita-parte-c.md#gestione-homepage-b8de97e685)

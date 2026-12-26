@@ -6,11 +6,12 @@ module: "Lang"
 type: concept
 tags: [readme.es]
 created: 2026-07-14
-updated: 2026-07-14
+updated: 2026-12-24
 qmd: "readme.es"
 related:
   - "./italian-text-refined-audit-report.md"
 ---
+
 <div align="center">
   <img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup.png" alt="Laraxot PTVX" width="350"/>
   

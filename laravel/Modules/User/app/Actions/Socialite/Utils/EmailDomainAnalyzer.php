@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Modules\User\Actions\Socialite\Utils;
 
-use Illuminate\Support\Str;
 use InvalidArgumentException;
 use Laravel\Socialite\Contracts\User;
+use Modules\User\Models\SsoProvider;
 
 final class EmailDomainAnalyzer
 {
@@ -51,10 +51,11 @@ final class EmailDomainAnalyzer
             return false;
         }
 
-        $emailDomain = Str::of($email)->after('@')->toString();
-        $configDomain = Str::of($domain)->after('@')->toString();
+        // Stessa normalizzazione del cancello (#121): malformata non
+        // combacia, maiuscole/punto finale decidono come la whitelist.
+        $emailDomain = SsoProvider::emailDomain($email);
 
-        return $emailDomain === $configDomain;
+        return $emailDomain !== null && $emailDomain === SsoProvider::normalizeDomain($domain);
     }
 
     public function hasClientDomain(): bool
@@ -73,10 +74,9 @@ final class EmailDomainAnalyzer
             return false;
         }
 
-        $emailDomain = Str::of($email)->after('@')->toString();
-        $configDomain = Str::of($clientEmailDomain)->after('@')->toString();
+        $emailDomain = SsoProvider::emailDomain($email);
 
-        return $emailDomain === $configDomain;
+        return $emailDomain !== null && $emailDomain === SsoProvider::normalizeDomain($clientEmailDomain);
     }
 
     private function firstPartyDomain(): ?string

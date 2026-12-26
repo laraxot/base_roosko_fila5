@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Modules\Notify\Tests;
 
+use Illuminate\Database\DatabaseManager;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Modules\Xot\Tests\XotBaseTestCase;
 use Illuminate\Support\Facades\DB;
 use Mockery;
 use Mockery\Expectation;
@@ -16,6 +16,7 @@ use Modules\Notify\Models\NotifyTheme;
 use Modules\Notify\Models\NotifyThemeable;
 use Modules\Notify\Providers\NotifyServiceProvider;
 use Modules\Xot\Tests\XotBasePest;
+use Modules\Xot\Tests\XotBaseTestCase;
 use PHPUnit\Framework\Assert;
 use ReflectionClass;
 use ReflectionProperty;
@@ -33,6 +34,8 @@ use function Safe\json_decode;
  */
 abstract class TestCase extends XotBaseTestCase
 {
+    use DatabaseTransactions;
+
     protected function setUp(): void
     {
         // Prima di parent::setUp(): DatabaseTransactions apre le transazioni subito; senza questo la
@@ -42,19 +45,43 @@ abstract class TestCase extends XotBaseTestCase
         parent::setUp();
     }
 
-    use DatabaseTransactions;
-
     /**
      * Connessioni da riportare indietro dopo ogni test. Prima elencava `fixcity`, la connessione di
      * un altro progetto: in ogni altro progetto ogni test falliva con «connection [fixcity] not configured».
+     * Ci sono anche `xot` (modello Notification) e le connessioni non configurate si saltano. Una sola transazione
+     * per connessione fisica: due livelli sulla stessa connessione bloccano i callback "dopo il commit"
+     * (stessa logica di Modules\User\Tests\TestCase).
+     *
+     * Il metodo del trait DatabaseTransactions non dichiara un tipo di ritorno nativo, quindi
+     * aggiungere `: array` qui e' covariante e lecito.
      *
      * @return list<string>
      */
-    protected function connectionsToTransact()
+    protected function connectionsToTransact(): array
     {
         $default = config('database.default');
+        $wanted = array_filter([\is_string($default) ? $default : null, 'user', 'notify', 'xot']);
 
-        return array_values(array_unique(array_filter([\is_string($default) ? $default : null, 'user', 'notify'])));
+        $database = $this->app?->make('db');
+        if (! $database instanceof DatabaseManager) {
+            return array_values(array_unique($wanted));
+        }
+
+        $names = [];
+        $seen = [];
+        foreach ($wanted as $name) {
+            if (config('database.connections.'.$name) === null) {
+                continue;
+            }
+            $id = spl_object_id($database->connection($name));
+            if (isset($seen[$id])) {
+                continue;
+            }
+            $seen[$id] = true;
+            $names[] = $name;
+        }
+
+        return $names;
     }
 
     /**

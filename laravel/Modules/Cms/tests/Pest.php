@@ -4,13 +4,15 @@ declare(strict_types=1);
 
 /*
  * Bootstrap Pest — modulo Cms.
- * Helper globali (cmsHomepageBlocks, cmsGet, …) in PestHelpers.php.
- * Nessun binding del TestCase qui: Pest esegue solo laravel/tests/Pest.php, quindi ogni file test lega
- * il proprio TestCase con uses(TestCase::class). Un uses()->in() in questo file non girerebbe mai e fa
- * segnalare dal plugin PHPStan di Pest come ridondanti i binding per file che invece servono.
  *
- * @see Modules/Cms/docs/testing.md#binding-del-testcase
- * @see docs/stories/phpstan-cms-zero.story.md
+ * Pest legge solo `laravel/tests/Pest.php`: questo file NON viene caricato quando la suite
+ * gira dalla root. Per questo:
+ * - ogni file di test dichiara `uses(TestCase::class)` (il binding con ->in() qui non arriverebbe mai);
+ * - gli helper globali (cmsGet, cmsSkipTest, …) stanno in PestHelpers.php, caricato da
+ *   composer (autoload-dev.files) con guardia function_exists.
+ *
+ * Resta per i runner lanciati dentro il modulo: include gli helper e non dichiara binding,
+ * altrimenti Pest segnalerebbe il TestCase usato due volte.
  */
 require_once __DIR__.'/PestHelpers.php';
 

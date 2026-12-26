@@ -7,6 +7,7 @@ namespace Modules\Geo\Actions\Bing;
 use GuzzleHttp\Promise\PromiseInterface;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
+use Modules\Geo\Actions\ValidateCoordinatesAction;
 use Modules\Geo\Datas\Geocoding\AddressData;
 use Modules\Geo\Datas\MapPlatforms\BingMapData;
 use Modules\Geo\Exceptions\InvalidLocationException;
@@ -30,7 +31,13 @@ class GetAddressFromBingMapsAction
      */
     public function execute(float $latitude, float $longitude): AddressData
     {
+        // Coordinate fuori range: errore immediato, senza consumare una chiamata API.
+        if (! app(ValidateCoordinatesAction::class)->execute($latitude, $longitude)) {
+            throw InvalidLocationException::invalidCoordinates($latitude, $longitude);
+        }
+
         $apiKey = $this->getApiKey();
+
         /** @var array<string, mixed> $response */
         $response = $this->makeApiRequest($latitude, $longitude, $apiKey);
         $data = $this->parseResponse($response);
@@ -49,7 +56,7 @@ class GetAddressFromBingMapsAction
     private function getApiKey(): string
     {
         /** @var string|null $apiKey */
-        $apiKey = config('services.bing.maps_api_key');
+        $apiKey = config('geo.config.api_keys.bing_maps');
 
         if (empty($apiKey)) {
             throw InvalidLocationException::invalidData('API key di Bing Maps non configurata');

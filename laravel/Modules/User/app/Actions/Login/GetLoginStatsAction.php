@@ -5,11 +5,17 @@ declare(strict_types=1);
 namespace Modules\User\Actions\Login;
 
 use Carbon\CarbonImmutable;
-use Modules\User\Actions\Login\Concerns\ResolvesLoginLogQuery;
+use Modules\User\Actions\Login\Concerns\GetLoginLogQuery;
+use Modules\Xot\Contracts\UserContract;
 
+/**
+ * @see docs/contracts/registro-accessi.md
+ *
+ * @contract docs/contracts/registro-accessi.md
+ */
 final class GetLoginStatsAction
 {
-    use ResolvesLoginLogQuery;
+    use GetLoginLogQuery;
 
     /**
      * Get statistics based on the last login timestamp.
@@ -29,7 +35,7 @@ final class GetLoginStatsAction
      *     labels: list<string>
      * }
      */
-    public function execute(): array
+    public function execute(?UserContract $viewer = null): array
     {
         $column = $this->loginLogColumn();
 
@@ -46,25 +52,28 @@ final class GetLoginStatsAction
         $last30 = $today->subDays(29);
 
         /*
-         * Convert local date boundaries to UTC.
-         * Assumes database timestamps are stored in UTC.
+         * I confini si confrontano nella stessa scala naive della colonna:
+         * i timestamp sono scritti con `now()` nel fuso di monitoraggio
+         * (di difetto quello applicativo), quindi convertirli in UTC li
+         * spostava rispetto alle righe e «oggi» perdeva le prime ore del
+         * giorno locale (quarto giro, module_quaeris_fila5#165).
          */
-        $utc = static fn (CarbonImmutable $date): string => $date->utc()->format('Y-m-d H:i:s');
+        $boundary = static fn (CarbonImmutable $date): string => $date->format('Y-m-d H:i:s');
 
         /*
          * Keep Eloquent global scopes, including tenant scopes.
          * Cache is intentionally omitted to avoid cross-tenant
          * leakage and simplify authorization boundaries.
          */
-        $query = $this->authenticationLogQuery();
+        $query = $this->authenticationLogQuery($viewer);
 
         $countBetween = static function (
             CarbonImmutable $start,
             CarbonImmutable $end
-        ) use ($query, $column, $utc): int {
+        ) use ($query, $column, $boundary): int {
             return (clone $query)
-                ->where($column, '>=', $utc($start))
-                ->where($column, '<', $utc($end))
+                ->where($column, '>=', $boundary($start))
+                ->where($column, '<', $boundary($end))
                 ->count();
         };
 

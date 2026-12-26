@@ -7,6 +7,7 @@ namespace Modules\Xot\Actions\Export;
 use Illuminate\Support\Collection;
 use Illuminate\Support\LazyCollection;
 use Illuminate\Support\Str;
+use Modules\Xot\Exports\FormulaSafeWriter;
 use Spatie\QueueableAction\QueueableAction;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Webmozart\Assert\Assert;
@@ -15,6 +16,10 @@ use function Safe\fclose;
 use function Safe\fopen;
 use function Safe\fputcsv;
 
+/**
+ * Esporta una `LazyCollection` come CSV in streaming, con intestazione tradotta opzionale e tre righe finali di
+ * tabulazioni.
+ */
 class ExportXlsStreamByLazyCollection
 {
     use QueueableAction;
@@ -43,9 +48,10 @@ class ExportXlsStreamByLazyCollection
                 $file = fopen('php://output', 'w+');
 
                 // Assicuriamo che le intestazioni siano stringhe
-                $headStrings = array_map(strval(...), $head);
+                $headStrings = array_map(static fn (string $heading): string => FormulaSafeWriter::neutralise($heading), $head);
 
-                fputcsv($file, $headStrings);
+                // Senza escape `\`: un valore con `\"` chiuderebbe il campo e aprirebbe una cella nuova.
+                fputcsv($file, $headStrings, escape: '');
 
                 foreach ($data as $value) {
                     // Gestiamo sia oggetti che possono essere convertiti ad array che array diretti
@@ -65,10 +71,10 @@ class ExportXlsStreamByLazyCollection
                             return '';
                         }
 
-                        return is_string($item) ? $item : ((string) $item);
+                        return FormulaSafeWriter::neutralise((string) $item);
                     }, $rowData);
 
-                    fputcsv($file, $safeRowData);
+                    fputcsv($file, $safeRowData, escape: '');
                 }
 
                 // Aggiungiamo righe vuote alla fine

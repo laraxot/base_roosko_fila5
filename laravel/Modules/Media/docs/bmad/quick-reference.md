@@ -59,7 +59,7 @@ related:
 | root | `AttachMediaAction`, `SaveAttachmentsAction`, `GetAttachmentsSchemaAction`, `GenerateTemporaryUploadPathAction` |
 | `Video/` | `ConvertVideoAction`, `ConvertVideoByMediaConvertAction`, `ConvertVideoByConvertDataAction`, `GetVideoDurationAction`, `GetVideoScreenshotAction`, `GetVideoFrameContentAction` |
 | `Image/` | `Merge`, `SvgExistsAction` |
-| `Ffmpeg/` | `ResolveMediaExporterAction` |
+| `Ffmpeg/` | `GetMediaExporterAction` |
 | `Stream/` | `StreamVideoAction`, `SubtitleService` |
 | `Subtitle/` | `ConvertSrtToVttAction`, `ExtractSubtitlePlainTextAction`, `ParseSubtitleXmlAction`, `UpdateModelSubtitleFieldAction` |
 | `CloudFront/` | `GetCloudFrontSignedUrlAction` |
@@ -78,7 +78,7 @@ related:
 
 - Conversioni immagine: `app/Conversions/ImageGenerators/` (esiste anche un residuo `app/conversions/` in minuscolo, case-variant)
 - Conversioni video: `app/Conversions/VideoGenerators/`
-- Conversione FFmpeg: `app/Actions/Ffmpeg/ResolveMediaExporterAction.php`
+- Conversione FFmpeg: `app/Actions/Ffmpeg/GetMediaExporterAction.php`
 
 ## Filament
 

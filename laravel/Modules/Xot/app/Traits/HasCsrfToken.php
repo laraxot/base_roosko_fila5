@@ -8,9 +8,9 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Session;
 
 /**
- * @phpstan-ignore trait.unused
+ * @phpstan-ignore trait.unused (API del modulo Xot: gestione token CSRF per componenti/Livewire. Nessun consumer in questo repo, riusato in altri progetti Laraxot. Si rimuove solo se il trait viene ritirato.)
  */
-trait HasCsrfToken // @phpstan-ignore trait.unused
+trait HasCsrfToken
 {
     /**
      * CSRF token for the current request.

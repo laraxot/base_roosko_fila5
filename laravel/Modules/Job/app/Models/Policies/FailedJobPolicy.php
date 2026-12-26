@@ -37,4 +37,14 @@ class FailedJobPolicy extends JobBasePolicy
     {
         return false;
     }
+
+    public function restore(UserContract $_user, FailedJob $_failedJob): bool
+    {
+        return false;
+    }
+
+    public function forceDelete(UserContract $_user, FailedJob $_failedJob): bool
+    {
+        return false;
+    }
 }

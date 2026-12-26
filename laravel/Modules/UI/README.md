@@ -1,16 +1,17 @@
 ---
 id: module-ui-readme
-title: "UI - componenti visuali condivisi"
+title: "UI — Componenti Visuali Condivisi"
 type: module-readme
 category: module-documentation
 module: UI
 status: active
 tags: [ui, components, filament, module, blade, livewire, accessibility]
 created: 2026-09-14
-updated: 2026-10-07
+updated: 2026-11-26
 qmd: "ui blade livewire filament components accessibility module documentation"
 issues:
   - "https://github.com/laraxot/module_ui_fila5/issues/33"
+  - "https://github.com/laraxot/module_ui_fila5/issues/39"
 discussions:
   - "https://github.com/laraxot/module_ui_fila5/discussions/34"
 related:
@@ -20,210 +21,59 @@ sources: []
 
 # UI
 
-[![Domain-UI](https://img.shields.io/badge/Domain-UI%20Kit-7B1FA2.svg)](#)
-[![Laravel 13](https://img.shields.io/badge/Laravel-13-red.svg)](https://laravel.com/)
-[![Filament 5](https://img.shields.io/badge/Filament-5-ffab00.svg)](https://filamentphp.com/)
-[![PHP 8.3+](https://img.shields.io/badge/PHP-8.3+-777BB4.svg)](https://php.net/)
-[![Stars](https://img.shields.io/github/stars/laraxot/module_ui_fila5?style=plastic&color=yellow)]()
-[![Forks](https://img.shields.io/github/forks/laraxot/module_ui_fila5?style=plastic&color=green)]()
-[![Issues](https://img.shields.io/github/issues/laraxot/module_ui_fila5?style=plastic&color=red)]()
-[![License](https://img.shields.io/github/license/laraxot/module_ui_fila5?style=plastic&color=blue)]()
-[![Last Commit](https://img.shields.io/github/last-commit/laraxot/module_ui_fila5?style=plastic&color=purple)]()
-[![Release](https://img.shields.io/github/v/release/laraxot/module_ui_fila5?style=plastic&color=orange&display_name=release)]()
-[![PHP](https://img.shields.io/badge/PHP-8.4+-777BB4?style=for-the-badge)](https://php.net/)
-[![Filament](https://img.shields.io/badge/Filament-5-ffab00?style=for-the-badge)](https://filamentphp.com/)
-[![Laravel](https://img.shields.io/badge/Laravel-13-red?style=for-the-badge)](https://laravel.com/)
-[![Architecture](https://img.shields.io/badge/Architecture-Modular-purple?style=plastic)]()
-[![PHPStan Level 10](https://img.shields.io/badge/PHPStan-Level%2010-brightgreen.svg)](https://phpstan.org/)
-[![PSR-12](https://img.shields.io/badge/Code-PSR--12-blue.svg)](https://www.php-fig.org/psr/psr-12/)
-[![Strict Types](https://img.shields.io/badge/PHP-strict__types-1-informational.svg)](#)
+> **Componenti UI e design system per applicazioni Laravel.**
 
-> **Componenti UI riutilizzabili e design system**
-> Componenti UI, layout, temi e pattern di design per Filament v5, senza logica di dominio.
+Modulo Composer standalone (`laraxot/module_ui_fila5`): un'applicazione ospite
+ottiene componenti Blade/Livewire riusabili, integrazione Filament e icone,
+senza logica di dominio. Il branding e i temi restano nell'app ospite.
 
-## Perché esiste
-## 🎯 La Visione
+<p align="center">
+  <img src="https://raw.githubusercontent.com/laraxot/module_ui_fila5/dev/docs/manuals/assets/dashboard.webp" width="880" alt="Dashboard admin del modulo UI">
+</p>
 
-Crediamo che il software debba essere **chiaro, modulare e potente**. Ogni modulo è stato pensato per risolvere problemi reali con soluzioni eleganti.
+[![PHP](https://img.shields.io/badge/PHP-%5E8.4-777BB4.svg)](composer.json)
+[![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20.svg)](https://laravel.com/)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![PRs](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contribuire)
 
-## Perché esiste questo modulo?
+## Cosa fa
 
-**Componenti UI, layout, temi e pattern di design per Filament v5.**
-
-In un mondo dove la complessità è l'avere, abbiamo scritto codice semplice. Questo modulo non è solo una libreria: è una **promessa di qualità** mantenuta.
-
-## Cosa offre
-
-- **Blade/Livewire** — componenti riusabili
-- **Filament XotBase** — base per admin
-- **Accessibilità** — a11y conforme
-- **Tailwind/DaisyUI** — design system
-
-## Confini architetturali
-
-Questo modulo pubblica contratti usabili da altri moduli. La logica vive nelle `Actions`; la UI admin segue Laraxot/XotBase. Nessuna logica di dominio: quella resta nei moduli che la possiedono (vedi [docs/purpose.md](./docs/purpose.md)).
-
-## 🧘 I Principi Zen (e la nostra filosofia)
-
-## 🎯 La Visione
-## La visione
-## La visione
-
-Crediamo che il software debba essere **chiaro, modulare e potente**. Ogni modulo è stato pensato per risolvere problemi reali con soluzioni eleganti.
-
-## Perché esiste questo modulo
-
-**Componenti UI, layout, temi e pattern di design per Filament v5.**
-
-In un mondo dove la complessità è l'avere, abbiamo scritto codice semplice. Questo modulo non è solo una libreria: è una **promessa di qualità** mantenuta.
-
-## Cosa offre
-
-- **Blade/Livewire**: componenti riusabili
-- **Filament XotBase**: base per admin
-- **Accessibilità**: a11y conforme
-- **Tailwind/DaisyUI**: design system
-
-## Confini architetturali
-
-Questo modulo pubblica contratti usabili da altri moduli. La logica vive nelle `Actions`; la UI admin segue Laraxot/XotBase. Nessuna logica di dominio: quella resta nei moduli che la possiedono (vedi [docs/purpose.md](./docs/purpose.md)).
-
-## I principi zen e la nostra filosofia
-
-1. **Semplicità vince sulla complessità** - Il codice chiaro è più potente di mille righe di commenti.
-2. **Modulare è dare vita** - Ogni pezzo può vivere da solo, ma insieme diventa un universo.
-3. **Documentare è onniscienza** - La mancanza di documentazione è la paura del futuro.
-4. **Testare è fidarsi** - Non fidarsi del proprio codice è fidarsi del caos.
-5. **Rifattorizzare è crescere** - Lentamente, incrementalmente, diventiamo migliori.
-
-## Superpoteri
-
-- **Architettura modulare** - Separazione netta tra logica di business e presentazione
-- **PHPStan Level 10** - Massima sicurezza tipizzazione
-- **PSR-12** - Codice che parla lo stesso linguaggio del mondo
-- **Filament 5** - Admin panel d'eccellenza
-- **XotBase** - Pattern consolidati che funzionano
-
-## Quick start
-
-```bash
-# Installazione modulo
-php artisan module:enable UI
-php artisan module:list
-php artisan migrate
-
-# Sviluppo locale
-cd laravel
-composer dev
-./vendor/bin/pest Modules/UI/tests
-./vendor/bin/phpstan analyse Modules/UI --memory-limit=-1
-```
-
-Configuration is in `config/config.php`. Adjust as needed.
-
-## Contributing
-
-Esegui i comandi di sviluppo locale del Quick start, poi:
-
-**Before submitting:**
-- [ ] Tests pass
-- [ ] PHPStan L10 passes
-- [ ] Code style (Pint) applied
-- [ ] Documentation updated
-
-See [docs/architecture.md](./docs/architecture.md) for design decisions.
+- **Componenti Blade/Livewire riusabili** — elementi di interfaccia condivisi
+  senza logica di dominio.
+- **Integrazione Filament** — base e pattern per pannelli admin.
+- **Icone** — Heroicons (Blade UI Kit) e Font Awesome
+  (owenvoke/blade-fontawesome) pronti all'uso.
+- **Form e media** — componenti di form con parità di colonne e upload media
+  documentati in `docs/`.
+- **Blocks e CMS** — componenti pensati per essere alimentati da blocchi JSON
+  e contenuti gestiti dal CMS dell'app ospite.
 
 ## Documentazione
 
-| Tipo | Link |
-|--------|------|
-| 🇮🇹 Presentazione | Questo file (`README.md`) |
-| 🇬🇧 Business card | [docs/readme-en.md](./docs/readme-en.md) |
-| 📚 Wiki tecnica | [./docs/](./docs/) |
-| 🗺️ Mappa tecnica docs | [docs/README.md](./docs/README.md) |
-| 🎯 Esempi | [docs/examples/](./docs/examples/) |
-| 📋 Story BMAD | [docs/stories/](./docs/stories/) |
-| 🏗️ Architettura | [docs/architecture.md](./docs/architecture.md) |
-| 🧪 Testing | [docs/testing.md](./docs/testing.md) |
-| 📜 Changelog | [CHANGELOG.md](./CHANGELOG.md) |
-| 📐 Regole del progetto | [../../../docs/wiki/](../../../docs/wiki/) |
-| 🏠 README del progetto | [../../../README.md](../../../README.md) |
+- [Indice della documentazione](docs/index.md)
+- [Manuale utente](docs/manuals/manuale-utente.md)
+- [ADR — decisioni architetturali](docs/adr)
+- [Contratti delle Action](docs/contracts)
+- [Profilo GitHub del repository](.github/README.md)
+- [Changelog](CHANGELOG.md)
 
-## 🔧 Tecnologie chiave
-| Presentazione (IT) | Questo file (`README.md`) |
-| Business card (EN) | [docs/readme-en.md](./docs/readme-en.md) |
-| Wiki tecnica | [./docs/](./docs/) |
-| Mappa tecnica docs | [docs/README.md](./docs/README.md) |
-| Esempi | [docs/examples/](./docs/examples/) |
-| Story BMAD | [docs/stories/](./docs/stories/) |
-| Architettura | [docs/architecture.md](./docs/architecture.md) |
-| Testing | [docs/testing.md](./docs/testing.md) |
-| Changelog | [CHANGELOG.md](./CHANGELOG.md) |
-| Regole del progetto | [../../../docs/wiki/](../../../docs/wiki/) |
-| README del progetto | [../../../README.md](../../../README.md) |
+## Sviluppo
 
-## Tecnologie chiave
+- Branch di lavoro: `dev`. Commit con convenzione
+  [Conventional Commits](https://www.conventionalcommits.org/) e riferimento
+  all'issue (`#N`) nel titolo o nel corpo.
+- Test Pest eseguiti nel contesto dell'applicazione Laravel ospite
+  (`cd laravel && vendor/bin/pest Modules/UI` nel checkout di sviluppo).
+- La documentazione del modulo vive in `docs/` e non supera le 100 pagine
+  Markdown per cartella.
 
-**Stack principale:** Laravel 13, Filament 5, XotBase
+## Contribuire
 
-**Keywords:** UI, Components, Design System
-
-## Qualità e manutenzione
-
-Mantenere `declare(strict_types=1);` in PHP, aderire alla configurazione PHPStan del progetto e aggiornare i docs quando i contratti evolvono.
+Issue e pull request sono benvenuti su
+[GitHub](https://github.com/laraxot/module_ui_fila5). Leggi prima
+`docs/index.md` e i contratti in `docs/contracts/`; ogni modifica deve citare
+l'issue di riferimento.
 
 ---
 
-**Modulo** `UI` · **Laraxot ecosystem** · **Project-agnostic** · PHPStan 10 · Filament 5
-
-## Scheda tecnica verificata (2026-10-07)
-
-| Voce | Valore |
-|---|---|
-| Nome dichiarato | `UI` |
-| Namespace | `Modules\UI\` |
-| File PHP (escluso vendor) | 747 |
-| File PHP di test | 81 |
-| Aree `app/` rilevate | Actions, Adapters, Console, Contracts, Data, Datas, Enums, Filament, Forms, Http, Livewire, Models, Providers, Rules, Services, Traits, View |
-| Migrazioni PHP | 3 |
-| SSoT locale | [`docs/`](docs/) e [`docs/bmad/`](docs/bmad/) |
-
-Questa scheda è un inventario statico, non una dichiarazione di qualità. Per ogni
-modifica eseguire i gate dal progetto Laravel:
-
-```bash
-cd laravel
-php -d memory_limit=2G ./vendor/bin/phpstan analyse Modules/UI
-./vendor/bin/pest Modules/UI
-```
-
-La responsabilità del modulo, le decisioni architetturali e le opportunità sono
-documentate negli artefatti BMAD sotto [`docs/bmad/`](docs/bmad/). I numeri vanno
-rigenerati quando il modulo cambia; non copiarli in badge non verificati.
-**Modulo** `UI` · **Laraxot ecosystem** · **Project-agnostic** · PHPStan 10 · Filament 5
-**Modulo** `UI` · **Laraxot ecosystem** · **Project-agnostic** · PHPStan 10 · Filament 5
-
-## Scheda tecnica verificata (2026-10-07)
-
-| Voce | Valore |
-|---|---|
-| Nome dichiarato | `UI` |
-| Namespace | `Modules\UI\` |
-| File PHP (escluso vendor) | 747 |
-| File PHP di test | 81 |
-| Aree `app/` rilevate | Actions, Adapters, Console, Contracts, Data, Datas, Enums, Filament, Forms, Http, Livewire, Models, Providers, Rules, Services, Traits, View |
-| Migrazioni PHP | 3 |
-| SSoT locale | [`docs/`](docs/) e [`docs/bmad/`](docs/bmad/) |
-
-Questa scheda è un inventario statico, non una dichiarazione di qualità. Per ogni
-modifica eseguire i gate dal progetto Laravel:
-
-```bash
-cd laravel
-php -d memory_limit=2G ./vendor/bin/phpstan analyse Modules/UI
-./vendor/bin/pest Modules/UI
-```
-
-La responsabilità del modulo, le decisioni architetturali e le opportunità sono
-documentate negli artefatti BMAD sotto [`docs/bmad/`](docs/bmad/). I numeri vanno
-rigenerati quando il modulo cambia; non copiarli in badge non verificati.
+**Modulo** `UI` · **Laraxot ecosystem** · package standalone per applicazioni Laravel

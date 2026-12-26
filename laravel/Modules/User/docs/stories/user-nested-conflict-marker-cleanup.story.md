@@ -43,28 +43,17 @@ in app, test e docs`, 2026-09-21) aveva gia' ripulito gran parte dell'albero ma
 `grep -rlE '^(<{7}|={7}|>{7})' . | grep -vE '/(vendor|node_modules|graphify-out)/'`.
 
 ## Inventario marker (23 file, tutti confermati reali — nessun falso positivo
-<<<<<<< .merge_file_OsCM9Q
-doc-che-parla-di-conflitti; anche `docs/git-conflicts-resolution-2025-01-27.md`,
-=======
 doc-che-parla-di-conflitti; anche `docs/git-conflicts-resolution-.md`,
->>>>>>> .merge_file_thlWPh
 che tratta l'argomento, ha marker reali fuori da blocchi di esempio)
 
 Contati per categoria (memoria `feedback-conflict-count-blocks-before-resolving`):
 
 - **7 file — blocco "entrambi vuoti" (4 righe: `<<<<<<< HEAD` / `>>>>>>> 87273113 (.)` /
   `=======` / `>>>>>>> laraxot/dev`, nessun contenuto reale tra i marker su nessun lato)**:
-<<<<<<< .merge_file_OsCM9Q
   `docs/quality-status.md`, `docs/phpstan-fixes-gennaio-2025-complete.md`,
   `docs/baseuser-refactoring-completed-2025-10-15.md`, `docs/phpstan-fixes-2025-10-01.md`,
   `docs/dry-kiss-analysis-2025-10-15.md`, `docs/phpstan-dry-kiss-improvements-2025-10-17.md`,
   `docs/git-conflicts-resolution-2025-01-27.md`.
-=======
-  `docs/quality-status.md`, `docs/phpstan-fixes-gennaio-complete.md`,
-  `docs/baseuser-refactoring-completed-2025-10-15.md`, `docs/phpstan-fixes-2025-10-01.md`,
-  `docs/dry-kiss-analysis-2025-10-15.md`, `docs/phpstan-dry-kiss-improvements-2025-10-17.md`,
-  `docs/git-conflicts-resolution-.md`.
->>>>>>> .merge_file_thlWPh
   Risoluzione: eliminazione delle 4 righe marker (nessuna decisione di contenuto, i due lati
   erano gia' vuoti).
 - **14 file — riga orfana singola `>>>>>>> 87273113 (.)`** (nessun `<<<<<<<`/`=======`
@@ -77,11 +66,7 @@ Contati per categoria (memoria `feedback-conflict-count-blocks-before-resolving`
   `app/Filament/Resources/UserResource/RelationManagers/ModulesRelationManager.wip`.
   Risoluzione: rimozione della singola riga marker (nessun contenuto in conflitto,
   solo rumore residuo).
-<<<<<<< .merge_file_OsCM9Q
-- **1 file — nesting a 3 livelli con 3 commit-hash diversi**: `.github/contributing.md`
-=======
 - **1 file — nesting a 3 livelli con 3 commit-hash diversi**: `.github/CONTRIBUTING.md`
->>>>>>> .merge_file_thlWPh
   (righe 43-58). Tutte le varianti annidate portano allo stesso bullet PSR-2, differiscono
   solo per maiuscole/minuscole nell'URL (`psr-2-coding-style-guide.md` vs
   `PSR-2-coding-style-guide.md`). Verificato con `git log --oneline -- .github/CONTRIBUTING.md`

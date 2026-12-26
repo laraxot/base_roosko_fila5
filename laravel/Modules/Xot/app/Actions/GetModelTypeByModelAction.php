@@ -11,6 +11,9 @@ use Illuminate\Support\Str;
 use Modules\Xot\Contracts\ModelContract;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Restituisce il tipo di un modello come nome snake del basename della classe.
+ */
 class GetModelTypeByModelAction
 {
     use QueueableAction;

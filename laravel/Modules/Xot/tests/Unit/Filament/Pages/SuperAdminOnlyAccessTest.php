@@ -26,9 +26,14 @@ dataset('super admin only classes', [
     'env widget' => [EnvWidget::class, fn (): bool => EnvWidget::canAccess()],
 ]);
 
-test('operational class uses the super-admin trait', function (string $class): void {
+test('operational class uses the super-admin trait', function (string $class, Closure $_canAccess): void {
     expect(class_uses_recursive($class))->toContain(SuperAdminOnlyTrait::class);
 })->with('super admin only classes');
+
+// EnvPage ed EnvWidget sono anche limitati all'ambiente locale: qui si controlla il ruolo, quindi l'ambiente e' locale
+beforeEach(function (): void {
+    $this->app->detectEnvironment(static fn (): string => 'local');
+});
 
 test('only super-admin can access an operational class', function (string $class, Closure $canAccess, bool $isSuperAdmin): void {
     /** @var UserContract&MockInterface $user */

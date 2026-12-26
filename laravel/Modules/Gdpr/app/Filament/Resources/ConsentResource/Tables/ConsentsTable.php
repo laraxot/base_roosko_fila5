@@ -4,12 +4,18 @@ declare(strict_types=1);
 
 namespace Modules\Gdpr\Filament\Resources\ConsentResource\Tables;
 
+use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
 
 class ConsentsTable extends XotBaseResourceTable
 {
+    /**
+     * @return array<int|string, Column>
+     *
+     * @see Modules/Gdpr/docs/manuals/manuale-utente.md
+     */
     public function getTableColumns(): array
     {
         /*
@@ -17,8 +23,23 @@ class ConsentsTable extends XotBaseResourceTable
          */
         return [
             'id' => IDColumn::make('id')->searchable()->sortable(),
-            'created_at' => TextColumn::make('created_at')->dateTime(),
-            'updated_at' => TextColumn::make('updated_at')->dateTime(),
+            TextColumn::make('treatment.name')
+                ->label(__('gdpr::consents.fields.treatment.name.label'))
+                ->searchable(),
+            'subject_id' => TextColumn::make('subject_id')
+                ->label(__('gdpr::consents.fields.subject_id.label'))
+                ->searchable(),
+            // `sortable()` e `toggleable()` arrivano da `Pages/ListConsents`, dove erano codice
+            // morto: la pagina estende `XotBaseListRecords`, i cui hook restituiscono `[]` di
+            // proposito (#297). Le etichette restano quelle di qui.
+            'created_at' => TextColumn::make('created_at')
+                ->dateTime()
+                ->sortable()
+                ->toggleable(isToggledHiddenByDefault: true),
+            'updated_at' => TextColumn::make('updated_at')
+                ->dateTime()
+                ->sortable()
+                ->toggleable(isToggledHiddenByDefault: true),
         ];
     }
 }

@@ -13,19 +13,21 @@ use Modules\Tenant\Actions\Config\GetTenantConfigArrayAction;
 final class FakeTenantJobConfig
 {
     /**
-     * @param  array<string, mixed>  $config  contenuto di `config/{tenant}/job.php`
+     * @param  array<string, int>  $config  contenuto di `config/{tenant}/job.php`
      */
     public static function bind(array $config): void
     {
         app()->instance(GetTenantConfigArrayAction::class, new class($config) extends GetTenantConfigArrayAction
         {
             /**
-             * @param  array<string, mixed>  $config
+             * @param  array<string, int>  $config
              */
-            public function __construct(private readonly array $config) {}
+            public function __construct(private readonly array $config)
+            {
+            }
 
             /**
-             * @return array<string, mixed>
+             * @return array<string, int>
              */
             public function execute(string $name): array
             {

@@ -10,6 +10,9 @@ use Illuminate\Support\Facades\Http;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
+/**
+ * Scarica prodotti di prova da `dummyjson.com` e ne tiene otto campi.
+ */
 class GetProductsArrayDummyAction
 {
     use QueueableAction;

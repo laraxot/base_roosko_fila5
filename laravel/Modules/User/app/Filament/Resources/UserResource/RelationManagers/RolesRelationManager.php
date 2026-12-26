@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\User\Filament\Resources\UserResource\RelationManagers;
 
 use Filament\Actions\Action;
+use Filament\Actions\BulkAction;
 use Filament\Actions\DetachAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\TextInput;
@@ -13,6 +14,7 @@ use Filament\Tables\Columns\TextColumn;
 use Illuminate\Database\Eloquent\Model;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
 use Modules\User\Filament\Actions\Header\AttachRoleAction;
+use Modules\User\Models\Role;
 use Modules\Xot\Filament\Resources\RelationManagers\XotBaseRelationManager;
 
 class RolesRelationManager extends XotBaseRelationManager
@@ -43,7 +45,7 @@ class RolesRelationManager extends XotBaseRelationManager
     {
         return [
             'id' => IDColumn::make('id'),
-            'name' => TextColumn::make('name')->formatStateUsing(static fn (string $state): string => \Modules\User\Models\Role::displayName($state)),
+            'name' => TextColumn::make('name')->formatStateUsing(static fn (string $state): string => Role::displayName($state)),
             'team_id' => TextColumn::make('team_id'),
         ];
     }
@@ -66,6 +68,24 @@ class RolesRelationManager extends XotBaseRelationManager
     }
 
     /**
+     * Il distacco di gruppo di Filament non interroga la policy: senza il controllo record per record
+     * un amministratore utenti toglieva il super-admin a chi lo ha.
+     *
+     * @return array<string, BulkAction>
+     */
+    #[\Override]
+    public function getTableBulkActions(): array
+    {
+        $actions = parent::getTableBulkActions();
+
+        if (isset($actions['detach_bulk'])) {
+            $actions['detach_bulk']->authorizeIndividualRecords('detach');
+        }
+
+        return $actions;
+    }
+
+    /**
      * Override del default `XotBaseRelationManager::getTableActions()`: aggiunge
      * `->tooltip()` ai pulsanti icon-only, unico meccanismo di accessibilita'
      * (aria-label) per bottoni icona-sola in Filament.
@@ -80,7 +100,7 @@ class RolesRelationManager extends XotBaseRelationManager
         return [
             'edit' => EditAction::make()
                 ->iconButton()
-                ->tooltip(trans('user::user.actions.edit_tooltip'))
+                ->tooltip(trans('user::user.actions.edit.tooltip'))
                 ->visible(static function (?Model $record) use ($me): bool {
                     if ($record === null) {
                         return false;
@@ -90,7 +110,7 @@ class RolesRelationManager extends XotBaseRelationManager
                 }),
             'detach' => DetachAction::make()
                 ->iconButton()
-                ->tooltip(trans('user::user.actions.detach_tooltip'))
+                ->tooltip(trans('user::user.actions.detach.tooltip'))
                 ->visible(static function (?Model $record) use ($me): bool {
                     if ($record === null) {
                         return false;

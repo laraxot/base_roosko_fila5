@@ -7,7 +7,7 @@ import laravel from 'laravel-vite-plugin';
 export default defineConfig(
     {
         build: {
-            outDir: '../../public/build-user',
+            outDir: '../../public/build-job',
             emptyOutDir: true,
             manifest: true,
         },
@@ -15,7 +15,7 @@ export default defineConfig(
             laravel(
                 {
                     publicDirectory: '../../public',
-                    buildDirectory: 'build-user',
+                    buildDirectory: 'build-job',
                     input: [
                         __dirname + '/resources/assets/sass/app.scss',
                         __dirname + '/resources/assets/js/app.js'

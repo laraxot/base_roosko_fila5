@@ -65,7 +65,7 @@ Consolidare la documentazione rimuovendo duplicati e file obsoleti, mantenendo u
 
 ### 5. Naming Conventions
 - ❌ `convenzioni_naming_campi.md` → Eliminare
-- ❌ `naming_conventions.md` → Eliminare
+- ❌ `naming-conventions.md` → Eliminare
 - ❌ `naming_rules.md` → Eliminare
 - ✅ `convenzioni-naming-campi.md` → Mantenere
 - ✅ `naming-conventions.md` → Mantenere
@@ -78,11 +78,9 @@ Consolidare la documentazione rimuovendo duplicati e file obsoleti, mantenendo u
 - ❌ `phpstan_corrections_summary.md` → Eliminare (duplicato)
 - ❌ `phpstan_radio_badge_fix.md` → Eliminare (duplicato)
 - ✅ `phpstan-compliance.md` → Mantenere (documento principale)
-<<<<<<< .merge_file_0gR77X
 - ✅ `phpstan-fixes-2025.md` → Mantenere (se contiene info aggiuntive)
-=======
+
 - ✅ `phpstan-fixes-.md` → Mantenere (se contiene info aggiuntive)
->>>>>>> .merge_file_etKKvB
 - ✅ `phpstan-corrections-summary.md` → Mantenere
 - ✅ `phpstan-corrections.md` → Mantenere
 - ✅ `phpstan-fixes.md` → Mantenere
@@ -110,8 +108,8 @@ Consolidare la documentazione rimuovendo duplicati e file obsoleti, mantenendo u
 - ❌ `base_components.md` → Eliminare
 - ✅ `base-components.md` → Mantenere
 
-- ❌ `best_practices.md` → Eliminare
-- ✅ `best-practices.md` → Mantenere
+- ❌ `best-practices-3.md` → Eliminare
+- ✅ `best-practices-3.md` → Mantenere
 
 - ❌ `blocks_system.md` → Eliminare
 - ✅ `blocks-system.md` → Mantenere
@@ -137,11 +135,9 @@ Consolidare la documentazione rimuovendo duplicati e file obsoleti, mantenendo u
 
 ## File con Maiuscole (da Rinominare)
 
-<<<<<<< .merge_file_0gR77X
 1. `METODI_DUPLICATI_ANALISI.md` → `metodi-duplicati-analisi.md` (già esiste `metodi-duplicati-analisi.md`)
-=======
+
 1. `metodi_duplicati_analisi.md` → `metodi-duplicati-analisi.md` (già esiste `metodi-duplicati-analisi.md`)
->>>>>>> .merge_file_etKKvB
 
 ## Processo di Consolidamento
 

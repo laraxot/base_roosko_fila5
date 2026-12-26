@@ -11,8 +11,8 @@ discussions:
   - "https://github.com/laraxot/base_techplanner_fila5/discussions/12"
 related:
   - ../../../../../../docs/wiki/rules/composer-module-dependency-go.md
-  - ./activity-domain-focus.md
-  - ./xotbase-resource-zen-pattern.md
+  - ../reference/raccolta-conoscenza.md#activity-domain-focus-38490dd38b
+  - ../reference/raccolta-architettura.md#xotbase-resource-zen-pattern-a36b3b0bb7
   - ../../../Modules/Xot/docs/composer-module-dependency-management.md
 ---
 

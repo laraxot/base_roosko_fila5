@@ -9,7 +9,7 @@ qmd: "audit BMAD Xot sintesi source-first qualità finding P0 P1 PHPStan Pest"
 
 # Audit BMAD — Xot
 
-SSoT dettagliata: [audits/xot-audit.md](./audits/xot-audit.md) · scopo: [purpose.md](./purpose.md)
+SSoT dettagliata: [audits/xot-audit.md](./audits/xot-audit.md) · scopo: [purpose.md](../wiki/reference/raccolta-storie-e-requisiti.md#purpose-700e645eb4)
 
 **In una frase:** Xot è il fondamento architetturale (kernel Laraxot): classi base (`XotBaseModel`, `XotBaseResource`, `XotBasePage`), Actions riusabili, contratti per la type-safety, guardie di test e pattern che tutti gli altri moduli estendono. Nessun modulo estende Filament direttamente: si estendono `XotBaseResource`, `XotBaseListRecords`, `XotBaseWidget`, `XotBaseServiceProvider`, `XotBaseMigration`. Questa è **la** regola fondamentale, e Xot è il posto dove vive.
 
@@ -47,4 +47,4 @@ SSoT dettagliata: [audits/xot-audit.md](./audits/xot-audit.md) · scopo: [purpos
 
 ## Seguito
 
-[epics.md](./epics.md) · [decision-log.md](../decision-log.md) · [story](./stories/module-bmad-audit.story.md) · [ECC](../ecc/xot-ecc-audit.md)
+[epics.md](./epics.md) · [decision-log.md](../decision-log.md) · [story](../stories/0262-module-bmad-audit.story.md) · [ECC](../ecc/xot-ecc-audit.md)

@@ -9,7 +9,7 @@ created: 2026-07-14
 updated: 2026-08-24
 qmd: "s3test corrections"
 related:
-  - "./webm.md"
+  - "wiki/reference/raccolta-funzionalita-parte-b.md#webm-fb8ae4fe9f"
 ---
 # Correzioni S3Test.php - Modulo Media
 
@@ -258,10 +258,10 @@ private function getSolutionForError(?string $errorCode): string
 ## Collegamenti
 
 - [Documentazione Generale Media](README.md)
-- [Documentazione Generale Media](../readme.md)
+- [Documentazione Generale Media](../README.md)
 - [Best Practice Traduzioni](../../../../docs/translation-standards.md)
 - [Convenzioni Laraxot](../../../../docs/laraxot_conventions.md)
-- [PHPStan Level 10 Fixes](./phpstan_level10_fixes.md)
+- [PHPStan Level 10 Fixes](wiki/reference/raccolta-verifiche.md#phpstan-level10-fixes-c1ed0cd6f2)
 
 ---
 

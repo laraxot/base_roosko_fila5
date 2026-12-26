@@ -11,6 +11,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Schema;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Verifica se la tabella del modello ha una colonna, leggendo lo schema a ogni chiamata.
+ */
 class HasColumnAction
 {
     use QueueableAction;

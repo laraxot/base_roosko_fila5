@@ -6,6 +6,7 @@ return [
     'fields' => [
         'html_layout_path' => [
             'tooltip' => '',
+            'label' => 'Layout HTML',
         ],
     ],
     'label' => 'Html Layout Path Select',

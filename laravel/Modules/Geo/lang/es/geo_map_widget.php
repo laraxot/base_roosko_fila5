@@ -5,10 +5,10 @@ declare(strict_types=1);
 return [
     'sections' => [
         'description' => [
-            'description' => 'Port en Lit del comportamiento y del lenguaje visual originales de farmshops.eu.',
+            'description' => 'Puntos, zonas y categorías del conjunto de datos geográficos, con agrupación y mapa de calor.',
         ],
         'title' => [
-            'title' => 'Réplica de farmshops.eu',
+            'title' => 'Mapa de lugares',
         ],
     ],
     'stats' => [
@@ -24,5 +24,15 @@ return [
         'categories' => [
             'label' => 'Categorías',
         ],
+    ],
+    'popup' => [
+        'address' => 'Dirección',
+        'open_on' => 'Este lugar en',
+        'opening_hours' => 'Horario',
+        'more_data' => 'Más datos',
+        'unknown' => 'No indicado',
+        'probably_open' => 'Probablemente abierto ahora',
+        'probably_closed' => 'Probablemente cerrado ahora',
+        'place' => 'Lugar',
     ],
 ];

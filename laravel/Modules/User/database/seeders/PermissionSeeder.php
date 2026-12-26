@@ -5,27 +5,27 @@ declare(strict_types=1);
 namespace Modules\User\Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Spatie\Permission\Models\Permission;
-use Spatie\Permission\Models\Role;
+use Modules\User\Models\Permission;
 
-/** Seeder canonico modello Permission (ex PermissionsSeeder). */
+/**
+ * Seeder canonico modello Permission (ex PermissionsSeeder).
+ *
+ * Usa il modello del modulo (connessione `user`): con il modello Spatie scriveva sulla connessione di default.
+ */
 class PermissionSeeder extends Seeder
 {
     public function run(): void
     {
+        // Catalogo dichiarato dei permessi seminati (REQ-18, module_quaeris_fila5#104).
+        // Fase 1 (#104): dichiarati anche tutti i nomi controllati via hasPermissionToOrCreate()
+        // nei moduli (test Issue104PermissionCatalogDriftTest verde).
+        // Tolti `*_doctors` (residuo di un altro progetto) e `authentication-log.create|update|
+        // delete|restore|force-delete`: il registro accessi non e' modificabile da nessuno
+        // (AuthenticationLogPolicy), quindi non ha senso poterli concedere. Le righe gia' presenti
+        // nel database non si toccano da qui: pulirle e' una decisione dell'utente.
         $permissions = [
-            'moderate_doctors' => 'Can moderate doctor registrations',
-            'view_doctors' => 'Can view doctors',
-            'create_doctors' => 'Can create doctors',
-            'edit_doctors' => 'Can edit doctors',
-            'delete_doctors' => 'Can delete doctors',
             'authentication-log.view.any' => 'Can view all gli authentication logs',
             'authentication-log.view' => 'Can view own authentication logs',
-            'authentication-log.create' => 'Can create authentication logs',
-            'authentication-log.update' => 'Can update authentication logs',
-            'authentication-log.delete' => 'Can delete authentication logs',
-            'authentication-log.restore' => 'Can restore deleted authentication logs',
-            'authentication-log.force-delete' => 'Can permanently delete authentication logs',
             'oauth-access-token.view.any' => 'Can view all i OAuth access tokens',
             'oauth-access-token.view' => 'Can view own OAuth access tokens',
             'oauth-access-token.create' => 'Can create OAuth access tokens',
@@ -47,6 +47,167 @@ class PermissionSeeder extends Seeder
             'oauth-auth-code.delete' => 'Can delete OAuth authorization codes',
             'oauth-auth-code.restore' => 'Can restore deleted OAuth authorization codes',
             'oauth-auth-code.force-delete' => 'Can permanently delete OAuth authorization codes',
+            'consent.create' => 'Can create consent',
+            'consent.delete' => 'Can delete consent',
+            'consent.forceDelete' => 'Can forceDelete consent',
+            'consent.restore' => 'Can restore consent',
+            'consent.update' => 'Can update consent',
+            'consent.view' => 'Can view consent',
+            'consent.viewAny' => 'Can viewAny consent',
+            'contact_simple.create' => 'Can create contact_simple',
+            'contact_simple.forceDelete' => 'Can forceDelete contact_simple',
+            'customer.create' => 'Can create customer',
+            'customer.delete' => 'Can delete customer',
+            'customer_user.create' => 'Can create customer_user',
+            'customer_user.delete' => 'Can delete customer_user',
+            'customer_user.forceDelete' => 'Can forceDelete customer_user',
+            'customer_user.restore' => 'Can restore customer_user',
+            'customer_user.update' => 'Can update customer_user',
+            'device-profile.create' => 'Can create device-profile',
+            'device-profile.delete' => 'Can delete device-profile',
+            'device-profile.force-delete' => 'Can force-delete device-profile',
+            'device-profile.restore' => 'Can restore device-profile',
+            'device-profile.update' => 'Can update device-profile',
+            'device-profile.view' => 'Can view device-profile',
+            'device-profile.view.any' => 'Can any device-profile.view',
+            'device-user.create' => 'Can create device-user',
+            'device-user.delete' => 'Can delete device-user',
+            'device-user.force-delete' => 'Can force-delete device-user',
+            'device-user.restore' => 'Can restore device-user',
+            'device-user.update' => 'Can update device-user',
+            'device-user.view' => 'Can view device-user',
+            'device-user.view.any' => 'Can any device-user.view',
+            'event.create' => 'Can create event',
+            'event.delete' => 'Can delete event',
+            'event.forceDelete' => 'Can forceDelete event',
+            'event.restore' => 'Can restore event',
+            'event.update' => 'Can update event',
+            'event.view' => 'Can view event',
+            'event.viewAny' => 'Can viewAny event',
+            'extra.create' => 'Can create extra',
+            'extra.delete' => 'Can delete extra',
+            'extra.force-delete' => 'Can force-delete extra',
+            'extra.forceDelete' => 'Can forceDelete extra',
+            'extra.restore' => 'Can restore extra',
+            'extra.update' => 'Can update extra',
+            'extra.view' => 'Can view extra',
+            'extra.view.any' => 'Can any extra.view',
+            'feature.create' => 'Can create feature',
+            'feature.delete' => 'Can delete feature',
+            'feature.force-delete' => 'Can force-delete feature',
+            'feature.restore' => 'Can restore feature',
+            'feature.update' => 'Can update feature',
+            'feature.view' => 'Can view feature',
+            'feature.view.any' => 'Can any feature.view',
+            'membership.create' => 'Can create membership',
+            'membership.delete' => 'Can delete membership',
+            'membership.force-delete' => 'Can force-delete membership',
+            'membership.restore' => 'Can restore membership',
+            'membership.update' => 'Can update membership',
+            'membership.view' => 'Can view membership',
+            'membership.view.any' => 'Can any membership.view',
+            'model-has-permission.create' => 'Can create model-has-permission',
+            'model-has-permission.delete' => 'Can delete model-has-permission',
+            'model-has-permission.force-delete' => 'Can force-delete model-has-permission',
+            'model-has-permission.restore' => 'Can restore model-has-permission',
+            'model-has-permission.update' => 'Can update model-has-permission',
+            'model-has-permission.view' => 'Can view model-has-permission',
+            'model-has-permission.view.any' => 'Can any model-has-permission.view',
+            'model-has-role.create' => 'Can create model-has-role',
+            'model-has-role.delete' => 'Can delete model-has-role',
+            'model-has-role.force-delete' => 'Can force-delete model-has-role',
+            'model-has-role.restore' => 'Can restore model-has-role',
+            'model-has-role.update' => 'Can update model-has-role',
+            'model-has-role.view' => 'Can view model-has-role',
+            'model-has-role.view.any' => 'Can any model-has-role.view',
+            'oauth-device-code.create' => 'Can create oauth-device-code',
+            'oauth-device-code.delete' => 'Can delete oauth-device-code',
+            'oauth-device-code.force-delete' => 'Can force-delete oauth-device-code',
+            'oauth-device-code.restore' => 'Can restore oauth-device-code',
+            'oauth-device-code.update' => 'Can update oauth-device-code',
+            'oauth-device-code.view' => 'Can view oauth-device-code',
+            'oauth-device-code.view.any' => 'Can any oauth-device-code.view',
+            'oauth-personal-access-client.create' => 'Can create oauth-personal-access-client',
+            'oauth-personal-access-client.delete' => 'Can delete oauth-personal-access-client',
+            'oauth-personal-access-client.force-delete' => 'Can force-delete oauth-personal-access-client',
+            'oauth-personal-access-client.restore' => 'Can restore oauth-personal-access-client',
+            'oauth-personal-access-client.update' => 'Can update oauth-personal-access-client',
+            'oauth-personal-access-client.view' => 'Can view oauth-personal-access-client',
+            'oauth-personal-access-client.view.any' => 'Can any oauth-personal-access-client.view',
+            'pdf_style.create' => 'Can create pdf_style',
+            'pdf_style.forceDelete' => 'Can forceDelete pdf_style',
+            'permission-role.create' => 'Can create permission-role',
+            'permission-role.delete' => 'Can delete permission-role',
+            'permission-role.force-delete' => 'Can force-delete permission-role',
+            'permission-role.restore' => 'Can restore permission-role',
+            'permission-role.update' => 'Can update permission-role',
+            'permission-role.view' => 'Can view permission-role',
+            'permission-role.view.any' => 'Can any permission-role.view',
+            'permission-user.create' => 'Can create permission-user',
+            'permission-user.delete' => 'Can delete permission-user',
+            'permission-user.force-delete' => 'Can force-delete permission-user',
+            'permission-user.restore' => 'Can restore permission-user',
+            'permission-user.update' => 'Can update permission-user',
+            'permission-user.view' => 'Can view permission-user',
+            'permission-user.view.any' => 'Can any permission-user.view',
+            'profile.create' => 'Can create profile',
+            'profile.delete' => 'Can delete profile',
+            'profile.forceDelete' => 'Can forceDelete profile',
+            'profile.restore' => 'Can restore profile',
+            'profile.update' => 'Can update profile',
+            'profile.view' => 'Can view profile',
+            'profile.viewAny' => 'Can viewAny profile',
+            'question-chart.create' => 'Can create question-chart',
+            // Onda AAH #229: nome canonico matrice controllato da SurveyPdfPolicy::view.
+            'quaeris.cati-telephony.use' => 'Can use CATI telephony for a customer survey (Viveracqua VIV-NT-A02-29)',
+            // VIV-NT-A08-17 (#1284): verifiche dichiarate via API (POST api/quaeris/checks/{check}),
+            // Gate `quaeris-run-service-checks`; nessun ruolo lo ha di partenza.
+            'quaeris.service-checks.run' => 'Can run declared service checks via API (VIV-NT-A08-17)',
+            'quaeris.survey-pdf.view' => 'Can view survey-pdf (nome canonico matrice ruoli)',
+            'role-has-permission.create' => 'Can create role-has-permission',
+            'role-has-permission.delete' => 'Can delete role-has-permission',
+            'role-has-permission.force-delete' => 'Can force-delete role-has-permission',
+            'role-has-permission.restore' => 'Can restore role-has-permission',
+            'role-has-permission.update' => 'Can update role-has-permission',
+            'role-has-permission.view' => 'Can view role-has-permission',
+            'role-has-permission.view.any' => 'Can any role-has-permission.view',
+            'social-provider.create' => 'Can create social-provider',
+            'social-provider.delete' => 'Can delete social-provider',
+            'social-provider.force-delete' => 'Can force-delete social-provider',
+            'social-provider.restore' => 'Can restore social-provider',
+            'social-provider.update' => 'Can update social-provider',
+            'social-provider.view' => 'Can view social-provider',
+            'social-provider.view.any' => 'Can any social-provider.view',
+            'survey-pdf.activate' => 'Can activate surveys of a customer from a template via API',
+            'survey-pdf.create' => 'Can create survey-pdf',
+            'survey-pdf.dashboard' => 'Can dashboard survey-pdf',
+            'survey-pdf.view' => 'Can view survey-pdf',
+            'survey-pdf.viewAny' => 'Can viewAny survey-pdf',
+            'tenant.create' => 'Can create tenant',
+            'tenant.delete' => 'Can delete tenant',
+            'tenant.force-delete' => 'Can force-delete tenant',
+            'tenant.restore' => 'Can restore tenant',
+            'tenant.update' => 'Can update tenant',
+            'tenant.view' => 'Can view tenant',
+            'tenant.view.any' => 'Can any tenant.view',
+            'treatment.create' => 'Can create treatment',
+            'treatment.delete' => 'Can delete treatment',
+            'treatment.forceDelete' => 'Can forceDelete treatment',
+            'treatment.restore' => 'Can restore treatment',
+            'treatment.update' => 'Can update treatment',
+            'treatment.view' => 'Can view treatment',
+            'treatment.viewAny' => 'Can viewAny treatment',
+            // Nomi controllati con hasPermissionTo() semplice fuori dalle policy generate
+            // (#104): senza riga nel catalogo il controllo lancia PermissionDoesNotExist
+            // (500 per chi non e' super-admin) e il permesso non e' assegnabile dall'editor
+            // dei ruoli. Seminarli non concede niente a nessuno: li assegna chi amministra.
+            // Fonti: HasTeams::canCreateTeam(), AuthorizeLogAccessAction, Xot LogPolicy.
+            'create team' => 'Can create team',
+            // Export di fine contratto (#164): CustomerPolicy lo controlla via costante
+            // EXPORT_DATA_PERMISSION, nessun ruolo lo ha di partenza.
+            'customer.export-data' => 'Can export all data of a customer (fine contratto)',
+            'log.view' => 'Can view log',
+            'log.viewAny' => 'Can viewAny log',
         ];
 
         foreach ($permissions as $name => $description) {
@@ -55,15 +216,5 @@ class PermissionSeeder extends Seeder
                 'guard_name' => 'web',
             ]);
         }
-
-        $role = Role::firstOrCreate([
-            'name' => 'moderator',
-            'guard_name' => 'web',
-        ]);
-
-        $role->givePermissionTo([
-            'moderate_doctors',
-            'view_doctors',
-        ]);
     }
 }

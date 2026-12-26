@@ -1,15 +1,13 @@
 ---
+qmd: "ui wiki rules index md"
 title: "Rules Index"
 type: index
 created: 2026-05-11
-updated: 2026-05-11
+updated: 2026-12-24
 tags: [rules, index, on-demand]
 related:
   - ../rules/00-TRIGGER_MAP.md
   - ../rules/on-demand-pattern.md
-qmd: "rules index ui"
-status: superseded
-superseded_by: index.md
 ---
 
 # Rules Index
@@ -37,6 +35,8 @@ Le Rules progettuali vivono qui, nel wiki del Module **UI**, e vengono caricate 
 
 - La sorgente di verita' per le Rules e' sempre il wiki locale
 - Non embeddare Rules nei prompt di avvio
+- Per Rules globali, consulta il [wiki root](../../docs/wiki/rules/INDEX.md)
+
 - Per Rules globali, consulta il [wiki root](../../docs/wiki/rules/index.md)
 
 ## Aggiungere una Nuova RULES
@@ -45,4 +45,3 @@ Le Rules progettuali vivono qui, nel wiki del Module **UI**, e vengono caricate 
 2. Aggiungi la voce in `../rules/00-TRIGGER_MAP.md`
 3. Aggiorna questo indice se la Rules e' ricorrente
 4. Committa: `docs: add rules <nome>`
-

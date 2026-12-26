@@ -29,8 +29,11 @@ final class BuildPageSchemaAction
         ?string $name = null,
         ?string $description = null,
         ?string $canonical = null,
+        ?string $type = null,
     ): array {
-        $pageType = $this->resolvePageType($routeName, $path, $routeParameters);
+        // tipo dichiarato dalla pagina CMS (es. CollectionPage per un elenco); il profilo resta ProfilePage
+        $resolved = $this->resolvePageType($routeName, $path, $routeParameters);
+        $pageType = $type !== null && $resolved !== 'ProfilePage' ? $type : $resolved;
         $description ??= $meta->getDescription(limit: 160);
 
         $schema = [
@@ -59,9 +62,14 @@ final class BuildPageSchemaAction
             && is_string($routeParameters['slug0'])
             && $routeParameters['slug0'] !== ''
         ) {
+            $eventUrl = $this->localizedUrl('/events/'.$routeParameters['slug0']);
+
+            // @type e url sono il contratto coperto da PageSchemaBuilderTest; l'@id permette alla pagina evento di
+            // pubblicare il nodo completo (nome, date, luogo) con lo stesso identificatore e collegarlo a questo.
             $schema['mainEntity'] = [
                 '@type' => 'Event',
-                'url' => $this->localizedUrl('/events/'.$routeParameters['slug0']),
+                '@id' => $eventUrl.'#event',
+                'url' => $eventUrl,
             ];
         }
 
@@ -149,11 +157,11 @@ final class BuildPageSchemaAction
                 ->find($publicIdentifier);
         }
 
-        if (! $publicUser instanceof Authenticatable && $user instanceof Authenticatable) {
+        if ($publicIdentifier === null && $user instanceof Model) {
             $publicUser = $user->loadMissing('profile');
         }
 
-        if (! $publicUser instanceof Authenticatable) {
+        if (! $publicUser instanceof Model) {
             if (isset($routeParameters['slug0']) && is_string($routeParameters['slug0']) && $routeParameters['slug0'] !== '') {
                 return [
                     '@type' => 'Person',
@@ -165,13 +173,7 @@ final class BuildPageSchemaAction
             return null;
         }
 
-        $profile = null;
-        if ($publicUser instanceof Model) {
-            $profileAttr = $publicUser->getAttribute('profile');
-            if ($profileAttr instanceof ProfileContract) {
-                $profile = $profileAttr;
-            }
-        }
+        $profile = $publicUser->getAttribute('profile');
         $profileFirstName = '';
         $profileLastName = '';
         $profileBio = '';
@@ -188,9 +190,9 @@ final class BuildPageSchemaAction
             }
         }
 
-        $publicNameRaw = $publicUser instanceof Model ? $publicUser->getAttribute('name') : null;
-        $publicFirstNameRaw = $publicUser instanceof Model ? $publicUser->getAttribute('first_name') : null;
-        $publicLastNameRaw = $publicUser instanceof Model ? $publicUser->getAttribute('last_name') : null;
+        $publicNameRaw = $publicUser->getAttribute('name');
+        $publicFirstNameRaw = $publicUser->getAttribute('first_name');
+        $publicLastNameRaw = $publicUser->getAttribute('last_name');
 
         /** @var string $publicName */
         $publicName = is_string($publicNameRaw) ? $publicNameRaw : '';
@@ -238,7 +240,7 @@ final class BuildPageSchemaAction
             $schema['familyName'] = $familyName;
         }
 
-        // Niente email nel JSON-LD: la pagina profilo è pubblica e i crawler la raccoglierebbero (GDPR).
+        // L'email non va mai nel JSON-LD: e' markup pubblico, leggibile da chiunque (e dagli harvester di indirizzi).
 
         if ($description !== '') {
             $schema['description'] = $description;

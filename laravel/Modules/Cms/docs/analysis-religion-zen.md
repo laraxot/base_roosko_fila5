@@ -26,7 +26,7 @@ discussions: []
 Il modulo Cms è il cuore del content management del progetto Laraxot. Gestisce pagine, sezioni e blocchi di contenuto con un approccio headless: il CMS si occupa della struttura e dei dati, il tema della presentazione. Utilizza Filament per l'interfaccia admin, Folio per il routing front-end, e Volt per l'interattivita.
 
 **Modelli principali**: Page, Section, PageContent, Block, Attachment, Menu, Conf
-**Actions**: BuildPageSchemaAction, ResolveBlockQueryAction, GetViewThemeByViewAction, ResolvePageAction, ecc.
+**Actions**: BuildPageSchemaAction, GetBlockQueryAction, GetViewThemeByViewAction, GetPageAction, ecc.
 **Dipendenze**: Xot, UI, Tenant, Lang (tutte interne, zero pacchetti esterni)
 
 ---
@@ -429,13 +429,13 @@ In `Themes/Sixteen/resources/views/components/blocks/hero.blade.php`:
 In `Themes/Sixteen/resources/views/pages/[container]/[slug].blade.php`:
 ```blade
 <?php use function Laravel\Folio\{name, middleware};
-use Modules\Cms\Actions\ResolvePageAction;
+use Modules\Cms\Actions\GetPageAction;
 name('page');
 middleware(\Modules\Cms\Http\Middleware\PageSlugMiddleware::class);
 @endphp
 <x-layouts.app>
     @php
-        $page = app(ResolvePageAction::class)->execute(request()->route('container'), request()->route('slug'));
+        $page = app(GetPageAction::class)->execute(request()->route('container'), request()->route('slug'));
     @endphp
     @if ($page->renderMode === 'cms')
         <x-cms::page :slug="$page->pageSlug" />

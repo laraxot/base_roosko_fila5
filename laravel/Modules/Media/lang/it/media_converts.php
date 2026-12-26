@@ -14,13 +14,33 @@ return [
             'label' => 'Aggiornato il',
         ],
         'format' => [
-            'label' => 'Formato',
+            'label' => 'Format',
         ],
         'codec_video' => [
             'label' => 'Codec video',
         ],
         'codec_audio' => [
             'label' => 'Codec audio',
+        ],
+    ],
+    'actions' => [
+        'create' => [
+            'label' => 'Crea',
+        ],
+        'layout' => [
+            'label' => 'Layout',
+        ],
+        'view' => [
+            'label' => 'Visualizza',
+        ],
+        'edit' => [
+            'label' => 'Modifica',
+        ],
+        'convert' => [
+            'label' => 'Convert',
+        ],
+        'delete' => [
+            'label' => 'Elimina',
         ],
     ],
 ];

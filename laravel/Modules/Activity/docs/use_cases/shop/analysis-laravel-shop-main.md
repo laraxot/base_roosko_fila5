@@ -1,7 +1,7 @@
 ---
 module: theme
 topic: 05-analysis-laravel-shop-main
-canonical: ../../../../../Themes/docs/shared-components/05-analisi-laravel-shop-main.md
+canonical: ../../../../../Themes/docs/shared-components/analisi-laravel-shop-main.md
 title: "analysis laravel shop main"
 type: note
 status: stub
@@ -10,4 +10,4 @@ tags: [docs, activity, use_cases]
 qmd: "analysis laravel shop main activity"
 ---
 
-See canonical documentation: ../../../../../Themes/docs/shared-components/05-analisi-laravel-shop-main.md
+See canonical documentation: ../../../../../Themes/docs/shared-components/analisi-laravel-shop-main.md

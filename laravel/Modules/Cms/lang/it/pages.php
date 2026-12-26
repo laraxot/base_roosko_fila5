@@ -24,8 +24,17 @@ return [
             'label' => 'Elimina',
         ],
         'edit' => [
-            'tooltip' => 'edit',
             'icon' => 'edit',
+            'label' => 'Modifica',
+        ],
+        'create' => [
+            'label' => 'Crea',
+        ],
+        'layout' => [
+            'label' => 'Layout',
+        ],
+        'view' => [
+            'label' => 'Visualizza',
         ],
     ],
 ];

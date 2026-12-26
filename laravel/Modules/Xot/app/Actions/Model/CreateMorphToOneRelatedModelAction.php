@@ -9,6 +9,9 @@ use Modules\Xot\Contracts\MorphToOneRelationContract;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
+/**
+ * Crea il modello correlato di una relazione morphToOne chiamando `create()` sull'oggetto relazione.
+ */
 class CreateMorphToOneRelatedModelAction
 {
     use QueueableAction;

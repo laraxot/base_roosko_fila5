@@ -26,7 +26,7 @@ class UserFactory extends Factory
     {
         return [
             'id' => (string) Str::uuid(),
-            'name' => fake()->name(),
+            'name' => fake()->randomElement(['Utente Test Uno', 'Utente Test Due', 'Utente Test Tre']),
             // unique() di Faker vale solo nel processo: un database di test condiviso puo' gia' contenere lo stesso
             // indirizzo (users_email_unique). Un suffisso casuale evita collisioni che rendevano i test instabili.
             'email' => Str::lower(Str::random(6)).'.'.fake()->unique()->safeEmail(),

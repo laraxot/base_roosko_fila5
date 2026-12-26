@@ -15,7 +15,7 @@ return [
             'description' => 'Send messages through Telegram',
         ],
         'label' => 'Invio Telegram',
-        'icon' => 'notify-telegram-animated',
+        'icon' => 'heroicon-o-paper-airplane',
         'sort' => '50',
     ],
     'fields' => [
@@ -45,6 +45,66 @@ return [
             ],
             'tooltip' => '',
         ],
+        'text' => [
+            'label' => 'Text',
+            'placeholder' => '',
+            'helper_text' => '',
+            'description' => '',
+        ],
+        'driver' => [
+            'label' => 'Driver',
+            'placeholder' => '',
+            'helper_text' => '',
+            'description' => '',
+        ],
+        'disable_web_page_preview' => [
+            'label' => 'Disable web page preview',
+            'placeholder' => '',
+            'helper_text' => '',
+            'description' => '',
+        ],
+        'disable_notification' => [
+            'label' => 'Disable notification',
+            'placeholder' => '',
+            'helper_text' => '',
+            'description' => '',
+        ],
+        'reply_to_message_id' => [
+            'label' => 'Reply to message id',
+            'placeholder' => '',
+            'helper_text' => '',
+            'description' => '',
+        ],
+        'media_url' => [
+            'label' => 'Media url',
+            'placeholder' => '',
+            'helper_text' => '',
+            'description' => '',
+        ],
+        'media_type' => [
+            'label' => 'Media type',
+            'placeholder' => '',
+            'helper_text' => '',
+            'description' => '',
+        ],
+        'caption' => [
+            'label' => 'Caption',
+            'placeholder' => '',
+            'helper_text' => '',
+            'description' => '',
+        ],
+        'recipient' => [
+            'label' => 'Recipient',
+            'placeholder' => '',
+            'helper_text' => '',
+            'description' => '',
+        ],
+        'body' => [
+            'label' => 'Body',
+            'placeholder' => '',
+            'helper_text' => '',
+            'description' => '',
+        ],
     ],
     'actions' => [
         'send' => [
@@ -61,6 +121,27 @@ return [
             'success_message' => 'Anteprima generata',
             'error_message' => 'Error generating the preview',
         ],
+        'emailFormActions' => [
+            'icon' => 'emailFormActions',
+            'label' => 'Email Form Actions',
+            'tooltip' => '',
+        ],
+        'save' => [
+            'label' => 'Save',
+            'icon' => 'save',
+            'tooltip' => 'Save',
+        ],
+        'telegramFormActions' => [
+            'icon' => 'telegramFormActions',
+            'label' => 'Telegram Form Actions',
+            'tooltip' => '',
+        ],
+        'profile' => [
+            'label' => 'Profile',
+        ],
+        'logout' => [
+            'label' => 'Log out',
+        ],
     ],
     'messages' => [
         'success' => 'Telegram message sent successfully',
@@ -73,6 +154,10 @@ return [
         'page' => [
             'title' => 'Telegram Sending Test',
             'description' => 'Use this form to test sending Telegram messages through different providers.',
+        ],
+        'empty' => [
+            'label' => 'Empty',
+            'heading' => '',
         ],
     ],
 ];

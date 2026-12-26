@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Modules\Notify\Enums;
 
+use Filament\Support\Contracts\HasColor;
+use Filament\Support\Contracts\HasIcon;
+use Filament\Support\Contracts\HasLabel;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use Modules\Xot\Traits\EnumTrait;
 
@@ -13,7 +16,7 @@ use Modules\Xot\Traits\EnumTrait;
  * Questo enum centralizza la gestione dei tipi di media disponibili
  * e fornisce metodi helper per ottenere le opzioni e le etichette.
  */
-enum MediaTypeEnum: string
+enum MediaTypeEnum: string implements HasColor, HasIcon, HasLabel
 {
     use EnumTrait;
 

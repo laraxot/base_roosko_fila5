@@ -22,10 +22,13 @@ SSoT dettagliata (inventario, evidenze `path:line`, non-finding): [audits/media-
 | Metrica | Valore |
 |---|---:|
 | PHP `app/` / test PHP / `*Test.php` | 127 / 47 / 41 |
-| Models / Policy / Resource / Widget | 4 / 4 / 3 / 1 |
+| Test | 47 |
+| Resources | 3 |
 | Actions / Services / Migration / Lang IT | 51 / 0 / 5 / 24 |
-| Marker conflitto / `RefreshDatabase` / `@phpstan-ignore` | 0 / 0 / 2 |
+| Services | 0 |
 | Policy `return true` | 2 (`before()`) |
+| Marker conflitto / `RefreshDatabase` / `@phpstan-ignore` | 0 / 0 / 2 |
+| Models / Policy / Resource / Widget | 4 / 4 / 3 / 1 |
 | `.md` in `docs/` | 512 (16 senza frontmatter, 31 nome non conforme) |
 
 ## Finding principali
@@ -50,4 +53,4 @@ Nessun P0 dimostrato. Policy corrette (`MediaBasePolicy::before()` con bypass `s
 
 ## Riferimenti
 
-[Piano](./piano-miglioramento.md) · [Epics](./epics.md) · [Decision log](./decision-log.md) · [ECC](../ecc/media-ecc-audit.md) · [Story](./stories/module-bmad-audit.story.md)
+[Piano](./piano-miglioramento.md) · [Epics](./epics.md) · [Decision log](./decision-log.md) · [ECC](../ecc/media-ecc-audit.md) · [Story](../stories/0069-module-bmad-audit.story.md)

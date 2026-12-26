@@ -57,7 +57,7 @@ Dopo un update, ricontrollare che non si sia "spaccata" la coerenza tra moduli:
 
 ## Vedi Anche
 
-- [quick-reference](quick-reference.md)
+- [quick-reference](../wiki/reference/raccolta-storie-e-requisiti.md#quick-reference-82a7904bc7)
 - [Project Context](../../_bmad-output/project-context.md)
 
 ---

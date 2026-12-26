@@ -29,7 +29,9 @@ function makeSmsRoutableNotifiable(?string $phone): object
 {
     return new class($phone)
     {
-        public function __construct(private readonly ?string $phone) {}
+        public function __construct(private readonly ?string $phone)
+        {
+        }
 
         public function routeNotificationFor(string $channel): ?string
         {

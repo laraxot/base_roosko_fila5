@@ -97,6 +97,9 @@ return [
         'doctor_certificate' => [
             'helper_text' => 'doctor_certificate1',
             'tooltip' => '',
+            'description' => '',
+            'label' => 'Doctor certificate',
+            'placeholder' => '',
         ],
     ],
     'validation' => [

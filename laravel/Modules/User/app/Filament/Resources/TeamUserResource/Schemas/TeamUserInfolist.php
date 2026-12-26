@@ -14,17 +14,15 @@ class TeamUserInfolist extends XotBaseResourceInfolist
     /**
      * @return array<string, Component|Htmlable|string>
      *
-     * Campi basati sul Model TeamUser.php -> id, uuid, team_id, user_id, role, customer_id, permissions, joined_at
+     * Colonne reali della tabella team_user: id, team_id, user_id, role, permissions, joined_at
      */
     public function getInfolistSchema(): array
     {
         return [
             'id' => TextEntry::make('id'),
-            'uuid' => TextEntry::make('uuid'),
             'team_id' => TextEntry::make('team_id'),
             'user_id' => TextEntry::make('user_id'),
             'role' => TextEntry::make('role'),
-            'customer_id' => TextEntry::make('customer_id'),
             'permissions' => TextEntry::make('permissions')
                 ->badge(),
             'joined_at' => TextEntry::make('joined_at')

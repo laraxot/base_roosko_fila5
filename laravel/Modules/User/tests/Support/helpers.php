@@ -14,6 +14,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Laravel\Passport\ClientRepository;
 use Laravel\Passport\Passport;
+use Mockery\CompositeExpectation;
+use Mockery\Expectation;
 use Mockery\MockInterface;
 use Modules\User\Actions\Socialite\IsUserAllowedAction;
 use Modules\User\Database\Factories\TeamFactory;
@@ -535,4 +537,83 @@ function regenerateTwoFactorRecoveryCodes(User $user): array
     $user->save();
 
     return $codes;
+}
+
+/*
+ * mockeryExpect(): stava in tests/Helpers.php, che Pest non carica per i moduli (vedi tests/Pest.php del
+ * modulo). Qui è caricato da composer (autoload-dev "files"), quindi esiste davvero per tutti i test User.
+ */
+if (! function_exists('mockeryExpect')) {
+    /**
+     * Mockery 1.6 restituisce una CompositeExpectation da shouldReceive()/allows(): inoltra once()/with()/
+     * andReturn() via __call e PHPStan non la vede. Qui si legge l'unica Expectation per tenere i tipi.
+     */
+    function mockeryExpect(object $expectation): Expectation
+    {
+        if ($expectation instanceof CompositeExpectation) {
+            $expectations = (fn (): array => $this->_expectations)->call($expectation);
+            assert(count($expectations) === 1, 'mockeryExpect() supports a single expected method');
+            $expectation = reset($expectations);
+        }
+
+        assert($expectation instanceof Expectation);
+
+        return $expectation;
+    }
+}
+
+/*
+ * Test di flussi del front office che non tutti i progetti hanno (es. l'area personale di Fixcity).
+ * Il modulo User è condiviso: un test che chiede una pagina del sito si salta, con il motivo, se il progetto
+ * non ha quella pagina CMS, invece di fallire. Le pagine si leggono dal modello Page del modulo Cms.
+ */
+if (! function_exists('frontOfficeHasPage')) {
+    function frontOfficeHasPage(string $slug): bool
+    {
+        // Pagina Folio del tema pubblico (es. Themes/Sixteen/resources/views/pages/area-personale)
+        $theme = config('xra.pub_theme');
+        if (is_string($theme) && $theme !== '') {
+            $base = base_path('Themes/'.$theme.'/resources/views/pages/'.str_replace('.', '/', $slug));
+            if (is_dir($base) || is_file($base.'.blade.php')) {
+                return true;
+            }
+        }
+
+        $page = 'Modules\\Cms\\Models\\Page';
+        if (! class_exists($page)) {
+            return false;
+        }
+        try {
+            /** @var list<mixed> $slugs */
+            $slugs = $page::query()->pluck('slug')->all();
+        } catch (Throwable) {
+            return false;
+        }
+        foreach ($slugs as $existing) {
+            if (is_string($existing) && ($existing === $slug || str_starts_with($existing, $slug.'.') || str_starts_with($existing, $slug.'/'))) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+}
+
+if (! function_exists('skipUnlessFrontOfficePage')) {
+    function skipUnlessFrontOfficePage(string $slug): void
+    {
+        if (! frontOfficeHasPage($slug)) {
+            Assert::markTestSkipped("Il front office di questo progetto non ha la pagina «{$slug}»: flusso di un altro progetto.");
+        }
+    }
+}
+
+if (! function_exists('skipUnlessView')) {
+    /** Viste fornite dal tema del progetto (componenti auth, pagine di verifica): senza, il test non riguarda questo progetto. */
+    function skipUnlessView(string $view): void
+    {
+        if (! view()->exists($view)) {
+            Assert::markTestSkipped("La vista «{$view}» non esiste nel tema di questo progetto.");
+        }
+    }
 }

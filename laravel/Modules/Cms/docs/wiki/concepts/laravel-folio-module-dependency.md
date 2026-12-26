@@ -14,6 +14,7 @@ related:
   - ./folio-volt-static-mount-contract.md
   - ./folio-page-shell-pattern.md
   - ../../../Modules/Xot/docs/composer-module-dependency-management.md
+status: draft
 ---
 
 # laravel/folio — owner Cms
@@ -27,7 +28,7 @@ related:
 ## Perché Cms
 
 - `FolioVoltServiceProvider` registra `Folio::path()` sui temi
-- `SetFolioLocale`, rotte FO, `ResolvePageAction` vivono in Cms
+- `SetFolioLocale`, rotte FO, `GetPageAction` vivono in Cms
 - Folio è **contratto frontoffice CMS**, non infrastruttura Xot
 
 ## Evidenza codice

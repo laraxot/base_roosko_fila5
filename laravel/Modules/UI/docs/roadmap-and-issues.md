@@ -281,12 +281,10 @@ php phpmd.phar Modules/UI/database/factories text cleancode,codesize,controversi
 
 ## 🔗 Collegamenti
 
-<<<<<<< .merge_file_mnC5LK
 - [← UI Module README](../readme.md)
-=======
+
 - [← UI Module README](../README.md)
->>>>>>> .merge_file_aRgkSR
-- [← Components Documentation](./components.md)
+- [← Components Documentation](wiki/reference/raccolta-interfaccia-parte-b.md#components-000ec40866)
 - [← Project Roadmap](../../../docs/project-analysis-and-roadmap.md)
 - [← Root Documentation](../../../docs/index.md)
 

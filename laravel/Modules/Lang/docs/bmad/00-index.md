@@ -18,6 +18,6 @@ qmd: "indice BMAD Lang audit purpose piano stories"
 - [Brainstorming](./brainstorming.md)
 - [Piano di miglioramento](./piano-miglioramento.md)
 - [ECC audit](../ecc/lang-ecc-audit.md)
-- [Story audit modulo](./stories/module-bmad-audit.story.md)
+- [Story audit modulo](../stories/0087-module-bmad-audit.story.md)
 - [ECC](../ecc/00-index.md)
 - [Purpose root](../purpose.md)

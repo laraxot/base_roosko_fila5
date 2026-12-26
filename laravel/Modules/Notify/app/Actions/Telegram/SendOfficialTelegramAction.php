@@ -8,7 +8,7 @@ use Exception;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\ClientException;
 use Illuminate\Support\Facades\Log;
-use Modules\Notify\Contracts\TelegramProviderActionInterface;
+use Modules\Notify\Contracts\TelegramProviderActionContract;
 use Modules\Notify\Datas\TelegramData;
 use Modules\Xot\Actions\Cast\SafeIntCastAction;
 use Spatie\QueueableAction\QueueableAction;
@@ -16,11 +16,16 @@ use Spatie\QueueableAction\QueueableAction;
 use function Safe\json_decode;
 use function Safe\json_encode;
 
-final class SendOfficialTelegramAction implements TelegramProviderActionInterface
+/**
+ * @see docs/contracts/send-official-telegram-action.md
+ *
+ * @contract docs/contracts/send-official-telegram-action.md
+ *
+ * @see Modules/Xot/docs/adr/0046-contracts-suffix-contract-not-interface.md
+ */
+final class SendOfficialTelegramAction implements TelegramProviderActionContract
 {
     use QueueableAction;
-
-    protected bool $debug;
 
     protected int $timeout;
 
@@ -53,7 +58,6 @@ final class SendOfficialTelegramAction implements TelegramProviderActionInterfac
         /** @var string|null $parseMode */
         $parseMode = config('telegram.parse_mode');
         $this->parseMode = $parseMode;
-        $this->debug = (bool) config('telegram.debug', false);
         $this->timeout = app(SafeIntCastAction::class)
             ->execute(config('telegram.timeout'), 30);
     }
@@ -68,9 +72,9 @@ final class SendOfficialTelegramAction implements TelegramProviderActionInterfac
      */
     public function execute(TelegramData $telegramData): array
     {
-        $client = new Client([
+        $client = app(Client::class, ['config' => [
             'timeout' => $this->timeout,
-            'base_uri' => $this->apiUrl]);
+            'base_uri' => $this->apiUrl]]);
 
         // Determina l'endpoint in base al tipo di messaggio
         $endpoint = match ($telegramData->type) {

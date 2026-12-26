@@ -4,20 +4,17 @@ declare(strict_types=1);
 
 namespace Modules\UI\Enums;
 
-enum UiGroupColumnTypeEnum: string
+use Filament\Support\Contracts\HasColor;
+use Filament\Support\Contracts\HasIcon;
+use Filament\Support\Contracts\HasLabel;
+use Modules\Xot\Traits\EnumTrait;
+
+enum UiGroupColumnTypeEnum: string implements HasColor, HasIcon, HasLabel
 {
+    use EnumTrait;
+
     case TEXT = 'text';
     case NUMBER = 'number';
     case BOOLEAN = 'boolean';
     case DATE = 'date';
-
-    public function getLabel(): string
-    {
-        return match ($this) {
-            self::TEXT => 'Text',
-            self::NUMBER => 'Number',
-            self::BOOLEAN => 'Boolean',
-            self::DATE => 'Date',
-        };
-    }
 }

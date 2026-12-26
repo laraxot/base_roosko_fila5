@@ -10,6 +10,9 @@ namespace Modules\Xot\Actions;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
+/**
+ * Risolve il FQCN da un tipo morph leggendo `config('morph_map')`.
+ */
 class GetModelClassByModelTypeAction
 {
     use QueueableAction;

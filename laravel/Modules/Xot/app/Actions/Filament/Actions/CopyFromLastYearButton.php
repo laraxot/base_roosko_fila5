@@ -8,6 +8,10 @@ use Filament\Actions\Action;
 use Modules\Xot\Actions\ModelClass\CopyFromLastYearAction;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Costruisce un bottone Filament che copia i dati dell'anno precedente tramite
+ * `ModelClass\CopyFromLastYearAction`.
+ */
 class CopyFromLastYearButton
 {
     use QueueableAction;

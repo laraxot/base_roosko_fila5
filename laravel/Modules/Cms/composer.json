@@ -30,7 +30,10 @@
     "autoload-dev": {
         "psr-4": {
             "Modules\\Cms\\Tests\\": "tests/"
-        }
+        },
+        "files": [
+            "tests/PestHelpers.php"
+        ]
     },
     "require": {
         "laravel/head": "^0.2.2",

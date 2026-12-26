@@ -9,15 +9,13 @@ use Filament\Forms\Components\ColorPicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Concerns\InteractsWithForms;
-use Filament\Forms\Contracts\HasForms;
 use Filament\Notifications\Notification;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Arr;
 use Modules\Cms\Actions\SaveHeadernavConfigAction;
 use Modules\Cms\Datas\HeadernavData;
 use Modules\Cms\Filament\Clusters\Appearance;
-use Modules\Tenant\Actions\Config\ResolveTenantConfigValueAction;
+use Modules\Tenant\Actions\Config\GetTenantConfigValueAction;
 use Modules\Xot\Actions\Filament\Block\GetViewBlocksOptionsByTypeAction;
 use Modules\Xot\Filament\Pages\XotBasePage;
 use Webmozart\Assert\Assert;
@@ -25,12 +23,15 @@ use Webmozart\Assert\Assert;
 /**
  * Page class for managing header navigation appearance settings.
  *
+ * Niente `InteractsWithForms` (trait legacy): con quello il form si costruiva da `form()` e non
+ * da `schema()`, perdeva lo `statePath('data')` e il campo `view` (template della testata) finiva
+ * sulla proprieta' protetta `$view` della pagina: 500 a ogni apertura (#114). XotBasePage
+ * monta gia' lo schema, come per Footer.
+ *
  * @property Schema $form
  */
-class Headernav extends XotBasePage implements HasForms
+class Headernav extends XotBasePage
 {
-    use InteractsWithForms;
-
     /**
      * @var HeadernavData the form data
      */
@@ -44,8 +45,6 @@ class Headernav extends XotBasePage implements HasForms
     public array $data = [];
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-document-text';
-
-    protected string $view = 'cms::filament.clusters.appearance.pages.headernav';
 
     protected static ?string $cluster = Appearance::class;
 
@@ -68,17 +67,16 @@ class Headernav extends XotBasePage implements HasForms
 
         return $schema
             ->components([
-                ColorPicker::make('background_color')->label(trans_string('Background Color')),
-                FileUpload::make('background')->label(trans_string('Background Image')),
-                ColorPicker::make('overlay_color')->label(trans_string('Overlay Color')),
+                ColorPicker::make('background_color'),
+                FileUpload::make('background'),
+                ColorPicker::make('overlay_color'),
                 TextInput::make('overlay_opacity')
                     ->numeric()
                     ->minValue(0)
-                    ->maxValue(100)
-                    ->label(trans_string('Overlay Opacity')),
-                TextInput::make('class')->label(trans_string('CSS Class')),
-                TextInput::make('style')->label(trans_string('Inline Style')),
-                Select::make('view')->options($options)->label(trans_string('View Template')),
+                    ->maxValue(100),
+                TextInput::make('class'),
+                TextInput::make('style'),
+                Select::make('view')->options($options),
             ])
             ->columns(2)
             ->statePath('data');
@@ -95,12 +93,12 @@ class Headernav extends XotBasePage implements HasForms
             app(SaveHeadernavConfigAction::class)->execute($data);
 
             Notification::make()
-                ->title(trans_string('Saved successfully'))
+                ->title(static::trans('messages.saved'))
                 ->success()
                 ->send();
         } catch (\Exception $exception) {
             Notification::make()
-                ->title(trans_string('Error!'))
+                ->title(static::trans('messages.error'))
                 ->danger()
                 ->body($exception->getMessage())
                 ->persistent()
@@ -113,7 +111,7 @@ class Headernav extends XotBasePage implements HasForms
      */
     protected function fillForms(): void
     {
-        $appearanceConfig = app(ResolveTenantConfigValueAction::class)->execute('appearance');
+        $appearanceConfig = app(GetTenantConfigValueAction::class)->execute('appearance');
         Assert::isArray($appearanceConfig);
 
         $headernavConfig = Arr::get($appearanceConfig, 'headernav', []);
@@ -134,7 +132,7 @@ class Headernav extends XotBasePage implements HasForms
     protected function getUpdateFormActions(): array
     {
         return [
-            Action::make('updateAction')->label(trans_string('Save Changes'))->submit('updateData'),
+            Action::make('updateAction')->submit('updateData'),
         ];
     }
 }

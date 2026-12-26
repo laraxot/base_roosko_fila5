@@ -14,7 +14,7 @@ return [
             'description' => 'Funzionalità per l\'invio di notifiche push tramite Firebase',
         ],
         'label' => 'Invio Notifiche Push',
-        'icon' => 'notify-push-animated',
+        'icon' => 'heroicon-o-bell-alert',
         'sort' => 51,
     ],
     'fields' => [
@@ -56,6 +56,21 @@ return [
         'value' => [
             'helper_text' => '',
         ],
+        'token' => [
+            'label' => 'token',
+        ],
+        'notification_type' => [
+            'label' => 'notification_type',
+        ],
+        'image_url' => [
+            'label' => 'image_url',
+        ],
+        'high_priority' => [
+            'label' => 'high_priority',
+        ],
+        'custom_data' => [
+            'label' => 'custom_data',
+        ],
     ],
     'actions' => [
         'send' => [
@@ -74,6 +89,7 @@ return [
         ],
         'add' => [
             'icon' => 'add',
+            'label' => 'add',
         ],
         'addBetween' => [
             'icon' => 'addBetween',
@@ -89,6 +105,7 @@ return [
         ],
         'delete' => [
             'icon' => 'delete',
+            'label' => 'delete',
         ],
         'expand' => [
             'icon' => 'expand',
@@ -104,12 +121,10 @@ return [
         ],
         'reorder' => [
             'icon' => 'reorder',
+            'label' => 'reorder',
         ],
-        'profile' => [
-            'icon' => 'profile',
-        ],
-        'logout' => [
-            'icon' => 'logout',
+        'sendNotification' => [
+            'label' => 'sendNotification',
         ],
     ],
     'label' => 'Send Push Notification',

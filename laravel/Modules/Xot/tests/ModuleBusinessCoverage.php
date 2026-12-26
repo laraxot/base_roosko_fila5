@@ -11,6 +11,8 @@ use PHPUnit\Framework\Assert;
 use ReflectionClass;
 use ReflectionMethod;
 
+use function Safe\preg_match;
+
 /**
  * Coverage business: policies, models, actions — esecuzione reale, non class_exists.
  */
@@ -24,6 +26,11 @@ final class ModuleBusinessCoverage
         $dir = $appRoot.'/'.$relativeDir;
         if (! is_dir($dir)) {
             return [];
+        }
+        // I test di copertura invocano per riflessione i metodi di queste classi: niente comandi, invii o file veri
+        $invokable = preg_match('#^(Actions|Console|Filament)#', $relativeDir) === 1;
+        if ($invokable) {
+            ModuleDeepCoverage::fakeOutsideWorld();
         }
 
         $classes = [];
@@ -46,6 +53,9 @@ final class ModuleBusinessCoverage
 
             $ref = new ReflectionClass($class);
             if ($ref->isAbstract() || $ref->isInterface() || $ref->isTrait()) {
+                continue;
+            }
+            if ($invokable && ModuleDeepCoverage::isSideEffectAction($class)) {
                 continue;
             }
 

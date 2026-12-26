@@ -134,11 +134,11 @@ Create subdirs and move strategy/research content (not essential to module root)
 mkdir -p wiki/strategies wiki/how-to wiki/overviews wiki/rules
 
 # Move strategy/research
-mv product_launch_plan.md wiki/strategies/
+mv product-launch-plan.md wiki/strategies/
 mv TRANSLATION_STRATEGIES.md wiki/strategies/
-mv user_research.md wiki/strategies/
+mv user-research.md wiki/strategies/
 mv performance-optimization.md wiki/overviews/
-mv sprint_planning.md wiki/strategies/
+mv sprint-planning.md wiki/strategies/
 
 # Move how-to guides
 mv qmd-setup.md wiki/how-to/
@@ -170,8 +170,8 @@ mv MCAMARA_IMPLEMENTATION_GUIDE.md wiki/overviews/
 laravel/Modules/Lang/docs/
 ├── README.md                         # Entry point (anchor for all docs)
 ├── PHPSTAN_L10.md                   # Technical status & fixes
-├── MIGRATIONS.md                    # Schema/migrations
-├── product_strategy.md              # Product vision (optional: move to wiki/)
+├── migrations.md                    # Schema/migrations
+├── product-strategy.md              # Product vision (optional: move to wiki/)
 ├── LOCALE_MANAGEMENT.md             # Locale management basics
 │
 ├── translation-system.md            # Core: system arch + syntax
@@ -269,7 +269,7 @@ rm -f \
 ---
   00-INDEX.md \
   00-index.md \
-  INDEX.md
+  index.md
 
 # 3. Delete conflict-resolution snake_case variants
 rm -f conflict_resolution_*.md
@@ -281,11 +281,11 @@ rm -f lang_service_provider.md lang_service_provider_improvements.md
 mkdir -p wiki/strategies wiki/how-to wiki/overviews wiki/rules
 
 # 6. Move strategy/research files
-mv product_launch_plan.md wiki/strategies/ 2>/dev/null || true
+mv product-launch-plan.md wiki/strategies/ 2>/dev/null || true
 mv TRANSLATION_STRATEGIES.md wiki/strategies/ 2>/dev/null || true
-mv user_research.md wiki/strategies/ 2>/dev/null || true
+mv user-research.md wiki/strategies/ 2>/dev/null || true
 mv performance-optimization.md wiki/overviews/ 2>/dev/null || true
-mv sprint_planning.md wiki/strategies/ 2>/dev/null || true
+mv sprint-planning.md wiki/strategies/ 2>/dev/null || true
 
 # 7. Move how-to guides
 mv qmd-setup.md wiki/how-to/ 2>/dev/null || true

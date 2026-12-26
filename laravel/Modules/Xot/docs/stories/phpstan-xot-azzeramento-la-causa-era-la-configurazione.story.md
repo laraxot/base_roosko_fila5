@@ -20,7 +20,7 @@ github:
   issues: https://github.com/laraxot/base_quaeris_fila5/issues/227
 related:
   - ../contracts/xotbase-classes.md
-  - ../../../Quaeris/docs/stories/phpstan-quaeris-azzeramento-e-verifica.story.md
+  - ../../../Quaeris/docs/stories/4641-phpstan-quaeris-azzeramento-e-verifica.story.md
   - ../../../../../docs/audits/phpstan-configurazione.md
 ---
 
@@ -206,4 +206,4 @@ moduli consumatori che il contratto adesso prescrive.
 
 - [Contratto delle classi XotBase](../contracts/xotbase-classes.md)
 - [Audit: perche' i conteggi PHPStan non tornavano](../../../../../docs/audits/phpstan-configurazione.md)
-- [Story gemella su Quaeris](../../../Quaeris/docs/stories/phpstan-quaeris-azzeramento-e-verifica.story.md)
+- [Story gemella su Quaeris](../../../Quaeris/docs/stories/4641-phpstan-quaeris-azzeramento-e-verifica.story.md)

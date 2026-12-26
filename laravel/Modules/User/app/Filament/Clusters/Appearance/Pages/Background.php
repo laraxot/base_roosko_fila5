@@ -10,6 +10,7 @@ use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 use Illuminate\Database\Eloquent\Model;
+use LogicException;
 use Modules\User\Filament\Clusters\Appearance;
 use Modules\Xot\Filament\Pages\XotBasePage;
 
@@ -21,7 +22,7 @@ use Modules\Xot\Filament\Pages\XotBasePage;
  * @property Schema $form
  *
  * @see XotBasePage
- * @see \Modules\User\docs\errori\class-page-not-found.md
+ * @see Modules/User/docs/wiki/reference/raccolta-strumenti.md#class-page-not-found-a8395113ca
  */
 class Background extends XotBasePage
 {
@@ -71,7 +72,7 @@ class Background extends XotBasePage
      */
     public function updateData(): void
     {
-        throw new \LogicException('Background::updateData() non implementato');
+        throw new LogicException('Background::updateData() non implementato');
     }
 
     protected function fillForms(): void

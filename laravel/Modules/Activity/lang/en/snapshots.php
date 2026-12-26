@@ -58,6 +58,7 @@ return [
         'delete' => [
             'label' => 'Delete',
             'tooltip' => 'Delete snapshot',
+            'icon' => 'delete',
         ],
         'view' => [
             'label' => 'View',
@@ -95,6 +96,8 @@ return [
         'group' => 'Missing Group',
         'icon' => 'heroicon-o-puzzle-piece',
         'sort' => 100,
+        'name' => 'Snapshots',
+        'plural' => 'Snapshots',
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',

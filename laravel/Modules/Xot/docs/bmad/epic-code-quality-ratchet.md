@@ -19,7 +19,7 @@ related:
   - ../../../../../bashscripts/ai/wiki/rules/no-refresh-database-in-tests.md
   - ../../../../../bashscripts/docs/prompts/10-test.md
   - ../../../../../bashscripts/docs/prompts/11-phpstan.md
-  - ../../../../../bashscripts/docs/modular-bmad-story-policy.md
+  - ../../../../../bashscripts/docs/governance/modular-bmad-story-policy.md
   - ../../../../tests/Architecture/ModulesArchitectureTest.php
 ---
 
@@ -29,15 +29,15 @@ Fase BMAD: planning (epic). Questo file e' solo un piano: nessun PHP toccato, ne
 
 ## 1. Richiesta
 
-Ordine permanente dell'utente (2026-10-20): "migliora qualità codice , fa tutto con bmad + second brain + filament blueprint" (testo originale in [code-quality-wave.md](./code-quality-wave.md)). Lo leggo cosi':
+Ordine permanente dell'utente (2026-10-20): "migliora qualità codice , fa tutto con bmad + second brain + filament blueprint" (testo originale in [code-quality-wave.md](../wiki/reference/raccolta-storie-e-requisiti.md#code-quality-wave-0295a84754)). Lo leggo cosi':
 
-- **BMAD**: ogni wave ha una story nel modulo owner (`laravel/Modules/<M>/docs/stories/`, [policy](../../../../../bashscripts/docs/modular-bmad-story-policy.md)); questo epic e' trasversale e sta in Xot. Collegamenti: [docs-organization-xot](../stories/docs-organization-xot.story.md), [debug-leftovers-cleanup-xot](../stories/debug-leftovers-cleanup-xot.story.md), [epic dei Service](../../../../../bmad-output/epic-services-to-queueable-actions.md) e [test-database-guard](../stories/test-database-guard.story.md) (sezione 3). Le story di wave stanno nel modulo owner, `laravel/Modules/<M>/docs/stories/`.
+- **BMAD**: ogni wave ha una story nel modulo owner (`laravel/Modules/<M>/docs/stories/`, [policy](../../../../../bashscripts/docs/governance/modular-bmad-story-policy.md)); questo epic e' trasversale e sta in Xot. Collegamenti: [docs-organization-xot](../wiki/reference/raccolta-storie-e-requisiti.md#docs-organization-xot-story-0207682045), [debug-leftovers-cleanup-xot](../wiki/reference/raccolta-storie-e-requisiti.md#debug-leftovers-cleanup-xot-story-bbc9282a2c), [epic dei Service](../../../../../bmad-output/epic-services-to-queueable-actions.md) e [test-database-guard](../wiki/reference/raccolta-storie-e-requisiti.md#test-database-guard-story-06099aa1e0) (sezione 3). Le story di wave stanno nel modulo owner, `laravel/Modules/<M>/docs/stories/`.
 - **Second brain**: a fine di ogni wave memoria (`memory/`) e wiki; l'indicizzazione QMD la lancia l'owner, non questo piano.
 - **Filament blueprint**: nel repo e' il contratto scritto a mano `laravel/Modules/<M>/docs/bmad/filament-blueprint.md` (13 moduli su 19 ce l'hanno, [esempio Xot](./filament-blueprint.md)). Il pacchetto `filament/blueprint` **non e' installato** (assente da `composer.json`, `composer.lock` e `vendor/filament`).
 
 ## 2. Perche': PHPStan a 0 non dimostra che il codice funzioni
 
-`phpstan analyse Modules` a 0 su 19 moduli ([phpstan-status](./phpstan-status.md)) dice che i tipi sono coerenti. PHPStan non esegue nulla. Cio' che la suite dovrebbe provare e non prova (censimento 2026-10-20 13:21, sola lettura):
+`phpstan analyse Modules` a 0 su 19 moduli ([phpstan-status](../wiki/reference/raccolta-storie-e-requisiti.md#phpstan-status-286a84a06c)) dice che i tipi sono coerenti. PHPStan non esegue nulla. Cio' che la suite dovrebbe provare e non prova (censimento 2026-10-20 13:21, sola lettura):
 
 - **1148 file di test** (circa 6882 test, stima per regex) in `Modules/*/tests` **mai eseguiti in questa sessione**: il DB di test e' assente o vuoto (le tabelle di Activity e User mancavano gia' alle 09:35, `SQLSTATE[42S02]`; se i database `*_test` esistano non e' verificato).
 - **23 file con test reali non girano mai.** `laravel/phpunit.xml:11-12` usa `suffix="Test.php"` e il confronto e' case-sensitive: 17 file in minuscolo (`*test.php`, 10 in Cms), 4 `*.pest.php`, 2 senza suffisso (`User/tests/Feature/user-management-business-logic.php`, `User/tests/Feature/Passport/ClientCredentials.php`). Nelle coppie divergenti (8 gruppi su 18) **il corpo originale sta nel file in minuscolo e quello che gira e' lo stub `skip`**: Cms `loginvolttest.php` ha 24 test e 50 asserzioni, `LoginVoltTest.php` un solo skip che rimanda al primo; Geo `comunetest.php` 4 test contro 2 skip.
@@ -60,7 +60,7 @@ Cifre non riverificate qui (restano del censimento): 323 skip, 86 test finti, 32
 
 ## 3. Sicurezza dei test (P0)
 
-Priorita' massima, prima di qualunque run di Pest. Stato alle 13:3x: **la guardia e' scritta** (story [test-database-guard](../stories/test-database-guard.story.md)), ma **non e' stata provata a runtime** (nessun Pest eseguito) e la difesa vera, l'account di test, e' ancora una decisione dell'utente. Qui il quadro che l'ha motivata.
+Priorita' massima, prima di qualunque run di Pest. Stato alle 13:3x: **la guardia e' scritta** (story [test-database-guard](../wiki/reference/raccolta-storie-e-requisiti.md#test-database-guard-story-06099aa1e0)), ma **non e' stata provata a runtime** (nessun Pest eseguito) e la difesa vera, l'account di test, e' ancora una decisione dell'utente. Qui il quadro che l'ha motivata.
 
 **Verdetto statico prima della guardia: INCERTO.** Nel caso normale (`pest` o `artisan test` da `laravel/`, shell senza `APP_ENV` ne' `DB_*`) `phpunit.xml:27` imposta `APP_ENV=testing`, si carica `.env.testing` e tutte le connessioni vanno su `<nome progetto>_data_test`, `<nome progetto>_user_test`, `<nome progetto>_survey_test`. Ma:
 
@@ -90,7 +90,7 @@ Sessione A (coordinatore): Notify, AI, Lang, Xot, Cms, UI, Gdpr, Activity, Geo. 
 | 3 | Notify `EsendexSendAction.php:47,83` TLS disattivato, `:88` credenziali in query string | `Http::post` con verifica TLS e credenziali nel body | A, Notify |
 | 4 | AI: `MakeAIRequestAction.php:27-30` legge `ai.openai_api_key`, `ai.openai_base_url`, `ai.timeout`, `ai.retry_attempts`, assenti da `AI/config/ai.php` (chiave sempre vuota) | un solo punto di config in `config/ai.php`, le Action leggono solo `ai.*` | A, AI |
 | 5 | Lang `SaveTransAction.php:30` scrive file di traduzione a runtime senza lock (`dddx` gia' tolto dal disco) | spento di default fuori da local, scrittura atomica con lock | A, Lang |
-| 6 | Xot `FileAction`: 10 `dd` e 4 `dddx` nei `catch` | **chiuso**: la lane debug ha eliminato la classe con i suoi test (zero riferimenti); resta da registrarlo nella story [debug-leftovers-cleanup-xot](../stories/debug-leftovers-cleanup-xot.story.md) | A, Xot |
+| 6 | Xot `FileAction`: 10 `dd` e 4 `dddx` nei `catch` | **chiuso**: la lane debug ha eliminato la classe con i suoi test (zero riferimenti); resta da registrarlo nella story [debug-leftovers-cleanup-xot](../wiki/reference/raccolta-storie-e-requisiti.md#debug-leftovers-cleanup-xot-story-bbc9282a2c) | A, Xot |
 | 7 | Geo: `getCities`, `comuni.json`, `GeoServiceFacade` senza binding, classmap | note della lane Geo, non riverificate: `GeoServiceFacade.php` e `resources/json/comuni.json` esistono, `function getCities` non compare in `Geo/app`; la lane Geo riconferma prima di toccare | A, Geo |
 
 Ogni fix W1 nasce con il suo test (TDD), ma i test girano solo dopo W0.
@@ -109,7 +109,7 @@ Ogni fix W1 nasce con il suo test (TDD), ma i test girano solo dopo W0.
 - Circa 400 stringhe hardcoded (413 primarie, 58 extra, 55 proprieta' statiche; User 154, <nome progetto> 106) verso chiavi in `lang/<locale>/` del modulo.
 - 21 `extends` diretti di classi Filament verso `XotBase*` (i 3 `AdminPanelProvider` doppioni di AI, Cms, Gdpr non sono registrati: si cancellano).
 - Blueprint mancanti in Chart, CloudStorage, Limesurvey, <nome progetto>, Setting (202 file Filament, tutti sessione B): si scrive il contratto prima del refactor.
-- Livewire/Volt legacy (circa 31): resta nell'epic [livewire-to-filament-widgets](./livewire-to-filament-widgets-objective.md).
+- Livewire/Volt legacy (circa 31): resta nell'epic [livewire-to-filament-widgets](../wiki/reference/raccolta-storie-e-requisiti.md#livewire-to-filament-widgets-objective-f45f174e74).
 
 **W4: silenziamenti.** 69 `@phpstan-ignore` (HasXotTable 25, Xot 44) verso 0 correggendo la causa, mai con altri ignore; 24 trait zombie (`trait.unused`) da cancellare con i loro test (regola 25), non da silenziare; 1106 `@var` inline, di cui 190 restringono a una classe (euristica; `treatPhpDocTypesAsCertain: false` li rende meno pericolosi); 11 Service travestiti da Action (`execute(): void` vuoto) nell'[epic dei Service](../../../../../bmad-output/epic-services-to-queueable-actions.md); 25 `catch` vuoti, i peggiori nell'autorizzazione (`SurveyPdfPolicy.php:35,63,144`, `UserPermissionBasePolicy.php:38`).
 
@@ -153,7 +153,7 @@ Due cricchetti esistono gia' e non vanno duplicati: `ModulesArchitectureTest.php
 3. **`APP_ENV=testing` e' mai impostato fuori dai test** (produzione, CI, IDE)? Decide quanto sono gravi i rami `environment('testing')` di W1 e se la guardia puo' fidarsi dell'ambiente.
 4. **sqlite o MySQL per i test.** La regola dice MySQL; nei moduli ci sono 11 file e 9 TestCase con wiring sqlite.
 5. **`phpstan.neon`**: esclude `Lime*.php` (50 file, 4897 righe di produzione non analizzate) e il 2026-10-20 e' stato aggiunto e tolto un `ignoreErrors` su `typeCoverage` (commit `3951a9ca5` alle 10:21 e `606a380b6` alle 10:28). Solo l'umano modifica il neon: serve sapere chi e perche'.
-6. **Dove stanno gli epic cross-modulo.** La [policy](../../../../../bashscripts/docs/modular-bmad-story-policy.md) dice `bmad-output/`, ma un hook rifiuta i nuovi file li'; questo epic e' in `Xot/docs/bmad/` per quel motivo. Va deciso uno solo dei due.
+6. **Dove stanno gli epic cross-modulo.** La [policy](../../../../../bashscripts/docs/governance/modular-bmad-story-policy.md) dice `bmad-output/`, ma un hook rifiuta i nuovi file li'; questo epic e' in `Xot/docs/bmad/` per quel motivo. Va deciso uno solo dei due.
 7. **`DB_DATABASE_LU`**: la connessione `liveuser_general` ha oggi un fallback fisso `forge13` e la guardia la esclude per nome (`IGNORED_CONNECTIONS`). Definire `DB_DATABASE_LU=<nome>_test` in `.env.testing` e togliere l'esclusione, oppure confermare che l'esclusione resta.
 8. **Db scratch di `pest-scratch-db.sh`**: la guardia lo ammette per prefisso (`claude_scratch_pest_`), perche' non finisce per `_test`. Rinominarlo con suffisso `_test` e togliere il prefisso dalla guardia riduce le eccezioni a una sola regola.
 9. **Fallback reali in `laravel/config/database.php`** (righe 126, 144, 161, 178: `<nome progetto>_data`, `<nome progetto>_user`, `<nome progetto>_survey`): con la guardia un `.env.testing` mancante fa abortire il test, ma il default resta un nome reale. Lasciarli o sostituirli con un valore che non esiste (file di config di produzione: decide l'utente).

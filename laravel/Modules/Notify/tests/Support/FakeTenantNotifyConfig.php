@@ -13,19 +13,21 @@ use Modules\Tenant\Actions\Config\GetTenantConfigArrayAction;
 final class FakeTenantNotifyConfig
 {
     /**
-     * @param  array<string, mixed>  $config  contenuto di `config/{tenant}/notify.php`
+     * @param  array<string, bool|int|string>  $config  contenuto di `config/{tenant}/notify.php`
      */
     public static function bind(array $config): void
     {
         app()->instance(GetTenantConfigArrayAction::class, new class($config) extends GetTenantConfigArrayAction
         {
             /**
-             * @param  array<string, mixed>  $config
+             * @param  array<string, bool|int|string>  $config
              */
-            public function __construct(private readonly array $config) {}
+            public function __construct(private readonly array $config)
+            {
+            }
 
             /**
-             * @return array<string, mixed>
+             * @return array<string, bool|int|string>
              */
             public function execute(string $name): array
             {

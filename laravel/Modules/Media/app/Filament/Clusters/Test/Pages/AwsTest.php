@@ -9,13 +9,17 @@ use Aws\S3\S3Client;
 use Aws\Sts\StsClient;
 use Exception;
 use Filament\Actions\Action;
-use Filament\Forms\Components\KeyValue;
-use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Infolists\Components\KeyValueEntry;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Notifications\Notification;
 use Filament\Schemas\Components\Actions;
 use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Tabs;
+use Filament\Schemas\Components\Tabs\Tab;
+use Filament\Schemas\Schema;
+use Filament\Support\Enums\FontFamily;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Lang;
 use Modules\Media\Filament\Clusters\Test;
@@ -24,8 +28,26 @@ use Psr\Http\Message\StreamInterface;
 
 use function Safe\json_encode;
 
+/**
+ * @property Schema $form
+ */
 class AwsTest extends XotBasePage
 {
+    /**
+     * Pagina di prova/sviluppo: solo in ambiente locale. In produzione non compare nel menu e l'indirizzo
+     * risponde 403 (audit di rilascio 17/11/2026: la pagina andava in errore 500 o, per EnvPage, permetteva
+     * di toccare il file .env dal pannello).
+     */
+    public static function canAccess(): bool
+    {
+        return app()->isLocal() && parent::canAccess();
+    }
+
+    public static function shouldRegisterNavigation(): bool
+    {
+        return app()->isLocal() && parent::shouldRegisterNavigation();
+    }
+
     protected static ?string $cluster = Test::class;
 
     /** @var array<string, mixed> */
@@ -45,6 +67,46 @@ class AwsTest extends XotBasePage
         'full' => 'Full Diagnostic',
     ];
 
+    /** @var view-string */
+    protected string $view = 'xot::filament.pages.form';
+
+    public function mount(): void
+    {
+        $this->form->fill();
+    }
+
+    public function form(Schema $schema): Schema
+    {
+        return $this->schema($schema);
+    }
+
+    /**
+     * Nessun salvataggio: i pulsanti delle prove stanno nelle schede.
+     *
+     * @return array<int, Action>
+     */
+    protected function getFormActions(): array
+    {
+        return [];
+    }
+
+    /**
+     * Una scheda per gruppo di prove; i risultati si aggiornano dopo ogni prova.
+     *
+     * @return array<string, Component>
+     */
+    protected function getFormSchema(): array
+    {
+        return [
+            'tabs' => Tabs::make('aws')->tabs([
+                Tab::make('s3')->schema($this->getS3TestSchema()),
+                Tab::make('cloudfront')->schema($this->getCloudFrontTestSchema()),
+                Tab::make('iam')->schema($this->getIamTestSchema()),
+                Tab::make('full')->schema($this->getDiagnosticsSchema()),
+            ]),
+        ];
+    }
+
     /**
      * @return array<int, Component>
      */
@@ -57,21 +119,17 @@ class AwsTest extends XotBasePage
                     Actions::make([
                         Action::make('test_s3_connection')
                             ->label(Lang::string('ui::aws_test.test_s3_connection'))
-                            ->action('testS3Connection'),
+                            ->action('test_s3_connection'),
                         Action::make('test_s3_permissions')
                             ->label(Lang::string('ui::aws_test.test_s3_permissions'))
                             ->color('warning')
-                            ->action('testS3Permissions'),
+                            ->action('test_s3_permissions'),
                         Action::make('test_file_operations')
                             ->label(Lang::string('ui::aws_test.test_file_operations'))
                             ->color('success')
-                            ->action('testS3FileOperations'),
+                            ->action('test_s3_file_operations'),
                     ])->fullWidth(),
-                    Textarea::make('s3_results')
-                        ->label('S3 Test Results')
-                        ->rows(10)
-                        ->disabled()
-                        ->default(fn () => json_encode($this->testResults['s3'] ?? [], JSON_PRETTY_PRINT)),
+                    TextEntry::make('s3_results')->state(fn (): string => json_encode($this->testResults['s3'] ?? [], JSON_PRETTY_PRINT))->fontFamily(FontFamily::Mono),
                 ]),
         ];
     }
@@ -85,14 +143,10 @@ class AwsTest extends XotBasePage
             Section::make('CloudFront Test')->schema([
                 TextInput::make('cloudfront_url')->default(config('filesystems.cloudfront.url')),
                 Actions::make([
-                    Action::make('test_cloudfront_config')->action('testCloudFrontConfig'),
-                    Action::make('test_signed_urls')->action('testCloudFrontSignedUrls'),
+                    Action::make('test_cloudfront_config')->action('test_cloud_front_config'),
+                    Action::make('test_signed_urls')->action('test_cloud_front_signed_urls'),
                 ]),
-                Textarea::make('cloudfront_results')
-                    ->label('CloudFront Test Results')
-                    ->rows(10)
-                    ->disabled()
-                    ->default(fn () => json_encode($this->testResults['cloudfront'] ?? [], JSON_PRETTY_PRINT)),
+                TextEntry::make('cloudfront_results')->state(fn (): string => json_encode($this->testResults['cloudfront'] ?? [], JSON_PRETTY_PRINT))->fontFamily(FontFamily::Mono),
             ]),
         ];
     }
@@ -106,14 +160,10 @@ class AwsTest extends XotBasePage
             Section::make('IAM Permissions Test')->schema([
                 TextInput::make('iam_user')->default(config('filesystems.disks.s3.key')),
                 Actions::make([
-                    Action::make('test_iam_credentials')->action('testIamCredentials'),
-                    Action::make('test_iam_policies')->color('warning')->action('testIamPolicies'),
+                    Action::make('test_iam_credentials')->action('test_iam_credentials'),
+                    Action::make('test_iam_policies')->color('warning')->action('test_iam_policies'),
                 ]),
-                Textarea::make('iam_results')
-                    ->label('IAM Test Results')
-                    ->rows(10)
-                    ->disabled()
-                    ->default(fn () => json_encode($this->testResults['iam'] ?? [], JSON_PRETTY_PRINT)),
+                TextEntry::make('iam_results')->state(fn (): string => json_encode($this->testResults['iam'] ?? [], JSON_PRETTY_PRINT))->fontFamily(FontFamily::Mono),
             ]),
         ];
     }
@@ -131,12 +181,8 @@ class AwsTest extends XotBasePage
                         ->icon('heroicon-o-bolt')
                         ->action('runFullDiagnostic'),
                 ]),
-                Textarea::make('full_results')
-                    ->label('Full Diagnostic Results')
-                    ->rows(15)
-                    ->disabled()
-                    ->default(fn () => json_encode($this->testResults['full'] ?? [], JSON_PRETTY_PRINT)),
-                KeyValue::make('aws_config')->columnSpanFull()->state($this->getAwsConfig(...)),
+                TextEntry::make('full_results')->state(fn (): string => json_encode($this->testResults['full'] ?? [], JSON_PRETTY_PRINT))->fontFamily(FontFamily::Mono),
+                KeyValueEntry::make('aws_config')->columnSpanFull()->state(fn (): array => $this->getAwsConfig()),
             ]),
         ];
     }

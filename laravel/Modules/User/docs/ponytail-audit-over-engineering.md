@@ -34,7 +34,7 @@ related:
 | U2b | `delete` | `MockUserWithTeams` duplicato fuori `Fixtures/` | Solo `Fixtures/MockUserWithTeams` | `tests/Unit/Models/Traits/` | ✅ |
 | U2c | `shrink` | `HasAuthenticationLogTrait` generics `$this` | PHPStan L10 covariant | `app/Models/Traits/` | ✅ |
 | U3 | `shrink` | `BaseUser.php` con molti trait | Dopo audit permessi Spatie | `app/Models/BaseUser.php` | aperto |
-| U4 | `delete` | ~281 `lang/**/*.backup_*` | `lang/{locale}/*.php.bak` in-place | `lang/` | ✅ — [wiki](./wiki/concepts/lang-backup-in-place.md) |
+| U4 | `delete` | ~281 `lang/**/*.backup_*` | `lang/{locale}/*.php.bak` in-place | `lang/` | ✅ — [wiki](wiki/reference/raccolta-conoscenza.md#lang-backup-in-place-cf17d0580e) |
 
 **Contratti rimasti (canonici):** `UserContract`, `TeamContract`, `TenantContract`, `HasTeamsContract`, `HasAuthentications`, `HasShieldPermissions`, `ModelContract`, `PassportHasApiTokensContract`.
 
@@ -50,5 +50,5 @@ related:
 
 ## Collegamenti
 
-- [00-index-1.md](./00-index-indice-documentazione-modulo-user.md)
+- [00-index-1.md](wiki/reference/raccolta-funzionalita.md#00-index-indice-documentazione-modulo-user-e435be8bd7)
 - [Xot audit](../../Xot/docs/ponytail-audit-over-engineering.md)

@@ -48,6 +48,12 @@ class Log extends BaseModel
     public function getRows(): array
     {
         $rows = [];
+        // Su un deploy fresco la cartella puo' non esistere ancora: elenco
+        // vuoto, non un'eccezione che ferma la pagina (module_quaeris_fila5#49).
+        if (! File::isDirectory(storage_path('logs'))) {
+            return $rows;
+        }
+
         $files = File::files(storage_path('logs'));
 
         foreach ($files as $file) {

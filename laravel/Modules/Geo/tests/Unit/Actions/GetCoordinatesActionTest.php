@@ -35,7 +35,7 @@ it('returns coordinates for valid address', function (): void {
         ],
     ];
 
-    Config::set('services.google.maps.key', 'test-api-key');
+    Config::set('geo.config.api_keys.google_maps', 'test-api-key');
     Http::fake([
         'maps.googleapis.com/*' => Http::response($mockResponse, 200),
     ]);
@@ -48,14 +48,14 @@ it('returns coordinates for valid address', function (): void {
     Assert::assertSame($expectedLatitude, $result->latitude);
     Assert::assertSame($expectedLongitude, $result->longitude);
     Assert::assertSame($address, $result->address);
-});
+})->group('GEO-GETCOORDS-INV-5');
 
 it('throws exception when api key missing', function (): void {
     $action = new GetCoordinatesAction;
 
     // Arrange
     $address = 'Via Roma 123, Milano, Italia';
-    Config::set('services.google.maps.key', null);
+    Config::set('geo.config.api_keys.google_maps', null);
 
     // Act & Assert
     try {
@@ -64,7 +64,7 @@ it('throws exception when api key missing', function (): void {
     } catch (\RuntimeException $exception) {
         Assert::assertSame('Google Maps API key not found', $exception->getMessage());
     }
-});
+})->group('GEO-GETCOORDS-INV-1');
 
 it('throws exception when api request fails', function (): void {
     $action = new GetCoordinatesAction;
@@ -72,7 +72,7 @@ it('throws exception when api request fails', function (): void {
     // Arrange
     $address = 'Via Roma 123, Milano, Italia';
 
-    Config::set('services.google.maps.key', 'test-api-key');
+    Config::set('geo.config.api_keys.google_maps', 'test-api-key');
     Http::fake([
         'maps.googleapis.com/*' => Http::response([], 500),
     ]);
@@ -84,7 +84,7 @@ it('throws exception when api request fails', function (): void {
     } catch (\RuntimeException $exception) {
         Assert::assertSame('Failed to get coordinates from Google Maps API', $exception->getMessage());
     }
-});
+})->group('GEO-GETCOORDS-INV-2');
 
 it('returns null for invalid address', function (): void {
     $action = new GetCoordinatesAction;
@@ -97,7 +97,7 @@ it('returns null for invalid address', function (): void {
         'results' => [],
     ];
 
-    Config::set('services.google.maps.key', 'test-api-key');
+    Config::set('geo.config.api_keys.google_maps', 'test-api-key');
     Http::fake([
         'maps.googleapis.com/*' => Http::response($mockResponse, 200),
     ]);
@@ -107,7 +107,7 @@ it('returns null for invalid address', function (): void {
 
     // Assert
     Assert::assertNull($result);
-});
+})->group('GEO-GETCOORDS-INV-4');
 
 it('returns null for over query limit status', function (): void {
     $action = new GetCoordinatesAction;
@@ -120,7 +120,7 @@ it('returns null for over query limit status', function (): void {
         'results' => [],
     ];
 
-    Config::set('services.google.maps.key', 'test-api-key');
+    Config::set('geo.config.api_keys.google_maps', 'test-api-key');
     Http::fake([
         'maps.googleapis.com/*' => Http::response($mockResponse, 200),
     ]);
@@ -130,7 +130,7 @@ it('returns null for over query limit status', function (): void {
 
     // Assert
     Assert::assertNull($result);
-});
+})->group('GEO-GETCOORDS-INV-4');
 
 it('returns null for request denied status', function (): void {
     $action = new GetCoordinatesAction;
@@ -143,7 +143,7 @@ it('returns null for request denied status', function (): void {
         'results' => [],
     ];
 
-    Config::set('services.google.maps.key', 'test-api-key');
+    Config::set('geo.config.api_keys.google_maps', 'test-api-key');
     Http::fake([
         'maps.googleapis.com/*' => Http::response($mockResponse, 200),
     ]);
@@ -153,7 +153,7 @@ it('returns null for request denied status', function (): void {
 
     // Assert
     Assert::assertNull($result);
-});
+})->group('GEO-GETCOORDS-INV-4');
 
 it('handles empty results array', function (): void {
     $action = new GetCoordinatesAction;
@@ -166,7 +166,7 @@ it('handles empty results array', function (): void {
         'results' => [],
     ];
 
-    Config::set('services.google.maps.key', 'test-api-key');
+    Config::set('geo.config.api_keys.google_maps', 'test-api-key');
     Http::fake([
         'maps.googleapis.com/*' => Http::response($mockResponse, 200),
     ]);
@@ -176,7 +176,7 @@ it('handles empty results array', function (): void {
 
     // Assert
     Assert::assertNull($result);
-});
+})->group('GEO-GETCOORDS-INV-4');
 
 it('handles multiple results and returns first', function (): void {
     $action = new GetCoordinatesAction;
@@ -208,7 +208,7 @@ it('handles multiple results and returns first', function (): void {
         ],
     ];
 
-    Config::set('services.google.maps.key', 'test-api-key');
+    Config::set('geo.config.api_keys.google_maps', 'test-api-key');
     Http::fake([
         'maps.googleapis.com/*' => Http::response($mockResponse, 200),
     ]);
@@ -220,7 +220,7 @@ it('handles multiple results and returns first', function (): void {
     Assert::assertInstanceOf(LocationData::class, $result);
     Assert::assertSame($expectedLatitude, $result->latitude);
     Assert::assertSame($expectedLongitude, $result->longitude);
-});
+})->group('GEO-GETCOORDS-INV-5');
 
 it('handles special characters in address', function (): void {
     $action = new GetCoordinatesAction;
@@ -244,7 +244,7 @@ it('handles special characters in address', function (): void {
         ],
     ];
 
-    Config::set('services.google.maps.key', 'test-api-key');
+    Config::set('geo.config.api_keys.google_maps', 'test-api-key');
     Http::fake([
         'maps.googleapis.com/*' => Http::response($mockResponse, 200),
     ]);
@@ -279,7 +279,7 @@ it('handles numeric coordinates correctly', function (): void {
         ],
     ];
 
-    Config::set('services.google.maps.key', 'test-api-key');
+    Config::set('geo.config.api_keys.google_maps', 'test-api-key');
     Http::fake([
         'maps.googleapis.com/*' => Http::response($mockResponse, 200),
     ]);
@@ -315,7 +315,7 @@ it('handles very long addresses', function (): void {
         ],
     ];
 
-    Config::set('services.google.maps.key', 'test-api-key');
+    Config::set('geo.config.api_keys.google_maps', 'test-api-key');
     Http::fake([
         'maps.googleapis.com/*' => Http::response($mockResponse, 200),
     ]);
@@ -350,7 +350,7 @@ it('handles coordinates with high precision', function (): void {
         ],
     ];
 
-    Config::set('services.google.maps.key', 'test-api-key');
+    Config::set('geo.config.api_keys.google_maps', 'test-api-key');
     Http::fake([
         'maps.googleapis.com/*' => Http::response($mockResponse, 200),
     ]);
@@ -370,7 +370,7 @@ it('handles network timeout gracefully', function (): void {
     // Arrange
     $address = 'Via Roma 123, Milano, Italia';
 
-    Config::set('services.google.maps.key', 'test-api-key');
+    Config::set('geo.config.api_keys.google_maps', 'test-api-key');
     Http::fake([
         'maps.googleapis.com/*' => Http::response([], 408), // Request Timeout
     ]);
@@ -382,7 +382,7 @@ it('handles network timeout gracefully', function (): void {
     } catch (\RuntimeException $exception) {
         Assert::assertSame('Failed to get coordinates from Google Maps API', $exception->getMessage());
     }
-});
+})->group('GEO-GETCOORDS-INV-2');
 
 it('handles invalid json response', function (): void {
     $action = new GetCoordinatesAction;
@@ -390,7 +390,7 @@ it('handles invalid json response', function (): void {
     // Arrange
     $address = 'Via Roma 123, Milano, Italia';
 
-    Config::set('services.google.maps.key', 'test-api-key');
+    Config::set('geo.config.api_keys.google_maps', 'test-api-key');
     Http::fake([
         'maps.googleapis.com/*' => Http::response('Invalid JSON', 200),
     ]);
@@ -402,4 +402,4 @@ it('handles invalid json response', function (): void {
     } catch (\RuntimeException $exception) {
         Assert::assertSame('Invalid JSON response from Google Maps API', $exception->getMessage());
     }
-});
+})->group('GEO-GETCOORDS-INV-3');

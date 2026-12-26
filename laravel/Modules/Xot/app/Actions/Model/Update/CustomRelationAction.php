@@ -10,6 +10,9 @@ use Modules\Xot\Datas\RelationData as RelationDTO;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
+/**
+ * Aggiorna i campi delle righe di una relazione custom, senza associarle né scollegarle.
+ */
 class CustomRelationAction
 {
     use QueueableAction;
@@ -29,7 +32,7 @@ class CustomRelationAction
         foreach ($relationDTO->data as $data) {
             Assert::isArray($data);
             /** @var array<string, mixed> $data PHPStan: ensure correct type */
-            if (\in_array($keyName, array_keys($data), false)) {
+            if (array_key_exists($keyName, $data)) {
                 app(UpdateAction::class)->execute($related, $data, []);
             } else {
                 throw new \LogicException('Update\CustomRelationAction: rows without primary key not implemented, relation ['.$relationDTO->name.']');

@@ -4,26 +4,6 @@ declare(strict_types=1);
 
 namespace Modules\Notify\Tests\Unit\Models;
 
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-// Notify Pest/PHPUnit — claude-audit documentation ratio.
-
 use Modules\Notify\Models\MailTemplateLog;
 use Modules\Notify\Tests\TestCase;
 use Modules\Xot\Tests\XotBasePest;
@@ -172,7 +152,8 @@ describe('Mail Template Log PartTwo', function (): void {
             'sent_at' => $tomorrow]);
 
         $todayLogs = MailTemplateLog::whereDate('sent_at', $today->toDateString())->get();
-        $recentLogs = MailTemplateLog::where('sent_at', '>=', $yesterday)->get();
+        // ">= ieri" prende anche domani: l'intervallo va chiuso
+        $recentLogs = MailTemplateLog::whereBetween('sent_at', [$yesterday, $today])->get();
 
         Assert::assertCount(1, $todayLogs);
         Assert::assertCount(2, $recentLogs); // yesterday and today
@@ -200,8 +181,8 @@ describe('Mail Template Log PartTwo', function (): void {
                 'subject' => 'System notification',
                 'template' => 'system_template']]);
 
-        $welcomeSubjectLogs = MailTemplateLog::whereJsonPath('data.subject', 'like', '%Welcome%')->get();
-        $welcomeTemplateLogs = MailTemplateLog::whereJsonPath('data.template', 'like', '%welcome%')->get();
+        $welcomeSubjectLogs = MailTemplateLog::where('data->subject', 'like', '%Welcome%')->get();
+        $welcomeTemplateLogs = MailTemplateLog::where('data->template', 'like', '%welcome%')->get();
 
         Assert::assertCount(1, $welcomeSubjectLogs);
         Assert::assertCount(1, $welcomeTemplateLogs);
@@ -230,8 +211,8 @@ describe('Mail Template Log PartTwo', function (): void {
                 'queue_id' => 'queue_456',
                 'attempts' => 1]]);
 
-        $smtpLogs = MailTemplateLog::whereJsonPath('metadata.provider', 'smtp')->get();
-        $sesLogs = MailTemplateLog::whereJsonPath('metadata.provider', 'ses')->get();
+        $smtpLogs = MailTemplateLog::where('metadata->provider', 'smtp')->get();
+        $sesLogs = MailTemplateLog::where('metadata->provider', 'ses')->get();
 
         Assert::assertCount(1, $smtpLogs);
         Assert::assertCount(1, $sesLogs);
@@ -265,8 +246,8 @@ describe('Mail Template Log PartTwo', function (): void {
                 'attempts' => 3]]);
 
         $smtpWelcomeLogs = MailTemplateLog::where('status', 'sent')
-            ->whereJsonPath('metadata.provider', 'smtp')
-            ->whereJsonPath('data.subject', 'like', '%Welcome%')
+            ->where('metadata->provider', 'smtp')
+            ->where('data->subject', 'like', '%Welcome%')
             ->get();
 
         Assert::assertCount(1, $smtpWelcomeLogs);
@@ -280,7 +261,6 @@ describe('Mail Template Log PartTwo', function (): void {
             'template_id' => null,
             'mailable_type' => null,
             'mailable_id' => null,
-            'status' => null,
             'status_message' => null,
             'data' => null,
             'metadata' => null,
@@ -293,7 +273,8 @@ describe('Mail Template Log PartTwo', function (): void {
         Assert::assertNull($log->template_id);
         Assert::assertNull($log->mailable_type);
         Assert::assertNull($log->mailable_id);
-        Assert::assertNull($log->status);
+        // `status` e' NOT NULL con default 'pending' nella tabella
+        Assert::assertSame('pending', $log->fresh()?->status);
         Assert::assertNull($log->status_message);
         Assert::assertNull($log->data);
         Assert::assertNull($log->metadata);

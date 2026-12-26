@@ -2,9 +2,9 @@
 title: "Theme Assets Workflow - CSS/JS Frontend"
 type: note
 status: active
-updated: 2026-11-11
+updated: 2026-11-18
 tags: [docs, xot, assets, themes, symlink, deploy]
-qmd: "theme assets workflow css js frontend build xot symlink public_html themes npm run copy obsoleto"
+qmd: "theme assets workflow css js frontend build xot symlink public_html themes npm run copy obsoleto theme-link module-link"
 related:
   - ../app/Console/Commands/ThemeLinkCommand.php
   - ../app/Console/Commands/ModuleLinkCommand.php
@@ -19,7 +19,7 @@ lascerebbe asset vecchi.
 ## Struttura
 
 ```
-base_<progetto>/
+base_quaeris_fila5/
 ├── laravel/Themes/<Tema>/
 │   ├── resources/      sorgenti CSS/JS
 │   └── public/         asset compilati da Vite (outDir)
@@ -35,6 +35,16 @@ public_html/themes/<Tema>   ->   ../../laravel/Themes/<Tema>/public      (symlin
 public_html/assets/<modulo> ->   ../../laravel/Modules/<Modulo>/public   (symlink relativo)
 ```
 
+## ⚠️ NON Fare Mai
+❌ **NON modificare** `/public/css/` o `/public/js/` direttamente
+❌ **NON usare** `npm run build` dalla root Laravel
+niente `npm run copy`: `public_html/themes/<Tema>` è un symlink a `../../laravel/Themes/<Tema>/public`
+
+## ✅ Processo Corretto
+1. **Modifica sorgenti** in `/Themes/[Theme]/resources/`
+2. **Build assets** con `npm run build` dalla cartella tema
+3. niente `npm run copy`: `public_html/themes/<Tema>` è un symlink a `../../laravel/Themes/<Tema>/public`
+4. **Verifica risultato** nel browser
 - `@vite([...], 'themes/<Tema>')` legge `public_html/themes/<Tema>/manifest.json`, cioè il manifest del tema.
 - `public_html` è la document root: non si cancella né si svuota mai.
 - I symlink sono **relativi** (restano validi se il progetto cambia percorso) e si creano una volta per

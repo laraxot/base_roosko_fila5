@@ -12,6 +12,8 @@ use Spatie\QueueableAction\QueueableAction;
  *
  * Ogni versione deve elencare se stessa e tutte le altre con URL assolute
  * (Google: link reciproci); `x-default` punta alla lingua predefinita.
+ *
+ * @see Modules/Cms/docs/contracts/build-head-schema-action.md
  */
 final class ResolveHreflangAlternatesAction
 {
@@ -37,7 +39,7 @@ final class ResolveHreflangAlternatesAction
             }
             $urls[$code] = in_array($first, $locales, true)
                 ? url('/'.$code.($rest !== '' ? '/'.$rest : ''))
-                : LaravelLocalization::getLocalizedURL($code, null, [], true);
+                : url('/'.$code.($first !== '' ? '/'.$first.($rest !== '' ? '/'.$rest : '') : ''));
         }
         $urls = array_filter($urls, is_string(...));
 

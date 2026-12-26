@@ -70,7 +70,7 @@ Molte traduzioni utilizzano ancora il pattern `.navigation` invece di traduzioni
 - **SE** ci sono `label` e `placeholder` → **DEVE** esserci `helper_text`
 
 ### Naming Convention ✅
-- Tutti i file e cartelle in docs/ devono essere in minuscolo (eccetto README.md)
+- Tutti i file e cartelle in docs/ devono essere in minuscolo (eccetto readme.md)
 - Traduzioni in italiano per file `it/`
 - Traduzioni in inglese per file `en/`
 
@@ -107,7 +107,7 @@ Molte traduzioni utilizzano ancora il pattern `.navigation` invece di traduzioni
 - ✅ Coerenza terminologica tra moduli
 
 ## Collegamenti Correlati
-- [Errori Comuni Traduzione](../errori_comuni_traduzione.md)
+- [Errori Comuni Traduzione](../../reference/raccolta-diagnostica.md#errori-comuni-traduzione-ec1d317150)
 - [Correzioni Errori Sintassi 2025](../correzioni_errori_sintassi_2025.md)
 - [Best Practices Traduzioni](../../Xot/docs/TRANSLATION_RULES.md)
 

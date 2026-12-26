@@ -6,6 +6,7 @@ namespace Modules\Notify\Tests\Unit\Notifications\Channels;
 
 use Illuminate\Notifications\Notification;
 use Illuminate\Support\Facades\Log;
+use Modules\Notify\Actions\SMS\SendNetfunSMSAction;
 use Modules\Notify\Actions\SMS\SendSmsFactorSMSAction;
 use Modules\Notify\Contracts\CanThemeNotificationContract;
 use Modules\Notify\Datas\SmsData;
@@ -57,15 +58,26 @@ function makeTelegramNotifiableDummy(): object
 }
 
 test('netfun notifications channel sends and increases counter', function () {
-    config()->set('sms.default', 'smsfactor');
-    config()->set('sms.drivers.smsfactor.token', 'token-123');
+    config()->set('sms.default', 'netfun');
+    config()->set('sms.drivers.netfun.token', 'token-123');
 
-    app()->instance(SendSmsFactorSMSAction::class, new class implements SmsActionContract
+    app()->instance(SendNetfunSMSAction::class, new class implements SmsActionContract
     {
         /** @return array{status_code: int, status_txt: string} */
         public function execute(SmsData $smsData): array
         {
             return ['status_code' => 200, 'status_txt' => 'ok'];
+        }
+    });
+
+    // Guardia per la #792: il canale Netfun non deve passare da SMSFactor, che usa un altro
+    // token. Se torna a risolvere questa Action il test fallisce qui e non sul contatore.
+    app()->instance(SendSmsFactorSMSAction::class, new class implements SmsActionContract
+    {
+        /** @return array{status_code: int, status_txt: string} */
+        public function execute(SmsData $smsData): array
+        {
+            Assert::fail('NetfunChannel ha risolto SendSmsFactorSMSAction invece di SendNetfunSMSAction');
         }
     });
 
@@ -93,7 +105,10 @@ test('telegram notifications channel throws when notification has no toTelegram 
     $channel = new TelegramChannel;
 
     XotBasePest::assertThrows(
-        fn () => $channel->send(makeTelegramNotifiableDummy(), new class extends Notification {}),
+        fn () => $channel->send(makeTelegramNotifiableDummy(), new class extends Notification
+        {
+            // ...
+        }),
         \Exception::class,
     );
 });

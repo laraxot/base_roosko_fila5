@@ -8,6 +8,10 @@ use Illuminate\Support\Str;
 use Modules\Xot\Actions\Module\GetModulePathByGeneratorAction;
 use Webmozart\Assert\Assert;
 
+/**
+ * Calcola il percorso assoluto del file di traduzione PHP per il locale corrente, dato un nome nel formato
+ * `modulo::file.chiave`.
+ */
 class GetTransFilenameAction
 {
     public function execute(string $filename): string

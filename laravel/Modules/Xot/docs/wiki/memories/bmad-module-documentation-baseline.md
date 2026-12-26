@@ -3,7 +3,7 @@ title: "Baseline BMAD per i moduli PTVX"
 type: memory
 status: active
 created: 2026-09-28
-updated: 2026-09-28
+updated: 2026-12-16
 tags: [bmad, modules, architecture, brainstorming, epics, stories, second-brain]
 qmd: "BMAD moduli architecture brainstorming epics stories baseline documentazione"
 ---
@@ -17,15 +17,9 @@ artefatti nei docs del modulo:
 - `docs/bmad/architecture/module-boundary.md`;
 - `docs/bmad/brainstorming/module-opportunities.md`;
 - `docs/bmad/epics/module-roadmap.md`;
-<<<<<<< .merge_file_D10lFB
-- `docs/bmad/stories/module-bmad-audit-xot-baseline-analisi-completa.story.md`.
-=======
-<<<<<<< .merge_file_y0Vqmm
-- `docs/bmad/stories/module-bmad-audit-20260928.story.md`.
-=======
-- `docs/bmad/stories/module-bmad-audit-xot-baseline-analisi-completa.story.md`.
->>>>>>> .merge_file_tjrVkE
->>>>>>> .merge_file_xaoiUU
+- `docs/stories/NNNN-module-bmad-audit*.story.md` (ADR Xot 0059: solo `docs/stories/`).
+  In Xot i numeri della migrazione 2026-12-16 sono `0234-module-bmad-audit-baseline.story.md`
+  e `0262-module-bmad-audit.story.md`.
 
 I conteggi PHP/test e le aree `app/` sono inventario statico verificato; le ipotesi
 di dominio sono marcate come domande da validare e non come fatti. Le story restano

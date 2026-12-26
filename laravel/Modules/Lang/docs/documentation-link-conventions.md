@@ -14,7 +14,7 @@ related:
 # Convenzioni per i Link nella Documentazione
 
 ## Collegamenti correlati
-- [Composer merge plugin](composer-merge-plugin.md)
+- [Composer merge plugin](wiki/reference/raccolta-funzionalita.md#composer-merge-plugin-47f88d56b1)
 
 ## Regole Fondamentali per i Link Markdown
 
@@ -113,9 +113,9 @@ Prima di fare commit dei documenti:
 
 ### Da Modules/Lang/project_docs/ a un altro file nella stessa cartella
 ```markdown
-[Best Practices](translation-keys-best-practices.md)
-[Best Practices](translation-keys-best-practices.md)
-[Best Practices](translation-keys-best-practices.md)
+[Best Practices](wiki/reference/raccolta-conoscenza.md#translation-keys-best-practices-beb0767b93)
+[Best Practices](wiki/reference/raccolta-conoscenza.md#translation-keys-best-practices-beb0767b93)
+[Best Practices](wiki/reference/raccolta-conoscenza.md#translation-keys-best-practices-beb0767b93)
 ```
 
 ## Vantaggi dei Percorsi Relativi
@@ -223,9 +223,9 @@ Prima di fare commit dei documenti:
 
 ### Da Modules/Lang/docs/ a un altro file nella stessa cartella
 ```markdown
-[Best Practices](translation-keys-best-practices.md)
-[Best Practices](translation-keys-best-practices.md)
-[Best Practices](translation-keys-best-practices.md)
+[Best Practices](wiki/reference/raccolta-conoscenza.md#translation-keys-best-practices-beb0767b93)
+[Best Practices](wiki/reference/raccolta-conoscenza.md#translation-keys-best-practices-beb0767b93)
+[Best Practices](wiki/reference/raccolta-conoscenza.md#translation-keys-best-practices-beb0767b93)
 ```
 
 ## Vantaggi dei Percorsi Relativi

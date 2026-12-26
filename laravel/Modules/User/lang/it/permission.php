@@ -13,4 +13,29 @@ return [
     ],
     'label' => 'Permesso',
     'plural_label' => 'Permessi',
+    'actions' => [
+        'create' => [
+            'label' => 'create',
+        ],
+        'applyFilters' => [
+            'label' => 'applyFilters',
+        ],
+        'resetFilters' => [
+            'label' => 'resetFilters',
+        ],
+        'applyTableColumnManager' => [
+            'label' => 'applyTableColumnManager',
+        ],
+        'openColumnManager' => [
+            'label' => 'openColumnManager',
+        ],
+        'resetColumnManager' => [
+            'label' => 'resetColumnManager',
+        ],
+    ],
+    'fields' => [
+        'values' => [
+            'label' => 'values',
+        ],
+    ],
 ];

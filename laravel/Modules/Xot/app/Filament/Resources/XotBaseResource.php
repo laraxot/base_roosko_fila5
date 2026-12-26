@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Filament\Resources;
 
+use Filament\Facades\Filament;
 use Filament\Pages\Enums\SubNavigationPosition;
 use Filament\Resources\Pages\Page;
 use Filament\Resources\Pages\PageRegistration;
@@ -42,6 +43,13 @@ abstract class XotBaseResource extends FilamentResource
     protected static ?string $model = null;
 
     protected static ?SubNavigationPosition $subNavigationPosition = SubNavigationPosition::Top;
+
+    /**
+     * Filament mette in maiuscolo l'iniziale di ogni parola di titoli, briciole e menu
+     * (`ucwords_for_locale`), in qualunque lingua: «Regole Di Benchmarking». In italiano,
+     * come in tedesco e spagnolo, l'etichetta tradotta e' gia' scritta come va mostrata.
+     */
+    protected static bool $hasTitleCaseModelLabel = false;
 
     /**
      * @param  array<string, bool|float|int|string|null>  $params
@@ -247,7 +255,7 @@ abstract class XotBaseResource extends FilamentResource
      * Prima mancava il passo 2: le varianti finivano al passo 3, che restituiva `SchedaDipResource`
      * anche per `SchedaPoResource`, e la pagina si fermava su un Assert.
      *
-     * @see Modules/Xot/docs/stories/resource-part-class-by-resource-name.story.md
+     * @see Modules/Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md#resource-part-class-by-resource-name-story-2d60d4c9ca
      *
      * @template TPart of object
      *
@@ -315,7 +323,12 @@ abstract class XotBaseResource extends FilamentResource
     public static function getNavigationBadge(): ?string
     {
         try {
-            $count = app(CountAction::class)->execute(static::getModel());
+            // Pannello con tenancy (es. ristoratore): si contano solo i record del tenant corrente,
+            // con la query della risorsa. La stima di information_schema conta le righe di tutti i
+            // tenant: numero sbagliato e dato di altri tenant esposto.
+            $count = Filament::getTenant() !== null
+                ? static::getEloquentQuery()->count()
+                : app(CountAction::class)->execute(static::getModel());
 
             return number_format($count, 0).'';
         } catch (\Throwable $e) {

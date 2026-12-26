@@ -20,8 +20,9 @@ name('password.reset');
 <x-layouts.app
     :title="__('user::password_recovery.reset_title')"
     :meta-description="__('user::password_recovery.reset_intro')"
+    :sensitive="true"
 >
     <div class="page-content content" data-dc data-side="content">
-        @include('pub_theme::components.pages.auth-password-token', ['token' => $token, 'email' => request()->query('email')])
+        @includeFirst(['pub_theme::components.pages.auth-password-token', 'user::partials.auth.password-token'], ['token' => $token, 'email' => request()->query('email')])
     </div>
 </x-layouts.app>

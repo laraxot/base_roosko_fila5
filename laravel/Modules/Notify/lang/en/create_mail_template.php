@@ -31,6 +31,8 @@ return [
         'group' => 'Missing Group',
         'icon' => 'heroicon-o-puzzle-piece',
         'sort' => 100,
+        'name' => 'Create mail template',
+        'plural' => 'Create mail template',
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',

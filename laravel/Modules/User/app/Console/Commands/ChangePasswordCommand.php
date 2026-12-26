@@ -53,6 +53,7 @@ class ChangePasswordCommand extends Command
         $user = tap($user)->update([
             'password_expires_at' => $passwordExpiryDateTime,
             'is_otp' => false,
+            'otp_expires_at' => null,
             'password' => Hash::make($password),
         ]);
 

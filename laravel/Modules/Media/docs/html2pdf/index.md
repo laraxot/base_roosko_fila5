@@ -16,10 +16,10 @@ related:
 Questa sezione fornisce una panoramica generale della libreria Html2Pdf, le novità dell'ultima versione, le istruzioni per l'installazione e l'architettura di integrazione nel progetto.
 
 **Menu di Navigazione:**
-*   [Utilizzo Base e Layout](./usage.md)
-*   [Guida agli Stili](./styling.md)
-*   [Funzionalità Avanzate](./advanced.md)
-*   [Integrazione con Laravel e Best Practices](./laravel.md)
+*   [Utilizzo Base e Layout](../wiki/reference/raccolta-funzionalita-parte-b.md#usage-d586d31a41)
+*   [Guida agli Stili](../wiki/reference/raccolta-funzionalita-parte-b.md#styling-b6f1fd2379)
+*   [Funzionalità Avanzate](../wiki/reference/raccolta-funzionalita-parte-b.md#advanced-6832084d7e)
+*   [Integrazione con Laravel e Best Practices](../wiki/reference/raccolta-funzionalita-parte-b.md#laravel-fcf9868e36)
 *   [Configurazione della Sicurezza](./security.md)
 
 ---

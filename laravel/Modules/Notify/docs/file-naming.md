@@ -7,7 +7,8 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
-updated: 2026-08-24
+updated: 2026-11-23
+updated: 2026-11-23
 ---
 
 # Regole di Naming per File
@@ -50,8 +51,14 @@ Su filesystem case-insensitive (Windows, macOS default), file con nomi che diffe
 - roadmap.md (maiuscolo - convenzione universale)
 - CHANGELOG.md (maiuscolo - convenzione universale)
 - CHANGELOG.md (maiuscolo - convenzione universale)
+- CHANGELOG.md (maiuscolo - convenzione universale)
+- CHANGELOG.md (maiuscolo - convenzione universale)
+- CHANGELOG.md (maiuscolo - convenzione universale)
+- CHANGELOG.md (maiuscolo - convenzione universale)
+- CHANGELOG.md (maiuscolo - convenzione universale)
+- CHANGELOG.md (maiuscolo - convenzione universale)
 - LICENSE.md (maiuscolo - convenzione universale)
-- CONTRIBUTING.md (maiuscolo - convenzione universale)
+- contributing-2.md (maiuscolo - convenzione universale)
 - SECURITY.md (maiuscolo - convenzione universale)
 
 - Tutti gli altri: kebab-case minuscolo

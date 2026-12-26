@@ -35,12 +35,12 @@ Elenco dei file trovati contenenti marker di merge (<<<<<<<, >>>>>>>, .merge_fil
 - laravel/Modules/Geo/docs/wiki/AGENTS.md
 - laravel/Modules/<nome progetto>/docs/wiki/index.md
 - laravel/Modules/<nome progetto>/docs/wiki/log.md
-- laravel/Modules/<nome progetto>/docs/wiki/README.md
+- laravel/Modules/<nome progetto>/docs/wiki/readme.md
 - laravel/Modules/Xot/docs/phpstan-fixes.md
 - laravel/Modules/<nome progetto>/resources/views/filament/widgets/ticket-create-wizard.blade.php
 - laravel/Modules/Project/docs/wiki/index.md
 - laravel/Modules/Project/docs/wiki/log.md
-- laravel/Modules/Project/docs/wiki/README.md
+- laravel/Modules/Project/docs/wiki/readme.md
 - laravel/Modules/Xot/docs/phpstan-fixes.md
 - laravel/Modules/Project/resources/views/filament/widgets/ticket-create-wizard.blade.php
 - laravel/Modules/Xot/docs/phpstan-audit.md

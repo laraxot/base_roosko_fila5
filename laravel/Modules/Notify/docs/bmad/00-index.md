@@ -13,6 +13,6 @@ qmd: "indice BMAD Notify audit purpose piano stories"
 - [Audit](./audit.md)
 - [Audit dettagliato](./audits/notify-audit.md)
 - [Piano di miglioramento](./piano-miglioramento.md)
-- [Story audit modulo](./stories/module-bmad-audit.story.md)
+- [Story audit modulo](./stories/0122-module-bmad-audit.story.md)
 - [ECC](../ecc/00-index.md)
 - [Purpose root](../purpose.md)

@@ -11,12 +11,12 @@ declare(strict_types=1);
                 {{ __('user::auth.login.email') }}
             </label>
             <div class="mt-1">
-                <input wire:model="email" id="email" type="email" autocomplete="email" required
+                <input wire:model="email" id="email" @error('email') aria-invalid="true" aria-describedby="email-error" @enderror type="email" autocomplete="email" required
                     class="block w-full appearance-none rounded-md border border-gray-300 px-3 py-2 placeholder-gray-400 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-primary-500 sm:text-sm"
                     placeholder="{{ __('user::auth.login.email_placeholder') }}">
             </div>
             @error('email')
-                <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                <p id="email-error" class="mt-2 text-sm text-red-600">{{ $message }}</p>
             @enderror
         </div>
 
@@ -26,12 +26,12 @@ declare(strict_types=1);
                 {{ __('user::auth.login.password') }}
             </label>
             <div class="mt-1">
-                <input wire:model="password" id="password" type="password" autocomplete="current-password" required
+                <input wire:model="password" id="password" @error('password') aria-invalid="true" aria-describedby="password-error" @enderror type="password" autocomplete="current-password" required
                     class="block w-full appearance-none rounded-md border border-gray-300 px-3 py-2 placeholder-gray-400 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-primary-500 sm:text-sm"
                     placeholder="{{ __('user::auth.login.password_placeholder') }}">
             </div>
             @error('password')
-                <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                <p id="password-error" class="mt-2 text-sm text-red-600">{{ $message }}</p>
             @enderror
         </div>
 

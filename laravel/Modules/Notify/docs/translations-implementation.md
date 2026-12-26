@@ -3,7 +3,7 @@ title: "translations implementation"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "translations implementation"
 issues: []
 discussions: []
@@ -58,7 +58,7 @@ return [
 Esiste una discrepanza tra le convenzioni utilizzate nel modulo Notify e le convenzioni generali di :
 Esiste una discrepanza tra le convenzioni utilizzate nel modulo Notify e le convenzioni generali di <nome progetto>:
 
-1. **Convenzioni Generali (Modules/Lang/docs/TRANSLATION_KEYS_RULES.md)**:
+1. **Convenzioni Generali (Modules/Lang/docs/translation-keys-rules.md)**:
    - Struttura gerarchica espansa senza chiavi come `.navigation`
    - Formato: `modulo::risorsa.fields.campo.label`
    - Nessun uso di chiavi in italiano
@@ -112,7 +112,7 @@ Dopo un'analisi approfondita, è stato determinato che:
 Per chiarire questa situazione e prevenire confusioni future, sono state intraprese le seguenti azioni:
 
 1. **Documentazione Aggiornata**:
-   - Creato il documento `TRANSLATION_CONVENTIONS_CLARIFICATION.md` che spiega la discrepanza
+   - Creato il documento `translation-conventions-clarification-2.md` che spiega la discrepanza
    - Aggiornate le regole in `.windsurf/rules/translation-conventions-notify.md` e `.cursor/rules/translation-conventions-notify.md`
 
 2. **Mantenimento della Struttura Esistente**:
@@ -133,14 +133,11 @@ Per garantire la coerenza futura, si raccomanda di:
 
 ## Collegamenti Correlati
 
-- [Convenzioni di Traduzione nel Modulo Notify](./translation_conventions.md)
-- [Chiarimento sulle Convenzioni di Traduzione](./translation_conventions_clarification.md)
-<<<<<<< .merge_file_6jMBdN
-- [Regole Generali per le Chiavi di Traduzione](../../lang/docs/translation_keys_rules.md)
-- [Best Practices per le Chiavi di Traduzione](../../lang/docs/translation_keys_best_practices.md)
-- [Best Practices per le Chiavi di Traduzione](../../lang/docs/translation-keys-best-practices.md)
-=======
-- [Regole Generali per le Chiavi di Traduzione](../../Lang/docs/translation_keys_rules.md)
-- [Best Practices per le Chiavi di Traduzione](../../Lang/docs/translation_keys_best_practices.md)
-- [Best Practices per le Chiavi di Traduzione](../../Lang/docs/translation-keys-best-practices.md)
->>>>>>> .merge_file_uE8c94
+- [Convenzioni di Traduzione nel Modulo Notify](./translation-conventions-2.md)
+- [Chiarimento sulle Convenzioni di Traduzione](./translation-conventions-clarification-2.md)
+- [Regole Generali per le Chiavi di Traduzione](../../lang/docs/translation-keys-rules.md)
+- [Best Practices per le Chiavi di Traduzione](../../lang/docs/translation-keys-best-practices-2.md)
+- [Best Practices per le Chiavi di Traduzione](../../Lang/docs/translation-keys-best-practices-2.md)
+- [Regole Generali per le Chiavi di Traduzione](../../Lang/docs/translation-keys-rules.md)
+- [Best Practices per le Chiavi di Traduzione](../../Lang/docs/translation-keys-best-practices-2.md)
+- [Best Practices per le Chiavi di Traduzione](../../Lang/docs/wiki/reference/raccolta-conoscenza.md#translation-keys-best-practices-beb0767b93)

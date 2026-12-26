@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\Cms\Tests\Feature\Auth;
 
 use Illuminate\Support\Facades\Hash;
-use Livewire\Volt\Volt as LivewireVolt;
+use Livewire\Livewire;
 use Modules\Cms\Tests\TestCase;
 
 use function Pest\Laravel\actingAs;
@@ -16,8 +16,7 @@ test('confirm password screen can be rendered', function () {
     $user = cmsCreateTestUser(['password' => Hash::make('password')]);
 
     actingAs($user);
-    $lang = app()->getLocale();
-    $response = $this->get('/'.$lang.'/confirm-password');
+    $response = $this->get(route('password.confirm'));
 
     $response->assertStatus(200);
 });
@@ -27,10 +26,10 @@ test('password can be confirmed', function () {
 
     actingAs($user);
 
-    $response = LivewireVolt::test('auth.confirm-password')->set('password', 'password')->call('confirmPassword');
+    $response = Livewire::test(TestCase::themePasswordFragment('confirm'))->set('password', 'password')->call('confirm');
 
     $response->assertHasNoErrors();
-    $response->assertRedirect(route('dashboard', absolute: false));
+    $response->assertRedirect(url(app()->getLocale()));
 });
 
 test('password is not confirmed with invalid password', function () {
@@ -38,7 +37,7 @@ test('password is not confirmed with invalid password', function () {
 
     actingAs($user);
 
-    $response = LivewireVolt::test('auth.confirm-password')->set('password', 'wrong-password')->call('confirmPassword');
+    $response = Livewire::test(TestCase::themePasswordFragment('confirm'))->set('password', 'wrong-password')->call('confirm');
 
     $response->assertHasErrors(['password']);
 });

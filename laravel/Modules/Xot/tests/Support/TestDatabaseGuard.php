@@ -41,7 +41,7 @@ final class TestDatabaseGuard
     private const array LOCAL_HOSTS = ['', 'localhost', '127.0.0.1', '::1', '[::1]', 'mysql', 'mariadb', 'db', 'database', 'pgsql', 'postgres'];
 
     /**
-     * @param  array<string, array{driver?: string|null, database?: string|null, url?: string|null, host?: string|null}>  $connections
+     * @param  array<string, array{driver?: string|null, database?: string|null, url?: string|null, host?: string|list<string>|null, read?: array{driver?: string|null, database?: string|null, url?: string|null, host?: string|list<string>|null}, write?: array{driver?: string|null, database?: string|null, url?: string|null, host?: string|list<string>|null}}>  $connections
      * @param  list<string>  $allowedHosts  host remoti ammessi in piu' (TEST_DB_ALLOWED_HOSTS)
      */
     public static function assert(string $env, array $connections, array $allowedHosts = []): void
@@ -59,6 +59,17 @@ final class TestDatabaseGuard
 
             [$driver, $database, $host] = self::resolve($connection);
 
+            // #399 swarm10-n: sqlite su file reale non e' usa-e-getta
+            // solo perche' il driver e' sqlite: percorso senza _test
+            // nel nome file si ferma come gli altri database.
+            if ($driver === 'sqlite' && $database !== null && $database !== '' && $database !== ':memory:'
+                && ! self::isThrowawaySqliteFile($database)) {
+                throw new RuntimeException(\sprintf(
+                    'Test bootstrap refused: connection "%s" (sqlite) -> database file "%s", which does not end with "_test".',
+                    $name,
+                    $database,
+                ));
+            }
             if ($driver === null || $driver === 'sqlite' || $database === null || $database === '' || $database === ':memory:') {
                 continue;
             }
@@ -72,21 +83,90 @@ final class TestDatabaseGuard
                 ));
             }
 
-            $host = \strtolower(\trim($host ?? ''));
-            if (! \in_array($host, self::LOCAL_HOSTS, true) && ! \in_array($host, \array_map('strtolower', $allowedHosts), true)) {
+            // Ogni host effettivo conta: principale, lista host Laravel e
+            // host read/write separati (quaeris-tv/base_quaeris_fila5#399:
+            // un read remoto con database _test non deve passare).
+            self::assertHosts($name, $driver, self::hosts($connection, \is_string($host) ? $host : null), $allowedHosts);
+
+            // Onda AH (#399): Laravel fonde read/write sopra la
+            // connessione principale, database e url compresi. Guardare
+            // solo l'host del lato lasciava passare un read/write verso
+            // il database reale con la principale _test dichiarata.
+            foreach (['read', 'write'] as $sideName) {
+                $side = $connection[$sideName] ?? null;
+                if (! \is_array($side) || $side === []) {
+                    continue;
+                }
+                $merged = \array_merge($connection, $side);
+                unset($merged['read'], $merged['write']);
+                [$sideDriver, $sideDatabase, $sideHost] = self::resolve($merged);
+                if ($sideDriver === 'sqlite' && $sideDatabase !== null && $sideDatabase !== ''
+                    && $sideDatabase !== ':memory:' && ! self::isThrowawaySqliteFile($sideDatabase)) {
+                    throw new RuntimeException(\sprintf(
+                        'Test bootstrap refused: connection "%s" (sqlite, %s) -> database file "%s", which does not end with "_test".',
+                        $name,
+                        $sideName,
+                        $sideDatabase,
+                    ));
+                }
+                if ($sideDriver === null || $sideDriver === 'sqlite' || $sideDatabase === null || $sideDatabase === '' || $sideDatabase === ':memory:') {
+                    continue;
+                }
+                if (! self::isThrowaway($sideDatabase)) {
+                    throw new RuntimeException(\sprintf(
+                        'Test bootstrap refused: connection "%s" (%s, %s) -> database "%s", which does not end with "_test".',
+                        $name,
+                        $sideDriver,
+                        $sideName,
+                        $sideDatabase,
+                    ));
+                }
+                self::assertHosts($name.' ('.$sideName.')', $sideDriver, self::hosts($merged, \is_string($sideHost) ? $sideHost : null), $allowedHosts);
+            }
+        }
+    }
+
+    /**
+     * @param  list<string>  $hosts
+     * @param  list<string>  $allowedHosts
+     */
+    private static function assertHosts(string $name, string $driver, array $hosts, array $allowedHosts): void
+    {
+        foreach ($hosts as $candidate) {
+            $candidate = \strtolower(\trim($candidate));
+            // #399 swarm10-n: loopback 127.0.0.0/8 e localhost. sono
+            // locali; 0.0.0.0 e' ambiguo (bind, non destinazione) e
+            // non passa come host locale dichiarato.
+            $isLoopback = \Safe\preg_match('/^127\.\d{1,3}\.\d{1,3}\.\d{1,3}$/', $candidate) === 1
+                || $candidate === 'localhost.';
+            if ($candidate === '0.0.0.0'
+                || (! $isLoopback && ! \in_array($candidate, self::LOCAL_HOSTS, true)
+                    && ! \in_array($candidate, \array_map('strtolower', $allowedHosts), true))) {
                 throw new RuntimeException(\sprintf(
                     'Test bootstrap refused: connection "%s" (%s) -> host "%s" is not local. Tests never touch remote databases; add the host to TEST_DB_ALLOWED_HOSTS only for a disposable CI server.',
                     $name,
                     $driver,
-                    $host,
+                    $candidate,
                 ));
             }
         }
     }
 
+    /** File sqlite usa-e-getta: segmento test nel nome (test_data.sqlite, quaeris_test.sqlite). */
+    private static function isThrowawaySqliteFile(string $database): bool
+    {
+        $stem = \Safe\preg_replace('/\.(sqlite3?|db)$/i', '', basename($database));
+
+        return \is_string($stem) && $stem !== '_test' && $stem !== 'test'
+            && \Safe\preg_match('/(^|_)test(_|$)/', $stem) === 1;
+    }
+
     private static function isThrowaway(string $database): bool
     {
-        if (\str_ends_with($database, '_test')) {
+        // "_test" nudo o con estensione sqlite: nessun nome proprio,
+        // non identifica un database usa-e-getta dichiarato.
+        $stem = \Safe\preg_replace('/\.(sqlite3?|db)$/i', '', $database);
+        if (\is_string($stem) && \str_ends_with($stem, '_test') && $stem !== '_test') {
             return true;
         }
 
@@ -120,15 +200,15 @@ final class TestDatabaseGuard
     }
 
     /**
-     * @param  array{driver?: string|null, database?: string|null, url?: string|null, host?: string|null}  $connection
+     * @param  array<string, mixed>  $connection
      * @return array{string|null, string|null, string|null} driver, database e host effettivi (l'URL vince, come a runtime)
      */
     private static function resolve(array $connection): array
     {
-        $driver = $connection['driver'] ?? null;
-        $database = $connection['database'] ?? null;
-        $host = $connection['host'] ?? null;
-        $url = $connection['url'] ?? null;
+        $driver = is_string($connection['driver'] ?? null) ? $connection['driver'] : null;
+        $database = is_string($connection['database'] ?? null) ? $connection['database'] : null;
+        $host = is_string($connection['host'] ?? null) ? $connection['host'] : null;
+        $url = is_string($connection['url'] ?? null) ? $connection['url'] : null;
 
         if ($url === null || $url === '') {
             return [$driver, $database, $host];
@@ -148,7 +228,31 @@ final class TestDatabaseGuard
     }
 
     /**
-     * @return array<string, array{driver?: string|null, database?: string|null, url?: string|null, host?: string|null}>
+     * @param  array<string, mixed>  $connection
+     * @return list<string>
+     */
+    private static function hosts(array $connection, ?string $resolvedHost): array
+    {
+        $hosts = [$resolvedHost ?? ''];
+        foreach (['host', 'read', 'write'] as $key) {
+            $side = $connection[$key] ?? null;
+            $value = $key === 'host' ? $side : (is_array($side) ? ($side['host'] ?? null) : null);
+            if (\is_string($value)) {
+                $hosts[] = $value;
+            } elseif (\is_array($value)) {
+                foreach ($value as $host) {
+                    if (\is_string($host)) {
+                        $hosts[] = $host;
+                    }
+                }
+            }
+        }
+
+        return $hosts;
+    }
+
+    /**
+     * @return array<string, array{driver?: string|null, database?: string|null, url?: string|null, host?: string|list<string>|null, read?: array{driver?: string|null, database?: string|null, url?: string|null, host?: string|list<string>|null}, write?: array{driver?: string|null, database?: string|null, url?: string|null, host?: string|list<string>|null}}>
      */
     private static function narrowConnections(mixed $connections): array
     {
@@ -162,11 +266,24 @@ final class TestDatabaseGuard
                 continue;
             }
 
+            $host = static fn (mixed $value): string|array|null => \is_string($value)
+                ? $value
+                : (\is_array($value) ? \array_values(\array_filter($value, 'is_string')) : null);
+            // Onda AH (#399): database/url del lato read/write vanno
+            // conservati, altrimenti la guardia non li vede mai.
+            $side = static fn (mixed $value): array => [
+                'driver' => \is_array($value) && \is_string($value['driver'] ?? null) ? $value['driver'] : null,
+                'database' => \is_array($value) && \is_string($value['database'] ?? null) ? $value['database'] : null,
+                'url' => \is_array($value) && \is_string($value['url'] ?? null) ? $value['url'] : null,
+                'host' => $host(\is_array($value) ? ($value['host'] ?? null) : null),
+            ];
             $narrowed[$name] = [
                 'driver' => \is_string($connection['driver'] ?? null) ? $connection['driver'] : null,
                 'database' => \is_string($connection['database'] ?? null) ? $connection['database'] : null,
                 'url' => \is_string($connection['url'] ?? null) ? $connection['url'] : null,
-                'host' => \is_string($connection['host'] ?? null) ? $connection['host'] : null,
+                'host' => $host($connection['host'] ?? null),
+                'read' => $side($connection['read'] ?? null),
+                'write' => $side($connection['write'] ?? null),
             ];
         }
 

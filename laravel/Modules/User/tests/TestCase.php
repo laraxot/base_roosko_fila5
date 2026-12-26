@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Modules\User\Tests;
 
-use Illuminate\Database\DatabaseManager;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Facades\Filament;
@@ -14,6 +13,8 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema as FilamentSchema;
 use Filament\Widgets\Widget;
 use Illuminate\Console\Command;
+use Illuminate\Contracts\Console\Kernel;
+use Illuminate\Database\DatabaseManager;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
@@ -22,6 +23,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
+use Mockery\CompositeExpectation;
+use Mockery\Expectation;
 use Modules\User\Filament\Resources\UserResource\Pages\CreateUser;
 use Modules\User\Filament\Resources\UserResource\Pages\ListUsers;
 use Modules\User\Filament\Widgets\LoginWidget;
@@ -34,11 +37,12 @@ use Modules\User\Models\User;
 use Modules\User\Providers\Filament\AdminPanelProvider;
 use Modules\User\Providers\UserServiceProvider;
 use Modules\Xot\Tests\XotBaseTestCase;
-use Mockery\CompositeExpectation;
-use Mockery\Expectation;
 use PHPUnit\Framework\Assert;
 use PragmaRX\Google2FA\Google2FA;
+use Throwable;
 
+use function assert;
+use function class_uses_recursive;
 use function Safe\json_encode;
 
 /**
@@ -48,6 +52,8 @@ use function Safe\json_encode;
  * All module connections are mapped by TenantServiceProvider.
  * Migrations must be run ONCE externally: php artisan migrate --env=testing
  * DatabaseTransactions handles rollback between tests.
+ *
+ * perche' `$connectionsToTransact` non elenca connessioni di progetto
  *
  * @property User|null $user
  * @property User|null $owner
@@ -76,79 +82,6 @@ abstract class TestCase extends XotBaseTestCase
      * Le migration girano una volta per processo, come in `Tests\TestCase`.
      */
     public static bool $userSchemaMigrated = false;
-
-    /**
-     * Mockery 1.6 returns a CompositeExpectation from shouldReceive()/allows(), which forwards
-     * once()/with()/andReturn() via __call and so is opaque to PHPStan. The composite holds no
-     * public accessor, so its single Expectation is read once here to keep chained calls typed.
-     *
-     * Sta qui e non in tests/Helpers.php: Pest carica `Pest.php`/`Helpers.php` solo dal
-     * `--test-directory` della run (laravel/tests), quindi in una run scoped sul modulo le
-     * funzioni globali dichiarate li' non esistono. Stessa scelta di Modules\Activity\Tests\TestCase.
-     */
-    public static function mockeryExpect(object $expectation): Expectation
-    {
-        if ($expectation instanceof CompositeExpectation) {
-            $expectations = (fn (): array => $this->_expectations)->call($expectation);
-            \assert(count($expectations) === 1, 'mockeryExpect() supports a single expected method');
-            $expectation = reset($expectations);
-        }
-
-        \assert($expectation instanceof Expectation);
-
-        return $expectation;
-    }
-
-    /**
-     * Su MariaDB (CI e sviluppo) lo schema del database `*_test` non viene costruito da
-     * `xot:build-test-sqlite`, che popola solo lo SQLite condiviso: senza questo passo i test
-     * che girano prima del primo `Tests\TestCase` (che lancia `migrate`) muoiono con
-     * "Table 'fixcity_user_test.users' doesn't exist". `migrate` e' additivo (mai `fresh`)
-     * e la `TestDatabaseGuard` garantisce che ogni connessione punti a un database `_test`.
-     * Va fatto prima di aprire le transazioni: in MySQL ogni DDL fa commit implicito.
-     *
-     * Nessun tipo di ritorno nativo: il metodo del trait non lo dichiara.
-     *
-     * @return void
-     */
-    public function beginDatabaseTransaction()
-    {
-        if (! static::$userSchemaMigrated) {
-            static::$userSchemaMigrated = true;
-
-            if (config('database.default') !== 'sqlite') {
-                $this->app?->make(\Illuminate\Contracts\Console\Kernel::class)
-                    ->call('migrate', ['--force' => true]);
-            }
-        }
-
-        $this->openDatabaseTransactions();
-    }
-
-    protected function setUp(): void
-    {
-        // Ambiente locale senza MariaDB dedicato: redirige le connessioni
-        // sqlite sulla fixture condivisa; le tabelle user assenti fanno
-        // scattare gli skipUnless* già previsti da questa TestCase.
-        $this->prepareSharedSqliteForTesting();
-
-        if (config('database.default') === 'sqlite') {
-            $this->connectionsToTransact = ['user'];
-        }
-
-        parent::setUp();
-    }
-
-    /**
-     * @return array<int, class-string<ServiceProvider>>
-     */
-    protected function getPackageProviders(Application $app): array
-    {
-        return [
-            ...parent::getPackageProviders($app),
-            UserServiceProvider::class,
-        ];
-    }
 
     public static ?User $user = null;
 
@@ -180,14 +113,6 @@ abstract class TestCase extends XotBaseTestCase
     public static ?Collection $users = null;
 
     /**
-<<<<<<< .merge_file_WA3JoX
-     * Come `Tests\TestCase`: anche `mariadb` (default in CI) e `fixcity` (Profile del progetto)
-     * vanno in transazione, altrimenti le righe scritte dai test restano nel DB `_test`.
-     *
-     * @var list<string>
-     */
-    protected $connectionsToTransact = ['mysql', 'mariadb', 'user', 'fixcity'];
-=======
      * Come `Tests\TestCase`: anche `mariadb` (default in CI) va in transazione, altrimenti le
      * righe scritte dai test restano nel DB `_test`.
      *
@@ -202,19 +127,41 @@ abstract class TestCase extends XotBaseTestCase
      * @var list<string>
      */
     protected $connectionsToTransact = ['mysql', 'mariadb', 'user'];
->>>>>>> .merge_file_RcvmXm
 
-    public function setupFilamentAdminPanel(): void
+    protected function setUp(): void
     {
-        try {
-            $panel = Filament::getPanel('user::admin');
-        } catch (\Throwable) {
-            $panelProvider = new AdminPanelProvider($this->app);
-            $panel = $panelProvider->panel(Panel::make());
-            Filament::registerPanel($panel);
+        // Ambiente locale senza MariaDB dedicato: redirige le connessioni
+        // sqlite sulla fixture condivisa; le tabelle user assenti fanno
+        // scattare gli skipUnless* già previsti da questa TestCase.
+        $this->prepareSharedSqliteForTesting();
+
+        if (config('database.default') === 'sqlite') {
+            $this->connectionsToTransact = ['user'];
         }
 
-        Filament::setCurrentPanel($panel);
+        parent::setUp();
+    }
+
+    /**
+     * Mockery 1.6 returns a CompositeExpectation from shouldReceive()/allows(), which forwards
+     * once()/with()/andReturn() via __call and so is opaque to PHPStan. The composite holds no
+     * public accessor, so its single Expectation is read once here to keep chained calls typed.
+     *
+     * Sta qui e non in tests/Helpers.php: Pest carica `Pest.php`/`Helpers.php` solo dal
+     * `--test-directory` della run (laravel/tests), quindi in una run scoped sul modulo le
+     * funzioni globali dichiarate li' non esistono. Stessa scelta di Modules\Activity\Tests\TestCase.
+     */
+    public static function mockeryExpect(object $expectation): Expectation
+    {
+        if ($expectation instanceof CompositeExpectation) {
+            $expectations = (fn (): array => $this->_expectations)->call($expectation);
+            assert(count($expectations) === 1, 'mockeryExpect() supports a single expected method');
+            $expectation = reset($expectations);
+        }
+
+        assert($expectation instanceof Expectation);
+
+        return $expectation;
     }
 
     public static function freshUser(User $user): User
@@ -337,33 +284,6 @@ abstract class TestCase extends XotBaseTestCase
         return $command;
     }
 
-    public function requireAction(): Action
-    {
-        $action = $this->action;
-        if ($action === null) {
-            $this->fail('Action test property is not initialized.');
-        }
-
-        return $action;
-    }
-
-    public function requireWidget(): Widget
-    {
-        if ($this->widget === null) {
-            $this->fail('Widget test property is not initialized.');
-        }
-
-        return $this->widget;
-    }
-
-    public function requireLoginWidget(): LoginWidget
-    {
-        $widget = $this->requireWidget();
-        Assert::assertInstanceOf(LoginWidget::class, $widget);
-
-        return $widget;
-    }
-
     public static function requireCreateUserPage(): CreateUser
     {
         $createUserPage = self::$createUserPage;
@@ -447,7 +367,7 @@ abstract class TestCase extends XotBaseTestCase
     {
         if (! in_array(
             SoftDeletes::class,
-            \class_uses_recursive(User::class),
+            class_uses_recursive(User::class),
             true
         )) {
             Assert::markTestSkipped($reason !== '' ? $reason : 'User model does not use SoftDeletes.');
@@ -496,15 +416,6 @@ abstract class TestCase extends XotBaseTestCase
         ], $attributes));
 
         return $user;
-    }
-
-    public function createMockSocialiteUser(?string $name, ?string $email): \Laravel\Socialite\Contracts\User
-    {
-        $mock = $this->createUnitMock(\Laravel\Socialite\Contracts\User::class);
-        $mock->method('getName')->willReturn($name);
-        $mock->method('getEmail')->willReturn($email);
-
-        return $mock;
     }
 
     /**
@@ -585,28 +496,6 @@ abstract class TestCase extends XotBaseTestCase
             ->exists();
     }
 
-    /**
-     * @param  array<string, mixed>  $data
-     */
-    public function assertDatabaseHasRow(string $table, array $data, ?string $connection = 'user'): void
-    {
-        $this->assertDatabaseHas($table, $data, $connection);
-    }
-
-    /**
-     * @param  array<string, mixed>  $data
-     */
-    public function assertDatabaseMissingRow(string $table, array $data, ?string $connection = 'user'): void
-    {
-        $query = DB::connection($connection)->table($table);
-
-        foreach ($data as $column => $value) {
-            $query->where((string) $column, $value);
-        }
-
-        Assert::assertFalse($query->exists());
-    }
-
     public static function requireFreshUser(User $user): User
     {
         $fresh = $user->fresh();
@@ -638,7 +527,7 @@ abstract class TestCase extends XotBaseTestCase
     public static function teamUsesSoftDeletes(): bool
     {
         /** @var array<class-string, class-string> $traits */
-        $traits = \class_uses_recursive(Team::class);
+        $traits = class_uses_recursive(Team::class);
 
         return in_array(
             SoftDeletes::class,
@@ -667,6 +556,114 @@ abstract class TestCase extends XotBaseTestCase
     }
 
     /**
+     * Su MariaDB (CI e sviluppo) lo schema del database `*_test` non viene costruito da
+     * `xot:build-test-sqlite`, che popola solo lo SQLite condiviso: senza questo passo i test
+     * che girano prima del primo `Tests\TestCase` (che lancia `migrate`) muoiono con
+     * "Table 'fixcity_user_test.users' doesn't exist". `migrate` e' additivo (mai `fresh`)
+     * e la `TestDatabaseGuard` garantisce che ogni connessione punti a un database `_test`.
+     * Va fatto prima di aprire le transazioni: in MySQL ogni DDL fa commit implicito.
+     *
+     * Nessun tipo di ritorno nativo: il metodo del trait non lo dichiara.
+     *
+     * @return void
+     */
+    public function beginDatabaseTransaction()
+    {
+        if (! static::$userSchemaMigrated) {
+            static::$userSchemaMigrated = true;
+
+            if (config('database.default') !== 'sqlite') {
+                $this->app?->make(Kernel::class)
+                    ->call('migrate');
+            }
+        }
+
+        $this->openDatabaseTransactions();
+    }
+
+    public function setupFilamentAdminPanel(): void
+    {
+        try {
+            $panel = Filament::getPanel('user::admin');
+        } catch (Throwable) {
+            $panelProvider = new AdminPanelProvider($this->app);
+            $panel = $panelProvider->panel(Panel::make());
+            Filament::registerPanel($panel);
+        }
+
+        Filament::setCurrentPanel($panel);
+    }
+
+    public function requireAction(): Action
+    {
+        $action = $this->action;
+        if ($action === null) {
+            $this->fail('Action test property is not initialized.');
+        }
+
+        return $action;
+    }
+
+    public function requireWidget(): Widget
+    {
+        if ($this->widget === null) {
+            $this->fail('Widget test property is not initialized.');
+        }
+
+        return $this->widget;
+    }
+
+    public function requireLoginWidget(): LoginWidget
+    {
+        $widget = $this->requireWidget();
+        Assert::assertInstanceOf(LoginWidget::class, $widget);
+
+        return $widget;
+    }
+
+    public function createMockSocialiteUser(?string $name, ?string $email): \Laravel\Socialite\Contracts\User
+    {
+        $mock = $this->createUnitMock(\Laravel\Socialite\Contracts\User::class);
+        $mock->method('getName')->willReturn($name);
+        $mock->method('getEmail')->willReturn($email);
+
+        return $mock;
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    public function assertDatabaseHasRow(string $table, array $data, ?string $connection = 'user'): void
+    {
+        $this->assertDatabaseHas($table, $data, $connection);
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    public function assertDatabaseMissingRow(string $table, array $data, ?string $connection = 'user'): void
+    {
+        $query = DB::connection($connection)->table($table);
+
+        foreach ($data as $column => $value) {
+            $query->where((string) $column, $value);
+        }
+
+        Assert::assertFalse($query->exists());
+    }
+
+    /**
+     * @return array<int, class-string<ServiceProvider>>
+     */
+    protected function getPackageProviders(Application $app): array
+    {
+        return [
+            ...parent::getPackageProviders($app),
+            UserServiceProvider::class,
+        ];
+    }
+
+    /**
      * Una transazione di test per ogni ISTANZA di connessione, non per ogni nome.
      *
      * `TenantServiceProvider::aliasModuleConnectionsToDefault()` risolve le connessioni di modulo senza database proprio (`fixcity`,
@@ -675,6 +672,9 @@ abstract class TestCase extends XotBaseTestCase
      * non eseguiva piu' i callback "dopo il commit" (observer `ShouldHandleEventsAfterCommit`, eventi `ShouldDispatchAfterCommit`).
      * Effetto in CI su MariaDB: nessuna notifica di approvazione, scarto o chiusura (TicketLifecycleNotificationTest, area personale).
      * Lo skip del manager conta i nomi restituiti qui, quindi ogni nome deve corrispondere a una sola transazione aperta.
+     *
+     * I nomi senza configurazione si saltano: la lista e' condivisa tra i progetti del monorepo e `fixcity` esiste solo
+     * dove il modulo Fixcity e' attivo; altrove `connection('fixcity')` lanciava «not configured» e nessun test partiva.
      *
      * @return list<string>
      */
@@ -685,11 +685,6 @@ abstract class TestCase extends XotBaseTestCase
             return $this->connectionsToTransact;
         }
 
-<<<<<<< .merge_file_WA3JoX
-        $names = [];
-        $seen = [];
-        foreach ($this->connectionsToTransact as $name) {
-=======
         /** @var array<string, mixed> $configured */
         $configured = config('database.connections', []);
 
@@ -704,7 +699,6 @@ abstract class TestCase extends XotBaseTestCase
                 continue;
             }
 
->>>>>>> .merge_file_RcvmXm
             $id = spl_object_id($database->connection($name));
             if (isset($seen[$id])) {
                 continue;

@@ -61,6 +61,12 @@ return [
             'helper_text' => '',
             'description' => '',
         ],
+        'resetFilters' => [
+            'label' => 'Reset filters',
+            'tooltip' => '',
+            'helper_text' => '',
+            'description' => '',
+        ],
     ],
     'statuses' => [
         'granted' => 'Concesso',
@@ -73,6 +79,10 @@ return [
         'deny' => 'Nega',
         'withdraw' => 'Revoca',
         'renew' => 'Rinnova',
+        'logout' => [
+            'tooltip' => '',
+            'icon' => 'logout',
+        ],
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',

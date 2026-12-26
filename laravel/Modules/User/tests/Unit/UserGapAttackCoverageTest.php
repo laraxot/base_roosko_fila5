@@ -6,10 +6,11 @@ namespace Modules\User\Tests\Unit;
 
 use Illuminate\Auth\Events\Logout;
 use Illuminate\Auth\Events\OtherDeviceLogout;
-use Illuminate\Contracts\Auth\Authenticatable;
+use Illuminate\Auth\GenericUser;
 use Illuminate\Support\Facades\Hash;
 use Laravel\Socialite\Contracts\User as SocialiteUserContract;
 use Mockery\MockInterface;
+use Modules\User\Actions\GetCurrentDeviceAction;
 use Modules\User\Actions\Socialite\RetrieveSocialiteUserAction;
 use Modules\User\Filament\Clusters\Passport\Resources\OauthDeviceCodeResource;
 use Modules\User\Filament\Resources\OauthAccessTokenResource;
@@ -25,7 +26,7 @@ use Modules\User\Listeners\OtherDeviceLogoutListener;
 use Modules\User\Models\BaseUser;
 use Modules\User\Tests\Fixtures\UserGapBaseUserProbe;
 use Modules\User\Tests\TestCase;
-use Modules\Xot\Contracts\UserContract;
+use Modules\Xot\Http\Middleware\EnsureMultiFactorChallengePassedMiddleware;
 use PHPUnit\Framework\Assert;
 
 uses(TestCase::class)->group('no-user-db');
@@ -42,36 +43,12 @@ describe('User gap attack — highest miss files', function (): void {
             OauthRefreshTokenResource::class,
             OauthAuthCodeResource::class,
         ] as $class) {
-            if (! class_exists($class)) {
-                continue;
-            }
-            try {
-                Assert::assertNotNull($class::getModel());
-            } catch (\Throwable) {
-            }
-            foreach (['getPages', 'getFormSchema', 'getRelations', 'getWidgets'] as $method) {
-                if (! method_exists($class, $method)) {
-                    continue;
-                }
-                try {
-                    $class::$method();
-                } catch (\Throwable) {
-                }
-            }
-            $ref = new \ReflectionClass($class);
-            foreach ($ref->getMethods(\ReflectionMethod::IS_PUBLIC | \ReflectionMethod::IS_STATIC) as $method) {
-                if ($method->getDeclaringClass()->getName() !== $class) {
-                    continue;
-                }
-                if ($method->getNumberOfRequiredParameters() > 1) {
-                    continue;
-                }
-                try {
-                    $method->invoke($method->isStatic() ? null : $ref->newInstanceWithoutConstructor(), ...array_fill(0, $method->getNumberOfRequiredParameters(), null));
-                } catch (\Throwable) {
-                }
-            }
-            Assert::assertTrue(class_exists($class));
+            Assert::assertTrue(class_exists($class::getModel()));
+            Assert::assertArrayHasKey('index', $class::getPages());
+            Assert::assertArrayHasKey('view', $class::getPages());
+            Assert::assertSame([], (new $class)->getFormSchema());
+            Assert::assertSame([], $class::getRelations());
+            Assert::assertSame([], $class::getWidgets());
         }
     });
 
@@ -136,42 +113,22 @@ describe('User gap attack — highest miss files', function (): void {
         }
     });
 
-    test('Listeners Logout e Socialite Retrieve', function (): void {
-        /** @var UserContract&MockInterface $user */
-        $user = \Mockery::mock(UserContract::class);
-        TestCase::mockeryExpect($user->shouldReceive('getAuthIdentifier'))->andReturn(1);
+    test('solo il logout locale cancella la verifica MFA della sessione corrente', function (): void {
+        $user = new GenericUser(['id' => 1]);
+        $device = \Mockery::mock(GetCurrentDeviceAction::class);
+        TestCase::mockeryExpect($device->shouldReceive('execute'))->once()->andThrow(new \RuntimeException('Device unavailable'));
+        app()->instance(GetCurrentDeviceAction::class, $device);
+        $key = EnsureMultiFactorChallengePassedMiddleware::SESSION_KEY;
+        session()->put($key, 'verified');
 
-        foreach ([LogoutListener::class, OtherDeviceLogoutListener::class] as $class) {
-            if (! class_exists($class)) {
-                continue;
-            }
-            try {
-                $listener = app($class);
-            } catch (\Throwable) {
-                try {
-                    $listener = (new \ReflectionClass($class))->newInstanceWithoutConstructor();
-                } catch (\Throwable) {
-                    continue;
-                }
-            }
+        app(OtherDeviceLogoutListener::class)->handle(new OtherDeviceLogout('web', $user));
+        Assert::assertSame('verified', session()->get($key));
 
-            $eventClass = $class === OtherDeviceLogoutListener::class
-                ? OtherDeviceLogout::class
-                : Logout::class;
-            /** @var Authenticatable&MockInterface $authUser */
-            $authUser = \Mockery::mock(Authenticatable::class);
-            TestCase::mockeryExpect($authUser->shouldReceive('getAuthIdentifier'))->andReturn(1);
-            $event = new $eventClass('web', $authUser);
+        app(LogoutListener::class)->handle(new Logout('web', $user));
+        Assert::assertFalse(session()->has($key));
+    });
 
-            try {
-                if (method_exists($listener, 'handle')) {
-                    $listener->handle($event);
-                }
-            } catch (\Throwable) {
-            }
-            Assert::assertInstanceOf($class, $listener);
-        }
-
+    test('Socialite Retrieve', function (): void {
         if (class_exists(RetrieveSocialiteUserAction::class)) {
             try {
                 $action = app(RetrieveSocialiteUserAction::class);

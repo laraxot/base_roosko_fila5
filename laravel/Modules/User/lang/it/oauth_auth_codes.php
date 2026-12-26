@@ -21,23 +21,23 @@ return [
         ],
     ],
     'fields' => [
-        'id' => [
-            'label' => 'ID',
-        ],
         'user_id' => [
             'label' => 'Utente',
         ],
         'client_id' => [
             'label' => 'Client ID',
         ],
-        'scopes' => [
-            'label' => 'Ambiti',
-        ],
         'revoked' => [
             'label' => 'Revocato',
         ],
         'expires_at' => [
             'label' => 'Scade il',
+        ],
+        'scopes' => [
+            'label' => 'Ambiti',
+        ],
+        'id' => [
+            'label' => 'ID',
         ],
         'created_at' => [
             'label' => 'Creato il',

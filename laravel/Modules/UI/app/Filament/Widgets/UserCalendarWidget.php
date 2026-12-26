@@ -16,9 +16,6 @@ class UserCalendarWidget extends XotBaseSchemaWidget
 {
     public string $type;
 
-    /** @var view-string */
-    protected string $view;
-
     public function __construct()
     {
         /** @var view-string $view */
@@ -90,8 +87,8 @@ class UserCalendarWidget extends XotBaseSchemaWidget
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
     /**
-     * @param array<string, mixed>|null $view
-     * @param array<string, mixed>|null $resource
+     * @param  array<string, mixed>|null  $view
+     * @param  array<string, mixed>|null  $resource
      */
     public function onDateSelect(string $start, ?string $end, bool $allDay, ?array $view, ?array $resource): void
     {

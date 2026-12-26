@@ -7,7 +7,7 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
-updated: 2026-08-24
+updated: 2026-11-23
 ---
 
 # telegram — Consolidated Documentation
@@ -27,14 +27,15 @@ Consolidated from **13** individual files.
 - [Telegram/WhatsApp provider action interface compliance fix](#telegram-whatsapp-provider-interface-compliance-fix)
 - [https://dev.to/millykhamroev/laravel-package-to-integrate-telegram-bot-api-3l6e](#telegram)
 - [Implementazione Canale Telegram](#telegram_channel)
-- [<<<<<<< HEAD](#telegram_integration)
+- [telegram integration](#telegram_integration)
+- [Telegram Integration](#telegram_integration)
 - [Standard per Invio Messaggi Telegram nel Modulo Notify](#telegram_sending_standard)
 
 ---
 
 ## telegram-channel-1
 
-*Consolidated from: `telegram-channel.md`*
+*Consolidated from: `telegram-channel-2.md`*
 
 
 ## 1. Struttura Base
@@ -579,10 +580,10 @@ related:
   - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
-  - "./absolute-completion-100.md"
-  - "./acronym-naming-conventions.md"
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions-2.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./action-plan-immediate.md"
 ---
 
@@ -1031,7 +1032,7 @@ class TelegramTest extends TestCase
 
 ## telegram-channel
 
-*Consolidated from: `telegram-channel.md`*
+*Consolidated from: `telegram-channel-2.md`*
 
 
 ## 1. Struttura Base
@@ -1477,7 +1478,7 @@ class TelegramTest extends TestCase
 
 ## telegram-integration-1
 
-*Consolidated from: `telegram-integration.md`*
+*Consolidated from: `telegram-integration-2.md`*
 
 
 Questo documento descrive l'architettura e l'implementazione dell'integrazione Telegram nel progetto <nome progetto>, seguendo gli stessi pattern di design utilizzati per SMS, Email e WhatsApp.
@@ -1674,10 +1675,10 @@ related:
   - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
-  - "./absolute-completion-100.md"
-  - "./acronym-naming-conventions.md"
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions-2.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./action-plan-immediate.md"
 ---
 
@@ -1862,7 +1863,7 @@ TELEGRAM_PARSE_MODE=HTML
 
 ## telegram-integration
 
-*Consolidated from: `telegram-integration.md`*
+*Consolidated from: `telegram-integration-2.md`*
 
 
 Questo documento descrive l'architettura e l'implementazione dell'integrazione Telegram nel progetto , seguendo gli stessi pattern di design utilizzati per SMS, Email e WhatsApp.
@@ -2060,10 +2061,10 @@ related:
   - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
-  - "./absolute-completion-100.md"
-  - "./acronym-naming-conventions.md"
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions-2.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./action-plan-immediate.md"
 ---
 
@@ -2282,7 +2283,7 @@ $action->onQueue('telegram')->execute($data);
 
 ## telegram-sending-standard
 
-*Consolidated from: `telegram-sending-standard.md`*
+*Consolidated from: `telegram-sending-standard-2.md`*
 
 
 ## Introduzione
@@ -2610,7 +2611,7 @@ Twilio test.
 
 ## Related docs
 
-- `Modules/Notify/docs/telegram_provider_architecture.md` and
+- `Modules/Notify/docs/telegram-provider-architecture-2.md` and
   `Modules/Notify/docs/whatsapp-provider-architecture.md` describe an
   aspirational/example architecture (e.g. `SendBotTelegramAction`,
   `SendApiTelegramAction`) that does not match the actual driver class names
@@ -2630,6 +2631,7 @@ Twilio test.
 https://medium.com/modulr/send-telegram-notifications-with-laravel-9-342cc87b406
 
 
+
 Add telegram service into config/service.php file.
 
 # config/services.php
@@ -2646,7 +2648,7 @@ https://abstractentropy.com/laravel-notifications-telegram-bot/
 
 ## telegram_channel
 
-*Consolidated from: `telegram_channel.md`*
+*Consolidated from: `telegram-channel-2.md`*
 
 
 ## 1. Struttura Base
@@ -3092,7 +3094,7 @@ class TelegramTest extends TestCase
 
 ## telegram_integration
 
-*Consolidated from: `telegram_integration.md`*
+*Consolidated from: `telegram-integration-2.md`*
 
 # Integrazione Telegram
 
@@ -3274,7 +3276,7 @@ TELEGRAM_PARSE_MODE=HTML
 
 ## telegram_sending_standard
 
-*Consolidated from: `telegram_sending_standard.md`*
+*Consolidated from: `telegram-sending-standard-2.md`*
 
 
 ## Introduzione

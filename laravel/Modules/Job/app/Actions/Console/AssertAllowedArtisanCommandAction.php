@@ -7,6 +7,9 @@ namespace Modules\Job\Actions\Console;
 use InvalidArgumentException;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Rifiuta ogni comando Artisan che non sia identico a una voce dell'allowlist.
+ */
 final class AssertAllowedArtisanCommandAction
 {
     use QueueableAction;

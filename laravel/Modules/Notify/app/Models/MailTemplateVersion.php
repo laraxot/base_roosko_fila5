@@ -67,9 +67,10 @@ use Spatie\MediaLibrary\MediaCollections\Models\Collections\MediaCollection;
 class MailTemplateVersion extends BaseModel
 {
     use MailTemplateVersionRelations;
+
+    // La tabella ha deleted_at/deleted_by: una versione cancellata resta nello storico ed e' ripristinabile
     use SoftDeletes;
     use Updater;
-
 
     protected $connection = 'notify';
 

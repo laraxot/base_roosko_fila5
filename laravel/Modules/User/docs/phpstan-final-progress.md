@@ -68,7 +68,9 @@ Da identificare e correggere sistematicamente.
 
 - [PHPStan Errors Philosophy](./phpstan-errors-philosophy.md)
 - [PHPStan Furious Debate](./phpstan-furious-debate-2025.md)
-- [Filament 4 Actions Namespace](./filament-4-actions-namespace.md)
+- [Filament 4 Actions Namespace](wiki/reference/raccolta-interfaccia.md#filament-4-actions-namespace-e746b14a6f)
 - [OAuth Resources Corrections](./phpstan-corrections-oauth-resources.md)
 
 ---
+
+*Ultimo aggiornamento: 2025-01-22*

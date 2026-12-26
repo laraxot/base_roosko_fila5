@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Modules\User\Filament\Resources;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Laravel\Passport\Client;
 use Laravel\Passport\Passport;
+use Modules\User\Actions\Passport\ScopeOauthClientsToViewerAction;
 use Modules\User\Filament\Resources\ClientResource\Pages\CreateClient;
 use Modules\User\Filament\Resources\ClientResource\Pages\EditClient;
 use Modules\User\Filament\Resources\ClientResource\Pages\ListClients;
@@ -44,9 +46,10 @@ class ClientResource extends XotBaseResource
     {
         return [
             'index' => ListClients::route('/'),
+            // 'create' prima di '/{record}': altrimenti /create viene letto come id di un record (404).
+            'create' => CreateClient::route('/create'),
             'view' => ViewClient::route('/{record}'),
             'edit' => EditClient::route('/{record}/edit'),
-            'create' => CreateClient::route('/create'),
         ];
     }
 
@@ -66,5 +69,18 @@ class ClientResource extends XotBaseResource
     protected static function getResourceFormComponents(): array
     {
         return [];
+    }
+
+    /**
+     * Il pannello del modulo non ha tenancy e il ruolo admin bypassa le
+     * policy: senza questa restrizione la lista mostrava le righe di ogni
+     * gestore (laraxot/module_quaeris_fila5#163, #72, REQ-17).
+     *
+     * @return Builder<Model>
+     */
+    #[\Override]
+    public static function getEloquentQuery(): Builder
+    {
+        return app(ScopeOauthClientsToViewerAction::class)->execute(parent::getEloquentQuery());
     }
 }

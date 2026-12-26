@@ -7,6 +7,10 @@ namespace Modules\Xot\Actions\Filament\Actions;
 use Filament\Actions\Action;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Bottone Filament per l'export XLS. È visibile, ma l'azione non è implementata: al click lancia
+ * `LogicException`.
+ */
 class ExportButton
 {
     use QueueableAction;

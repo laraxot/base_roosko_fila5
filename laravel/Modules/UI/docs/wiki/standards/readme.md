@@ -126,7 +126,6 @@ class XotBaseStatsOverview extends Widget
 - Errori JavaScript
 - Tempi di caricamento
 ## Collegamenti tra versioni di README.md
-<<<<<<< .merge_file_iwuYvI
 * [README.md](bashscripts/docs/readme.md)
 * [README.md](bashscripts/docs/it/readme.md)
 * [README.md](docs/laravel-app/phpstan/readme.md)
@@ -203,7 +202,7 @@ class XotBaseStatsOverview extends Widget
 * [README.md](../../../cms/docs/components/readme.md)
 * [README.md](../../../../themes/two/docs/readme.md)
 * [README.md](../../../../themes/one/docs/readme.md)
-=======
+
 * [README.md](bashscripts/docs/README.md)
 * [README.md](bashscripts/docs/it/README.md)
 * [README.md](docs/laravel-app/phpstan/README.md)
@@ -280,7 +279,6 @@ class XotBaseStatsOverview extends Widget
 * [README.md](../../../cms/docs/components/README.md)
 * [README.md](../../../../themes/two/docs/README.md)
 * [README.md](../../../../themes/one/docs/README.md)
->>>>>>> .merge_file_5yeJ2T
 [![Module](https://img.shields.io/badge/Module-Standard UI-8B0000.svg)]()
 [![Laravel](https://img.shields.io/badge/Laravel-13-red?style=for-the-badge)](https://laravel.com/)](https://laravel.com/)
 [![Filament](https://img.shields.io/badge/Filament-5-ffab00?style=for-the-badge)](https://filamentphp.com/)](https://filamentphp.com/)

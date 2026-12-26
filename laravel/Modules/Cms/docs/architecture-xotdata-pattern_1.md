@@ -161,7 +161,7 @@ function createTestUser(array $attributes = []): UserContract
 
 ### **Pattern XotData**
 - [docs/xotdata-architecture-critical-error-fix.md](../../../docs/xotdata-architecture-critical-error-fix.md)
-- [laravel/Modules/Xot/docs/architecture-violations-and-fixes.md](../../Xot/docs/architecture-violations-and-fixes.md)
+- [laravel/Modules/Xot/docs/architecture-violations-and-fixes.md](../../Xot/docs/wiki/reference/raccolta-architettura.md#architecture-violations-and-fixes-e4e01d4eb6)
 
 ### **Struttura Testing**
 - [laravel/Modules/User/tests/Feature/Filament/Widgets/LoginWidgetTest.php](../../User/tests/Feature/Filament/Widgets/LoginWidgetTest.php)

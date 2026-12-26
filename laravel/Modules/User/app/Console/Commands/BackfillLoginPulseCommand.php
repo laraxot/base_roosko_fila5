@@ -7,6 +7,7 @@ namespace Modules\User\Console\Commands;
 use Carbon\CarbonImmutable;
 use Illuminate\Console\Command;
 use Illuminate\Database\ConnectionInterface;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Laravel\Pulse\Contracts\Storage;
@@ -24,9 +25,13 @@ final class BackfillLoginPulseCommand extends Command
     protected $description = 'Ricostruisce la metrica user_login di Pulse da authentication_logs';
 
     private const string TYPE = 'user_login';
+
     private const string METRIC_KEY = 'all';
+
     private const string SOURCE_CONNECTION = 'user';
+
     private const string SOURCE_TABLE = 'authentication_logs';
+
     private const array PERIODS = [60 => '1 ora', 360 => '6 ore', 1440 => '24 ore', 10080 => '7 giorni'];
 
     public function handle(Storage $storage): int
@@ -36,11 +41,13 @@ final class BackfillLoginPulseCommand extends Command
 
         if ($days === false || $days < 1 || $chunk === false || $chunk < 1 || $chunk > 1000) {
             $this->error('Parametri non validi: --days >= 1 e --chunk tra 1 e 1000.');
+
             return self::FAILURE;
         }
 
         if (config('pulse.storage.driver') !== 'database') {
             $this->error('Richiesto PULSE_STORAGE_DRIVER=database.');
+
             return self::FAILURE;
         }
 
@@ -55,8 +62,12 @@ final class BackfillLoginPulseCommand extends Command
             : (is_string($defaultConnection) ? $defaultConnection : 'mysql');
         $pulseDb = DB::connection($pulseConnection);
 
-        // authentication_logs.login_at è assunto in UTC: adeguare se usa un altro fuso.
-        $now = CarbonImmutable::now('UTC');
+        // authentication_logs.login_at e' naive nel fuso applicativo, come
+        // lo scrive `now()`: assumerlo UTC spostava gli aggregati Pulse di
+        // una o due ore rispetto alla storia letta dal registro (quarto
+        // giro, module_quaeris_fila5#165). I confini di query restano nella
+        // scala della colonna; il timestamp Pulse e' l'istante vero.
+        $now = CarbonImmutable::now();
         $requestedSince = $now->subDays($days);
         $effectiveSince = $requestedSince->greaterThan($now->subDays(7))
             ? $requestedSince : $now->subDays(7);
@@ -86,8 +97,8 @@ final class BackfillLoginPulseCommand extends Command
                 ['Metrica', self::TYPE],
                 ['Chiave', self::METRIC_KEY],
                 ['Giorni richiesti', (string) $days],
-                ['Da (UTC)', $effectiveSince->toDateTimeString()],
-                ['A (UTC)', $now->toDateTimeString()],
+                ['Da (fuso applicativo)', $effectiveSince->toDateTimeString()],
+                ['A (fuso applicativo)', $now->toDateTimeString()],
                 ['Login nel periodo richiesto', (string) $requestedCount],
                 ['Login importabili (massimo 7 giorni)', (string) $eligibleCount],
             ]);
@@ -100,17 +111,20 @@ final class BackfillLoginPulseCommand extends Command
 
             if ($this->option('dry-run')) {
                 $this->info('Dry-run completato: nessuna modifica.');
+
                 return self::SUCCESS;
             }
 
             if (! $this->option('force') && ! $this->confirm('Ricostruire la metrica user_login?', false)) {
                 $this->warn('Operazione annullata.');
+
                 return self::SUCCESS;
             }
 
             $lock = Cache::lock('user:pulse-backfill-logins', 3600);
             if (! $lock->get()) {
                 $this->error('Un altro backfill è già in esecuzione.');
+
                 return self::FAILURE;
             }
 
@@ -121,8 +135,9 @@ final class BackfillLoginPulseCommand extends Command
                 $pulseDb->transaction(function () use ($storage, $query, $chunk, &$processed): void {
                     $storage->purge([self::TYPE]);
 
-                    $query()->chunkById($chunk, function ($logs) use ($storage, &$processed): void {
-                        $entries = new \Illuminate\Support\Collection();
+                    /** @param Collection<int, \stdClass> $logs righe di `authentication_logs` del blocco */
+                    $query()->chunkById($chunk, function (Collection $logs) use ($storage, &$processed): void {
+                        $entries = new Collection;
 
                         foreach ($logs as $log) {
                             $loginAt = $log->login_at ?? null;
@@ -131,7 +146,7 @@ final class BackfillLoginPulseCommand extends Command
                                 continue;
                             }
 
-                            $timestamp = CarbonImmutable::parse($loginAt, 'UTC')->getTimestamp();
+                            $timestamp = CarbonImmutable::parse($loginAt)->getTimestamp();
                             $entries->push(
                                 (new Entry($timestamp, self::TYPE, self::METRIC_KEY))
                                     ->count()
@@ -163,6 +178,7 @@ final class BackfillLoginPulseCommand extends Command
             if ($this->output->isVerbose()) {
                 $this->line($e->getTraceAsString());
             }
+
             return self::FAILURE;
         }
     }

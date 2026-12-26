@@ -7,26 +7,32 @@ return [
         'phone' => [
             'helper_text' => '',
             'tooltip' => '',
+            'label' => 'Telefono',
         ],
         'mobile' => [
             'helper_text' => '',
             'tooltip' => '',
+            'label' => 'Cellulare',
         ],
         'email' => [
             'helper_text' => '',
             'tooltip' => '',
+            'label' => 'Email',
         ],
         'pec' => [
             'helper_text' => '',
             'tooltip' => '',
+            'label' => 'PEC',
         ],
         'whatsapp' => [
             'helper_text' => '',
             'tooltip' => '',
+            'label' => 'WhatsApp',
         ],
         'fax' => [
             'helper_text' => '',
             'tooltip' => '',
+            'label' => 'Fax',
         ],
         'notes' => [
             'tooltip' => '',

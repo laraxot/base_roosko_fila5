@@ -7,12 +7,14 @@ declare(strict_types=1);
 
 namespace Modules\User\Models;
 
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
 use Modules\User\Models\Traits\RoleRelationsTrait;
 use Modules\Xot\Contracts\ProfileContract;
 use Modules\Xot\Contracts\UserContract;
@@ -36,10 +38,10 @@ use Webmozart\Assert\Assert;
  * @property Carbon|null $updated_at
  * @property string|null $updated_by
  * @property string|null $created_by
- * @property Collection<int, Permission> $permissions
+ * @property EloquentCollection<int, Permission> $permissions
  * @property int|null $permissions_count
  * @property Team|null $team
- * @property Collection<int, Model&UserContract> $users
+ * @property EloquentCollection<int, Model&UserContract> $users
  * @property int|null $users_count
  * @property PermissionRole|null $pivot
  *
@@ -99,6 +101,38 @@ class Role extends SpatieRole
      */
     public const string SUPER_ADMIN = 'super-admin';
 
+    /**
+     * Ruolo di chi ha spento il proprio super-admin: `toggleSuperAdmin()`
+     * lo inverte di nuovo in `super-admin`, quindi assegnarlo equivale ad
+     * assegnare `super-admin` (laraxot/module_quaeris_fila5#104).
+     */
+    public const string NEGATE_SUPER_ADMIN = 'negate-super-admin';
+
+    /** I due nomi che valgono super-admin, acceso o spento. */
+    public const array SUPER_ADMIN_NAMES = [self::SUPER_ADMIN, self::NEGATE_SUPER_ADMIN];
+
+    /**
+     * Si controlla qui e non in un listener: quello di spatie su `deleting` stacca utenti e
+     * permessi prima di ogni listener registrato dal model.
+     *
+     * @param  array{touch?: bool|null}  $options
+     */
+    #[\Override]
+    public function save(array $options = []): bool
+    {
+        $this->denyForeignSuperAdminChange(Auth::user());
+
+        return parent::save($options);
+    }
+
+    #[\Override]
+    public function delete(): ?bool
+    {
+        $this->denyForeignSuperAdminChange(Auth::user());
+
+        return parent::delete();
+    }
+
     public function getTable(): string
     {
         Assert::string($table = config('permission.table_names.roles'));
@@ -115,6 +149,20 @@ class Role extends SpatieRole
         return $actor instanceof UserContract && $actor->hasRole(self::SUPER_ADMIN);
     }
 
+    /**
+     * Chi puo' cambiare i ruoli di un utente dal pannello: chi amministra gli
+     * utenti (`admin`, `user::admin`, vedi `BaseUserPolicy::ADMIN_ROLES`) e il
+     * super-admin. Un admin di modulo o di gestore (`quaeris::admin`) no: senza
+     * questa regola il form utente gli lasciava assegnare ruoli a se stesso,
+     * super-admin compreso, aggirando `mayAssignSuperAdmin`
+     * (laraxot/module_quaeris_fila5#104).
+     */
+    public static function mayManageRoles(?Authenticatable $actor): bool
+    {
+        return $actor instanceof UserContract
+            && $actor->hasRole([self::SUPER_ADMIN, 'admin', 'user::admin']);
+    }
+
     /** Human label of a role code; falls back to the code itself. */
     public static function displayName(string $name): string
     {
@@ -122,6 +170,24 @@ class Role extends SpatieRole
         $label = trans($key);
 
         return $label === $key ? $name : $label;
+    }
+
+    /**
+     * Rinominare un ruolo in `super-admin` vale quanto assegnarlo, e cancellare quello vero lo toglie
+     * a tutti. Senza operatore (seeder, console, code) passa.
+     *
+     * @throws AuthorizationException
+     */
+    private function denyForeignSuperAdminChange(?Authenticatable $actor): void
+    {
+        if (! $actor instanceof UserContract || $actor->hasRole(self::SUPER_ADMIN_NAMES)) {
+            return;
+        }
+
+        if (\in_array($this->getAttribute('name'), self::SUPER_ADMIN_NAMES, true)
+            || \in_array($this->getOriginal('name'), self::SUPER_ADMIN_NAMES, true)) {
+            throw new AuthorizationException;
+        }
     }
 
     /**
@@ -139,7 +205,10 @@ class Role extends SpatieRole
             return $query;
         }
 
-        return $query->where($query->qualifyColumn('name'), '!=', self::SUPER_ADMIN);
+        // Anche `negate-super-admin`: chi lo riceve puo' invertirlo in
+        // super-admin con toggleSuperAdmin(), quindi lasciarlo assegnabile
+        // aggirava mayAssignSuperAdmin da form utente e AttachRole (#104).
+        return $query->whereNotIn($query->qualifyColumn('name'), self::SUPER_ADMIN_NAMES);
     }
 
     /** @return array<string, string> */

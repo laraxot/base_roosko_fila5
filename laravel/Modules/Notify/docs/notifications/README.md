@@ -13,15 +13,9 @@ discussions:
 related:
   - ../README.md
   - ../wiki/index.md
-<<<<<<< .merge_file_cxoHnh
-  - readme.md
-  - ../integrations/readme.md
-  - ../templates/readme.md
-=======
   - README.md
   - ../integrations/README.md
   - ../templates/README.md
->>>>>>> .merge_file_lpPVOm
 ---
 # Notifiche
 

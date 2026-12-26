@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use Modules\Cms\Tests\TestCase;
+use Modules\Xot\Datas\XotData;
 use PHPUnit\Framework\Assert;
 use Safe\Exceptions\JsonException;
 
@@ -9,6 +11,8 @@ use function Safe\file_get_contents;
 use function Safe\glob;
 use function Safe\json_decode;
 use function Safe\json_encode;
+
+uses(TestCase::class);
 
 /*
  * Guardie DCP-101 sull'integrita' dei contenuti delle pagine di prova `/it/tests/<slug>` (pagina = JSON + blocchi del tema).
@@ -19,7 +23,7 @@ use function Safe\json_encode;
  *  (d) il manifest design-comuni-pages.txt e i JSON `tests.*` devono corrispondersi;
  *  (e) un blocco Blade cancellato o rinominato rompe il test, non la pagina.
  * Criterio di identita' (b): JSON decodificato, ordine delle chiavi degli oggetti ignorato, ordine delle liste e tipi rispettati.
- * Vedi Modules/Cms/docs/stories/dcp-101-guardie-json-asset-manifest.story.md.
+ * Vedi Modules/Cms/docs/stories/0018-dcp-101-guardie-json-asset-manifest.story.md.
  */
 
 function contentGuardRoot(): string
@@ -29,9 +33,9 @@ function contentGuardRoot(): string
 
 function contentGuardPublicTheme(): string
 {
-    $theme = function_exists('config') ? config('xot.pub_theme', 'Two') : 'Two';
-
-    return is_string($theme) && $theme !== '' ? $theme : 'Two';
+    // Il tema pubblico sta in XotData (xra.php del tenant). Prima si leggeva config('xot.pub_theme'),
+    // chiave che non esiste: si ripiegava sempre su "Two" e ogni vista pub_theme:: risultava mancante.
+    return XotData::make()->pub_theme;
 }
 
 /** @return list<string> */
@@ -88,7 +92,9 @@ function contentGuardTenantModulePairs(): array
         }
     }
 
-    return $pairs;
+    // Pest rifiuta un dataset vuoto: senza coppie (nessun modulo con copie delle pagine del tenant)
+    // resta una voce segnaposto che il test salta dichiarandolo.
+    return $pairs !== [] ? $pairs : ['no tenant/module page copies' => ['', '']];
 }
 
 /** @return array<array-key, mixed> */
@@ -210,6 +216,10 @@ dataset('page directories', contentGuardPageDirDataset(...));
 dataset('tenant and module page directories', contentGuardTenantModulePairs(...));
 
 it('finds the TechPlanner tenant and module page folders', function (): void {
+    if (! is_dir(contentGuardRoot().'/Modules/TechPlanner')) {
+        $this->markTestSkipped('Il modulo TechPlanner non e\' installato in questo progetto.');
+    }
+
     $dirs = contentGuardPageDirs();
 
     Assert::assertContains('config/local/techplanner/database/content/pages', $dirs);
@@ -237,6 +247,10 @@ it('has no two page JSON files with the same slug in the same folder', function 
 
 // (b) il tenant vince sul modulo: le copie devono restare identiche.
 it('keeps tests.*.json identical between tenant and module', function (string $tenantDir, string $moduleDir): void {
+    if ($tenantDir === '') {
+        $this->markTestSkipped('Nessun modulo di questo progetto ha copie delle pagine del tenant da confrontare.');
+    }
+
     $differences = [];
     foreach (contentGuardGlob(contentGuardRoot().'/'.$tenantDir.'/tests.*.json') as $file) {
         $name = basename($file);

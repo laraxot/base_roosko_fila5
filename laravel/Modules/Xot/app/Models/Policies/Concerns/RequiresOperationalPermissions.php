@@ -12,6 +12,12 @@ namespace Modules\Xot\Models\Policies\Concerns;
  * (ADR module-admin-role-policy-bypass): in un impianto di rifiuti l'operatore di piazzale, che ha
  * il ruolo del pannello per usare la pagina di scansione, poteva rettificare pesi ed eliminare
  * conferimenti. Il super-admin resta escluso dai controlli come sempre.
+ *
+ * Usato da `OperationalXotBasePolicy` (base per le policy dei moduli operativi, es. Roosko).
+ * Roosko lo usa in 33 policy: non va parcheggiato ne' cancellato.
+ *
+ * @see Modules/Xot/docs/xotbase-extension-rules.md perche' esiste (bypass `{modulo}::admin` in `XotBasePolicy::before()`)
+ * @see Modules/Xot/docs/digests/stories-log.md perche' non e' parcheggiato (censimento `trait.unused`)
  */
 trait RequiresOperationalPermissions
 {

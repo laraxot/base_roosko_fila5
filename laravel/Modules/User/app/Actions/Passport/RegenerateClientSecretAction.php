@@ -10,6 +10,10 @@ use Spatie\QueueableAction\QueueableAction;
 
 /**
  * RegenerateClientSecretAction: Rigenera il secret di un client OAuth2.
+ *
+ * @see docs/contracts/oauth-client-e-token.md
+ *
+ * @contract docs/contracts/oauth-client-e-token.md
  */
 class RegenerateClientSecretAction
 {
@@ -18,7 +22,8 @@ class RegenerateClientSecretAction
     public function __construct(
         private readonly OauthClient $oauthClientModel,
         private readonly Str $stringHelper,
-    ) {}
+    ) {
+    }
 
     /**
      * Rigenera il secret di un client OAuth2.

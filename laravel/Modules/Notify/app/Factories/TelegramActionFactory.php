@@ -5,53 +5,42 @@ declare(strict_types=1);
 namespace Modules\Notify\Factories;
 
 use Exception;
-use Illuminate\Support\Facades\Config;
-use Modules\Notify\Contracts\TelegramProviderActionInterface;
+use Modules\Notify\Contracts\TelegramProviderActionContract;
+use Modules\Notify\Enums\TelegramDriverEnum;
 use Webmozart\Assert\Assert;
 
 /**
- * Factory per la creazione di azioni Telegram.
+ * Risolve l'Action del driver Telegram da `TelegramDriverEnum::actionClass()` (unica mappa).
  *
- * Questa factory centralizza la logica di selezione del driver Telegram
- * e la creazione dell'azione corrispondente, seguendo il pattern Factory.
+ * Prima il nome classe era costruito per convenzione da `config('telegram.default')`: chiave
+ * sbagliata (il default sta in `notify.telegram.default`) e driver dell'enum senza Action.
+ *
+ * @see ../../docs/adr/0006-test-cluster-sends-synchronously-from-enums.md
+ * @see Modules/Xot/docs/adr/0046-contracts-suffix-contract-not-interface.md
  */
 final class TelegramActionFactory
 {
     /**
-     * Crea un'azione Telegram basata sul driver specificato o su quello predefinito.
-     * Utilizza una formula per calcolare il nome della classe dell'azione.
-     *
-     * @param  string|null  $driver  Driver Telegram da utilizzare (se null, viene utilizzato quello predefinito)
-     * @return TelegramProviderActionInterface Azione Telegram corrispondente al driver
-     *
-     * @throws Exception Se il driver specificato non è supportato o la classe non esiste
+     * @throws Exception driver fuori da TelegramDriverEnum
      */
-    public function create(?string $driver = null): TelegramProviderActionInterface
+    public function create(TelegramDriverEnum|string|null $driver = null): TelegramProviderActionContract
     {
-        $driver ??= Config::get('telegram.default', 'official');
+        $enum = match (true) {
+            $driver instanceof TelegramDriverEnum => $driver,
+            $driver === null => TelegramDriverEnum::getDefault(),
+            default => TelegramDriverEnum::tryFrom(strtolower($driver)),
+        };
 
-        // Normalizza il nome del driver (prima lettera maiuscola, il resto minuscolo)
-        $normalizedDriver = ucfirst(strtolower(is_string($driver) ? $driver : ''));
-
-        // Costruisci il nome completo della classe
-        $className = "\\Modules\\Notify\\Actions\\Telegram\\Send{$normalizedDriver}TelegramAction";
-
-        // Verifica se la classe esiste
-        if (! class_exists($className)) {
-            throw new Exception(
-                'Unsupported Telegram driver: '.
-                (is_string($driver) ? $driver : '').
-                    ". Class {$className} not found.",
-            );
+        if ($enum === null) {
+            throw new Exception(sprintf(
+                'Unsupported Telegram driver [%s]. Driver disponibili: %s.',
+                is_string($driver) ? $driver : '?',
+                implode(', ', array_column(TelegramDriverEnum::cases(), 'value')),
+            ));
         }
 
-        // Verifica se la classe implementa l'interfaccia richiesta
-        if (! is_subclass_of($className, TelegramProviderActionInterface::class)) {
-            throw new Exception("Class {$className} does not implement TelegramProviderActionInterface.");
-        }
-
-        $instance = app($className);
-        Assert::isInstanceOf($instance, TelegramProviderActionInterface::class);
+        $instance = app($enum->actionClass());
+        Assert::isInstanceOf($instance, TelegramProviderActionContract::class);
 
         return $instance;
     }

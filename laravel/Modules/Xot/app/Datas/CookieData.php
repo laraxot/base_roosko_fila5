@@ -26,7 +26,8 @@ final class CookieData extends Data
         public readonly int $durationDays = 365,
         public readonly string $policyUrl = '/cookie-policy',
         public readonly string $bannerStyle = 'bottom',
-    ) {}
+    ) {
+    }
 
     /**
      * Create a new instance of CookieData with default values.

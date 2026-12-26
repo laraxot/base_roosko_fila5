@@ -87,5 +87,5 @@ $optimizerChain->optimize($pathToImage);
 ## Collegamenti
 
 - [Torna a packages.md](../packages.md)
-- [Gestione Contenuti](content-management.md)
-- [SEO](seo.md)
+- [Gestione Contenuti](../wiki/reference/raccolta-funzionalita-parte-d.md#content-management-99f710c4b8)
+- [SEO](../wiki/reference/raccolta-funzionalita-parte-d.md#seo-8761a3ae58)

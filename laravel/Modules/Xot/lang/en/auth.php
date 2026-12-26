@@ -19,4 +19,7 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'multi_factor' => [
+        'challenge_required' => 'You turned on two-step verification: sign in again and enter the code from your authenticator app.',
+    ],
 ];

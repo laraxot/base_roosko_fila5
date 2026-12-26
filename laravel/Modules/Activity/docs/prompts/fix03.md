@@ -47,7 +47,7 @@ Se le variabili non sono impostate, usa i valori della connessione default (mysq
 
 - [fix01](fix01.txt)
 - [fix02](fix02.txt)
-- [testing-coverage-policy](../testing-coverage-policy.md)
+- [testing-coverage-policy](../wiki/reference/raccolta-verifiche-parte-c.md#testing-coverage-policy-cea5b8c103)
 
 ## Modelli Activity - $connection obbligatoria
 

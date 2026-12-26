@@ -7,6 +7,9 @@ namespace Modules\Xot\Actions\Module;
 use Illuminate\Support\Str;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Estrae il nome del modulo da un FQCN di modello, come il segmento tra `Modules\` e `\Models\`.
+ */
 class GetModuleNameByClassAction
 {
     use QueueableAction;

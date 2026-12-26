@@ -7,6 +7,9 @@ namespace Modules\Job\Actions\Command;
 use Spatie\QueueableAction\QueueableAction;
 use Symfony\Component\Console\Command\Command;
 
+/**
+ * Elenca gli argomenti dichiarati da un comando Artisan.
+ */
 class GetCommandArgumentsActions
 {
     use QueueableAction;

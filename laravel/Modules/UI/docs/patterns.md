@@ -8,11 +8,7 @@ tags: [architecture, patterns, decisions, anti-patterns, blade, filament, compon
 updated: "2026-07-28"
 related:
   - ./README.md
-<<<<<<< .merge_file_9trEIy
-  - ./INDEX.md
-=======
   - ./index.md
->>>>>>> .merge_file_8Sabfi
   - ./TROUBLESHOOTING.md
 ---
 
@@ -361,14 +357,12 @@ Quando aggiungi feature nuova a UI:
 ## 📖 Riferimenti Correlati
 
 - [README](./README.md) — Overview modulo
-<<<<<<< .merge_file_9trEIy
 - [INDEX](./INDEX.md) — Documentazione index completo
-=======
+
 - [INDEX](./index.md) — Documentazione index completo
->>>>>>> .merge_file_8Sabfi
 
 - [INDEX](./index.md) — Documentazione index completo
 
 - [TROUBLESHOOTING](troubleshooting.md) — Errori comuni e soluzioni
-- [architecture/component-registration](./architecture/component-registration.md) — Registrazione dettagliata
+- [architecture/component-registration](wiki/reference/raccolta-interfaccia.md#component-registration-1cce033f7f) — Registrazione dettagliata
 - [standards/ui-standards](./standards/ui-standards.md) — UI component standards

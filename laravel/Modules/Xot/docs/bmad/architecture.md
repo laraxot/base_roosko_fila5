@@ -98,13 +98,13 @@ Ogni risorsa concreta segue il pattern: `Resource.php` + `Pages/` + `Schemas/For
 ## Risorse File — pubbliche vs private
 
 - `public_path()` = `public_html/` (root repo), mai `laravel/public/`. Verificabile in `laravel/app/Application.php`.
-- Asset statici in `app/Resources/` (img, svg, sass, js, views). Il comando `AssetAction` copia asset in `public_html` in fase di boot (`app/Actions/Filament/...`).
+- Asset statici del modulo in `Modules/<Modulo>/public/` (ripiego storico: `resources/`). `Actions/File/AssetAction` **non copia nulla**: restituisce l'URL `assets/<modulo>/...`, servito dal symlink relativo `public_html/assets/<modulo>` → `../../laravel/Modules/<Modulo>/public` creato da `deploy.sh` / `php artisan xot:module-link` (temi: `xot:theme-link`). Vedi [public-html-symlink-assets](../wiki/concepts/public-html-symlink-assets.md).
 
 ## Shard architetturali
 
 | Shard | Stato | Link |
 |---|---|---|
-| Mappa inventario + confini | Active | [architecture/module-boundary.md](architecture/module-boundary.md) |
+| Mappa inventario + confini | Active | [architecture/module-boundary.md](../wiki/reference/raccolta-storie-e-requisiti.md#module-boundary-b02a929320) |
 | Filtro composito vs columnSpan | Decided | [architecture/composite-filter-column-span.md](architecture/composite-filter-column-span.md) |
 | Sync moduli CLI | Superseded | [architecture/sync-modules-cli.md](architecture/sync-modules-cli.md) |
 | Regola risorsa vs form | Active | [architectural-rule-resource-vs-form.md](architectural-rule-resource-vs-form.md) |

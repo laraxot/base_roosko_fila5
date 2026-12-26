@@ -61,6 +61,9 @@ return [
             'helper_text' => '',
             'description' => '',
         ],
+        'value' => [
+            'label' => 'value',
+        ],
     ],
     'actions' => [
         'import' => [
@@ -77,6 +80,7 @@ return [
         ],
         'create' => [
             'icon' => 'create',
+            'label' => 'create',
         ],
         'createAnother' => [
             'icon' => 'createAnother',
@@ -90,8 +94,11 @@ return [
         'view' => [
             'icon' => 'view',
         ],
-        'logout' => [
-            'icon' => 'logout',
+        'applyFilters' => [
+            'label' => 'applyFilters',
+        ],
+        'resetFilters' => [
+            'label' => 'resetFilters',
         ],
     ],
     'label' => 'Log',

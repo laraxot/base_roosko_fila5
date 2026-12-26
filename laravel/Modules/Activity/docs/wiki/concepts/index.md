@@ -26,7 +26,7 @@ qmd search "Activity concepts" --limit 5
 
 ## PHPStan / Testing
 
-- [phpstan-pest-discipline](phpstan-pest-discipline.md) — PHPStan Activity con test che restano Pest.
+- [phpstan-pest-discipline](../reference/raccolta-verifiche-parte-d.md#phpstan-pest-discipline-6fe2823c5f) — PHPStan Activity con test che restano Pest.
 - [testcase-hierarchy-architecture](testcase-hierarchy-architecture.md) — Activity TestCase estende XotBaseTestCase; nessun Nwidart BaseTestCase nella v13 installata.
 
 ## See Also
@@ -43,4 +43,4 @@ qmd search "Activity concepts" --limit 5
 
 ## Aggiunti 2026-08-24 (da .txt)
 
-- [jpgraph-guide.md](jpgraph-guide.md) — guida JpGraph 4.4.2 (charts server-side)
+- [jpgraph-guide.md](../reference/raccolta-conoscenza-parte-a.md#jpgraph-guide-40fec0fb77) — guida JpGraph 4.4.2 (charts server-side)

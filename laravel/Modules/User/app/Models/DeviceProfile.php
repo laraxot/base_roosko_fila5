@@ -32,6 +32,12 @@ use Modules\Xot\Contracts\ProfileContract;
 class DeviceProfile extends DeviceUser
 {
     /**
+     * Stessa tabella pivot di DeviceUser: senza, Eloquent cerca `device_profile`, che nessuna migrazione crea
+     * (il seeder del modulo falliva).
+     */
+    protected $table = 'device_user';
+
+    /**
      * Create a new model instance.
      *
      * @param  array<string, mixed>  $attributes

@@ -15,17 +15,10 @@ it('gets and caches components correctly', function (): void {
     $tempDir = sys_get_temp_dir().'/test_comps_'.uniqid();
     File::makeDirectory($tempDir);
 
-    $compPath = $tempDir.'/TestComp.php';
-    $compContent = "namespace My\Test\Comps;
-class TestComp {}";
-    File::put($compPath, $compContent);
-
-    if (! class_exists('My\Test\Comps\TestComp')) {
-        eval("namespace My\Test\Comps; class TestComp {}");
-    }
+    File::copy(__DIR__.'/../../../Fixtures/Components/TestComp.php', $tempDir.'/TestComp.php');
 
     $action = app(GetComponentsAction::class);
-    $result = $action->execute($tempDir, 'My/Test/Comps', 'prefix-');
+    $result = $action->execute($tempDir, 'Modules/Xot/Tests/Fixtures/Components', 'prefix-');
 
     Assert::assertCount(1, $result);
     $first = $result->toCollection()->first();
@@ -33,7 +26,7 @@ class TestComp {}";
     Assert::assertSame('prefix-test-comp', $first->name);
     $jsonCache = $tempDir.'/_components.json';
     Assert::assertTrue(File::exists($jsonCache));
-    $result2 = $action->execute($tempDir, 'My/Test/Comps', 'prefix-');
+    $result2 = $action->execute($tempDir, 'Modules/Xot/Tests/Fixtures/Components', 'prefix-');
     Assert::assertCount(1, $result2);
     File::deleteDirectory($tempDir);
 });
@@ -42,15 +35,10 @@ it('skips abstract classes', function (): void {
     $tempDir = sys_get_temp_dir().'/test_comps_abstract_'.uniqid();
     File::makeDirectory($tempDir);
 
-    $compPath = $tempDir.'/AbstractComp.php';
-    File::put($compPath, "namespace My\Test\Comps; abstract class AbstractComp {}");
-
-    if (! class_exists('My\Test\Comps\AbstractComp')) {
-        eval("namespace My\Test\Comps; abstract class AbstractComp {}");
-    }
+    File::copy(__DIR__.'/../../../Fixtures/Components/AbstractComp.php', $tempDir.'/AbstractComp.php');
 
     $action = app(GetComponentsAction::class);
-    $result = $action->execute($tempDir, 'My/Test/Comps', 'prefix-');
+    $result = $action->execute($tempDir, 'Modules/Xot/Tests/Fixtures/Components', 'prefix-');
 
     Assert::assertCount(0, $result);
     File::deleteDirectory($tempDir);

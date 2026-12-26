@@ -46,6 +46,34 @@ return [
             'helper_text' => '',
             'description' => '',
         ],
+        'resource_type' => [
+            'label' => 'Resource type',
+            'help' => 'Activity resource type',
+            'tooltip' => '',
+            'helper_text' => '',
+            'description' => '',
+        ],
+        'resource_id' => [
+            'label' => 'Resource ID',
+            'help' => 'Resource identifier',
+            'tooltip' => '',
+            'helper_text' => '',
+            'description' => '',
+        ],
+        'activity_count' => [
+            'label' => 'Activity count',
+            'help' => 'Number of linked activities',
+            'tooltip' => '',
+            'helper_text' => '',
+            'description' => '',
+        ],
+        'last_activity' => [
+            'label' => 'Last activity',
+            'help' => 'Date and time of the last activity',
+            'tooltip' => '',
+            'helper_text' => '',
+            'description' => '',
+        ],
     ],
     'actions' => [
         'view' => [
@@ -56,6 +84,14 @@ return [
             'label' => 'Delete',
             'tooltip' => 'Delete this activity',
             'confirmation' => 'Are you sure you want to delete this activity?',
+        ],
+        'view_activities' => [
+            'label' => 'View activities',
+            'tooltip' => 'View all activities of the resource',
+        ],
+        'export' => [
+            'label' => 'Export',
+            'tooltip' => 'Export resource data',
         ],
     ],
     'filters' => [
@@ -102,7 +138,13 @@ return [
         'group' => 'Missing Group',
         'icon' => 'heroicon-o-puzzle-piece',
         'sort' => 100,
+        'name' => 'Activity resources',
+        'plural' => 'Activity resources',
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'messages' => [
+        'no_resources' => 'No resources found',
+        'resource_exported' => 'Resource exported successfully',
+    ],
 ];

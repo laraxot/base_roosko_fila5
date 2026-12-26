@@ -37,7 +37,9 @@ function createXotBaseModelFixture(): BaseModel
  */
 final class XotBaseModelFixtureObserver
 {
-    public function saving(Model $model): void {}
+    public function saving(Model $model): void
+    {
+    }
 }
 
 describe('Xot Base Model Business Logic', function (): void {
@@ -281,13 +283,14 @@ describe('Xot Base Model Business Logic', function (): void {
         $dispatcher = Model::getEventDispatcher();
         Assert::assertNotNull($dispatcher);
         $eventName = 'eloquent.saving: '.$baseModel::class;
-        Assert::assertFalse($dispatcher->hasListeners($eventName));
+        // hasListeners() conta anche gli ascoltatori jolly (eloquent.*) dei pacchetti: si confronta il numero esatto
+        $before = count($dispatcher->getListeners($eventName));
 
         // Act
         $baseModel::observe(XotBaseModelFixtureObserver::class);
 
         // Assert
-        Assert::assertTrue($dispatcher->hasListeners($eventName));
+        Assert::assertCount($before + 1, $dispatcher->getListeners($eventName));
     });
 
     test('it supports scopes', function (): void {
@@ -295,7 +298,8 @@ describe('Xot Base Model Business Logic', function (): void {
         $baseModel = createXotBaseModelFixture();
 
         // Act
-        $baseModel::addGlobalScope('xot_test_scope', function (Builder $builder): void {});
+        $baseModel::addGlobalScope('xot_test_scope', function (Builder $builder): void {
+        });
 
         // Assert
         Assert::assertArrayHasKey('xot_test_scope', $baseModel->getGlobalScopes());

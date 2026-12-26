@@ -8,11 +8,13 @@ return [
         'group' => 'Notifications',
         'icon' => 'heroicon-o-envelope',
         'color' => 'primary',
-        'sort' => '10'],
+        'sort' => '10',
+    ],
     'model' => [
         'label' => 'Email AWS',
         'plural' => 'Email AWS',
-        'description' => 'Manage sending email via Amazon SES'],
+        'description' => 'Manage sending email via Amazon SES',
+    ],
     'fields' => [
         'to' => [
             'label' => 'Email Recipient',
@@ -20,35 +22,41 @@ return [
             'help' => 'Email address of the main recipient of the message',
             'tooltip' => '',
             'helper_text' => '',
-            'description' => ''],
+            'description' => '',
+        ],
         'subject' => [
             'label' => 'Email Subject',
             'placeholder' => 'Enter the message subject',
             'help' => 'Text shown as the subject of the received email',
             'tooltip' => '',
             'helper_text' => '',
-            'description' => ''],
+            'description' => '',
+        ],
         'body_html' => [
             'label' => 'Corpo HTML',
             'placeholder' => 'Enter the HTML content of the email',
             'help' => 'HTML-formatted content for emails with an advanced layout',
             'tooltip' => '',
             'helper_text' => '',
-            'description' => ''],
+            'description' => '',
+        ],
         'template' => [
             'label' => 'Template Email',
             'placeholder' => 'Seleziona un template predefinito',
             'help' => 'Default template used to format the email',
             'tooltip' => '',
             'helper_text' => '',
-            'description' => ''],
+            'description' => '',
+        ],
         'add_attachments' => [
             'label' => 'Allegati Email',
             'placeholder' => 'Carica file da allegare al messaggio',
             'help' => 'Attached files that will be sent with the email',
             'tooltip' => '',
             'helper_text' => '',
-            'description' => '']],
+            'description' => '',
+        ],
+    ],
     'actions' => [
         'send_email' => [
             'label' => 'Send Email',
@@ -58,11 +66,27 @@ return [
             'modal_description' => 'Are you sure you want to send this email?',
             'success' => 'Email sent successfully via AWS SES',
             'error' => 'Error while sending the email',
-            'confirmation' => 'The email will be sent immediately']],
+            'confirmation' => 'The email will be sent immediately',
+        ],
+        'logout' => [
+            'icon' => 'logout',
+        ],
+        'sendEmail' => [
+            'icon' => 'sendEmail',
+        ],
+        'save' => [
+            'icon' => 'save',
+        ],
+        'profile' => [
+            'icon' => 'profile',
+        ],
+    ],
     'messages' => [
         'loading' => 'Preparazione email in corso...',
         'sent' => 'Email inviata correttamente',
         'queue' => 'Email added to the sending queue',
-        'failed' => 'Invio email fallito'],
+        'failed' => 'Invio email fallito',
+    ],
     'label' => 'Missing Label',
-    'plural_label' => 'Missing Plural label'];
+    'plural_label' => 'Missing Plural label',
+];

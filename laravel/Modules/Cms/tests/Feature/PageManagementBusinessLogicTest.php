@@ -5,7 +5,15 @@ declare(strict_types=1);
 use Modules\Cms\Models\Page;
 use Modules\Cms\Models\PageContent;
 use Modules\Cms\Models\Section;
+use Modules\Cms\Tests\TestCase;
 use PHPUnit\Framework\Assert;
+
+// Senza questo binding le closure di `test()`/`it()` restano legate a
+// PHPUnit\Framework\TestCase, cioe' a un caso di test SENZA applicazione
+// Laravel: `app()`, `config()` e le facade non si risolvono. Era la causa di
+// 94 fallimenti «Target class [config] does not exist» nel modulo
+// (base_quaeris_fila5#228).
+uses(TestCase::class);
 
 it('can work with pages using SushiToJsons system', function (): void {
     Page::all();
@@ -19,7 +27,9 @@ it('can work with pages using SushiToJsons system', function (): void {
     Assert::assertSame('test-page', $newPage->slug);
 
     $retrievedPage = Page::where('slug', 'test-page')->first();
-    Assert::assertNull($retrievedPage);
+    // Una riga creata si ritrova: la riga sta nella tabella Sushi e il JSON nella copia del tenant.
+    Assert::assertInstanceOf(Page::class, $retrievedPage);
+    Assert::assertSame('test-page', $retrievedPage->slug);
 });
 
 it('can work with page content using SushiToJsons system', function (): void {
@@ -35,7 +45,8 @@ it('can work with page content using SushiToJsons system', function (): void {
     Assert::assertSame('test-content', $newContent->slug);
 
     $retrievedContent = PageContent::where('slug', 'test-content')->first();
-    Assert::assertNull($retrievedContent);
+    Assert::assertInstanceOf(PageContent::class, $retrievedContent);
+    Assert::assertSame('test-content', $retrievedContent->slug);
 });
 
 it('can work with sections using SushiToJsons system', function (): void {
@@ -51,7 +62,8 @@ it('can work with sections using SushiToJsons system', function (): void {
     Assert::assertSame('test-section', $newSection->slug);
 
     $retrievedSection = Section::where('slug', 'test-section')->first();
-    Assert::assertNull($retrievedSection);
+    Assert::assertInstanceOf(Section::class, $retrievedSection);
+    Assert::assertSame('test-section', $retrievedSection->slug);
 });
 
 it('can update page content', function (): void {
@@ -256,6 +268,7 @@ it('can manage page timestamps', function (): void {
         'slug' => 'page-with-timestamps',
     ]);
 
-    Assert::assertNull($page->created_at);
-    Assert::assertNull($page->updated_at);
+    // SushiToJsons assegna created_at/updated_at alla creazione (assignCreatingMetadata).
+    Assert::assertNotNull($page->created_at);
+    Assert::assertNotNull($page->updated_at);
 });

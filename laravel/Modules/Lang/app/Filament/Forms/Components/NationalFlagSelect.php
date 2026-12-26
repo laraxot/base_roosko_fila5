@@ -13,6 +13,21 @@ use Modules\Xot\Filament\Forms\Components\XotBaseSelect;
  *
  * A Filament Select component that displays countries with their flags
  * and supports searching by country name using localized translations.
+ *
+ * ## Le due liste e i due agganci
+ *
+ * L'elenco dei paesi arriva dalla funzione globale `countries()` (rinvex), non
+ * da una dipendenza iniettata. Una funzione globale non si sostituisce in un
+ * test, quindi i due punti di variazione — da dove arrivano le righe e cosa
+ * succede dopo il filtro — sono metodi sovrascrivibili: {@see resolveCountries()}
+ * e {@see finalizeFilteredCountries()}.
+ *
+ * Esistono perche' le fixture del modulo li sovrascrivevano **gia'**
+ * (`Modules\Lang\Tests\Fixtures\NationalFlagSelectFinalStub`) mentre qui non
+ * c'erano: le sovrascritture erano inerti e i test che dichiaravano una riga
+ * sola giravano in silenzio su tutti i 250 paesi veri. Un test la cui fixture
+ * e' morta passa o fallisce per ragioni che non c'entrano con quello che dice
+ * (base_quaeris_fila5#234).
  */
 class NationalFlagSelect extends XotBaseSelect
 {
@@ -38,44 +53,13 @@ class NationalFlagSelect extends XotBaseSelect
      */
     protected function getCountryOptions(): array
     {
-        // countries() restituisce righe array; i test alimentano anche righe sporche (stringhe)
-        /** @var array<array-key, array<array-key, mixed>|string> $countries */
-        $countries = countries();
-        // PHPStan L10: Type narrowing for array offset access
-        $countries = Arr::sort($countries, function (array|string $c) {
-            return is_array($c) && isset($c['name']) ? $c['name'] : '';
-        });
-
-        /** @var array<string, string> $options */
-        $options = [];
-
-        foreach ($countries as $c) {
-            // PHPStan L10: Type narrowing for country array
-            if (! is_array($c) || ! isset($c['iso_3166_1_alpha2'])) {
-                continue;
-            }
-
-            $code = $c['iso_3166_1_alpha2'];
-            if (! is_string($code)) {
-                continue;
-            }
-
-            $flagName = strtolower($code);
-            $localizedLabel = __('lang::countries.'.$flagName);
-
-            $flagSrc = app(AssetAction::class)->execute('lang::svg/flag/'.$flagName.'.svg');
-            $flag = '<img src="'.$flagSrc.'" class="h-4 w-6 mr-2" inline-block />';
-
-            $html = '<span class="flex items-center gap-2">'.$flag.$localizedLabel.'</span>';
-
-            $options[$code] = $html;
-        }
-
-        return $options;
+        return $this->buildOptions($this->resolveCountries());
     }
 
     /**
      * Get filtered country options based on search query.
+     *
+     * Cerca nel nome inglese, nel nome tradotto e nel codice ISO.
      *
      * @param  string  $search  The search query
      * @return array<string, string>
@@ -86,73 +70,89 @@ class NationalFlagSelect extends XotBaseSelect
             return $this->getCountryOptions();
         }
 
-        /** @var array<array-key, array<array-key, mixed>|string> $countries */
-        $countries = countries();
-        $searchLower = strtolower($search);
+        $needle = mb_strtolower($search);
 
-        // Filter countries by search term
-        $filteredCountries = array_filter($countries, function (array|string $country) use ($searchLower) {
-            // PHPStan L10: Type narrowing for country array
-            if (! is_array($country) || ! isset($country['iso_3166_1_alpha2'], $country['name'])) {
-                return false;
-            }
+        $filtered = array_filter(
+            $this->resolveCountries(),
+            function (mixed $country) use ($needle): bool {
+                $code = $this->countryCode($country);
+                if ($code === null || ! is_array($country) || ! is_string($country['name'] ?? null)) {
+                    return false;
+                }
 
-            $code = $country['iso_3166_1_alpha2'];
-            $name = $country['name'];
+                return str_contains(mb_strtolower($country['name']), $needle)
+                    || str_contains(mb_strtolower($this->localizedName($code, $country['name'])), $needle)
+                    || str_contains(mb_strtolower($code), $needle);
+            },
+        );
 
-            if (! is_string($code) || ! is_string($name)) {
-                return false;
-            }
+        return $this->buildOptions($filtered);
+    }
 
-            $flagName = strtolower($code);
+    /**
+     * Elenco paesi del pacchetto `countries()`; separato per poterlo sostituire nei test.
+     *
+     * @return array<array-key, mixed>
+     */
+    protected function resolveCountries(): array
+    {
+        return countries();
+    }
 
-            // Get localized country name
-            $localizedName = __('lang::countries.'.$flagName);
-            // PHPStan L10: __() can return string|array, handle both
-            if (is_array($localizedName)) {
-                return str_contains(strtolower($name), $searchLower)
-                    || str_contains(strtolower($code), $searchLower);
-            }
+    /**
+     * Una opzione HTML (bandiera + nome tradotto) per ogni paese con codice ISO valido.
+     *
+     * Prima la stessa costruzione era copiata in due metodi, ed entrambe concatenavano
+     * il risultato di __() senza controllarlo: una chiave `countries.xx` che e' un gruppo
+     * (array) dava "Array to string conversion" e rompeva la select.
+     *
+     * @param  array<array-key, mixed>  $countries
+     * @return array<string, string>
+     */
+    private function buildOptions(array $countries): array
+    {
+        $countries = Arr::sort(
+            $countries,
+            static fn (mixed $c): string => is_array($c) && is_string($c['name'] ?? null) ? $c['name'] : '',
+        );
 
-            $localizedNameStr = is_string($localizedName) ? $localizedName : '';
-
-            // Search in both English name and localized name
-            return str_contains(strtolower($name), $searchLower)
-                || str_contains(strtolower($localizedNameStr), $searchLower)
-                || str_contains(strtolower($code), $searchLower);
-        });
-
-        // Sort filtered results by name
-        $filteredCountries = Arr::sort($filteredCountries, function (array|string $c) {
-            return is_array($c) && isset($c['name']) ? $c['name'] : '';
-        });
-
-        // Map to options format with flags
-        /** @var array<string, string> $options */
         $options = [];
-
-        foreach ($filteredCountries as $c) {
-            // PHPStan L10: Type narrowing for country array
-            if (! is_array($c) || ! isset($c['iso_3166_1_alpha2'])) {
+        foreach ($countries as $country) {
+            $code = $this->countryCode($country);
+            if ($code === null) {
                 continue;
             }
 
-            $code = $c['iso_3166_1_alpha2'];
-            if (! is_string($code)) {
-                continue;
-            }
-
+            $englishName = is_array($country) && is_string($country['name'] ?? null) ? $country['name'] : $code;
             $flagName = strtolower($code);
-            $localizedLabel = __('lang::countries.'.$flagName);
-
             $flagSrc = app(AssetAction::class)->execute('lang::svg/flag/'.$flagName.'.svg');
-            $flag = '<img src="'.$flagSrc.'" class="h-4 w-6 mr-2" inline-block />';
 
-            $html = '<span class="flex items-center gap-2">'.$flag.$localizedLabel.'</span>';
-
-            $options[$code] = $html;
+            // allowHtml(): il testo va escapato, l'HTML e' solo quello della bandiera.
+            $options[$code] = '<span class="flex items-center gap-2"><img src="'.e($flagSrc).'" class="h-4 w-6 mr-2 inline-block" />'
+                .e($this->localizedName($code, $englishName)).'</span>';
         }
 
         return $options;
+    }
+
+    private function countryCode(mixed $country): ?string
+    {
+        if (! is_array($country)) {
+            return null;
+        }
+
+        $code = $country['iso_3166_1_alpha2'] ?? null;
+
+        return is_string($code) && $code !== '' ? $code : null;
+    }
+
+    /**
+     * Nome del paese nella lingua corrente; se la traduzione non e' un testo usa il nome inglese.
+     */
+    private function localizedName(string $code, string $fallback): string
+    {
+        $localized = __('lang::countries.'.strtolower($code));
+
+        return is_string($localized) ? $localized : $fallback;
     }
 }

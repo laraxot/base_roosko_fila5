@@ -8,6 +8,9 @@ use Illuminate\Database\ConnectionInterface;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Esegue una query SQL grezza sulla connessione del modello indicato.
+ */
 class SelectAction
 {
     use QueueableAction;

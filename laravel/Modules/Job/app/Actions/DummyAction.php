@@ -6,6 +6,9 @@ namespace Modules\Job\Actions;
 
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Action di prova per verificare che una Action parta in coda.
+ */
 class DummyAction
 {
     use QueueableAction;

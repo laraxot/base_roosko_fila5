@@ -199,6 +199,50 @@ return [
             'helper_text' => '',
             'description' => '',
         ],
+        'id' => [
+            'label' => 'ID',
+            'help' => 'Unique identifier of the activity',
+            'tooltip' => '',
+            'helper_text' => '',
+            'description' => '',
+        ],
+        'log_name' => [
+            'label' => 'Log name',
+            'help' => 'Name of the activity log',
+            'tooltip' => '',
+        ],
+        'subject_type' => [
+            'label' => 'Subject type',
+            'help' => 'Type of the entity involved',
+            'tooltip' => '',
+        ],
+        'subject_id' => [
+            'label' => 'Subject ID',
+            'help' => 'Identifier of the entity involved',
+            'tooltip' => '',
+        ],
+        'causer_type' => [
+            'label' => 'Causer type',
+            'help' => 'Type of the entity that caused the activity',
+            'tooltip' => '',
+        ],
+        'causer_id' => [
+            'label' => 'Causer ID',
+            'help' => 'Identifier of the entity that caused the activity',
+            'tooltip' => '',
+        ],
+        'batch_uuid' => [
+            'label' => 'Batch UUID',
+            'help' => 'Identifier of the activity batch',
+            'tooltip' => '',
+        ],
+        'updated_at' => [
+            'label' => 'Updated on',
+            'help' => 'Date and time the activity was updated',
+            'tooltip' => '',
+            'helper_text' => '',
+            'description' => '',
+        ],
     ],
     'filters' => [
         'user' => [
@@ -277,6 +321,19 @@ return [
             'error' => 'Error deleting activities',
             'confirmation' => 'Are you sure you want to delete the selected activities?',
         ],
+        'view' => [
+            'label' => 'View',
+            'tooltip' => 'View activity details',
+        ],
+        'restore' => [
+            'label' => 'Restore',
+            'tooltip' => 'Restore the previous state',
+        ],
+        'delete' => [
+            'label' => 'Delete',
+            'icon' => 'delete',
+            'tooltip' => 'Delete this activity',
+        ],
     ],
     'messages' => [
         'no_activities' => 'No activities found for the selected filters',
@@ -288,6 +345,7 @@ return [
             'title' => 'No activities recorded',
             'description' => 'There are no activities to display yet. Activities will appear here when users start interacting with the system.',
         ],
+        'activity_restored' => 'Activity restored successfully',
     ],
     'export' => [
         'formats' => [

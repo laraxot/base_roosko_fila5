@@ -11,11 +11,14 @@ use Modules\Media\Actions\S3\DeleteFileAction;
 use Modules\Media\Actions\S3\GetFileInfoAction;
 use Modules\Media\Actions\S3\UploadFileAction;
 use Modules\Media\Actions\Stream\StreamVideoAction;
+use Modules\Media\Models\Media;
 use Modules\Media\Models\TemporaryUpload;
 use Modules\Media\Tests\TestCase;
+use Modules\User\Models\User;
 use Modules\Xot\Tests\ModuleRemainingCoverage;
 use PHPUnit\Framework\Assert;
 use ReflectionClass;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 
 use function Safe\base64_decode;
 use function Safe\file_put_contents;
@@ -68,21 +71,40 @@ describe('Media coverage 100 — remaining sweep', function (): void {
         }
     });
 
-    test('StreamVideoAction rifiuta un path inesistente sul disco', function (): void {
-        Storage::fake('local');
-
-        $missing = 'media/assente-'.uniqid('', true).'.mp4';
-
-        $actionMessage = null;
+    test('StreamVideoAction refuses anonymous viewers before storage access', function (): void {
         try {
-            app(StreamVideoAction::class)->execute('local', $missing);
-        } catch (\Throwable $e) {
-            $actionMessage = $e->getMessage();
+            app(StreamVideoAction::class)->execute('local', 'video.mp4');
+            Assert::fail('Guest stream allowed');
+        } catch (HttpException $exception) {
+            Assert::assertSame(401, $exception->getStatusCode());
         }
-        if ($actionMessage === null) {
-            Assert::fail('StreamVideoAction doveva propagare il fallimento del path inesistente');
+    });
+
+    test('StreamVideoAction checks ownership, disk and path before opening the file', function (): void {
+        Storage::fake('local');
+        $viewer = Mockery::mock(User::class)->makePartial();
+        Assert::assertInstanceOf(User::class, $viewer);
+        $viewer->setAttribute('id', 'viewer');
+        TestCase::mockExpectation($viewer, 'hasRole')->with('super-admin')->andReturn(false);
+        $this->actingAs($viewer);
+
+        $media = new Media;
+        $media->forceFill(['id' => 42, 'created_by' => 'viewer', 'disk' => 'local', 'file_name' => 'video.mp4']);
+        $media->exists = true;
+        $path = $media->getPathRelativeToRoot();
+        $other = clone $media;
+        $other->created_by = 'another-person';
+        foreach ([['local', $path, null], ['local', $path, $other], ['public', $path, $media], ['local', 'other.mp4', $media]] as [$disk, $file, $record]) {
+            try {
+                app(StreamVideoAction::class)->execute($disk, $file, $record);
+                Assert::fail('Unauthorized stream allowed');
+            } catch (HttpException $exception) {
+                Assert::assertSame(403, $exception->getStatusCode());
+            }
         }
-        Assert::assertStringContainsString($missing, $actionMessage);
+
+        expect(fn () => app(StreamVideoAction::class)->execute('local', $path, $media))
+            ->toThrow(\Exception::class, 'File does not exist at path: '.$path);
     });
 
     test('Image Merge con due png minimi', function (): void {

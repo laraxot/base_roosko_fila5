@@ -6,9 +6,11 @@ return [
     'actions' => [
         'submit' => [
             'icon' => 'submit',
+            'label' => 'submit',
         ],
         'cancel' => [
             'icon' => 'cancel',
+            'label' => 'cancel',
         ],
     ],
     'label' => 'Send Records Notification Bulk',

@@ -9,6 +9,10 @@ use Illuminate\Support\Facades\Log;
 use Modules\Xot\Datas\MetatagData;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Applica a un pannello Filament colori, logo, nome, favicon letti da `MetatagData`; in caso di errore logga e
+ * restituisce il pannello.
+ */
 class ApplyMetatagToPanelAction
 {
     use QueueableAction;

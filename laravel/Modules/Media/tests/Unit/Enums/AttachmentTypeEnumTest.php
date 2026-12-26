@@ -31,12 +31,8 @@ test('each case has a label built from its own value', function (): void {
         $label = $case->getLabel();
 
         Assert::assertNotSame('', $label);
-        // senza traduzione registrata Lang restituisce la chiave: in entrambi i casi
-        // l'etichetta deve derivare dal value del case, non essere hardcoded altrove.
-        Assert::assertTrue(
-            $label === trans('media::attachments.types.'.$case->value),
-            "etichetta incoerente per {$case->value}",
-        );
+        Assert::assertSame(trans('media::attachment_type_enum.values.'.$case->value.'.label'), $label);
+        Assert::assertStringNotContainsString('::', $label);
     }
 });
 

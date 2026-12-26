@@ -23,7 +23,7 @@ return [
         'clean_after_days' => [
             'label' => 'Retention in days',
             'placeholder' => '365',
-            'helper_text' => 'Used by php artisan activitylog:clean, which deletes older activities. The command is not scheduled: it only runs when someone launches it.',
+            'helper_text' => 'Used by php artisan activitylog:clean, which deletes older activities. The command is scheduled nightly at 04:15, so this value is applied on its own: nothing needs to be run by hand.',
             'tooltip' => '',
             'description' => '',
         ],

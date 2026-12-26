@@ -5,8 +5,13 @@ declare(strict_types=1);
 namespace Modules\User\Models;
 
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
+use Modules\User\Contracts\TenantContract;
 use Modules\Xot\Contracts\ProfileContract;
+use Modules\Xot\Contracts\UserContract;
+use Modules\Xot\Datas\XotData;
 
 /**
  * Modules\User\Models\TenantUser.
@@ -15,7 +20,7 @@ use Modules\Xot\Contracts\ProfileContract;
  * @method static Builder<static>|TenantUser newQuery()
  * @method static Builder<static>|TenantUser query()
  *
- * @property int $id
+ * @property string $id
  * @property string|null $tenant_id
  * @property string|null $user_id
  * @property Carbon|null $created_at
@@ -46,6 +51,9 @@ use Modules\Xot\Contracts\ProfileContract;
  * @property ProfileContract|null $updater
  *
  * @method static \Modules\User\Database\Factories\TenantUserFactory factory($count = null, $state = [])
+ *
+ * @property-read (Model&TenantContract)|null $tenant
+ * @property-read (Model&UserContract)|null $user
  */
 class TenantUser extends BasePivot
 {
@@ -83,5 +91,25 @@ class TenantUser extends BasePivot
             // https://github.com/beitsafe/laravel-uuid-auditing
             // ALTER TABLE model_has_role CHANGE COLUMN `id` `id` CHAR(37) NOT NULL DEFAULT uuid();
         ];
+    }
+
+    /**
+     * Tenant della riga (classe configurata in XotData, di solito {@see Tenant}).
+     *
+     * @return BelongsTo<Model&TenantContract, $this>
+     */
+    public function tenant(): BelongsTo
+    {
+        return $this->belongsTo(XotData::make()->getTenantClass(), 'tenant_id');
+    }
+
+    /**
+     * Utente della riga (classe utente configurata in XotData).
+     *
+     * @return BelongsTo<Model&UserContract, $this>
+     */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(XotData::make()->getUserClass(), 'user_id');
     }
 }

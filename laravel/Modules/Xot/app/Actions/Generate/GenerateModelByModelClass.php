@@ -11,6 +11,10 @@ use Modules\Xot\Actions\Class\GetFilenameByClassnameAction;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
+/**
+ * Esegue `module:make-model` per un modello e riscrive il file generato: base class `BaseModel`, import
+ * HasXotFactory rimosso, eventuale `$table`.
+ */
 class GenerateModelByModelClass
 {
     use QueueableAction;

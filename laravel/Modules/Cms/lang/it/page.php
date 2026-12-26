@@ -10,11 +10,19 @@ return [
             'name' => 'Gestione Contenuti',
             'description' => 'Gestione delle pagine del sito',
         ],
-        'label' => 'Pagine',
+        'label' => 'Pagina',
         'sort' => 5,
         'icon' => 'heroicon-o-document',
     ],
     'fields' => [
+        'seo' => [
+            'label' => 'Come appare su Google',
+            'helper_text' => 'Titolo e descrizione nei risultati di ricerca. Vuoti: il titolo della pagina e il suo primo testo.',
+        ],
+        'schema_type' => [
+            'label' => 'Tipo di pagina (dati strutturati)',
+            'helper_text' => 'Elenco = CollectionPage, Chi siamo = AboutPage, Contatti = ContactPage. Vuoto: lo decide il sito.',
+        ],
         'id' => [
             'label' => 'ID',
             'placeholder' => 'ID della pagina',
@@ -44,17 +52,17 @@ return [
             'description' => '',
         ],
         'meta_title' => [
-            'label' => 'Meta Titolo',
+            'label' => 'Titolo per Google',
             'placeholder' => 'Meta titolo per SEO',
             'tooltip' => '',
-            'helper_text' => '',
+            'helper_text' => 'Max ~60 caratteri, senza il nome del sito (lo aggiunge da solo). Diverso per ogni pagina.',
             'description' => '',
         ],
         'meta_description' => [
-            'label' => 'Meta Descrizione',
+            'label' => 'Descrizione per Google',
             'placeholder' => 'Meta descrizione per SEO',
             'tooltip' => '',
-            'helper_text' => '',
+            'helper_text' => '1-2 frasi, max ~155 caratteri: cosa trova chi apre la pagina. Diversa per ogni pagina.',
             'description' => '',
         ],
         'status' => [
@@ -205,6 +213,7 @@ return [
         'profile' => [
             'tooltip' => 'profile',
             'icon' => 'profile',
+            'label' => 'Profilo',
         ],
     ],
     'messages' => [
@@ -238,6 +247,6 @@ return [
             'heading' => 'Footer',
         ],
     ],
-    'label' => 'Page',
-    'plural_label' => 'Page (Plurale)',
+    'label' => 'Pagina',
+    'plural_label' => 'Pagine',
 ];

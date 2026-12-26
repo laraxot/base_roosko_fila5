@@ -86,16 +86,19 @@ return [
             'description' => '',
         ],
         'toggleColumns' => [
+            'label' => 'toggleColumns',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'reorderRecords' => [
+            'label' => 'reorderRecords',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'resetFilters' => [
+            'label' => 'resetFilters',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -143,6 +146,15 @@ return [
             'icon' => 'trash',
             'color' => 'danger',
             'tooltip' => 'Elimina l\'esportazione selezionata',
+        ],
+        'applyTableColumnManager' => [
+            'label' => 'Applica colonne',
+        ],
+        'openColumnManager' => [
+            'label' => 'Colonne',
+        ],
+        'resetColumnManager' => [
+            'label' => 'Reimposta',
         ],
     ],
     'messages' => [

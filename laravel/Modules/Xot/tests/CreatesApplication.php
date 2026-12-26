@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Tests;
 
+use Illuminate\Contracts\Config\Repository;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Foundation\Application;
 use Modules\Xot\Tests\Support\TestDatabaseGuard;
@@ -32,7 +33,7 @@ trait CreatesApplication
 
         $appEnv = $_ENV['APP_ENV'] ?? getenv('APP_ENV') ?: 'local';
         if ($appEnv === 'testing' && ! is_readable($testingEnvPath)) {
-            throw new \RuntimeException('laravel/.env.testing mancante. Rigenerare da .env: ./bashscripts/tools/sync-env-testing.sh');
+            throw new \RuntimeException('laravel/.env.testing mancante: si scrive come nel passo «File di ambiente per i test» di .github/workflows/test.yml (docs/rules/eseguire-i-test-rule.md, punto 4).');
         }
 
         $app = $this->loadLaravelApplication($basePath.'/bootstrap/app.php');
@@ -60,10 +61,46 @@ trait CreatesApplication
         // by reading DB_DATABASE from .env.testing
         // Forcing connections here destroys the dynamic configuration system
 
+        // La connessione sqlite legge DB_DATABASE. Con pest-scratch-db.sh quel valore e' il
+        // MariaDB usa-e-getta `claude_scratch_pest_*`: la guardia lo accetta per MySQL e lo
+        // rifiuta come file sqlite. Prima del controllo il file sqlite torna a un nome di test.
+        self::pointSqliteConnectionsAtTestFile($app, $basePath);
+
         // Guardia: aborta prima di qualunque test se l'ambiente non e' testing o un DB non finisce per _test.
         TestDatabaseGuard::assertApplication($app);
 
         return $app;
+    }
+
+    /**
+     * Solo il nome scratch finito per sbaglio sulla connessione sqlite viene sostituito.
+     * Un altro file sqlite resta com'e': la guardia deve poterlo rifiutare.
+     */
+    private static function pointSqliteConnectionsAtTestFile(Application $app, string $basePath): void
+    {
+        $config = $app->make(Repository::class);
+        $connections = $config->get('database.connections', []);
+        if (! is_array($connections)) {
+            return;
+        }
+
+        $testFile = $basePath.'/database/test_data.sqlite';
+        foreach ($connections as $name => $connection) {
+            if (! is_string($name) || ! is_array($connection) || ($connection['driver'] ?? null) !== 'sqlite') {
+                continue;
+            }
+
+            $database = $connection['database'] ?? null;
+            if (! is_string($database) || $database === '' || $database === ':memory:') {
+                continue;
+            }
+
+            if (! str_starts_with(basename($database), 'claude_scratch_pest_')) {
+                continue;
+            }
+
+            $config->set('database.connections.'.$name.'.database', $testFile);
+        }
     }
 
     private function loadLaravelApplication(string $bootstrapPath): Application

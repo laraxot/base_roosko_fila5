@@ -165,6 +165,6 @@ return [
             'icon' => 'save',
         ],
     ],
-    'label' => 'Missing Label',
-    'plural_label' => 'Missing Plural label',
+    'label' => 'Translation file',
+    'plural_label' => 'Translation files',
 ];

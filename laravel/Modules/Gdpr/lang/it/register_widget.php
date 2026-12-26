@@ -6,30 +6,48 @@ return [
     'fields' => [
         'first_name' => [
             'tooltip' => '',
+            'label' => 'First name',
+            'placeholder' => '',
+            'helper_text' => '',
+            'description' => '',
         ],
         'last_name' => [
             'tooltip' => '',
+            'label' => 'Last name',
+            'placeholder' => '',
+            'helper_text' => '',
+            'description' => '',
         ],
         'email' => [
             'tooltip' => '',
+            'label' => 'Email',
+            'placeholder' => '',
+            'helper_text' => '',
+            'description' => '',
         ],
         'third_party_consent' => [
             'label' => '',
             'tooltip' => '',
             'helper_text' => '',
+            'description' => '',
         ],
         'already_registered' => [
             'label' => '',
             'tooltip' => '',
             'helper_text' => '',
+            'description' => '',
         ],
     ],
     'actions' => [
         'hidePassword' => [
             'icon' => 'hidePassword',
+            'tooltip' => 'Nascondi password',
+            'label' => 'Nascondi password',
         ],
         'showPassword' => [
             'icon' => 'showPassword',
+            'tooltip' => 'Mostra password',
+            'label' => 'Mostra password',
         ],
     ],
     'label' => 'Register Widget',

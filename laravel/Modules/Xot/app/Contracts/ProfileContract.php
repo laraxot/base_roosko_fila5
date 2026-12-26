@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Contracts;
 
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Collection as SupportCollection;
@@ -22,7 +22,7 @@ use Spatie\Permission\Exceptions\PermissionDoesNotExist;
  * @property string $slug
  * @property string $user_id
  * @property int|null $matr
- * @property Collection<int, Role> $roles
+ * @property EloquentCollection<int, Role> $roles
  * @property int|null $roles_count
  * @property UserContract $user
  *

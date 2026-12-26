@@ -4,9 +4,22 @@ declare(strict_types=1);
 
 namespace Modules\Activity\Traits;
 
-/** @phpstan-ignore trait.unused */
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Modules\Activity\Models\Snapshot;
+
+/**
+ * The parent model's key identifies the Spatie aggregate.
+ *
+ * @phpstan-require-extends Model
+ */
 trait HasSnapshots
 {
-    // This trait can be extended to implement snapshot-specific functionality
-    // For now, it's a placeholder that can be expanded as needed
+    /**
+     * @return HasMany<Snapshot, $this>
+     */
+    public function snapshots(): HasMany
+    {
+        return $this->hasMany(Snapshot::class, 'aggregate_uuid');
+    }
 }

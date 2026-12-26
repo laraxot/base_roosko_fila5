@@ -27,7 +27,8 @@ final class SubscriptionData extends Data
         public readonly array $allowedModels = [],
         public readonly bool $trialEnabled = true,
         public readonly int $trialDays = 14,
-    ) {}
+    ) {
+    }
 
     /**
      * Create a new instance of SubscriptionData with default values.

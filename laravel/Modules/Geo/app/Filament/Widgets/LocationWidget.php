@@ -14,7 +14,7 @@ use Modules\Xot\Filament\Widgets\XotBaseSchemaWidget;
  * Questo widget fornisce un form per la selezione della località utilizzando
  * il form LocationForm.
  *
- * @see \Modules\Geo\docs\json-database.md
+ * @see Modules/Geo/docs/wiki/reference/raccolta-architettura-parte-a.md#json-database-62fe610d4f
  */
 class LocationWidget extends XotBaseSchemaWidget
 {
@@ -43,8 +43,6 @@ class LocationWidget extends XotBaseSchemaWidget
      */
     protected int|string|array $columnSpan = 'full';
 
-    /** @var view-string */
-    protected string $view;
 
     /**
      * Form per la selezione della località.

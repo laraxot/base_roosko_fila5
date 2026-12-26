@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\Job\Contracts;
 
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Job\Models\Task;
 
@@ -29,16 +29,16 @@ interface TaskContract
     /**
      * Returns all tasks.
      *
-     * @return Collection<int, Task>
+     * @return EloquentCollection<int, Task>
      */
-    public function findAll(): Collection;
+    public function findAll(): EloquentCollection;
 
     /**
      * Returns all active tasks.
      *
-     * @return Collection<int, Task>
+     * @return EloquentCollection<int, Task>
      */
-    public function findAllActive(): Collection;
+    public function findAllActive(): EloquentCollection;
 
     /**
      * Creates a new task with the given data.

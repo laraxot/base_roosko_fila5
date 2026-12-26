@@ -5,8 +5,9 @@ declare(strict_types=1);
 namespace Modules\Xot\Console\Commands;
 
 use Illuminate\Console\Command;
-
-use function Safe\shell_exec;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Process;
+use Illuminate\Support\Str;
 
 class ImportMdbToMySQL extends Command
 {
@@ -61,26 +62,36 @@ class ImportMdbToMySQL extends Command
     /**
      * Esporta tutte le tabelle dal file .mdb in formato SQL.
      *
+     * Comandi con argomenti in array (Process), niente shell: prima nomi di file e tabelle finivano dentro una
+     * stringa passata a shell_exec() e un nome con spazi o `;` rompeva (o iniettava) il comando.
+     *
      * @return array<int, string>
      */
     private function exportTablesToSQL(string $mdbFile): array
     {
-        $tables = [];
-        $tableList = shell_exec("mdb-tables {$mdbFile}");
-        if (! $tableList) {
+        $list = Process::run(['mdb-tables', '-1', $mdbFile]);
+        if (! $list->successful()) {
+            $this->error(trim($list->errorOutput()));
+
             return [];
         }
 
-        // Esporta ogni tabella in un file SQL
-        foreach (explode("\n", trim($tableList)) as $table) {
-            if (empty($table)) {
+        $schema = Process::run(['mdb-schema', $mdbFile, 'mysql']);
+        $tables = [];
+        foreach (explode("\n", trim($list->output())) as $table) {
+            $table = trim($table);
+            if ($table === '') {
                 continue;
             }
 
+            $export = Process::run(['mdb-export', '-I', 'mysql', $mdbFile, $table]);
+            if (! $export->successful()) {
+                $this->warn("Tabella {$table} non esportata: ".trim($export->errorOutput()));
+
+                continue;
+            }
             $tables[] = $table;
-            $sqlFile = storage_path("app/{$table}.sql");
-            shell_exec("mdb-schema {$mdbFile} mysql > {$sqlFile}");
-            shell_exec("mdb-export -I mysql {$mdbFile} {$table} >> {$sqlFile}");
+            File::put($this->sqlFile($table), $schema->output().$export->output());
         }
 
         return $tables;
@@ -94,9 +105,15 @@ class ImportMdbToMySQL extends Command
     private function importTablesIntoMySQL(array $tables, string $mysqlDb): void
     {
         foreach ($tables as $table) {
-            $sqlFile = storage_path("app/{$table}.sql");
-            $command = "mysql -u root {$mysqlDb} < {$sqlFile}";
-            shell_exec($command);
+            $result = Process::input(File::get($this->sqlFile($table)))->run(['mysql', '-u', 'root', $mysqlDb]);
+            if (! $result->successful()) {
+                $this->warn("Tabella {$table} non importata: ".trim($result->errorOutput()));
+            }
         }
+    }
+
+    private function sqlFile(string $table): string
+    {
+        return storage_path('app/'.Str::slug($table, '_').'.sql');
     }
 }

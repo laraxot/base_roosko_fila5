@@ -286,8 +286,10 @@ test('revokes client with and without associated tokens', function (): void {
     Assert::assertSame(1, DB::connection('user')->table('oauth_access_tokens')->where('id', $tokenId)->value('revoked'));
     $clientModel = OauthClient::query()->findOrFail($clientWithoutTokenRevokeId);
 
+    // Decisione D1 #157: il flag false non lascia piu' token vivi di un
+    // issuer revocato; la revoca e' sempre totale.
     Assert::assertTrue($action->execute($clientModel, false));
     Assert::assertSame(1, DB::connection('user')->table('oauth_clients')->where('id', $clientWithoutTokenRevokeId)->value('revoked'));
-    Assert::assertSame(0, DB::connection('user')->table('oauth_access_tokens')->where('id', $tokenNoRevokeId)->value('revoked'));
+    Assert::assertSame(1, DB::connection('user')->table('oauth_access_tokens')->where('id', $tokenNoRevokeId)->value('revoked'));
     Assert::assertFalse($action->execute('missing-client-id', true));
 });

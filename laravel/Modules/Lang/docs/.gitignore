@@ -41,3 +41,6 @@ archive/agentdb.rvf
 # phpstan* (cache e baseline) e coprirebbe anche loro. Le negazioni vincono sul file radice.
 !stories/phpstan-*.story.md
 !phpstan-*.story.md
+
+# Fonti locali già escluse dal versionamento
+/wiki/reference/raccolta-locale.md

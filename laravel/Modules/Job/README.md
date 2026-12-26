@@ -1,89 +1,52 @@
----
-id: module-job-readme
-title: "Job - monitor e scheduler delle code"
-type: module-readme
-category: module-documentation
-module: Job
-status: active
-created: 2026-09-14
-updated: 2026-10-07
-tags: [module, laraxot, job, queue, async, retries, scheduler]
-qmd: "job queue async actions retries scheduler module documentation"
-issues:
-  - "https://github.com/laraxot/module_job_fila5/issues/54"
-  - "https://github.com/laraxot/module_job_fila5/issues/59"
-discussions:
-  - "https://github.com/laraxot/module_job_fila5/discussions/55"
-related:
-  - "./docs/"
-  - "./docs/architecture.md"
-  - "./docs/bmad/livewire-inventory.md"
-  - "./docs/stories/12.1.retire-job-http-livewire.story.md"
-  - "./docs/stories/02.Job-merge-conflict-resolution.story.md"
-sources: []
----
+# Job — Code, scheduler e lavoro in background
 
-# Job
+## Scopo: perché esiste
 
-Gestione dei lavori asincroni: monitor delle code Laravel e scheduler di task
-persistiti su database, con UI Filament.
+Il lavoro lento o periodico non deve bloccare l'utente né sparire nel
+nulla: deve essere visibile, riprovabile e schedulabile. Job è il
+mattoncino Laraxot che rende code e task osservabili e governabili
+da pannello, uguale in tutte le basi.
 
-## Cosa offre
+## Cosa fa
 
-- **Monitor delle code**: viste Filament sulle tabelle `jobs`, `failed_jobs`,
-  `job_batches`, job in attesa e `JobManager` (tracciamento delle esecuzioni).
-- **Scheduler su DB**: `Schedule`, `ScheduleHistory` e `Task` (cron, comando,
-  opzioni, stato) con azioni accodabili (Spatie Queueable Actions, metodo `execute()`).
-- **Import/Export**: risorse Filament su `imports`, `exports` e `failed_import_rows`.
-- **Retry e stato**: gestione dei fallimenti e dello stato dei job.
-- **Widget**: `JobStatusWidget`, `ScheduleStatusWidget`, `ScheduleCrudWidget`,
-  `QueueListenWidget`, `ClockWidget` e pagina `JobMonitor`.
-- **Integrazione** con Activity e Notify per log di esecuzione e notifiche di fallimento.
+Verificato nel codice: modelli `Job`, `FailedJob`, `JobBatch`,
+`JobsWaiting`, `Task`, `Schedule`, `ScheduleHistory`, `Frequency`,
+`Import`, `Export`, `FailedImportRow`; Actions per eseguire task,
+descrivere job in coda/falliti/batch, costruire il comando worker e
+gestire lo scheduler; UI Filament di monitoraggio.
 
-## Confini architetturali
+- Monitor delle code Laravel: in attesa, batch, falliti, retry.
+- Scheduler di task persistiti su database, con frequenze e storico
+  delle esecuzioni.
+- Import/export tracciati, con righe fallite registrate.
 
-- Connessione database dedicata `job` (`Modules\Job\Models\BaseModel::$connection`).
-- Tabella e form di una Resource vivono nelle classi `Tables/<Plurale>Table` e
-  `Schemas/<Model>Form` risolte da `XotBaseResource`; i vecchi componenti
-  `Http/Livewire` sono sostituiti dai widget Filament (vedi
-  [livewire inventory](./docs/bmad/livewire-inventory.md)).
-- Architettura: [docs/architecture.md](./docs/architecture.md).
+## Confini: cosa non fa
 
-## Scheda tecnica verificata (2026-10-07)
+Non sostituisce il sistema di code di Laravel né il worker di sistema:
+lo osserva e lo governa. La logica dei singoli job resta nei moduli
+che li definiscono; le notifiche di esito stanno in Notify.
 
-| Voce | Valore |
-|---|---|
-| Nome dichiarato | `Job` (alias `job`, vedi `module.json`) |
-| Namespace | `Modules\Job\` |
-| File PHP (escluso vendor e node_modules) | 484 |
-| File PHP in `tests/` | 49 (45 `*Test.php`) |
-| File PHP in `database/` | 45 (di cui 14 migrazioni) |
-| Aree `app/` | Actions, Console, Contracts, Datas, Entities, Enums, Events, Filament, Http, Models, Notifications, Observers, Phpstan, Providers, Rules, Services, Traits, View |
-| SSoT locale | [`docs/`](docs/) e [`docs/bmad/`](docs/bmad/) |
+## Installazione (submodule Laraxot)
 
-Questa scheda e' un inventario statico, non una dichiarazione di qualita'. I numeri
-vanno rigenerati quando il modulo cambia; non copiarli in badge non verificati.
-Il precedente inventario (2026-09-28) riportava 506 file PHP, 76 di test e
-"45 migrazioni": il 45 contava tutti i file di `database/`, le migrazioni sono 14.
-
-## Gate di qualita'
-
-Dal progetto Laravel:
+Non è un pacchetto standalone da installare da solo: è un mattoncino
+Laraxot, montato come submodule git nella base che lo usa.
 
 ```bash
-cd laravel
-php artisan module:list
-php -d memory_limit=2G ./vendor/bin/phpstan analyse Modules/Job
-./vendor/bin/pest Modules/Job
+git submodule add git@github.com:laraxot/module_job_fila5.git laravel/Modules/Job
+git submodule update --init --recursive
 ```
 
-Ultimo esito noto: PHPStan su `Modules/Job` exit 0 dopo la risoluzione dei marker
-di merge (story [02.Job-merge-conflict-resolution](./docs/stories/02.Job-merge-conflict-resolution.story.md)).
+Poi attivare il modulo in `laravel/modules_statuses.json` della base,
+eseguire le migrazioni e verificare l'avvio con `php artisan about` e
+`php artisan module:list` (se disponibile nella base). Dipendenze e
+provider seguono le convenzioni Laraxot/Xot della base ospitante.
 
-## Storico
+## Stack
 
-- 2026-09-28: aggiunta la scheda tecnica e il README (docs 0 a 60, auto-valutazione
-  73/100 grado C); ridotta la nidificazione in `GetTaskCommandsAction`; QA gate superato.
-- 2026-10-07: risolti i marker di conflitto committati in `e7e667b11` (questo file incluso).
+PHP ^8.3, Laravel, Filament 5, convenzioni Laraxot/Xot. Richiede un
+worker di coda e lo scheduler Laravel attivi nella base ospitante.
 
-**Modulo** `job` | **Laraxot** | PHPStan max | Filament 5
+## Documentazione
+
+- Indice: [docs/README.md](docs/README.md)
+- Decisioni e contratti: [docs/adr/](docs/adr/), [docs/contracts/](docs/contracts/)

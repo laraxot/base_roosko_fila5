@@ -144,6 +144,6 @@ trans('meetup::events.title')
 ## 🔗 Link
 
 - [Indice CLAUDE](./claude-split-index.md)
-- [queueable-actions.md](./queueable-actions.md)
-- [CLAUDE.md originale](../../CLAUDE.md)
+- [queueable-actions.md](../wiki/reference/raccolta-architettura.md#queueable-actions-db05a91c35)
+- [CLAUDE.md originale](../../../Geo/docs/root-md-files/claude.md)
 - [Index principale](./index.md)

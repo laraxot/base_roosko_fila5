@@ -12,9 +12,11 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use Modules\Notify\Actions\SendNotificationAction;
 use Modules\Notify\Database\Factories\NotificationTemplateFactory;
+use Modules\Notify\Models\Notification as NotificationModel;
 use Modules\Notify\Models\NotificationTemplate;
 use Modules\Notify\Notifications\GenericNotification;
 use Modules\Notify\Tests\TestCase;
+use Modules\User\Database\Factories\UserFactory;
 use Modules\Xot\Tests\XotBasePest;
 use PHPUnit\Framework\Assert;
 
@@ -91,7 +93,7 @@ test('send notification action throws when template is missing', function (): vo
     );
 });
 
-test('send notification action returns false when template should not send', function (): void {
+test('send notification action returns null when template should not send', function (): void {
     NotificationTemplateFactory::new()->createOne([
         'id' => (string) Str::uuid(),
         'name' => 'Welcome',
@@ -109,7 +111,8 @@ test('send notification action returns false when template should not send', fun
 
     $result = app(SendNotificationAction::class)->handle($recipient, 'welcome-template', ['send' => false]);
 
-    Assert::assertFalse($result);
+    // handle() restituisce la notifica salvata, oppure null se il template dice di non inviare
+    Assert::assertNull($result);
 });
 
 test('send notification action dispatches database notification from template channels', function (): void {
@@ -130,8 +133,37 @@ test('send notification action dispatches database notification from template ch
 
     Notification::fake();
 
-    $result = app(SendNotificationAction::class)->handle($recipient, 'welcome-template');
+    app(SendNotificationAction::class)->handle($recipient, 'welcome-template');
 
-    Assert::assertTrue($result);
-    Notification::assertSentTo($recipient, GenericNotification::class);
+    Notification::assertSentTo(
+        $recipient,
+        GenericNotification::class,
+        static fn (GenericNotification $notification, array $channels): bool => $channels === ['database'],
+    );
+});
+
+test('send notification action stores the database notification for a real user with a uuid key', function (): void {
+    NotificationTemplateFactory::new()->createOne([
+        'id' => (string) Str::uuid(),
+        'name' => 'Welcome',
+        'code' => 'welcome-template',
+        'subject' => ['en' => 'Welcome', 'it' => 'Benvenuto'],
+        'body_text' => ['en' => 'Hello', 'it' => 'Ciao'],
+        'body_html' => ['en' => '<p>Hello</p>', 'it' => '<p>Ciao</p>'],
+        'channels' => ['database'],
+        'variables' => [],
+        'is_active' => true,
+        'conditions' => null,
+        'type' => 'email']);
+
+    $user = UserFactory::new()->createOne();
+
+    $stored = app(SendNotificationAction::class)->handle($user, 'welcome-template');
+
+    // Prima l'id UUID diventava null e l'insert falliva: ora la riga c'e', sul destinatario giusto
+    Assert::assertInstanceOf(NotificationModel::class, $stored);
+    Assert::assertSame($user->id, $stored->notifiable_id);
+    $payload = $stored->data['data'] ?? null;
+    Assert::assertIsArray($payload);
+    Assert::assertSame('welcome-template', $payload['template_code'] ?? null);
 });

@@ -237,7 +237,7 @@ $resourceClass = XotData::make()->getUserResourceClassByType($type);
 
 ### **Documentazione Modulo Cms**
 - [Testing Guidelines](../testing.md)
-- [Register Type Test Implementation](./register-type-test-implementation.md)
+- [Register Type Test Implementation](../wiki/reference/raccolta-verifiche-parte-a.md#register-type-test-implementation-92918e9f93)
 
 ### **Documentazione Root**
 - [Testing Organization](../../../../../docs/testing-organization.md)

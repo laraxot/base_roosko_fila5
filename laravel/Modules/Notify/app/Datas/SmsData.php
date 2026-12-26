@@ -19,5 +19,6 @@ final class SmsData extends Data
         public string $from = '',
         public string $recipient = '',
         public string $body = '',
-    ) {}
+    ) {
+    }
 }

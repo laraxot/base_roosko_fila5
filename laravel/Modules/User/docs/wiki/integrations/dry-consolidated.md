@@ -165,7 +165,7 @@ class RouteServiceProvider extends XotBaseRouteServiceProvider
 
 ## 🔗 Collegamenti
 
-- [Base Classes Hierarchy](./models/base-classes-hierarchy.md)
+- [Base Classes Hierarchy](../reference/raccolta-strumenti.md#base-classes-hierarchy-0b4eaf015d)
 - [Base Classes Corrections](./fixes/base-classes-corrections-[date].md)
 - [Architecture](./core/architecture.md)
 - [DRY/KISS Global](../../../docs/dry_kiss_analysis_[date].md)
@@ -312,14 +312,10 @@ class RouteServiceProvider extends XotBaseRouteServiceProvider
 
 ## 🔗 Collegamenti
 
-- [Base Classes Hierarchy](./models/base-classes-hierarchy.md)
+- [Base Classes Hierarchy](../reference/raccolta-strumenti.md#base-classes-hierarchy-0b4eaf015d)
 - [Base Classes Corrections](./fixes/base-classes-corrections-.md.md)
 - [Architecture](./core/architecture.md)
-<<<<<<< .merge_file_Ygm70f
-- [DRY/KISS Global](../../docs/DRY_KISS_ANALYSIS_2025-10-15.md)
-=======
 - [DRY/KISS Global](../../docs/DRY_KISS_ANALYSIS.md)
->>>>>>> .merge_file_fQiCp1
 
 ---
 
@@ -464,14 +460,10 @@ class RouteServiceProvider extends XotBaseRouteServiceProvider
 
 ## 🔗 Collegamenti
 
-- [Base Classes Hierarchy](./models/base-classes-hierarchy.md)
+- [Base Classes Hierarchy](../reference/raccolta-strumenti.md#base-classes-hierarchy-0b4eaf015d)
 - [Base Classes Corrections](./fixes/base-classes-corrections-.md.md)
 - [Architecture](./core/architecture.md)
-<<<<<<< .merge_file_Ygm70f
-- [DRY/KISS Global](../../docs/DRY_KISS_ANALYSIS_2025-10-15.md)
-=======
 - [DRY/KISS Global](../../docs/DRY_KISS_ANALYSIS.md)
->>>>>>> .merge_file_fQiCp1
 - [DRY/KISS Global](../../../docs/dry_kiss_analysis_2025-10-15.md)
 
 ---
@@ -615,14 +607,10 @@ class RouteServiceProvider extends XotBaseRouteServiceProvider
 
 ## 🔗 Collegamenti
 
-- [Base Classes Hierarchy](./models/base-classes-hierarchy.md)
+- [Base Classes Hierarchy](../reference/raccolta-strumenti.md#base-classes-hierarchy-0b4eaf015d)
 - [Base Classes Corrections](./fixes/base-classes-corrections-.md.md)
 - [Architecture](./core/architecture.md)
-<<<<<<< .merge_file_Ygm70f
-- [DRY/KISS Global](../../docs/DRY_KISS_ANALYSIS_2025-10-15.md)
-=======
 - [DRY/KISS Global](../../docs/DRY_KISS_ANALYSIS.md)
->>>>>>> .merge_file_fQiCp1
 
 ---
 
@@ -793,7 +781,7 @@ class RouteServiceProvider extends XotBaseRouteServiceProvider
 
 ## 🔗 Collegamenti
 
-- [Base Classes Hierarchy](./models/base-classes-hierarchy.md)
+- [Base Classes Hierarchy](../reference/raccolta-strumenti.md#base-classes-hierarchy-0b4eaf015d)
 - [Base Classes Corrections](./fixes/base-classes-corrections-.md.md)
 - [Architecture](./core/architecture.md)
 - [DRY/KISS Global](../../../docs/dry_kiss_analysis_2025-10-15.md)
@@ -836,7 +824,7 @@ related:
 
 ## 📊 Situazione Attuale
 
-L'analisi del 2025-10-15 (vedi [dry-kiss-analysis.md](./dry-kiss-analysis.md)) è ancora valida e i problemi evidenziati persistono.
+L'analisi del 2025-10-15 (vedi [dry-kiss-analysis.md](../../dry-kiss-analysis.md)) è ancora valida e i problemi evidenziati persistono.
 
 ### Punti Critici Confermati:
 1.  **Numero eccessivo di Models (89)**: Necessaria suddivisione in namespace o moduli separati (OAuth, Device).
@@ -1027,7 +1015,7 @@ class RouteServiceProvider extends XotBaseRouteServiceProvider
 
 ## 🔗 Collegamenti
 
-- [Base Classes Hierarchy](./models/base-classes-hierarchy.md)
+- [Base Classes Hierarchy](../reference/raccolta-strumenti.md#base-classes-hierarchy-0b4eaf015d)
 - [Base Classes Corrections](./fixes/base-classes-corrections-.md.md)
 - [Architecture](./core/architecture.md)
 - [DRY/KISS Global](../../../docs/dry_kiss_analysis_2025-10-15.md)
@@ -1452,7 +1440,7 @@ related:
 
 ## 📊 Situazione Attuale
 
-L'analisi del [DATE] (vedi [dry-kiss-analysis.md](./dry-kiss-analysis.md)) è ancora valida e i problemi evidenziati persistono.
+L'analisi del [DATE] (vedi [dry-kiss-analysis.md](../../dry-kiss-analysis.md)) è ancora valida e i problemi evidenziati persistono.
 
 ### Punti Critici Confermati:
 1.  **Numero eccessivo di Models (89)**: Necessaria suddivisione in namespace o moduli separati (OAuth, Device).

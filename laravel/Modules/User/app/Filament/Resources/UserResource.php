@@ -11,6 +11,7 @@ namespace Modules\User\Filament\Resources;
 use Filament\Resources\RelationManagers\RelationGroup;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Resources\RelationManagers\RelationManagerConfiguration;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Modules\User\Filament\Resources\UserResource\RelationManagers\AuthenticationLogsRelationManager;
 use Modules\User\Filament\Resources\UserResource\RelationManagers\ClientsRelationManager;
@@ -22,6 +23,7 @@ use Modules\User\Filament\Resources\UserResource\RelationManagers\SocialiteUsers
 use Modules\User\Filament\Resources\UserResource\RelationManagers\TeamsRelationManager;
 use Modules\User\Filament\Resources\UserResource\RelationManagers\TenantsRelationManager;
 use Modules\User\Filament\Resources\UserResource\Widgets\UserOverview;
+use Modules\Xot\Actions\User\ScopeRecordsToViewerAction;
 use Modules\Xot\Datas\XotData;
 use Modules\Xot\Filament\Resources\XotBaseResource;
 
@@ -100,5 +102,18 @@ class UserResource extends XotBaseResource
     public static function getModel(): string
     {
         return XotData::make()->getUserClass();
+    }
+
+    /**
+     * Il pannello del modulo non ha tenancy e il ruolo admin bypassa le
+     * policy: senza questa restrizione la lista mostrava le righe di ogni
+     * gestore (laraxot/module_quaeris_fila5#163, #72, REQ-17).
+     *
+     * @return Builder<Model>
+     */
+    #[\Override]
+    public static function getEloquentQuery(): Builder
+    {
+        return app(ScopeRecordsToViewerAction::class)->execute(parent::getEloquentQuery(), userIdColumns: ['id']);
     }
 }

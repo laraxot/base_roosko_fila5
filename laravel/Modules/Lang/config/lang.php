@@ -190,23 +190,7 @@ return [
         'framework_compliance' => true,
     ],
 
-    /*
-     * |--------------------------------------------------------------------------
-     * | Scrittura delle chiavi mancanti
-     * |--------------------------------------------------------------------------
-     * |
-     * | Quando AutoLabelAction non trova una chiave, SaveTransAction la scrive nel
-     * | file di lingua del modulo. E' comodo mentre si sviluppa e dannoso durante i
-     * | test: la suite tocca migliaia di etichette e riscrive l'albero di lavoro,
-     * | lasciando in `git status` file che nessuno ha modificato a mano.
-     * |
-     * | Solo default: niente env() nei config di modulo (Larastan lo vieta fuori
-     * | dal config/ di root). Lo spegnimento reale sotto test non passa da qui:
-     * | SaveTransAction legge Config::get('lang.save_missing_translations',
-     * | ! app()->runningUnitTests()), e la config di modulo non e' comunque
-     * | caricata nell'app dei test.
-     * |
-     */
-
-    'save_missing_translations' => true,
+    // Scrittura delle chiavi mancanti: non sta qui. Questo file e' montato come `lang.lang`, quindi
+    // una chiave qui non verrebbe letta; l'interruttore e' `lang.save_missing_translations` in
+    // laravel/config/lang.php, spento di default (#1284).
 ];

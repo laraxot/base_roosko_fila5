@@ -19,6 +19,15 @@ use Spatie\EventSourcing\Snapshots\EloquentSnapshot as SpatieSnapshot;
  * @property Carbon|null $updated_at
  * @property string|null $updated_by
  * @property string|null $created_by
+ *
+ * @see Modules/Activity/docs/adr/0002-activity-models-on-dedicated-connection.md
+ *
+ * @method static Snapshot create(array<string, mixed> $attributes = [])
+ * @method static \Illuminate\Database\Eloquent\Builder<static> query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static> newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static> uuid(string $uuid)
+ *
+ * @see Modules/Activity/docs/adr/0002-activity-models-on-dedicated-connection.md perche' sulla connessione `activity`
  */
 class Snapshot extends SpatieSnapshot
 {

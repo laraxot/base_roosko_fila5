@@ -13,7 +13,7 @@ discussions: []
 
 ## Collegamenti correlati
 - [README modulo Cms](./README.md)
-- [Documentazione User](../../user/project_docs/header_language_avatar_implementation.md)
+- [Documentazione User](../wiki/reference/raccolta-funzionalita-parte-f.md#header-language-avatar-implementation-4006c5ac62)
 - [Documentazione Sezioni](./sections_structure.md)
 - [Collegamenti Documentazione](/project_docs/collegamenti-documentazione.md)
 

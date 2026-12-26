@@ -40,5 +40,21 @@ return new class extends XotBaseMigration
 
             $this->updateTimestamps($table);
         });
+
+        $this->ensureIndexes([
+            $this->getTable() => [
+                // RetrieveSocialiteUserAction: provider = ? AND provider_id = ? a ogni accesso SSO.
+                // Solo provider_id, che e' quasi unico: l'indice composto (provider, provider_id) su
+                // MyISAM utf8mb4 vale 2 x 191 x 4 = 1528 byte e MySQL lo rifiuta (errore 1071, limite
+                // 1000 byte), come e' successo in produzione il 2026-12-16. provider si filtra dopo.
+                'socialite_users_provider_id_index' => [
+                    'provider_id',
+                ],
+                // Collegamenti dell'utente: user_id + provider.
+                'socialite_users_user_id_index' => [
+                    'user_id',
+                ],
+            ],
+        ]);
     }
 };

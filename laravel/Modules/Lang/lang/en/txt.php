@@ -460,6 +460,22 @@ return [
             'helper_text' => '',
         ],
         'ratings' => [
+            1 => [
+                'pivot' => [
+                    'value' => [
+                        'label' => 'ratings.1.pivot.value',
+                        'placeholder' => 'ratings.1.pivot.value',
+                        'helper_text' => 'ratings.1.pivot.value',
+                        'description' => 'ratings.1.pivot.value',
+                    ],
+                    'note' => [
+                        'label' => 'ratings.1.pivot.note',
+                        'placeholder' => 'ratings.1.pivot.note',
+                        'helper_text' => 'ratings.1.pivot.note',
+                        'description' => 'ratings.1.pivot.note',
+                    ],
+                ],
+            ],
         ],
     ],
     'actions' => [
@@ -477,15 +493,15 @@ return [
         ],
         'request' => [
             'icon' => 'request',
-            'label' => 'request',
+            'label' => 'Request',
         ],
         'hidePassword' => [
             'icon' => 'hidePassword',
-            'label' => 'hidePassword',
+            'label' => 'Hide password',
         ],
         'showPassword' => [
             'icon' => 'ui-showPassword',
-            'label' => 'showPassword',
+            'label' => 'Show password',
         ],
         'list_log_activities' => [
             'icon' => 'list_log_activities',
@@ -511,9 +527,6 @@ return [
         'test' => [
             'icon' => 'test',
         ],
-        'register' => [
-            'icon' => 'register',
-        ],
         'refresh' => [
             'icon' => 'refresh',
         ],
@@ -535,12 +548,9 @@ return [
         'nome_stabi' => [
             'icon' => 'nome_stabi',
         ],
-        'logout' => [
-            'icon' => 'logout',
-        ],
         'profile' => [
             'icon' => 'profile',
-            'label' => 'profile',
+            'label' => 'Profile',
         ],
         'convert' => [
             'icon' => 'convert',
@@ -574,9 +584,6 @@ return [
         ],
         'previous' => [
             'icon' => 'previous',
-        ],
-        'billing' => [
-            'icon' => 'billing',
         ],
         'view' => [
             'icon' => 'view',

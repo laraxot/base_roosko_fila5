@@ -25,7 +25,9 @@ class SmsChannel
     /**
      * Crea una nuova istanza del canale.
      */
-    public function __construct(private readonly SmsActionFactory $factory) {}
+    public function __construct(private readonly SmsActionFactory $factory)
+    {
+    }
 
     /**
      * Invia la notifica attraverso il canale SMS.

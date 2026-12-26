@@ -19,6 +19,8 @@ use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
 /**
+ * Risolve la factory di un modello, caricandola da disco o generandola con `module:make-factory`.
+ *
  * @see https://github.com/mpociot/laravel-test-factory-helper/blob/master/src/Console/GenerateCommand.php#L213
  */
 class GetFactoryAction

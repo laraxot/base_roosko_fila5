@@ -30,6 +30,7 @@ return [
         'send_reset_link' => 'Send password reset link',
         'verify_email' => 'Verify email',
         'attach_role' => 'Assign Role',
+        'change_password' => 'Change password',
     ],
     'fields' => [
         'name' => [
@@ -182,4 +183,6 @@ return [
             'label' => 'Organization',
         ],
     ],
+    'label' => 'User',
+    'plural_label' => 'Users',
 ];

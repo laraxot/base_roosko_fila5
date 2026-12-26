@@ -4,11 +4,12 @@ module: "Media"
 type: concept
 tags: [index]
 created: 2026-07-14
-updated: 2026-07-14
+updated: 2026-12-24
 qmd: "index"
 related:
   - "./webm.md"
 ---
+
 # Indice regole — Modulo Media
 
 ## Scopo
@@ -23,7 +24,7 @@ qmd search "Media rules" --limit 5
 
 ## Regole
 
-- [commit e push dopo modifiche al modulo](module-commit-push-after-change.md)
+- [commit e push dopo modifiche al modulo](../reference/raccolta-conoscenza.md#module-commit-push-after-change-a7b5931953)
 
 ---
 

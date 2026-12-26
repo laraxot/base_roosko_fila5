@@ -3,7 +3,7 @@ title: "testing strategy modules"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "testing strategy modules"
 issues: []
 discussions: []
@@ -373,13 +373,8 @@ class DatabaseHelper
 ## Collegamenti
 
 - [Test Autenticazione Esistenti](../../../../tests/Feature/Auth) - Pattern di riferimento
-<<<<<<< .merge_file_9Z6rGu
-- [Documentazione Modulo <nome progetto>](../modules/<nome progetto>/docs/readme.md)
-- [Documentazione Modulo User](../../../User/docs/readme.md)
-=======
 - [Documentazione Modulo <nome progetto>](../modules/<nome progetto>/docs/README.md)
 - [Documentazione Modulo User](../../../User/docs/README.md)
->>>>>>> .merge_file_FKByBZ
 - [Configurazione Pest](../../tests/Pest.php)
 
 ---

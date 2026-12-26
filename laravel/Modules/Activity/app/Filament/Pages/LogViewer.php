@@ -6,13 +6,12 @@ namespace Modules\Activity\Filament\Pages;
 
 use Filament\Actions\Action;
 use Filament\Facades\Filament;
+use Illuminate\Support\Facades\URL;
 use Modules\Activity\Actions\Log\AuthorizeLogAccessAction;
-use Modules\Activity\Actions\Log\DownloadLogFileAction;
 use Modules\Activity\Actions\Log\BuildLogViewerStateAction;
+use Modules\Activity\Actions\Log\GetLogFilePathAction;
 use Modules\Activity\Actions\Log\ListLogFilesAction;
-use Modules\Activity\Actions\Log\ResolveLogFilePathAction;
 use Modules\Activity\Datas\LogFileData;
-use Modules\Activity\Exceptions\InvalidLogFileException;
 use Modules\Activity\Datas\LogViewerStateData;
 use Modules\Xot\Filament\Pages\XotBasePage;
 
@@ -24,19 +23,17 @@ use Modules\Xot\Filament\Pages\XotBasePage;
  * - albero di cartelle a sinistra, voci del file scelto a destra;
  * - legge solo la CODA del file scelto (finestra selezionabile), mai il file intero;
  * - ricerca e filtro per livello valgono sulla parte letta; il download restituisce il file completo;
- * - accesso limitato ai super-admin o a chi ha il permesso `log.viewAny` ({@see AuthorizeLogAccessAction}).
+ * - accesso di default al solo super-admin nominativo (decisione D12, #49);
+ *   il permesso `log.viewAny` basta solo in modo esplicito ({@see AuthorizeLogAccessAction}).
  *
  * La logica sta nelle Action (`app/Actions/Log`): la pagina tiene solo lo stato della scelta dell'utente.
- * Tutti i percorsi passano da {@see ResolveLogFilePathAction}, che impedisce di uscire da storage/logs.
- * Download: Action Filament + {@see DownloadLogFileAction} (BinaryFileResponse).
- * Nei progetti FO con Cms resta anche la pagina Folio `pages/api/log-download` (FolioVolt);
- * in PTVX Cms e' assente: non si monta Folio da Activity ne' da App FolioServiceProvider.
+ * Tutti i percorsi passano da {@see GetLogFilePathAction}, che impedisce di uscire da storage/logs.
+ * Il file intero esce da GET `/api/log-download?file=` (pagina Folio `pages/api/log-download`).
+ * Cms monta `pages/api` su `/api`; Activity non chiama `Folio::path`. Il bottone è quel link.
+ * L'autorizzazione del file intero è {@see AuthorizeLogAccessAction} sulla pagina Folio.
  */
 class LogViewer extends XotBasePage
 {
-
-    protected string $view = 'activity::filament.pages.log-viewer';
-
     /** Percorso relativo a storage/logs del file scelto. */
     public string $file = '';
 
@@ -76,7 +73,7 @@ class LogViewer extends XotBasePage
     /**
      * Sceglie il file da leggere (click su un file dell'albero).
      *
-     * Il valore viene comunque ricontrollato da {@see ResolveLogFilePathAction} a ogni lettura.
+     * Il valore viene comunque ricontrollato da {@see GetLogFilePathAction} a ogni lettura.
      */
     public function selectFile(string $path): void
     {
@@ -123,18 +120,9 @@ class LogViewer extends XotBasePage
                 ->label($this->translation('activity::log_viewer.actions.download.label'))
                 ->icon('heroicon-o-arrow-down-tray')
                 ->disabled(fn (): bool => $this->file === '')
-                ->action(function () {
-                    abort_unless(
-                        app(AuthorizeLogAccessAction::class)->execute(Filament::auth()->user()),
-                        403,
-                    );
-
-                    try {
-                        return app(DownloadLogFileAction::class)->execute($this->file);
-                    } catch (InvalidLogFileException) {
-                        abort(404);
-                    }
-                }),
+                ->url(fn (): string => URL::query('/api/log-download', [
+                    'file' => $this->file,
+                ])),
         ];
     }
 

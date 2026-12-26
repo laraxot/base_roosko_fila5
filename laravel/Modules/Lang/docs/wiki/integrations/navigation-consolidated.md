@@ -26,7 +26,7 @@ Consolidated from **5** individual files.
 
 ## navigation-corrections
 
-*Consolidated from: `navigation-corrections.md`*
+*Consolidated from: `correzioni-navigation.md`*
 
 title: "Correzioni Pattern '.navigation' - Gennaio 2025"
 module: "Lang"
@@ -274,9 +274,9 @@ Ogni sezione `navigation` deve includere:
 
 ## Collegamenti
 
-- [Errori Comuni Traduzione](errori-comuni-traduzione.md)
+- [Errori Comuni Traduzione](../reference/raccolta-diagnostica.md#errori-comuni-traduzione-f3f7cb0fea)
 - [Traduzioni Navigation Audit](traduzioni-navigation-2025.md)
-- [Best Practices Traduzioni](../../xot/docs/translation-standards.md)
+- [Best Practices Traduzioni](../reference/raccolta-funzionalita-parte-f.md#translation-standards-dce886a952)
 - [NavigationLabelTrait Explained](../../xot/docs/filament/navigation-label-trait-explained.md)
 
 ## Note Tecniche
@@ -471,7 +471,7 @@ Per ogni risorsa, le traduzioni navigation seguono questo pattern:
 
 - [Job Module Roadmap](../../Job/docs/navigation-translations-completion-roadmap-2026-01-09.md)
 - [User Module Roadmap](../../User/docs/navigation-translations-completion-roadmap-2026-01-09.md)
-- [Translation Standards](../../Xot/docs/translation-standards.md)
+- [Translation Standards](../reference/raccolta-funzionalita-parte-f.md#translation-standards-dce886a952)
 - [Job Module Roadmap](../../Job/docs/navigation-translations-completion-roadmap-2026-01-09.md)
 - [User Module Roadmap](../../User/docs/navigation-translations-completion-roadmap-2026-01-09.md)
 - [Job Module Roadmap](../../Job/docs/navigation-translations-completion-roadmap-[DATE].md)
@@ -480,11 +480,11 @@ Per ogni risorsa, le traduzioni navigation seguono questo pattern:
 - [User Module Roadmap](../../User/docs/navigation-translations-completion-roadmap-[DATE].md)
 - [Job Module Roadmap](../../Job/docs/navigation-translations-completion-roadmap-[DATE].md)
 - [User Module Roadmap](../../User/docs/navigation-translations-completion-roadmap-[DATE].md)
-- [Translation Standards](../../Xot/docs/translation-standards.md)
+- [Translation Standards](../reference/raccolta-funzionalita-parte-f.md#translation-standards-dce886a952)
 - [Job Module Roadmap](../../Job/docs/navigation-translations-completion-roadmap-2026-01-09.md)
 - [User Module Roadmap](../../User/docs/navigation-translations-completion-roadmap-2026-01-09.md)
-- [Translation Standards](../../Xot/docs/translation-standards.md)
-- [Navigation Translations Fixes](./navigation-translations-fixes.md)
+- [Translation Standards](../reference/raccolta-funzionalita-parte-f.md#translation-standards-dce886a952)
+- [Navigation Translations Fixes](../reference/raccolta-funzionalita-parte-c.md#navigation-translations-fixes-19a5bdf97d)
 
 ---
 
@@ -598,20 +598,20 @@ Il modulo Lang risulta **CONFORME** agli standard di traduzione:
 
 ## Collegamenti
 
-- [Documentazione Modulo Lang](README.md)
+- [Documentazione Modulo Lang](readme.md)
 - [Sistema Localizzazione](comprehensive_guide.md)
 - [Regole Traduzioni Laraxot](../Xot/docs/translation-rules.md)
-- [Audit Generale Traduzioni Navigation](../../../docs/navigation-translations-audit.md)
-- [Documentazione Modulo Lang](README.md)
+- [Audit Generale Traduzioni Navigation](../reference/raccolta-verifiche.md#navigation-translations-audit-a98bfe41fb)
+- [Documentazione Modulo Lang](readme.md)
 - [Sistema Localizzazione](comprehensive_guide.md)
 - [Regole Traduzioni Laraxot](../xot/docs/translation-rules.md)
-- [Audit Generale Traduzioni Navigation](../../docs/navigation-translations-audit.md)
-- [Documentazione Modulo Lang](README.md)
-- [Documentazione Modulo Lang](README.md)
+- [Audit Generale Traduzioni Navigation](../reference/raccolta-verifiche.md#navigation-translations-audit-a98bfe41fb)
+- [Documentazione Modulo Lang](readme.md)
+- [Documentazione Modulo Lang](readme.md)
 - [Sistema Localizzazione](comprehensive_guide.md)
 - [Regole Traduzioni Laraxot](../Xot/docs/translation-rules.md)
-- [Audit Generale Traduzioni Navigation](../../../docs/navigation-translations-audit.md)
-- [Documentazione Modulo Lang](README.md)
+- [Audit Generale Traduzioni Navigation](../reference/raccolta-verifiche.md#navigation-translations-audit-a98bfe41fb)
+- [Documentazione Modulo Lang](readme.md)
 - [Sistema Localizzazione](comprehensive_guide.md)
 - [Regole Traduzioni Laraxot](../Xot/docs/translation-rules.md)
 
@@ -719,7 +719,7 @@ Molte traduzioni utilizzano ancora il pattern `.navigation` invece di traduzioni
 - **SE** ci sono `label` e `placeholder` → **DEVE** esserci `helper_text`
 
 ### Naming Convention ✅
-- Tutti i file e cartelle in docs/ devono essere in minuscolo (eccetto README.md)
+- Tutti i file e cartelle in docs/ devono essere in minuscolo (eccetto readme.md)
 - Traduzioni in italiano per file `it/`
 - Traduzioni in inglese per file `en/`
 
@@ -756,7 +756,7 @@ Molte traduzioni utilizzano ancora il pattern `.navigation` invece di traduzioni
 - ✅ Coerenza terminologica tra moduli
 
 ## Collegamenti Correlati
-- [Errori Comuni Traduzione](../errori_comuni_traduzione.md)
+- [Errori Comuni Traduzione](../reference/raccolta-diagnostica.md#errori-comuni-traduzione-ec1d317150)
 - [Correzioni Errori Sintassi 2025](../correzioni_errori_sintassi_2025.md)
 - [Best Practices Traduzioni](../../Xot/docs/TRANSLATION_RULES.md)
 
@@ -865,8 +865,8 @@ Il modulo Lang risulta **CONFORME** agli standard di traduzione:
 
 ## Collegamenti
 
-- [Audit Generale Traduzioni Navigation](../../../docs/navigation-translations-audit.md)
-- [Documentazione Modulo Lang](README.md)
+- [Audit Generale Traduzioni Navigation](../reference/raccolta-verifiche.md#navigation-translations-audit-a98bfe41fb)
+- [Documentazione Modulo Lang](readme.md)
 - [Sistema Localizzazione](comprehensive_guide.md)
 - [Regole Traduzioni Laraxot](../xot/docs/translation-rules.md)
 

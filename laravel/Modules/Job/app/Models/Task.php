@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\Job\Models;
 
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Notifications\DatabaseNotificationCollection;
@@ -46,7 +46,7 @@ use function Safe\json_decode;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property-read ProfileContract|null $creator
- * @property-read Collection<int, Frequency> $frequencies
+ * @property-read EloquentCollection<int, Frequency> $frequencies
  * @property-read int|null $frequencies_count
  * @property-read bool $activated
  * @property-read float $average_runtime
@@ -54,7 +54,7 @@ use function Safe\json_decode;
  * @property-read string $upcoming
  * @property-read DatabaseNotificationCollection<int, DatabaseNotification> $notifications
  * @property-read int|null $notifications_count
- * @property-read Collection<int, Result> $results
+ * @property-read EloquentCollection<int, Result> $results
  * @property-read int|null $results_count
  * @property-read ProfileContract|null $updater
  *

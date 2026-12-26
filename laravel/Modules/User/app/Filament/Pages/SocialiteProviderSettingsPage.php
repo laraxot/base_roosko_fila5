@@ -37,7 +37,25 @@ use function Safe\chmod;
  */
 class SocialiteProviderSettingsPage extends XotBasePage
 {
+    /**
+     * Pagina di prova/sviluppo: solo in ambiente locale. In produzione non compare nel menu e l'indirizzo
+     * risponde 403 (audit di rilascio 17/11/2026: la pagina andava in errore 500 o, per EnvPage, permetteva
+     * di toccare il file .env dal pannello).
+     */
+    public static function canAccess(): bool
+    {
+        return app()->isLocal() && parent::canAccess();
+    }
+
+    public static function shouldRegisterNavigation(): bool
+    {
+        return app()->isLocal() && parent::shouldRegisterNavigation();
+    }
+
     protected static ?string $formClass = null;
+
+    /** @var view-string */
+    protected string $view = 'xot::filament.pages.form';
 
     // Navigation properties are inherited from XotBasePage, no need to redeclare
 
@@ -64,6 +82,13 @@ class SocialiteProviderSettingsPage extends XotBasePage
     public function mount(): void
     {
         $this->loadProviderConfigs();
+        // Il form legge e salva in $this->data (statePath 'data'): senza questa riga i campi restavano vuoti e
+        // Livewire segnalava "property data.google.enabled cannot be found".
+        $this->data = [
+            'google' => $this->google,
+            'github' => $this->github,
+            'microsoft' => $this->microsoft,
+        ];
     }
 
     /**
@@ -74,7 +99,7 @@ class SocialiteProviderSettingsPage extends XotBasePage
         return $schema
             ->schema([
                 Section::make('Google OAuth')
-                    ->description('Set up Google login. Create credentials in Google Cloud Console.')
+                    ->description('Configura il login con Google. Crea credenziali su Google Cloud Console.')
                     ->icon('ui-google')
                     ->collapsible()
                     ->schema([
@@ -105,7 +130,7 @@ class SocialiteProviderSettingsPage extends XotBasePage
                     ]),
 
                 Section::make('GitHub OAuth')
-                    ->description('Set up GitHub login. Create an OAuth App in GitHub Settings.')
+                    ->description('Configura il login con GitHub. Crea OAuth App su GitHub Settings.')
                     ->icon('fab-github')
                     ->collapsible()
                     ->schema([
@@ -135,7 +160,7 @@ class SocialiteProviderSettingsPage extends XotBasePage
                     ]),
 
                 Section::make('Microsoft OAuth')
-                    ->description('Set up Microsoft/Azure AD login.')
+                    ->description('Configura il login con Microsoft/Azure AD.')
                     ->icon('ui-brands.microsoft')
                     ->collapsible()
                     ->schema([
@@ -321,12 +346,12 @@ class SocialiteProviderSettingsPage extends XotBasePage
             return '';
         }
 
-        $length = strlen($secret);
+        $length = mb_strlen($secret);
         if ($length <= 4) {
             return str_repeat('•', $length);
         }
 
-        return str_repeat('•', $length - 4).substr($secret, -4);
+        return str_repeat('•', $length - 4).mb_substr($secret, -4);
     }
 
     /**

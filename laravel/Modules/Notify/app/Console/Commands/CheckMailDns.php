@@ -14,7 +14,7 @@ use Modules\Notify\Actions\Mail\CheckMailDnsAction;
  * XotBaseServiceProvider::registerCommands(). Expected records come from `notify.notify.mail_dns` (module config files are mounted as <module>.<file>).
  * Exit code 1 when any record is missing or wrong, so it can gate a deploy.
  *
- * @see Modules/Notify/docs/command-ownership.md
+ * @see Modules/Notify/docs/wiki/reference/raccolta-funzionalita.md#command-ownership-ee1401131d
  */
 final class CheckMailDns extends Command
 {

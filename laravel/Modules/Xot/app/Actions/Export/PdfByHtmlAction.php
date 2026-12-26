@@ -9,6 +9,10 @@ use Spatie\QueueableAction\QueueableAction;
 use Spipu\Html2Pdf\Html2Pdf;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
+/**
+ * Converte HTML in PDF, lo salva su disco e restituisce un download, il contenuto o il percorso in base a
+ * `$out`. Versione in namespace Export (duplicata da `Pdf\PdfByHtmlAction` con engine diverso).
+ */
 class PdfByHtmlAction
 {
     use QueueableAction;

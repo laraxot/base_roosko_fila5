@@ -19,7 +19,7 @@ use Modules\Xot\Traits\EnumTrait;
  * allowing users to toggle between list and grid views with appropriate
  * styling and column configurations.
  *
- * @see \Modules\UI\docs\table-layout-enum-usage.md
+ * @see Modules/UI/docs/wiki/reference/raccolta-interfaccia-parte-f.md#table-layout-enum-usage-77b78df1aa
  */
 enum TableLayoutEnum: string implements HasColor, HasIcon, HasLabel
 {

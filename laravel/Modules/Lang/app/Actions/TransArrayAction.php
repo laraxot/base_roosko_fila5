@@ -10,6 +10,10 @@ use Spatie\QueueableAction\QueueableAction;
 
 /**
  * Action per la traduzione di elementi di una collezione.
+ *
+ * @see docs/contracts/trans-array-action.md
+ *
+ * @contract docs/contracts/trans-array-action.md
  */
 class TransArrayAction
 {
@@ -18,7 +22,7 @@ class TransArrayAction
     public ?string $transKey;
 
     /**
-     * Esegue la traduzione di una collezione.
+     * Traduce ogni elemento di un array, conservandone le chiavi.
      *
      * @param  array<int|string, mixed>  $array
      * @return array<int|string, string>

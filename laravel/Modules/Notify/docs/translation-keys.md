@@ -4,7 +4,7 @@ title: "translation keys"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "translation keys"
 issues: []
 discussions: []
@@ -56,12 +56,9 @@ return [
 ```
 
 ### Riferimenti
-<<<<<<< .merge_file_55Xhgd
-- [TRANSLATION_KEYS_RULES.md](../../lang/docs/translation_keys_rules.md)
-- [TRANSLATION_KEYS_BEST_PRACTICES.md](../../lang/docs/translation_keys_best_practices.md) 
-- [TRANSLATION_KEYS_BEST_PRACTICES.md](../../lang/docs/translation-keys-best-practices.md) 
-=======
-- [TRANSLATION_KEYS_RULES.md](../../Lang/docs/translation_keys_rules.md)
-- [TRANSLATION_KEYS_BEST_PRACTICES.md](../../Lang/docs/translation_keys_best_practices.md) 
-- [TRANSLATION_KEYS_BEST_PRACTICES.md](../../Lang/docs/translation-keys-best-practices.md) 
->>>>>>> .merge_file_m9gJMU
+- [translation-keys-rules.md](../../lang/docs/translation-keys-rules.md)
+- [translation-keys-best-practices-2.md](../../lang/docs/translation-keys-best-practices-2.md) 
+- [translation-keys-best-practices-2.md](../../Lang/docs/translation-keys-best-practices-2.md) 
+- [translation-keys-rules.md](../../Lang/docs/translation-keys-rules.md)
+- [translation-keys-best-practices-2.md](../../Lang/docs/translation-keys-best-practices-2.md) 
+- [translation-keys-best-practices-2.md](../../Lang/docs/wiki/reference/raccolta-conoscenza.md#translation-keys-best-practices-beb0767b93) 

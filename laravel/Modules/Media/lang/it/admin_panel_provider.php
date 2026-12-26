@@ -6,6 +6,8 @@ return [
     'actions' => [
         'profile' => [
             'icon' => 'profile',
+            'label' => 'Profilo',
+            'tooltip' => 'Profilo',
         ],
     ],
 ];

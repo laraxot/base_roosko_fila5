@@ -8,10 +8,13 @@ use Filament\Forms\Components\Builder\Block;
 use Modules\Cms\Tests\TestCase;
 use Modules\UI\Actions\Block\GetAllBlocksAction;
 use Modules\UI\View\Components\Render\Blocks;
+use Modules\Xot\Datas\ComponentFileData;
 use PHPUnit\Framework\Assert as PHPUnitAssert;
 use Webmozart\Assert\Assert;
 
 use function Pest\Laravel\get;
+
+uses(TestCase::class);
 
 describe('Filament Builder Blocks System', function () {
     test('blocks discovery system finds all available blocks', function () {
@@ -29,7 +32,8 @@ describe('Filament Builder Blocks System', function () {
     test('xot base block pattern is followed by cms blocks', function () {
         $allBlocks = app(GetAllBlocksAction::class)->execute();
 
-        $cmsBlocks = collect($allBlocks)->filter(fn ($block) => $block->module === 'Cms');
+        // items() mantiene i ComponentFileData tipizzati durante il filtro.
+        $cmsBlocks = collect($allBlocks->items())->filter(fn (ComponentFileData $block) => $block->module === 'Cms');
 
         expect($cmsBlocks->count())->toBeGreaterThan(0, 'CMS module should have blocks');
 
@@ -135,16 +139,13 @@ describe('Filament Builder Blocks System', function () {
     });
 
     test('page component integration with blocks system', function () {
-        $response = get('/');
+        $response = get('/'.app()->getLocale());
         $response->assertOk();
 
         $content = $response->getContent();
 
-        // Verify page component usage
-        expect($content)->toContain('x-page');
-        expect($content)->toContain('side="content"');
-        expect($content)->toContain('slug="home"');
-
+        // `x-page side="content" slug="home"` sono attributi del sorgente Blade e non arrivano nell'HTML:
+        // l'integrazione si verifica dai titoli dei blocchi della pagina 'home' presenti nella risposta.
         // Verify blocks are rendered
         $locale = app()->getLocale();
         $blocks = cmsHomepageBlocks($locale);
@@ -177,7 +178,8 @@ describe('Filament Builder Blocks System', function () {
 
     test('cms module blocks extend xot base block correctly', function () {
         $allBlocks = app(GetAllBlocksAction::class)->execute();
-        $cmsBlocks = collect($allBlocks)->filter(fn ($block) => $block->module === 'Cms');
+        // items() mantiene i ComponentFileData tipizzati durante il filtro.
+        $cmsBlocks = collect($allBlocks->items())->filter(fn (ComponentFileData $block) => $block->module === 'Cms');
 
         foreach ($cmsBlocks as $block) {
             $blockClass = $block->class;
@@ -210,7 +212,7 @@ describe('Filament Builder Blocks System', function () {
         // Test page rendering performance
         $startTime = microtime(true);
 
-        $response = get('/');
+        $response = get('/'.app()->getLocale());
         $response->assertOk();
 
         $renderTime = microtime(true) - $startTime;

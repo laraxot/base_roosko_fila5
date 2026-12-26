@@ -1,4 +1,8 @@
 {
+  "_leaflet-src.js": {
+    "file": "assets/leaflet-src.js",
+    "name": "leaflet-src"
+  },
   "node_modules/leaflet/dist/images/layers-2x.png": {
     "file": "assets/layers-2x.png",
     "src": "node_modules/leaflet/dist/images/layers-2x.png"
@@ -20,15 +24,52 @@
     "src": "resources/css/app.css",
     "isEntry": true
   },
+  "resources/img/automat.png": {
+    "file": "assets/automat.png",
+    "src": "resources/img/automat.png"
+  },
+  "resources/img/hof.png": {
+    "file": "assets/hof.png",
+    "src": "resources/img/hof.png"
+  },
+  "resources/img/imker.png": {
+    "file": "assets/imker.png",
+    "src": "resources/img/imker.png"
+  },
+  "resources/img/markt.png": {
+    "file": "assets/markt.png",
+    "src": "resources/img/markt.png"
+  },
   "resources/js/components/coordinate-picker-lit.js": {
     "file": "assets/coordinate-picker-lit.js",
     "name": "coordinate-picker-lit",
     "src": "resources/js/components/coordinate-picker-lit.js",
     "isEntry": true,
+    "imports": [
+      "_leaflet-src.js"
+    ],
     "css": [
       "assets/coordinate-picker-lit.css"
     ],
     "assets": [
+      "assets/layers.png",
+      "assets/layers-2x.png",
+      "assets/marker-icon.png"
+    ]
+  },
+  "resources/js/widgets/geo-map-widget.js": {
+    "file": "assets/geo-map-widget.js",
+    "name": "geo-map-widget",
+    "src": "resources/js/widgets/geo-map-widget.js",
+    "isEntry": true,
+    "imports": [
+      "_leaflet-src.js"
+    ],
+    "assets": [
+      "assets/hof.png",
+      "assets/markt.png",
+      "assets/automat.png",
+      "assets/imker.png",
       "assets/layers.png",
       "assets/layers-2x.png",
       "assets/marker-icon.png"

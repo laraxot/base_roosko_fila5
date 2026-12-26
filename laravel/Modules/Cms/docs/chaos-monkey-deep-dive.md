@@ -68,16 +68,16 @@ Analisi approfondita della catena di rendering per debugging sistematico.
 
 Se `page.blade.php` non riceve `container0`/`slug0` (es. da `[slug].blade.php`), le view incluse non le hanno. Per `[slug].blade.php` il Page è chiamato senza `:data` → `$data = []` → `container0` e `slug0` vuoti.
 
-## 4. BlockData e ResolveBlockQueryAction
+## 4. BlockData e GetBlockQueryAction
 
 ### BlockData constructor
 
-1. Merge `data.query` → `ResolveBlockQueryAction::execute()` → merge risultato in `$data`
+1. Merge `data.query` → `GetBlockQueryAction::execute()` → merge risultato in `$data`
 2. `$data['view']` obbligatorio
 3. Se view non esiste → `throw new \Exception('view not found: '.$view)`
 4. **wrap_in**: default `items`; events.json usa `events` → merge `['events' => [...]]`
 
-### ResolveBlockQueryAction
+### GetBlockQueryAction
 
 - **model** inesistente → ritorna `[]`
 - **scope** inesistente → `BadMethodCallException` catchata, skip
@@ -87,7 +87,7 @@ Se `page.blade.php` non riceve `container0`/`slug0` (es. da `[slug].blade.php`),
 
 ### Path A: BlockData (preferito)
 
-- `data.query` in JSON → ResolveBlockQueryAction in BlockData
+- `data.query` in JSON → GetBlockQueryAction in BlockData
 - Merge `['events' => $transformedItems]` (wrap_in: events)
 - View riceve `$data['events']` popolato
 
@@ -130,12 +130,12 @@ Se `page.blade.php` non riceve `container0`/`slug0` (es. da `[slug].blade.php`),
 4. `CmsServiceProvider` - registerNamespaces pub_theme
 5. `ThemeServiceProvider` - loadViewsFrom, loadTranslationsFrom
 6. `config/local/{tenant}/database/content/pages/*.json`
-7. `Page`, `HasBlocks`, `BlockData`, `ResolveBlockQueryAction`
+7. `Page`, `HasBlocks`, `BlockData`, `GetBlockQueryAction`
 8. `Event::toBlockArray()`
 9. `events/list.blade.php`, `events/detail.blade.php`
 
 ## Collegamenti
 
-- [template-theme-cms-reference](template-theme-cms-reference.md)
-- [chaos-monkey-recovery-playbook](chaos-monkey-recovery-playbook.md)
+- [template-theme-cms-reference](wiki/reference/raccolta-interfaccia-parte-c.md#template-theme-cms-reference-2ac81afc57)
+- [chaos-monkey-recovery-playbook](wiki/reference/raccolta-funzionalita-parte-a.md#chaos-monkey-recovery-playbook-bf225f879b)
 - [chaos-monkey-event-rendering-playbook](../../Meetup/docs/chaos-monkey-event-rendering-playbook.md)

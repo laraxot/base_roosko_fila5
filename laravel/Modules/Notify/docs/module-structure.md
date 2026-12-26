@@ -7,7 +7,7 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
-updated: 2026-08-24
+updated: 2026-11-23
 ---
 
 # Notify Module — Structure & Discipline
@@ -61,7 +61,7 @@ Configuration tools operate project-wide. Module-level overrides:
 
 ```
 docs/
-├── MODULE_STRUCTURE.md      # This file
+├── module-structure.md      # This file
 ├── CHANNELS.md              # Custom notification channels
 ├── QUICKSTART.md            # Usage examples
 └── DECISIONS.md             # Why we chose X over Y

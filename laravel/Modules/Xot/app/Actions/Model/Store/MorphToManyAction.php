@@ -11,6 +11,9 @@ use Modules\Xot\Datas\RelationData as RelationDTO;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
+/**
+ * Sincronizza la relazione `morphToMany` con una lista di id.
+ */
 class MorphToManyAction
 {
     use QueueableAction;
@@ -20,7 +23,7 @@ class MorphToManyAction
         Assert::isInstanceOf($rows = $relationDTO->rows, MorphToMany::class);
 
         $data = $relationDTO->data;
-        if (\in_array('to', array_keys($data), false) || \in_array('from', array_keys($data), false)) {
+        if (array_key_exists('to', $data) || array_key_exists('from', $data)) {
             if (! isset($data['to'])) {
                 $data['to'] = [];
             }

@@ -5,7 +5,10 @@ declare(strict_types=1);
 namespace Modules\Cms\Tests\Unit\Actions\Head;
 
 use Modules\Cms\Actions\Head\ResolveCmsPageAction;
+use Modules\Cms\Tests\TestCase;
 use PHPUnit\Framework\Assert;
+
+uses(TestCase::class);
 
 test('the request path maps to the CMS slugs the sitemap derives paths from', function (string $path, array $expected): void {
     $action = new ResolveCmsPageAction;

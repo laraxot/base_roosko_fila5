@@ -7,6 +7,9 @@ namespace Modules\Xot\Actions\Filament\Filter;
 use Filament\Tables\Filters\SelectFilter;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Costruisce un `SelectFilter` Filament con le opzioni di anno da un valore iniziale a uno finale, inclusi.
+ */
 class GetYearFilter
 {
     use QueueableAction;

@@ -3,7 +3,7 @@ title: "agents gsd bmad"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "agents gsd bmad"
 issues: []
 discussions: []
@@ -39,48 +39,11 @@ $gsd-quick "task"
 - [GSD GitHub](https://github.com/gsd-build/get-shit-done)
 - [GSD Docs](https://gsd-build-get-shit-done.mintlify.app/)
 
----
-
-title: "agents gsd bmad"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "agents gsd bmad"
-issues: []
-discussions: []
 ## BMAD (Breakthrough Method for Agile AI-Driven Development)
-
-**Path**: `_bmad/` (installato localmente)
-
 ### Moduli BMAD
-
-| Modulo | Descrizione |
-|--------|-------------|
-| **BMM** (Core) | 34+ workflow per AI development |
-| **BMB** | Creazione agenti custom |
-| **CIS** | Innovation/brainstorming |
-| **GDS** | Integrazione GSD |
-| **TEA** | Test architecture |
-| **WDS** | Web design |
-
 ### Comandi
-
-```bash
 # Con bmad-help skill in agente AI
-bmad-help                    # Mostra aiuto contestuale
-bmad-new-project             # Inizializza progetto
-bmad-discuss-phase [N]        # Discussione fase
-bmad-plan-phase [N]          # Pianificazione
-bmad-execute-phase [N]       # Esecuzione
-bmad-verify-work [N]         # Verifica
-```
-
 ### Documentazione
-- [BMAD GitHub](https://github.com/bmad-code-org/BMAD-METHOD)
-- [BMAD Docs](https://docs.bmad-method.org/)
-
----
 
 ## Quando Usare GSD vs BMAD
 
@@ -115,23 +78,19 @@ bmad-verify-work [N]         # Verifica
 ### Workflow
 
 1. **Leggere prima** [gsd-and-bmad-workflow.md](../../docs/project/gsd-and-bmad-workflow.md)
-2. **Verificare** `.planning/STATE.md` per stato corrente
+2. **Verificare** `.planning/state-2.md` per stato corrente
 3. **Non duplicare** — se un agente ha già iniziato, continua da lì
 4. **Commit atomici** — un commit per task
-5. **Aggiornare** `STATE.md` e coordination doc
+5. **Aggiornare** `state-2.md` e coordination doc
 
 ---
 
 ## 🔗 Link
 
-- [Indice AGENTS](./agents-split-index.md)
+- [Indice AGENTS](../wiki/reference/raccolta-strumenti.md#agents-split-index-06427fb7f5)
 - [gsd-bmad-comprehensive-guide.md](./gsd-bmad-comprehensive-guide.md)
-- [AGENTS.md originale](../../AGENTS.md)
-<<<<<<< .merge_file_bFzV3u
+- [AGENTS.md originale](../../agents.md)
 - [agents.md originale](../../agents.md)
-=======
-- [AGENTS.md originale](../../AGENTS.md)
->>>>>>> .merge_file_j9OE9Q
 - [Index principale](./index.md)
 
 ## Differenze vs Originale

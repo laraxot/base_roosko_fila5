@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Gdpr\Tests;
 
+use Illuminate\Database\DatabaseManager;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
@@ -29,8 +30,14 @@ abstract class TestCase extends XotBaseTestCase
 
     public static ?self $currentTest = null;
 
-    /** @var list<string> */
-    protected $connectionsToTransact = ['sqlite'];
+    /**
+     * Connessioni su cui ogni test apre (e annulla) una transazione. Prima c'era solo `sqlite`, ma i modelli Gdpr scrivono
+     * su `gdpr` e gli utenti su `user` (MySQL nei progetti): le righe dei test restavano nel database condiviso e al giro
+     * dopo i nomi unici dei trattamenti andavano in "Duplicate entry". Vedi connectionsToTransact().
+     *
+     * @var list<string>
+     */
+    protected $connectionsToTransact = ['gdpr', 'mysql', 'user', 'sqlite'];
 
     protected function setUp(): void
     {
@@ -98,5 +105,36 @@ abstract class TestCase extends XotBaseTestCase
     protected static function uniqueTreatmentName(string $prefix = 'treatment'): string
     {
         return $prefix.'-'.uniqid('', true);
+    }
+
+    /**
+     * Una sola transazione per connessione fisica: `gdpr` e `mysql` possono essere la stessa istanza, e due livelli
+     * aperti sulla stessa connessione impediscono i callback "dopo il commit" (stessa logica di Modules\User\Tests\TestCase).
+     * Le connessioni non configurate nel progetto si saltano.
+     *
+     * @return list<string>
+     */
+    protected function connectionsToTransact()
+    {
+        $database = $this->app?->make('db');
+        if (! $database instanceof DatabaseManager) {
+            return $this->connectionsToTransact;
+        }
+
+        $names = [];
+        $seen = [];
+        foreach ($this->connectionsToTransact as $name) {
+            if (config('database.connections.'.$name) === null) {
+                continue;
+            }
+            $id = spl_object_id($database->connection($name));
+            if (isset($seen[$id])) {
+                continue;
+            }
+            $seen[$id] = true;
+            $names[] = $name;
+        }
+
+        return $names;
     }
 }

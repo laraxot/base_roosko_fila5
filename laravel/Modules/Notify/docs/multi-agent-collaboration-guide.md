@@ -3,7 +3,7 @@ title: "Multi-Agent Collaboration Rules & Guidelines"
 type: guide
 tags: [multi, agent, collaboration, guide]
 created: 2026-07-14
-updated: 2026-07-14
+updated: 2026-11-23
 qmd: "multi-agent-collaboration-guide multi-agent collaboration rules & guidelines"
 issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
 discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
@@ -12,6 +12,9 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion-100.md"
+  - "./acronym-naming-conventions.md"
+  - "./acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
@@ -35,7 +38,7 @@ related:
 
 ```bash
 # Check coordination logs
-cat bashscripts/docs/git/sync_remote_repo_coordination.md
+cat bashscripts/docs/git/sync-remote-repo-coordination-2.md
 cat docs/documentation-improvement-plan-multi-agent.md
 
 # Check GitHub Issues
@@ -60,7 +63,7 @@ gh discussion list
 - ✅ Tests performed
 
 **Where**:
-- Task-specific coordination logs (e.g., `sync_remote_repo_coordination.md`)
+- Task-specific coordination logs (e.g., `sync-remote-repo-coordination-2.md`)
 - GitHub Issues
 - GitHub Discussions
 - This document
@@ -434,7 +437,7 @@ labels: ['coordination', 'multi-agent']
 
 **When**: Ongoing work tracking
 
-**Location**: Task-specific files (e.g., `sync_remote_repo_coordination.md`)
+**Location**: Task-specific files (e.g., `sync-remote-repo-coordination-2.md`)
 
 **Format**:
 ```markdown
@@ -586,9 +589,9 @@ title: [DECISION NEEDED] Approach for X
 
 ### Internal Resources
 
-- **Master Index**: `docs/MASTER_documentation-index.md`
+- **Master Index**: `master-documentation-index-2.md`
 - **Governance**: `docs/documentation-governance.md`
-- **Coordination Logs**: `bashscripts/docs/git/sync_remote_repo_coordination.md`
+- **Coordination Logs**: `bashscripts/docs/git/sync-remote-repo-coordination-2.md`
 - **Test Plans**: `docs/github/sync-remote-repo-test-plan.md`
 - **Troubleshooting**: `bashscripts/docs/git/TROUBLESHOOTING.md`
 

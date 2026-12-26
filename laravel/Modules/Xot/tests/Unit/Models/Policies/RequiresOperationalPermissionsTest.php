@@ -5,23 +5,22 @@ declare(strict_types=1);
 namespace Modules\Xot\Tests\Unit\Models\Policies;
 
 use Illuminate\Contracts\Auth\Access\Authorizable;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Gate;
 use Mockery;
 use Mockery\MockInterface;
 use Modules\Xot\Contracts\UserContract;
-use Modules\Xot\Models\Policies\Concerns\RequiresOperationalPermissions;
-use Modules\Xot\Models\Policies\XotBasePolicy;
+use Modules\Xot\Tests\Fixtures\DemoModel;
+use Modules\Xot\Tests\Fixtures\Policies\OperationalPermissionsPolicyProbe;
 use Modules\Xot\Tests\TestCase;
 
+/**
+ * Guardia di sicurezza: il ruolo del pannello (`xot::admin`) serve solo a entrare, non a fare tutto,
+ * quando la policy richiede permessi operativi. Non cancellare: e' l'unico test del trait nel progetto
+ * (le policy che lo usano, Roosko, vivono in un altro progetto).
+ *
+ * regola protetta da questo test
+ */
 uses(TestCase::class)->group('no-user-db');
-
-final class OperationalPermissionsPolicyModel extends Model {}
-
-final class OperationalPermissionsPolicyProbe extends XotBasePolicy
-{
-    use RequiresOperationalPermissions;
-}
 
 test('il ruolo del pannello non bypassa le policy che richiedono permessi operativi', function (): void {
     /** @var UserContract&Authorizable&MockInterface $user */
@@ -33,9 +32,9 @@ test('il ruolo del pannello non bypassa le policy che richiedono permessi operat
         ->with('xot::admin')
         ->andReturnTrue();
 
-    Gate::policy(OperationalPermissionsPolicyModel::class, OperationalPermissionsPolicyProbe::class);
+    Gate::policy(DemoModel::class, OperationalPermissionsPolicyProbe::class);
 
-    expect(Gate::forUser($user)->allows('deleteAny', new OperationalPermissionsPolicyModel))
+    expect(Gate::forUser($user)->allows('deleteAny', new DemoModel))
         ->toBeFalse();
 });
 
@@ -46,8 +45,8 @@ test('il super-admin bypassa anche le policy con permessi operativi', function (
         ->with('super-admin')
         ->andReturnTrue();
 
-    Gate::policy(OperationalPermissionsPolicyModel::class, OperationalPermissionsPolicyProbe::class);
+    Gate::policy(DemoModel::class, OperationalPermissionsPolicyProbe::class);
 
-    expect(Gate::forUser($user)->allows('deleteAny', new OperationalPermissionsPolicyModel))
+    expect(Gate::forUser($user)->allows('deleteAny', new DemoModel))
         ->toBeTrue();
 });

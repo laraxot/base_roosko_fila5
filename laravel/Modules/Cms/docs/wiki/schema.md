@@ -34,7 +34,7 @@ docs/
 ## Regole naming
 
 - Tutti i file `.md` in kebab-case minuscolo
-- Eccezione: `README.md` (unico file uppercase ammesso)
+- Eccezione: `readme.md` (unico file uppercase ammesso)
 - Mai date nei nomi file
 
 ## QMD collection

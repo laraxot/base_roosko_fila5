@@ -15,6 +15,7 @@ use Modules\User\Models\Team;
 use Modules\User\Models\User;
 use Modules\User\Tests\TestCase;
 use Modules\Xot\Datas\XotData;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 uses(TestCase::class);
 
@@ -26,11 +27,13 @@ describe('User Model Creation', function () {
     beforeEach(fn () => skipUnlessUsersTableReady());
 
     it('can be created with valid data', function () {
+        // email unica: il DB di test è condiviso, un indirizzo fisso collide con righe lasciate da altre suite
+        $email = 'model-'.Str::lower(Str::random(10)).'@example.com';
         $userData = [
             'name' => 'Test User',
             'first_name' => 'Test',
             'last_name' => 'User',
-            'email' => 'test@example.com',
+            'email' => $email,
             'password' => bcrypt('password'),
             'lang' => 'it',
             'is_active' => true,
@@ -42,7 +45,7 @@ describe('User Model Creation', function () {
             ->name->toBe('Test User')
             ->first_name->toBe('Test')
             ->last_name->toBe('User')
-            ->email->toBe('test@example.com')
+            ->email->toBe($email)
             ->lang->toBe('it')
             ->is_active->toBe(true);
     });
@@ -284,7 +287,7 @@ describe('User Permission System', function () {
 describe('User Media Management', function () {
     it('can have media attached', function () {
         // Il modello media del progetto e' Modules\\Media\\Models\\Media (estende quello di Spatie).
-        expect((new User())->media()->getMorphType())->toBe('model_type');
+        expect((new User)->media()->getMorphType())->toBe('model_type');
     });
 });
 

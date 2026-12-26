@@ -3,7 +3,7 @@ title: "rifattorizzazione completata"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "rifattorizzazione completata"
 issues: []
 discussions: []
@@ -86,7 +86,7 @@ docs/
 
 ### File
 - ✅ `resource-rules.md` (minuscolo con trattini)
-- ✅ `form-schema-conventions.md` (minuscolo con trattini)
+- ✅ `form-schema-conventions-2.md` (minuscolo con trattini)
 - ✅ `migration-standards.md` (minuscolo con trattini)
 - ✅ `README.md` (MAIUSCOLO per i file README)
 

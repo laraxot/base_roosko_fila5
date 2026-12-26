@@ -21,12 +21,8 @@ related:
 # Implementazione dei Form con Widget Filament
 
 ## Collegamenti correlati
-<<<<<<< .merge_file_Dm0HxK
-- [README modulo User](./readme.md)
-=======
 - [README modulo User](./README.md)
->>>>>>> .merge_file_ZPV8En
-- [Convenzioni Path](./path-conventions-user.md)
+- [Convenzioni Path](wiki/reference/raccolta-funzionalita.md#path-conventions-user-5f86453620)
 - [Best Practices Volt e Folio](../../xot/docs/volt_folio_best_practices.md)
 - [Analisi dell'Errore di Implementazione](./volt-blade-implementation-error-3.md)
 
@@ -308,20 +304,17 @@ L'utilizzo di widget Filament per l'implementazione dei form  offre un approccio
 - [Documentazione Filament Widgets](https://filamentphp.com/docs/3.x/panels/widgets)
 - [Best Practices di Sicurezza](./security_best_practices.md)
 - [Gestione Sessione](./session-management.md)
-<<<<<<< .merge_file_Dm0HxK
 - [Tema One Documentation](../../themes/one/docs/readme.md)
 # Implementazione dei Form con Widget Filament
 
 ## Collegamenti correlati
-- [README modulo User](./readme.md)
-=======
+- [README modulo User](./README.md)
 - [Tema One Documentation](../../themes/one/docs/README.md)
 # Implementazione dei Form con Widget Filament
 
 ## Collegamenti correlati
 - [README modulo User](./README.md)
->>>>>>> .merge_file_ZPV8En
-- [Convenzioni Path](./path-conventions-user.md)
+- [Convenzioni Path](wiki/reference/raccolta-funzionalita.md#path-conventions-user-5f86453620)
 - [Best Practices Volt e Folio](../../xot/docs/volt_folio_best_practices.md)
 - [Analisi dell'Errore di Implementazione](./volt-blade-implementation-error-3.md)
 
@@ -603,11 +596,7 @@ L'utilizzo di widget Filament per l'implementazione dei form  offre un approccio
 - [Documentazione Filament Widgets](https://filamentphp.com/docs/3.x/panels/widgets)
 - [Best Practices di Sicurezza](./security_best_practices.md)
 - [Gestione Sessione](./session-management.md)
-<<<<<<< .merge_file_Dm0HxK
-- [Tema One Documentation](../../themes/one/docs/readme.md)
-=======
 - [Tema One Documentation](../../themes/one/docs/README.md)
->>>>>>> .merge_file_ZPV8En
 - [Best Practices di Sicurezza](./SECURITY_BEST_PRACTICES.md)
-- [Gestione Sessione](./session_management.md)
+- [Gestione Sessione](wiki/reference/raccolta-funzionalita.md#session-management-ca26fb5bc0)
 - [Tema One Documentation](../../Themes/One/docs/README.md) 

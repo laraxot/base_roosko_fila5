@@ -3,7 +3,7 @@ title: "README"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "README"
 issues: []
 discussions: []
@@ -151,4 +151,4 @@ Per problemi o miglioramenti, controlla:
 
 - [Documentazione Git Conflicts](../docs/git_conflicts_resolution.md)
 - [Script Documentation](../docs/fix_all_git_conflicts.md)
-- [Best Practices Git](../docs/git_scripts.md)
+- [Best Practices Git](../../wiki/reference/raccolta-strumenti.md#git-scripts-fa73c7fa7f)

@@ -14,6 +14,8 @@ class SendNotificationBulkResultData extends Data
 {
     /**
      * @param  Collection<int, array{record: string, channel: string, error: string}>  $errors
+     * @param  array<string, int>  $skippedByChannel  record saltati per canale perche' senza destinatario (es. ['mail' => 7])
+     * @param  int  $recordsReached  record con almeno un canale messo in coda
      * @return void
      */
     public function __construct(
@@ -22,5 +24,8 @@ class SendNotificationBulkResultData extends Data
         /** @var Collection<int, array{record: string, channel: string, error: string}> */
         public readonly Collection $errors,
         public readonly int $totalProcessed,
-    ) {}
+        public readonly array $skippedByChannel = [],
+        public readonly int $recordsReached = 0,
+    ) {
+    }
 }

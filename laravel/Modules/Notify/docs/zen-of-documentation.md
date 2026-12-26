@@ -3,7 +3,7 @@ title: "🧘 Zen of Documentation - Filosofia Unificata"
 type: concept
 tags: [zen, documentation]
 created: 2026-07-14
-updated: 2026-07-14
+updated: 2026-11-23
 qmd: "zen-of-documentation 🧘 zen of documentation - filosofia unificata"
 issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
 discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
@@ -83,7 +83,7 @@ Ogni documento deve essere:
 # Hero Block
 
 **Posizione**: CMS → Blocks → Content Blocks
-**Genitore**: [Content Blocks System](../content-blocks-system.md)
+**Genitore**: [Content Blocks System](../../Cms/docs/content-blocks-system-2.md)
 **Figli**: [Hero Block Test](../../tests/blocks/hero-block.md)
 **Correlati**: [BlockData Class](../../datas/BlockData.md)
 ```
@@ -139,7 +139,7 @@ La documentazione è progettata per **AI agents multipli**:
 
 ```
 livello-0/ (Root)
-└── docs/MASTER_documentation-index.md
+└── master-documentation-index-2.md
 
 livello-1/ (Module)
 └── Modules/Cms/docs/00-index.md
@@ -388,7 +388,7 @@ python scripts/run.py ask_question.py \
 
 - [Documentation Governance](../../docs/documentation-governance.md)
 - [Multi-Agent Collaboration](../../docs/multi-agent-collaboration.md)
-- [Filament Blocks System](../blocks/content-blocks-system.md)
+- [Filament Blocks System](../../Cms/docs/content-blocks-system-2.md)
 - [OpenViking Global Context](../../bashscripts/ai/openviking.md)
 
 ---

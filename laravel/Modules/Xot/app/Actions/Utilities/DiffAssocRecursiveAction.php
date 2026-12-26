@@ -6,6 +6,9 @@ namespace Modules\Xot\Actions\Utilities;
 
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Restituisce gli elementi di primo livello di `$arr_1` che non compaiono in `$arr_2`.
+ */
 class DiffAssocRecursiveAction
 {
     use QueueableAction;

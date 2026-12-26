@@ -11,6 +11,9 @@ use Illuminate\Database\Eloquent\Model;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
+/**
+ * Restituisce un modello dal suo tipo morph e, se dato, dal suo id.
+ */
 class GetModelByModelTypeAction
 {
     use QueueableAction;

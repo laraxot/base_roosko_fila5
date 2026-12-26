@@ -7,5 +7,8 @@ return [
         'order_column' => [
             'label' => 'order_column',
         ],
+        'x' => [
+            'label' => 'x',
+        ],
     ],
 ];

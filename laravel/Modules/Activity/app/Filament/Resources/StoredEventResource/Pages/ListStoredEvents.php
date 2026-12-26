@@ -15,4 +15,5 @@ use Modules\Xot\Filament\Resources\Pages\XotBaseListRecords;
 class ListStoredEvents extends XotBaseListRecords
 {
     protected static string $resource = StoredEventResource::class;
+    // Le colonne stanno nella classe Tables della Resource (la copia qui la scavalcava, con colonne piu' vecchie)
 }

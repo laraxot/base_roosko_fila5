@@ -3,7 +3,7 @@ title: "token optimization"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "token optimization"
 issues: []
 discussions: []
@@ -11,11 +11,11 @@ discussions: []
 
 # Token Optimization — base_ptv_fila5
 
-## 🔴 Documento Aggiornato: [token-efficiency-religion.md](./token-efficiency-religion.md)
+## 🔴 Documento Aggiornato: [token-efficiency-religion.md](wiki/reference/raccolta-funzionalita.md#token-efficiency-religion-bfa36a4e90)
 
 **Questo documento e mantenuto per reference storico.**
 
-**Per regole attive e complete**: Leggi [docs/token-efficiency-religion.md](./token-efficiency-religion.md)
+**Per regole attive e complete**: Leggi [docs/token-efficiency-religion.md](wiki/reference/raccolta-funzionalita.md#token-efficiency-religion-bfa36a4e90)
 
 ---
 
@@ -68,14 +68,14 @@ discussions: []
 |------|-------|--------------------|
 | `segnalazione-parity.css` | ~3900 | `Grep pattern` → `Read offset+limit` |
 | `app.css` | ~700 | `Grep pattern` se basta |
-| `laravel/CLAUDE.md` | ~825 | Già in contesto automaticamente |
+| `laravel/Modules/Geo/docs/root-md-files/claude.md` | ~825 | Già in contesto automaticamente |
 | `sprint-status.yaml` | ~170 | `Read offset+limit` per epic specifico |
 
 ## Strategia CLAUDE.md/qwen.md ottimale
 
 Mantenere ≤ 2,000 token (≈ 1,500 parole). Il file root `CLAUDE.md` attuale è ~200 parole: dentro il limite.
 
-`laravel/CLAUDE.md` è ~10,000 token ma è auto-generato da Laravel Boost — non modificabile.
+`laravel/Modules/Geo/docs/root-md-files/claude.md` è ~10,000 token ma è auto-generato da Laravel Boost — non modificabile.
 
 ## Fonti
 

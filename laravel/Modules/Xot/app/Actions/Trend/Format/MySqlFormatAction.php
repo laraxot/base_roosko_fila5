@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Actions\Trend\Format;
 
+/**
+ * Formato data MySQL per il trend, come `Trend\Adapters\MySqlAdapter` ma con `InvalidArgumentException`.
+ */
 class MySqlFormatAction extends BaseFormatAction
 {
     #[\Override]

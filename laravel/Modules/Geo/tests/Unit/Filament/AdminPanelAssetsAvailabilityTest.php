@@ -9,6 +9,8 @@ use Modules\Geo\Providers\Filament\AdminPanelProvider;
 use Modules\Geo\Tests\LightTestCase;
 use PHPUnit\Framework\Assert;
 
+use function Safe\json_encode;
+
 uses(LightTestCase::class);
 
 /*
@@ -36,12 +38,39 @@ it('returns false when neither the Vite build nor the hot file exist', function 
     }
 });
 
-it('returns true when the Vite manifest exists', function (): void {
+it('returns false when the Vite manifest is stale and misses entries', function (): void {
     $root = geoPanelTempPublicRoot();
 
     try {
         File::ensureDirectoryExists($root.'/'.AdminPanelProvider::BUILD_DIRECTORY);
         File::put($root.'/'.AdminPanelProvider::BUILD_DIRECTORY.'/manifest.json', '{}');
+
+        Assert::assertFalse(AdminPanelProvider::assetsAreAvailable($root));
+    } finally {
+        File::deleteDirectory($root);
+    }
+});
+
+it('returns false when the Vite manifest is not valid JSON', function (): void {
+    $root = geoPanelTempPublicRoot();
+
+    try {
+        File::ensureDirectoryExists($root.'/'.AdminPanelProvider::BUILD_DIRECTORY);
+        File::put($root.'/'.AdminPanelProvider::BUILD_DIRECTORY.'/manifest.json', '{"interrotto":');
+
+        Assert::assertFalse(AdminPanelProvider::assetsAreAvailable($root));
+    } finally {
+        File::deleteDirectory($root);
+    }
+});
+
+it('returns true when the Vite manifest declares every entry', function (): void {
+    $root = geoPanelTempPublicRoot();
+
+    try {
+        File::ensureDirectoryExists($root.'/'.AdminPanelProvider::BUILD_DIRECTORY);
+        $manifest = array_fill_keys(AdminPanelProvider::VITE_ENTRIES, ['file' => 'assets/x.js']);
+        File::put($root.'/'.AdminPanelProvider::BUILD_DIRECTORY.'/manifest.json', json_encode($manifest));
 
         Assert::assertTrue(AdminPanelProvider::assetsAreAvailable($root));
     } finally {

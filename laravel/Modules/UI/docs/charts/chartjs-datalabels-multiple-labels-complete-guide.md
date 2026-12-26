@@ -581,11 +581,9 @@ protected function getOptions(): array
 ### Documentazione Modulo UI
 
 - [Filament Chart.js Guide](./filament-chart-js-guide.md)
-<<<<<<< .merge_file_MCgr2J
 - [UI Components Documentation](../components/readme.md)
-=======
-- [UI Components Documentation](../components/README.md)
->>>>>>> .merge_file_V9D0gh
+
+- [UI Components Documentation](../wiki/reference/raccolta-interfaccia.md#readme-84e458b4ef)
 
 ### Documentazione Generale
 

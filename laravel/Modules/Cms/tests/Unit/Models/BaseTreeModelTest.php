@@ -4,8 +4,16 @@ declare(strict_types=1);
 
 use Modules\Cms\Models\BaseModel;
 use Modules\Cms\Models\BaseTreeModel;
+use Modules\Cms\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 use Staudenmeir\LaravelAdjacencyList\Eloquent\HasRecursiveRelationships;
+
+// Senza questo binding le closure di `test()`/`it()` restano legate a
+// PHPUnit\Framework\TestCase, cioe' a un caso di test SENZA applicazione
+// Laravel: `app()`, `config()` e le facade non si risolvono. Era la causa di
+// 94 fallimenti «Target class [config] does not exist» nel modulo
+// (base_quaeris_fila5#228).
+uses(TestCase::class);
 
 test('BaseTreeModel is abstract and extends BaseModel', function () {
     $reflection = new ReflectionClass(BaseTreeModel::class);
@@ -21,7 +29,7 @@ test('BaseTreeModel implements HasRecursiveRelationships', function () {
     $reflection = new ReflectionClass(BaseTreeModel::class);
     $traits = $reflection->getTraitNames();
 
-    Assert::assertTrue(in_array(HasRecursiveRelationships::class, $traits));
+    Assert::assertTrue(in_array(HasRecursiveRelationships::class, $traits, true));
 });
 
 test('BaseTreeModel has expected fillable fields', function () {

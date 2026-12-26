@@ -8,6 +8,9 @@ use Illuminate\Contracts\Translation\Translator;
 use Illuminate\Translation\PotentiallyTranslatedString;
 use Mockery;
 use Mockery\MockInterface;
+use Modules\Job\Models\FailedJob;
+use Modules\Job\Models\Job;
+use Modules\Job\Models\JobBatch;
 use Modules\Job\Models\Policies\ExportPolicy;
 use Modules\Job\Models\Policies\FailedImportRowPolicy;
 use Modules\Job\Models\Policies\FailedJobPolicy;
@@ -40,17 +43,17 @@ function jobBehaviorUser(array $permissions = [], array $roles = [], bool $ownsT
 {
     /** @var MockInterface&UserContract $user */
     $user = Mockery::mock(UserContract::class);
-    expectMethod($user, 'hasPermissionTo')
+    TestCase::singleExpectation($user, 'hasPermissionTo')
         ->andReturnUsing(static fn (string $permission): bool => in_array($permission, $permissions, true));
-    expectMethod($user, 'hasRole')
+    TestCase::singleExpectation($user, 'hasRole')
         ->andReturnUsing(static function (array|string $richiesti) use ($roles): bool {
             /** @var list<string> $normalizzati */
             $normalizzati = is_array($richiesti) ? $richiesti : [$richiesti];
 
             return array_intersect($normalizzati, $roles) !== [];
         });
-    expectMethod($user, 'ownsTeam')->andReturn($ownsTeam);
-    expectMethod($user, 'belongsToTeam')->andReturn($belongsToTeam);
+    TestCase::singleExpectation($user, 'ownsTeam')->andReturn($ownsTeam);
+    TestCase::singleExpectation($user, 'belongsToTeam')->andReturn($belongsToTeam);
 
     return $user;
 }
@@ -105,7 +108,7 @@ test('TaskPolicy rifiuta utente senza permessi e concede con permessi', function
 
 test('JobPolicy: deny-default; before apre solo super-admin e job::admin', function (): void {
     $policy = new JobPolicy;
-    $job = new \Modules\Job\Models\Job;
+    $job = new Job;
     $outsider = jobBehaviorUser();
     $admin = jobBehaviorUser(roles: ['job::admin']);
     $super = jobBehaviorUser(roles: ['super-admin']);
@@ -143,8 +146,8 @@ test('TaskCommentPolicy deny/allow su permesso task_comment.view', function (): 
 });
 
 test('FailedJobPolicy e JobBatchPolicy deny-default create/view', function (): void {
-    $failed = new \Modules\Job\Models\FailedJob;
-    $batch = new \Modules\Job\Models\JobBatch;
+    $failed = new FailedJob;
+    $batch = new JobBatch;
     foreach ([
         [new FailedJobPolicy, $failed],
         [new JobBatchPolicy, $batch],

@@ -21,7 +21,6 @@ use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 use Mockery;
 use Mockery\MockInterface;
 use Modules\Lang\Actions\Filament\AutoLabelAction;
-use Modules\Lang\Actions\GetAllModuleTranslationAction;
 use Modules\Lang\Actions\GetAllTranslationAction;
 use Modules\Lang\Actions\GetTransPathAction;
 use Modules\Lang\Actions\PublishTranslationAction;
@@ -86,11 +85,13 @@ uses(TestCase::class);
  * @param  list<string>  $permissions
  * @return MockInterface&UserContract
  */
-function langHundredFakeUser(array $permissions = [], bool $superAdmin = false): UserContract
+function langHundredFakeUser(array $permissions = [], bool $superAdmin = false, bool $moduleAdmin = false): UserContract
 {
     /** @var MockInterface&UserContract $user */
     $user = Mockery::mock(UserContract::class);
     $user->shouldReceive('hasRole')->with('super-admin')->andReturn($superAdmin);
+    // before() controlla anche il ruolo che apre il pannello del modulo (ADR module-admin-role-policy-bypass).
+    $user->shouldReceive('hasRole')->with('lang::admin')->andReturn($moduleAdmin);
     $user->shouldReceive('hasPermissionTo')
         ->andReturnUsing(static fn (string $permission): bool => in_array($permission, $permissions, true));
 
@@ -156,21 +157,17 @@ afterEach(function (): void {
 });
 
 describe('Lang 100% — Actions zero-coverage', function (): void {
-    test('GetAllModuleTranslationAction and GetAllTranslationAction honor session locale and skip non-strings', function (): void {
+    test('GetAllTranslationAction honors session locale and skips non-strings', function (): void {
         session()->put('locale', 'en');
         app()->setLocale('it');
 
         $sample = base_path('Modules/Lang/lang/en/auth.php');
         File::shouldReceive('glob')->andReturn([42, $sample])->byDefault();
 
-        $moduleRows = app(GetAllModuleTranslationAction::class)->execute();
         $allRows = app(GetAllTranslationAction::class)->execute();
 
         Assert::assertSame('en', app()->getLocale());
-        Assert::assertNotEmpty($moduleRows);
-        Assert::assertSame($moduleRows[0]['path'], $sample);
-        Assert::assertNotEmpty($allRows);
-        Assert::assertStringContainsString('lang::', $allRows[0]['key']);
+        Assert::assertSame([['key' => 'lang::auth', 'path' => $sample]], $allRows);
     });
 
     test('PublishTranslationAction writes when item value changes', function (): void {
@@ -197,7 +194,7 @@ describe('Lang 100% — Actions zero-coverage', function (): void {
         unlink($file);
         rmdir($dir.'/it');
         rmdir($dir);
-    });
+    })->group('LANG-PUB-INV-1', 'LANG-PUB-INV-2');
 
     test('PublishTranslationAction skips write when data unchanged', function (): void {
         $dir = sys_get_temp_dir().'/lang_pub2_'.uniqid();
@@ -223,7 +220,7 @@ describe('Lang 100% — Actions zero-coverage', function (): void {
         unlink($file);
         rmdir($dir.'/it');
         rmdir($dir);
-    });
+    })->group('LANG-PUB-INV-1');
 
     test('SaveTransAction creates missing file and sets nested key', function (): void {
         TestCase::bindRealSaveTransAction();
@@ -233,7 +230,8 @@ describe('Lang 100% — Actions zero-coverage', function (): void {
         });
 
         try {
-            app(SaveTransAction::class)->execute('lang::tmpcov.nested.key', 'val');
+            // persist(): la scrittura vera, senza l'interruttore delle chiavi mancanti (spento sotto test).
+            app(SaveTransAction::class)->persist('lang::tmpcov.nested.key', 'val');
 
             Assert::assertFileExists($file);
             /** @var array<string, mixed> $loaded */
@@ -246,7 +244,7 @@ describe('Lang 100% — Actions zero-coverage', function (): void {
             }
             TestCase::forgetSaveTransActionOverride();
         }
-    });
+    })->group('LANG-SAVETRANS-INV-9');
 
     test('SaveTransAction replaces whole content when piece empty', function (): void {
         TestCase::bindRealSaveTransAction();
@@ -257,7 +255,7 @@ describe('Lang 100% — Actions zero-coverage', function (): void {
         });
 
         try {
-            expect(fn () => app(SaveTransAction::class)->execute('lang::tmproot', 'not-array'))
+            expect(fn () => app(SaveTransAction::class)->persist('lang::tmproot', 'not-array'))
                 ->toThrow(\Exception::class);
         } finally {
             if (file_exists($file)) {
@@ -265,7 +263,7 @@ describe('Lang 100% — Actions zero-coverage', function (): void {
             }
             TestCase::forgetSaveTransActionOverride();
         }
-    });
+    })->group('LANG-SAVETRANS-INV-8');
 
     test('RecordMissingTranslationAction parses namespace and plain keys', function (): void {
         langForceSqliteTranslations();
@@ -278,7 +276,7 @@ describe('Lang 100% — Actions zero-coverage', function (): void {
         Assert::assertTrue(Translation::query()->where('namespace', 'lang')->where('group', 'group')->where('item', 'item')->exists());
         Assert::assertTrue(Translation::query()->where('namespace', '*')->where('group', 'plain')->where('item', 'key')->exists());
         Assert::assertTrue(Translation::query()->where('namespace', '*')->where('group', 'lonely')->whereNull('item')->exists());
-    });
+    })->group('LANG-MISS-INV-2');
 
     test('TranslatorAdapter covers missing keys and array results', function (): void {
         langForceSqliteTranslations();
@@ -305,7 +303,9 @@ describe('Lang 100% — Actions zero-coverage', function (): void {
 
         app()->instance('cache', new class
         {
-            public function flush(): void {}
+            public function flush(): void
+            {
+            }
         });
         $translationLoader = new class
         {
@@ -330,7 +330,7 @@ describe('Lang 100% — Actions zero-coverage', function (): void {
                 unlink($path);
             }
         }
-    });
+    })->group('LANG-WRITE-INV-4');
 
     test('WriteTranslationFileAction rejects invalid php syntax', function (): void {
         $path = sys_get_temp_dir().'/lang_bad_'.uniqid().'.php';
@@ -341,7 +341,7 @@ describe('Lang 100% — Actions zero-coverage', function (): void {
         app()->instance(ReadTranslationFileAction::class, $read);
 
         expect(fn () => $action->execute($path, ['x' => 'y']))->toThrow(\Exception::class);
-    });
+    })->group('LANG-WRITE-INV-2');
 
     test('SyncTranslationsAction covers skip paths nested merge and getModules', function (): void {
         $action = app(SyncTranslationsAction::class);
@@ -394,7 +394,7 @@ describe('Lang 100% — Actions zero-coverage', function (): void {
         file_put_contents($nonArray, "<?php\nreturn 'x';\n");
         Assert::assertSame([], $load->invoke($action, $nonArray));
         unlink($nonArray);
-    });
+    })->group('LANG-SYNC-INV-2');
 
     test('TransArrayAction and TransCollectionAction hit label and underscore branches', function (): void {
         app('translator')->addLines([
@@ -418,7 +418,7 @@ describe('Lang 100% — Actions zero-coverage', function (): void {
         Assert::assertSame(['Ciao'], $colAction->execute(langMixedCollection('hello'), 'col')->all());
         Assert::assertSame(['XY'], $colAction->execute(langMixedCollection('x.y'), 'col')->all());
         Assert::assertSame(['z'], $colAction->execute(langMixedCollection('z'), 'col')->all());
-    });
+    })->group('LANG-TRANSARR-INV-1', 'LANG-TRANSARR-INV-2', 'LANG-TRANSCOL-INV-1', 'LANG-TRANSCOL-INV-2');
 
     test('AutoLabelAction covers section step action icon and helperText branches', function (): void {
         $this->mockService(GetTransKeyAction::class, static function (MockInterface $mock): void {
@@ -539,7 +539,11 @@ describe('Lang 100% — Filament / Livewire / Casts', function (): void {
     });
 
     test('EditTranslationFile and ListTranslationFiles cover remaining methods', function (): void {
+        // "Salva" nel pannello scrive sempre (persist), anche dove le chiavi mancanti non si salvano.
         $this->mockService(SaveTransAction::class, static function (MockInterface $mock): void {
+            $mock->shouldReceive('persist')->once()->with('lang::messages', ['a' => 'b']);
+            $mock->shouldReceive('persist')->once()->with('lang::messages', null);
+            // execute() resta permesso: lo chiamano le etichette automatiche dei componenti Filament.
             $mock->allows('execute');
         });
 
@@ -620,8 +624,9 @@ describe('Lang 100% — Filament / Livewire / Casts', function (): void {
         app()->instance('request', Request::create('http://localhost/it', 'GET'));
         Assert::assertStringContainsString('en', $widget->getLanguageUrl('en'));
 
+        // `de` ora e' tra le lingue supportate: il ripiego `/{locale}` vale per una lingua non configurata.
         app()->instance('request', Request::create('http://localhost/', 'GET'));
-        Assert::assertSame('/de', $widget->getLanguageUrl('de'));
+        Assert::assertSame('/xx', $widget->getLanguageUrl('xx'));
 
         Livewire::test(LanguageSwitcherWidget::class)
             ->call('changeLanguage', 'en')
@@ -629,7 +634,7 @@ describe('Lang 100% — Filament / Livewire / Casts', function (): void {
 
         Livewire::test(LanguageSwitcherWidget::class)
             ->call('changeLanguage', 'xx');
-    });
+    })->group('LANG-SWITCHWIDGET-INV-4', 'LANG-SWITCHWIDGET-INV-6');
 
     test('LanguageSwitcher blade component empty branch when disabled', function (): void {
         config(['lang.language_switcher.enabled' => false]);
@@ -724,6 +729,8 @@ describe('Lang 100% — Models policies providers views', function (): void {
         $base = new LangBasePolicyStub;
 
         Assert::assertNull($base->before($denied, 'viewAny'));
+        Assert::assertTrue($base->before(langHundredFakeUser([], moduleAdmin: true), 'viewAny'));
+        Assert::assertTrue($base->before(langHundredFakeUser([], superAdmin: true), 'viewAny'));
         Assert::assertTrue($translationPolicy->viewAny($user));
         Assert::assertTrue($translationPolicy->view($user, new Translation));
         Assert::assertTrue($translationPolicy->create($user));
@@ -789,11 +796,15 @@ describe('Lang 100% — Models policies providers views', function (): void {
             $mock->shouldReceive('execute')->andReturn([
                 ['key' => 'lang::bad', 'path' => $bad],
                 ['key' => 'lang::missing', 'path' => '/no/file.php'],
-                123,
             ]);
         });
+        // Un file che lancia eccezione o che non esiste non deve svuotare l'elenco:
+        // la riga resta, con contenuto vuoto. (Una riga non array non e' un caso reale:
+        // GetAllTranslationAction restituisce list<array{key, path}>.)
         $rows = (new TranslationFile)->getRows();
-        Assert::assertNotEmpty($rows);
+        Assert::assertCount(2, $rows);
+        Assert::assertSame('', $rows[0]['content']);
+        Assert::assertSame('lang::bad', $rows[0]['id']);
         unlink($bad);
     });
 
@@ -849,6 +860,8 @@ describe('Lang 100% — Models policies providers views', function (): void {
         });
 
         Assert::assertSame(['k' => 'v'], $adapter->get('m.tree'));
+        // Vedi il commento nel test gemello: per una chiave di **gruppo** e'
+        // Laravel a scartare i valori non-stringa, non questo adattatore.
         Assert::assertSame('m.num', $adapter->get('m.num'));
         Assert::assertSame('yes', $adapter->get('m.ok'));
     });

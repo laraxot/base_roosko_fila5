@@ -96,13 +96,10 @@ Nel trait `HasTeams` sono presenti diversi metodi con lo stesso nome ma implemen
 - [Modello User](./models/user.md)
 - [Best practices trait](./best-practices-traits.md)
 - [Refactor checklist](./refactor-checklist.md)
-<<<<<<< .merge_file_UOnoyP
-- [XotData helper](../../Xot/docs/standards/readme.md)
-- [Indice documentazione User](./INDEX.md)
-=======
+- [XotData helper](../../Xot/docs/wiki/reference/raccolta-funzionalita.md#readme-c3185c252e)
+- [Indice documentazione User](./index.md)
 - [XotData helper](../../Xot/docs/standards/README.md)
 - [Indice documentazione User](./index.md)
->>>>>>> .merge_file_VVkzip
 - [Modello User](./Models/User.md)
 - [Best practices trait](./best-practices-traits.md)
 - [Refactor checklist](./refactor-checklist.md)
@@ -119,4 +116,4 @@ Quando si implementano trait come HasTeams, è fondamentale tipizzare e accettar
 - facilità di test tramite mock/stub
 - manutenibilità e flessibilità futura
 
-Per la motivazione dettagliata, vedi la sezione dedicata in [Team.md](./models/team.md#motivazione-preferire-teamcontract-a-team-nei-trait-e-nei-metodi). 
+Per la motivazione dettagliata, vedi la sezione dedicata in [Team.md](wiki/reference/raccolta-strumenti.md#team-19c7938703). 

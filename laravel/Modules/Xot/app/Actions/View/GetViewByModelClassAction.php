@@ -8,6 +8,9 @@ use Illuminate\Support\Str;
 use Modules\Xot\Actions\Module\GetModuleNameByModelClassAction;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Trova la vista di un modello nel modulo del modello o, se manca, nei moduli delle classi antenate.
+ */
 class GetViewByModelClassAction
 {
     use QueueableAction;
@@ -23,7 +26,7 @@ class GetViewByModelClassAction
      * piattaforma (Ptv\Models\BaseScheda => `ptv::scheda.index.pdf`) finche' non le
      * personalizza. Prima: eccezione, e ogni modulo doveva copiare il template.
      *
-     * @see Modules/Xot/docs/stories/view-by-model-platform-fallback.story.md
+     * @see Modules/Xot/docs/actions-and-contracts.md
      */
     public function execute(string $model_class, string $suffix): string
     {

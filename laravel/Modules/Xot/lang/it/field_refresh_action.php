@@ -19,7 +19,7 @@ return [
         ],
         'success' => [
             'title' => 'Valore :name ricalcolato',
-            'body' => 'Il valore del campo Ã¨ stato ricalcolato con successo. Nuovo valore: :value',
+            'body' => 'Il valore del campo è stato ricalcolato con successo. Nuovo valore: :value',
         ],
     ],
 ];

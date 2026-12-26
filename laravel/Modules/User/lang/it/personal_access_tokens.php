@@ -3,11 +3,6 @@
 declare(strict_types=1);
 
 return [
-    'actions' => [
-        'create' => [
-            'icon' => 'create',
-        ],
-    ],
     'fields' => [
         'id' => [
             'label' => 'ID',
@@ -65,6 +60,11 @@ return [
         ],
         'scopes' => [
             'label' => 'Ambiti',
+        ],
+    ],
+    'actions' => [
+        'create' => [
+            'icon' => 'create',
         ],
     ],
 ];

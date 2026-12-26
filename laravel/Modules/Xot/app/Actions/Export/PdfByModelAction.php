@@ -10,6 +10,10 @@ use Modules\Xot\Actions\View\GetViewByModelClassAction;
 use Spatie\QueueableAction\QueueableAction;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
+/**
+ * Genera un PDF da un modello Eloquent: risolve la vista `.show.pdf` della classe e delega il rendering a
+ * `Export\PdfByHtmlAction`.
+ */
 class PdfByModelAction
 {
     use QueueableAction;

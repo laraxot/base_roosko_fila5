@@ -19,16 +19,16 @@ return [
     ],
     'sections' => [
         'Content' => [
-            'label' => 'Content',
-            'heading' => 'Content',
+            'label' => 'Contenuto',
+            'heading' => 'Contenuto',
         ],
         'Sidebar' => [
-            'label' => 'Sidebar',
-            'heading' => 'Sidebar',
+            'label' => 'Barra laterale',
+            'heading' => 'Barra laterale',
         ],
         'Footer' => [
-            'label' => 'Footer',
-            'heading' => 'Footer',
+            'label' => 'Piè di pagina',
+            'heading' => 'Piè di pagina',
         ],
     ],
 ];

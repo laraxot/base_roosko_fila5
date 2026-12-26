@@ -10,6 +10,13 @@ use Spatie\QueueableAction\QueueableAction;
 use function Safe\file_put_contents;
 use function Safe\json_encode;
 
+/**
+ * Scrive un array come JSON, creando la cartella se manca.
+ *
+ * @see docs/contracts/save-json-array-action.md
+ *
+ * @contract docs/contracts/save-json-array-action.md
+ */
 class SaveJsonArrayAction
 {
     use QueueableAction;
@@ -19,6 +26,8 @@ class SaveJsonArrayAction
      */
     public function execute(array $data, string $filename): bool
     {
+        SaveArrayAction::assertNotWritingVersionedConfigDuringTests($filename);
+
         $content = json_encode($data, JSON_PRETTY_PRINT);
 
         // La cartella dei JSON (es. config/local/{tenant}/database/content) non esiste in un'installazione

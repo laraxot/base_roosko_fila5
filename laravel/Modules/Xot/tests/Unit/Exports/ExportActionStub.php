@@ -9,4 +9,7 @@ use Modules\Xot\Filament\Actions\XotBaseExportAction;
 /**
  * Action concreta di test: `setUp()` di XotBaseExportAction fissa il job.
  */
-class ExportActionStub extends XotBaseExportAction {}
+class ExportActionStub extends XotBaseExportAction
+{
+    // ...
+}

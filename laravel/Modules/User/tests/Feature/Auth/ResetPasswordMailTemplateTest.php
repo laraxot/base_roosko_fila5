@@ -6,6 +6,7 @@ use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Support\Facades\Lang;
 use Modules\Notify\Emails\SpatieEmail;
 use Modules\Notify\Models\MailTemplate;
+use Modules\User\Actions\Auth\EnsureResetPasswordMailTemplateAction;
 use Modules\User\Database\Factories\UserFactory;
 use Modules\User\Tests\TestCase;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
@@ -25,7 +26,8 @@ const DCP285_MAIL_KEYS = ['subject', 'greeting', 'intro', 'action', 'fallback', 
 
 function dcp285ForgetResetTemplate(): void
 {
-    MailTemplate::query()->where('mailable', SpatieEmail::class)->where('slug', 'reset-password')->delete();
+    // Cancellazione definitiva: MailTemplate ha il soft delete e lo slug resta occupato
+    MailTemplate::withTrashed()->where('mailable', SpatieEmail::class)->where('slug', 'reset-password')->forceDelete();
 }
 
 function dcp285ResetTemplate(): MailTemplate
@@ -141,4 +143,20 @@ it('renders the German mail with the reset link built from the token', function 
     Assert::assertStringContainsString('dcp285token', $html);
     Assert::assertStringContainsString(SafeStringCastAction::cast(Lang::get('user::reset_password_email.action', [], 'de')), $html);
     Assert::assertStringNotContainsString('in attesa di approvazione', $html);
+});
+
+it('restores the template an administrator deleted instead of failing on the unique slug', function (): void {
+    dcp285ForgetResetTemplate();
+    $deleted = app(EnsureResetPasswordMailTemplateAction::class)->execute();
+    $deleted->delete();
+    // fresh() rilegge senza global scope: trova anche il record soft-deleted
+    $trashed = $deleted->fresh();
+    Assert::assertInstanceOf(MailTemplate::class, $trashed);
+    Assert::assertTrue($trashed->trashed());
+
+    // Prima: firstOrCreate non vedeva il cancellato, ricreava lo slug e l'email di recupero password andava in errore
+    $restored = app(EnsureResetPasswordMailTemplateAction::class)->execute();
+
+    Assert::assertSame($deleted->getKey(), $restored->getKey());
+    Assert::assertFalse($restored->trashed());
 });

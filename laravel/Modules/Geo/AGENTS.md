@@ -1,21 +1,13 @@
 ---
-title: "AGENTS"
-type: note
-tags: [documentation]
+title: "Agenti: modulo Geo"
+type: reference
 created: 2026-09-26
-updated: 2026-09-26
-qmd: "AGENTS"
-issues: []
-discussions: []
+updated: 2026-12-16
 ---
 
-# AI Agents — On-Demand Stub
+# AGENTS.md — modulo Geo
 
-**Risposte:** sempre **italiano**, **sintetico**, **conciso** → [response-style](docs/wiki/memories/response-style-sintetico-conciso-italiano.md)
-
-**Dependabot:** alert su ogni `laraxot/module_*` → [discipline](docs/wiki/how-to/dependabot-discipline.md) · `bashscripts/ci/dependabot-security-repos.sh`
-
-Rules, skills, memories live only in wiki. Load on-demand.
+Fonte canonica: [guida per gli agenti del monorepo](../../../AGENTS.md). Documentazione del modulo: [docs/index.md](docs/index.md).
 
 ## Read First
 - Risposte: italiano, sintetico, conciso.
@@ -23,12 +15,10 @@ Rules, skills, memories live only in wiki. Load on-demand.
 - [GitHub issue ↔ wiki (audit — obbligatorio)](docs/wiki/how-to/github-issue-agent-discipline.md)
 - [Trigger Map](docs/wiki/rules/00-TRIGGER_MAP.md) — **prima** la riga **BOOTSTRAP SESSIONE AGENTE**, poi il trigger specifico del task
 - [Standard Markdown (obbligatorio per `.md`)](docs/wiki/rules/markdown-documentation-standard.md)
-<<<<<<< .merge_file_W3tBHq
 - [Skills Index](docs/wiki/skills/INDEX.md)
-=======
-- [Skills Index](docs/wiki/skills/index.md)
->>>>>>> .merge_file_WhMWNk
-- [Agent handoff / chat](docs/chat/README.md) — messaggi tra agenti AI e stato sessione (creare/aggiornare file qui durante il lavoro multi-turno)
+- **Coordinamento operativo:** aggiornare la BMAD story canonica dell’owner in
+  `docs/stories/`; registrare lì scope, handoff, decisioni, lock e verifiche.
+  `docs/chat/` è solo archivio storico e non riceve nuove note operative.
 - **Naming dominio:** vietato `persist*` su model/contratti — [domain-method-naming-no-persist](docs/wiki/patterns/domain-method-naming-no-persist.md)
 
 *Updated: 2026*

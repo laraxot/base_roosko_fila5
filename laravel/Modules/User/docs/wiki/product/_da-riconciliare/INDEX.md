@@ -13,7 +13,7 @@ Documentation for `user` module categorized as **product**.
 
 ## Files
 
-- [`INDEX.md`](./index.md)
+- [`INDEX.md`](../../reference/raccolta-conoscenza.md#index-2e6579d7e6)
 - [`generic-user-moderation-strategy.md`](./generic-user-moderation-strategy.md)
 - [`generic_user_moderation_strategy.md`](./generic_user_moderation_strategy.md)
 - [`product-strategy.md`](./product-strategy.md)

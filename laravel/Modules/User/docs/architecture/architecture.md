@@ -8,18 +8,8 @@ qmd: "architecture architectural rules & guidelines"
 issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
 discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
 related:
-  - "./architecture-rules.md"
   - "./auth-blade-structure.md"
-  - "./component-registration.md"
-<<<<<<< .merge_file_nD02oA
-  - "./readme.md"
-=======
   - "./README.md"
->>>>>>> .merge_file_K9khc2
-  - "./structure.md"
-  - "./testing-structure.md"
-  - "./user-gdpr-decoupling.md"
-  - "./user-gdpr-oupling.md"
 ---
 
 # Architectural Rules & Guidelines

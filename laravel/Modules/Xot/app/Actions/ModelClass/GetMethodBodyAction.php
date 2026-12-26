@@ -10,6 +10,9 @@ use Webmozart\Assert\Assert;
 
 use function Safe\file;
 
+/**
+ * Restituisce il sorgente di un metodo di classe leggendo le righe dal file.
+ */
 class GetMethodBodyAction
 {
     use QueueableAction;

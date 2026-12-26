@@ -5,7 +5,7 @@ discussions: []
 title: "Project Structure"
 type: documentation
 created: 2026-05-11
-updated: 2026-05-11
+updated: 2026-12-24
 tags: [structure, architecture, module]
 ---
 

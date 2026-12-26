@@ -20,7 +20,9 @@ use function Safe\sys_getloadavg;
  */
 class PerformanceMonitoringMiddleware
 {
-    public function __construct() {}
+    public function __construct()
+    {
+    }
 
     /**
      * Handle an incoming request.

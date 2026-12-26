@@ -5,29 +5,34 @@ declare(strict_types=1);
 return [
     'resource' => [
         'name' => 'Telegram',
-        'plural' => 'Telegram'],
+        'plural' => 'Telegram',
+    ],
     'navigation' => [
         'name' => 'Invio Telegram',
         'plural' => 'Invio Telegram',
         'group' => [
             'name' => 'Notifications',
-            'description' => 'Manage Telegram notifications'],
+            'description' => 'Manage Telegram notifications',
+        ],
         'label' => 'Invio Telegram',
         'icon' => 'notify-telegram-animated',
-        'sort' => '30'],
+        'sort' => '30',
+    ],
     'fields' => [
         'chat_id' => [
             'label' => 'ID Chat',
             'placeholder' => 'Enter the chat ID',
             'helper_text' => 'Telegram chat ID to send the message to',
             'tooltip' => '',
-            'description' => ''],
+            'description' => '',
+        ],
         'message' => [
             'label' => 'Message',
             'placeholder' => 'Enter the message',
             'helper_text' => 'Message text to send',
             'tooltip' => '',
-            'description' => ''],
+            'description' => '',
+        ],
         'parse_mode' => [
             'label' => 'Formato',
             'placeholder' => 'Select the format',
@@ -35,24 +40,35 @@ return [
             'options' => [
                 'text' => 'Plain text',
                 'html' => 'HTML',
-                'markdown' => 'Markdown'],
+                'markdown' => 'Markdown',
+            ],
             'tooltip' => '',
-            'description' => ''],
+            'description' => '',
+        ],
         'driver' => [
             'label' => 'Provider Telegram',
             'placeholder' => 'Select the Telegram provider',
             'helper_text' => 'Select the Telegram provider to use',
             'tooltip' => '',
-            'description' => '']],
+            'description' => '',
+        ],
+    ],
     'drivers' => [
         'telegram' => 'Telegram',
         'botapi' => 'Bot API',
-        'laravel_telegram' => 'Laravel Telegram'],
+        'laravel_telegram' => 'Laravel Telegram',
+        'official' => 'Telegram Bot API (official)',
+        'nutgram' => 'Nutgram',
+        'botman' => 'BotMan',
+    ],
     'actions' => [
         'send' => 'Send Telegram',
-        'cancel' => 'Cancel'],
+        'cancel' => 'Cancel',
+    ],
     'messages' => [
         'success' => 'Telegram message sent successfully',
-        'error' => 'An error occurred while sending the Telegram message'],
+        'error' => 'An error occurred while sending the Telegram message',
+    ],
     'label' => 'Missing Label',
-    'plural_label' => 'Missing Plural label'];
+    'plural_label' => 'Missing Plural label',
+];

@@ -16,8 +16,4 @@ qmd: "metodi duplicati   analisi activity activity"
 
 ---
 
-<<<<<<< .merge_file_iTgA5A
-See canonical documentation: ../../../Themes/docs/shared-components/METODI_DUPLICATI_ANALISI.md
-=======
 See canonical documentation: ../../../Themes/docs/shared-components/metodi_duplicati_analisi.md
->>>>>>> .merge_file_XsY5xn

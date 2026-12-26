@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\Notify\Tests\Unit\Actions;
 
 use Exception;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Mockery;
 use Modules\Notify\Actions\SendNotificationAction;
 use Modules\Notify\Database\Factories\NotificationFactory;
@@ -47,7 +47,7 @@ describe('Send notification flow', function (): void {
             ->where('is_active', true)
             ->get();
 
-        Assert::assertInstanceOf(Collection::class, $result);
+        Assert::assertInstanceOf(EloquentCollection::class, $result);
     });
 
     test('send action can be invoked with mocked handle', function (): void {

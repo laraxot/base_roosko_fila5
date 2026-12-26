@@ -22,48 +22,47 @@ class Themes extends XotBasePage
     /** @var array<int, array<string, mixed>> */
     public array $themes = [];
 
-    protected string $view = 'cms::filament.pages.themes';
-
     public function changePubTheme(string $name): void
     {
         $data = [];
         $data['pub_theme'] = $name;
         app(SaveTenantConfigAction::class)->execute('xra', $data);
         Notification::make()
-            ->title('Saved successfully')
+            ->title(__('cms::themes_page.notifications.saved.title'))
             ->success()
             ->send();
     }
 
     /**
+     * I temi installati in `Themes/`, letti dal loro `theme.json` (o dal solo nome della cartella).
+     *
+     * La chiave e' `themes` e non `data`: `XotBasePage` ha la proprieta' pubblica `$data` (stato
+     * dei form) e Livewire la passa alla vista sopra i dati di `getViewData()`, quindi la pagina
+     * riceveva un array vuoto e diceva «nessun tema trovato» (#114). Leggere la pagina non scrive
+     * piu' un `theme.json` nelle cartelle dei temi che non lo hanno.
+     *
      * @return array<string, mixed>
      */
     protected function getViewData(): array
     {
-        $themes = File::directories(base_path().str('/Themes')->replace('/', \DIRECTORY_SEPARATOR));
-        $data = [];
-        if ($themes) {
-            foreach ($themes as $key => $item) {
-                Assert::string($item, __FILE__.':'.__LINE__.' - '.class_basename(self::class));
-                $filename = $item.DIRECTORY_SEPARATOR.'theme.json';
-                if (! File::exists($filename)) {
-                    $theme_data = ThemeData::from(['name' => basename((string) $item)]);
-                    File::put($filename, $theme_data->toJson());
-                }
-                $info = json_decode(File::get($filename), true);
-                $info = ThemeData::from($info)->toArray();
-                // $info->image = '#';
+        $directories = File::directories(base_path('Themes'));
+        Assert::allString($directories);
 
-                $data[] = [
-                    'id' => $key + 1,
-                    'path' => $item,
-                    'info' => $info,
-                ];
-            }
+        $this->themes = [];
+        foreach ($directories as $key => $item) {
+            $filename = $item.DIRECTORY_SEPARATOR.'theme.json';
+            $info = File::exists($filename)
+                ? ThemeData::from(json_decode(File::get($filename), true))
+                : ThemeData::from(['name' => basename($item)]);
+
+            $this->themes[] = [
+                'id' => $key + 1,
+                'path' => $item,
+                'info' => $info->toArray(),
+            ];
         }
-        $this->themes = $data;
 
-        return ['data' => $data];
+        return ['themes' => $this->themes];
     }
 
     /*

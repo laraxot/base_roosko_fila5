@@ -11,6 +11,10 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Inserisce record fittizi generati dalla factory del modello, a blocchi, con limite per chiamata e rinvio in
+ * coda del resto.
+ */
 class FakeSeederAction
 {
     use QueueableAction;
@@ -62,7 +66,6 @@ class FakeSeederAction
      * Get the model factory.
      *
      * @param  class-string<Model>  $modelClass
-     * @return Factory<Model>
      * @return Factory<Model>
      *
      * @throws \RuntimeException

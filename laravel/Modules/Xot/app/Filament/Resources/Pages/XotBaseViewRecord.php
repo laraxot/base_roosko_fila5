@@ -9,9 +9,11 @@ use Filament\Actions\ActionGroup;
 use Filament\Pages\Dashboard\Concerns\HasFiltersForm;
 use Filament\Resources\Pages\ViewRecord as FilamentViewRecord;
 use Modules\Xot\Filament\Links\RecordAnchor;
+use Modules\Xot\Filament\Traits\GetViewByClass;
 
 abstract class XotBaseViewRecord extends FilamentViewRecord
 {
+    use GetViewByClass;
     use HasFiltersForm;
 
     /**

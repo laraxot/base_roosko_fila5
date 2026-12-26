@@ -12,6 +12,9 @@ use Spatie\QueueableAction\QueueableAction;
 // use Staudenmeir\LaravelCte\Query\Builder as CteBuilder;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
+/**
+ * Esporta il risultato di un Eloquent Builder in Excel, con limite opzionale applicato al builder.
+ */
 class ExportXlsByQuery
 {
     use QueueableAction;

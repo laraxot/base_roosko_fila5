@@ -25,7 +25,7 @@ it('refuses an environment that is not testing', function (): void {
 
 it('refuses a connection whose database does not end with _test', function (): void {
     $assert = static fn () => TestDatabaseGuard::assert('testing', [
-        'mariadb' => ['driver' => 'mariadb', 'database' => '<nome progetto>_data'],
+        'mariadb' => ['driver' => 'mariadb', 'database' => 'sample_data'],
     ]);
 
     expect($assert)->toThrow(RuntimeException::class);
@@ -36,7 +36,7 @@ it('reads driver and database from the connection url, like the runtime does', f
         'sqlite' => [
             'driver' => 'sqlite',
             'database' => ':memory:',
-            'url' => 'mysql://user:secret@localhost/<nome progetto>_data',
+            'url' => 'mysql://user:secret@localhost/sample_data',
         ],
     ]);
 
@@ -55,13 +55,13 @@ it('lets a DB_URL override the connection and never prints its password', functi
 
     try {
         TestDatabaseGuard::assert('testing', [
-            'sqlite' => ['driver' => 'sqlite', 'database' => ':memory:', 'url' => 'mysql://marco:segreto@127.0.0.1/<nome progetto>_data'],
+            'sqlite' => ['driver' => 'sqlite', 'database' => ':memory:', 'url' => 'mysql://marco:segreto@127.0.0.1/sample_data'],
         ]);
     } catch (RuntimeException $exception) {
         $message = $exception->getMessage();
     }
 
-    expect($message)->toContain('"sqlite" (mysql) -> database "<nome progetto>_data"')
+    expect($message)->toContain('"sqlite" (mysql) -> database "sample_data"')
         ->and($message)->not->toContain('segreto');
 });
 
@@ -94,4 +94,21 @@ it('accepts local hosts, docker service names and the hosts listed in TEST_DB_AL
         'c' => ['driver' => 'mysql', 'database' => 'c_test', 'host' => 'mysql'],
         'd' => ['driver' => 'pgsql', 'database' => 'd_test', 'host' => 'ci-db.internal'],
     ], ['ci-db.internal']))->not->toThrow(RuntimeException::class);
+});
+
+it('swarm10-n #399: sqlite su file reale e host 0.0.0.0 rifiutati, loopback 127.x ammesso', function (): void {
+    expect(static fn () => TestDatabaseGuard::assert('testing', [
+        'sqlite' => ['driver' => 'sqlite', 'database' => '/tmp/produzione.sqlite'],
+    ]))->toThrow(RuntimeException::class)
+        ->and(static fn () => TestDatabaseGuard::assert('testing', [
+            'mariadb' => ['driver' => 'mariadb', 'database' => 'quaeris_data_test', 'host' => '0.0.0.0'],
+        ]))->toThrow(RuntimeException::class)
+        ->and(static fn () => TestDatabaseGuard::assert('testing', [
+            'mariadb' => ['driver' => 'mariadb', 'database' => '_test', 'host' => '127.0.0.1'],
+        ]))->toThrow(RuntimeException::class);
+    $ok = static fn () => TestDatabaseGuard::assert('testing', [
+        'mariadb' => ['driver' => 'mariadb', 'database' => 'quaeris_data_test', 'host' => '127.0.0.2'],
+        'sqlite' => ['driver' => 'sqlite', 'database' => '/tmp/quaeris_test.sqlite'],
+    ]);
+    expect($ok)->not->toThrow(RuntimeException::class);
 });

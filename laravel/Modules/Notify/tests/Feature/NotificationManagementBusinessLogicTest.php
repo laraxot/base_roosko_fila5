@@ -27,22 +27,23 @@ use function Safe\json_encode;
 uses(TestCase::class);
 describe('Notification Management Business Logic', function () {
     it('can create notification with core fields', function () {
+        // Tabella standard `notifications`: stato e canali viaggiano dentro `data`
         $notification = NotificationFactory::new()->createOne([
             'type' => 'email',
-            'status' => 'pending',
             'data' => [
                 'subject' => 'Test subject',
-                'message' => 'Test body'],
-            'channels' => ['mail']]);
+                'message' => 'Test body',
+                'status' => 'pending',
+                'channels' => ['mail']]]);
 
         Assert::assertInstanceOf(Notification::class, $notification);
         Assert::assertSame('email', $notification->type);
-        Assert::assertSame('pending', $notification->status);
+        Assert::assertSame('pending', $notification->data['status'] ?? null);
 
-        XotBasePest::assertTableHas('notify', 'notifications', [
+        // la tabella vive sulla connessione del modello (`user`, la stessa della campanella)
+        XotBasePest::assertTableHas((string) $notification->getConnectionName(), 'notifications', [
             'id' => $notification->id,
-            'type' => 'email',
-            'status' => 'pending']);
+            'type' => 'email']);
     });
 
     it('can create notification template with valid schema', function () {
@@ -92,8 +93,7 @@ describe('Notification Management Business Logic', function () {
             'contact_type' => 'email',
             'value' => 'mario.rossi@example.com',
             'first_name' => 'Mario',
-            'last_name' => 'Rossi',
-            'email' => 'mario.rossi@example.com']);
+            'last_name' => 'Rossi']);
         Assert::assertInstanceOf(Contact::class, $contact);
         Assert::assertSame('mario.rossi@example.com', $contact->value);
 
@@ -137,22 +137,18 @@ describe('Notification Management Business Logic', function () {
     it('can update notification data payload', function () {
         $notification = NotificationFactory::new()->createOne([
             'type' => 'sms',
-            'status' => 'pending',
-            'data' => ['message' => 'Old message']]);
+            'data' => ['message' => 'Old message', 'status' => 'pending']]);
 
-        $payload = ['message' => 'Updated message', 'locale' => 'it'];
-        $notification->update(['data' => $payload, 'status' => 'sent', 'sent_at' => now()]);
+        $payload = ['message' => 'Updated message', 'locale' => 'it', 'status' => 'sent', 'sent_at' => now()->toIso8601String()];
+        $notification->update(['data' => $payload]);
 
         $fresh = XotBasePest::assertFreshModel($notification, Notification::class);
         $data = XotBasePest::assertArray(is_array($fresh->data) ? $fresh->data : null);
 
         Assert::assertSame('Updated message', $data['message']);
-        Assert::assertSame('sent', $fresh->status);
-        Assert::assertNotNull($fresh->sent_at);
-
-        XotBasePest::assertTableHas('notify', 'notifications', [
-            'id' => $notification->id,
-            'status' => 'sent']);
+        Assert::assertSame('sent', $data['status']);
+        Assert::assertNotNull($data['sent_at']);
+        Assert::assertNull($fresh->read_at);
     });
 
     it('can store notification type channel configuration', function () {

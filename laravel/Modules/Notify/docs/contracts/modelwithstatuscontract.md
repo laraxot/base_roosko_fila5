@@ -1,24 +1,22 @@
 ---
-title: "modelwithstatuscontract"
+title: "Nota — ModelWithStatusContract (Xot)"
 type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "modelwithstatuscontract"
-issues: []
-discussions: []
 status: draft
+module: Notify
+created: 2026-11-26
+updated: 2026-11-26
 ---
 
-# ModelWithStatusContract
+# ModelWithStatusContract — rinvio a Xot
 
-Per la documentazione completa, consulta il file originale in [Modules/Xot/docs/contracts/ModelWithStatusContract.md](modelwithstatuscontract.md)
+Nota legacy (`type: note`, non un contratto di comportamento di Notify: non segue il
+formato a sei sezioni).
 
-## Collegamenti rapidi
-- [Implementazione](../../Modules/Xot/app/Contracts/ModelWithStatusContract.php)
-- [Implementazione](../../../Xot/app/Contracts/ModelWithStatusContract.php)
-- [Documentazione completa](modelwithstatuscontract.md)
-- [Esempi di utilizzo](../ai-agents/examples.md)
+L'interfaccia `Modules\Xot\Contracts\ModelWithStatusContract` (gestione degli stati dei
+modelli via Spatie Model Status) vive nel modulo Xot, non in Notify:
 
-## Note importanti
-Questo contratto è parte del sistema di gestione degli stati di Laraxot e utilizza il pacchetto Spatie Model Status. 
+- [Sorgente del contratto](../../../Xot/app/Contracts/ModelWithStatusContract.php)
+
+Notify non la implementa ne' la usa direttamente: i modelli che la implementano
+(notifiche, ticket, ...) la ereditano dal modulo di dominio. Se serve un contratto di
+comportamento per la gestione degli stati, va scritto in Xot o nel modulo owner.

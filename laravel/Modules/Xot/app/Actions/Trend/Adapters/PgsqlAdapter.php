@@ -7,6 +7,9 @@ namespace Modules\Xot\Actions\Trend\Adapters;
 use Error;
 use Override;
 
+/**
+ * Adapter PostgreSQL per il raggruppamento temporale: produce `to_char(colonna, formato)`.
+ */
 class PgsqlAdapter extends AbstractAdapter
 {
     #[Override]

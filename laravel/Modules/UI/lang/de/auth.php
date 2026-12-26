@@ -65,7 +65,6 @@ return [
         'dashboard' => 'Dashboard',
         'profile' => 'Profilo',
         'settings' => 'Impostazioni',
-        'learn_more' => 'Mehr erfahren',
         'primary' => 'Hauptnavigation',
     ],
     'failed' => 'Le credenziali non corrispondono ai nostri record.',

@@ -27,7 +27,11 @@ return new class extends XotBaseMigration
         $this->tableUpdate(function (Blueprint $table): void {
             // Convert subject/causer to string(36) for UUID support (User model uses UUID)
             if ($this->hasColumn('subject_id')) {
-                $table->string('subject_id', 36)->nullable()->change()->index();
+                $table->string('subject_id', 36)->nullable()->change();
+
+                if (! $this->hasIndex('subject_id')) {
+                    $table->index('subject_id');
+                }
             }
             if ($this->hasColumn('subject_type')) {
                 $table->string('subject_type')->nullable()->change();

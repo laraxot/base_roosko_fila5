@@ -66,15 +66,15 @@ php artisan activity:shop:checkout cart_12345_xxx
 - Come estendere le proiezioni?
 
 ## Collegamenti correlati
-- [Console Commands Shop](./console_commands.md)
-- [Best Practice Shop](./04-best-practice.md)
+- [Console Commands Shop](console-commands-3.md)
+- [Best Practice Shop](../../wiki/reference/raccolta-conoscenza.md#04-best-practice-a9572b9641)
 - [Architettura Shop](./architettura.md)
-- [Eventi Shop](./events.md)
-- [Implementazione Shop](./implementation.md)
-- [Test Shop](./09-test.md)
-- [Glossario Shop](./10-glossario.md)
-- [Confronto Approcci](./07-confronto-approcci.md)
-- [Build from Scratch](./build-from-scratch.md)
+- [Eventi Shop](../../wiki/reference/raccolta-funzionalita-parte-c.md#events-8cb490ef50)
+- [Implementazione Shop](../../wiki/reference/raccolta-funzionalita-parte-c.md#implementation-639f39b09f)
+- [Test Shop](./test.md)
+- [Glossario Shop](../../wiki/reference/raccolta-conoscenza.md#glossario-16a3bc9abe)
+- [Confronto Approcci](../../wiki/reference/raccolta-funzionalita-parte-c.md#confronto-approcci-347050496d)
+- [Build from Scratch](../../wiki/reference/raccolta-funzionalita-parte-c.md#build-from-scratch-d3a466ce1d)
 - [README Prediction Market](../prediction_market/README.md)
 - [README Bank](../bank/README.md)
 
@@ -83,7 +83,6 @@ php artisan activity:shop:checkout cart_12345_xxx
 | 🇮🇹 Presentazione | Questo file (`README.md`) |
 | 🇬🇧 Business card | [docs/readme-en.md](../../readme-en.md) |
 | 📚 Wiki tecnica | [./docs/wiki/](../..) |
-=======
 
 ---
 **Questa documentazione è neutra e riutilizzabile, senza riferimenti a progetti specifici, e segue le regole di neutralità e modularità.**

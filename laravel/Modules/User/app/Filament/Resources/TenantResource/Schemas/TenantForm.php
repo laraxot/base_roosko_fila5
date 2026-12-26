@@ -34,17 +34,14 @@ class TenantForm extends XotBaseResourceForm
                                 $set('domain', Str::slug($state));
                             }
                         })
-                        ->columnSpanFull()
-                        ->placeholder('Tenant name')
-                        ->helperText('Enter the tenant name'),
+                        ->columnSpanFull(),
                     TextInput::make('slug')
                         ->required()
                         ->disabled(fn (string $context) => $context !== 'create')
                         ->unique(
                             table: 'tenants',
                             ignoreRecord: true,
-                        )
-                        ->helperText('The slug is generated automatically from the name'),
+                        ),
                     TextInput::make('domain')
                         ->required()
                         ->visible(fn (string $context) => $context === 'create')
@@ -53,24 +50,17 @@ class TenantForm extends XotBaseResourceForm
                             ignoreRecord: true,
                         )
                         ->prefix('https://')
-                        ->suffix('.'.request()->getHost())
-                        ->placeholder('Domain')
-                        ->helperText('The tenant domain'),
+                        ->suffix('.'.request()->getHost()),
                     TextInput::make('email_address')
                         ->email()
-                        ->placeholder('email@example.com')
-                        ->helperText('The tenant email address'),
+                        ->placeholder('email@example.com'),
                     TextInput::make('phone')
-                        ->tel()
-                        ->placeholder('Phone')
-                        ->helperText('The tenant phone number'),
+                        ->tel(),
                     TextInput::make('mobile')
-                        ->tel()
-                        ->placeholder('Mobile')
-                        ->helperText('The tenant mobile number'),
-                    TextInput::make('address')->placeholder('Address')->helperText('The tenant address'),
-                    ColorPicker::make('primary_color')->helperText('The tenant primary color'),
-                    ColorPicker::make('secondary_color')->helperText('The tenant secondary color'),
+                        ->tel(),
+                    TextInput::make('address'),
+                    ColorPicker::make('primary_color'),
+                    ColorPicker::make('secondary_color'),
                 ])
                 ->columns(2),
         ];

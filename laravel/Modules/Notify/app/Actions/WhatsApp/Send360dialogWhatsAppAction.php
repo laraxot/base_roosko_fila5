@@ -8,18 +8,23 @@ use Exception;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\ClientException;
 use Illuminate\Support\Facades\Log;
-use Modules\Notify\Contracts\WhatsAppProviderActionInterface;
+use Modules\Notify\Contracts\WhatsAppProviderActionContract;
 use Modules\Notify\Datas\WhatsAppData;
 use Modules\Xot\Actions\Cast\SafeIntCastAction;
 use Spatie\QueueableAction\QueueableAction;
 
 use function Safe\json_decode;
 
-final class Send360dialogWhatsAppAction implements WhatsAppProviderActionInterface
+/**
+ * @see docs/contracts/send-360dialog-whatsapp-action.md
+ *
+ * @contract docs/contracts/send-360dialog-whatsapp-action.md
+ *
+ * @see Modules/Xot/docs/adr/0046-contracts-suffix-contract-not-interface.md
+ */
+final class Send360dialogWhatsAppAction implements WhatsAppProviderActionContract
 {
     use QueueableAction;
-
-    protected bool $debug;
 
     protected int $timeout;
 
@@ -46,7 +51,6 @@ final class Send360dialogWhatsAppAction implements WhatsAppProviderActionInterfa
         $this->apiKey = $apiKey;
 
         // Parametri a livello di root
-        $this->debug = (bool) config('whatsapp.debug', false);
         $this->timeout = app(SafeIntCastAction::class)
             ->execute(config('whatsapp.timeout'), 30);
     }
@@ -61,11 +65,11 @@ final class Send360dialogWhatsAppAction implements WhatsAppProviderActionInterfa
      */
     public function execute(WhatsAppData $whatsAppData): array
     {
-        $client = new Client([
+        $client = app(Client::class, ['config' => [
             'timeout' => $this->timeout,
             'headers' => [
                 'D360-API-KEY' => $this->apiKey,
-                'Content-Type' => 'application/json']]);
+                'Content-Type' => 'application/json']]]);
 
         $endpoint = $this->baseUrl.'/messages';
 

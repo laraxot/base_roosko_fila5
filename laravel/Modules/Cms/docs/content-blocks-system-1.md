@@ -227,7 +227,7 @@ Errore: Proprietà mancanti nel template
 ## Collegamenti
 - [Filament Builder Documentation](https://filamentphp.com/docs/3.x/forms/fields/builder)
 - [Architettura Content Blocks](./content_blocks_architecture.md)
-- [Implementazione Register Disabled](./register_disabled_implementation.md)
+- [Implementazione Register Disabled](wiki/reference/raccolta-funzionalita-parte-e.md#register-disabled-implementation-5b4c88d0f7)
 - [BlockData Implementation](../app/Datas/BlockData.php)
 - [Page Model](../app/Models/Page.php)
 - [Theme Components](../../../Themes/One/resources/views/components/blocks/)

@@ -9,6 +9,10 @@ use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Support\Str;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Cerca il FQCN di una classe pivot nel namespace del modello dichiarante, poi in quello del correlato, poi
+ * risalendo le classi genitrici.
+ */
 class GuessPivotFullClassAction
 {
     use QueueableAction;

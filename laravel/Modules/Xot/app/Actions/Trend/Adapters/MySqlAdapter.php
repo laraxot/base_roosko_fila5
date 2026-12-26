@@ -7,6 +7,9 @@ namespace Modules\Xot\Actions\Trend\Adapters;
 use Error;
 use Override;
 
+/**
+ * Adapter MySQL per il raggruppamento temporale: produce `date_format(colonna, formato)`.
+ */
 class MySqlAdapter extends AbstractAdapter
 {
     #[Override]

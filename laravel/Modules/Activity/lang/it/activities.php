@@ -67,6 +67,33 @@ return [
             'helper_text' => '',
             'description' => '',
         ],
+        'log_name' => [
+            'label' => 'Log name',
+        ],
+        'description' => [
+            'label' => 'Descrizione',
+        ],
+        'event' => [
+            'label' => 'Event',
+        ],
+        'subject_type' => [
+            'label' => 'Subject type',
+        ],
+        'subject_id' => [
+            'label' => 'Subject id',
+        ],
+        'causer_type' => [
+            'label' => 'Causer type',
+        ],
+        'causer_id' => [
+            'label' => 'Causer id',
+        ],
+        'batch_uuid' => [
+            'label' => 'Batch uuid',
+        ],
+        'properties' => [
+            'label' => 'Properties',
+        ],
     ],
     'actions' => [
         'create' => [
@@ -77,6 +104,13 @@ return [
         ],
         'delete' => [
             'label' => 'Elimina Activities',
+            'tooltip' => 'Elimina',
+        ],
+        'layout' => [
+            'label' => 'Layout',
+        ],
+        'view' => [
+            'label' => 'Visualizza',
         ],
     ],
 ];

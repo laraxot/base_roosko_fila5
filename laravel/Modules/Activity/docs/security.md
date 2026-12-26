@@ -143,5 +143,5 @@ Route::middleware(['auth:sanctum'])->group(function () {
 ## Related Files
 
 - [`phpstan.md`](#phpstan) - PHPStan security configuration
-- [`CODE_QUALITY_ANALYSIS.md`](code_quality_analysis.md) - Code quality standards
+- [`CODE_QUALITY_ANALYSIS.md`](wiki/reference/raccolta-verifiche.md#code-quality-analysis-3c577cd1e6) - Code quality standards
 - [`testing.md`](#testing) - Testing procedures

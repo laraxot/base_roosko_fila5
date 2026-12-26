@@ -3,23 +3,6 @@
 declare(strict_types=1);
 
 return [
-    'actions' => [
-        'create' => [
-            'icon' => 'create',
-        ],
-        'view' => [
-            'icon' => 'view',
-        ],
-        'edit' => [
-            'icon' => 'edit',
-        ],
-        'delete' => [
-            'icon' => 'delete',
-        ],
-        'layout' => [
-            'icon' => 'layout',
-        ],
-    ],
     'fields' => [
         'id' => [
             'label' => 'ID',
@@ -50,6 +33,23 @@ return [
         ],
         'scopes' => [
             'label' => 'Ambiti',
+        ],
+    ],
+    'actions' => [
+        'create' => [
+            'icon' => 'create',
+        ],
+        'view' => [
+            'icon' => 'view',
+        ],
+        'edit' => [
+            'icon' => 'edit',
+        ],
+        'delete' => [
+            'icon' => 'delete',
+        ],
+        'layout' => [
+            'icon' => 'layout',
         ],
     ],
 ];

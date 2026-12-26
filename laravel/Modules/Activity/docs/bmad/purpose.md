@@ -96,7 +96,7 @@ argomento.
 
 - `laravel/Modules/Incentivi/docs/purpose.md` — la collisione di nome
 - `docs/wiki/memories/data-sacred-no-destructive-db.md`
-- [Audit profondo](./audits/activity-audit.md) · [Epics](./epics.md) · [Architettura](./architecture.md)
+- [Audit profondo](../stories/0008-activity-audit.md) · [Epics](./epics.md) · [Architettura](./architecture.md)
 
 ## Stato del codice rispetto allo scopo (verificato 2026-11-16)
 
@@ -109,4 +109,4 @@ Lo scopo ("chi ha cambiato cosa, quando, com'era prima") implica tre invarianti.
 | Nessun segreto nel registro | **latente** — redazione scritta ma non collegata | `RedactModelAttributesAction.php:19` |
 
 Il resto (policy per permesso, log viewer protetto, restore limitato al record) regge: vedi i
-"non-finding" nell'[audit](./audits/activity-audit.md#verificato-e-non-è-un-finding).
+"non-finding" nell'[audit](../stories/0008-activity-audit.md#verificato-e-non-è-un-finding).

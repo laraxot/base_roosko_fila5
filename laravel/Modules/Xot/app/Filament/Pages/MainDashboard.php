@@ -5,9 +5,13 @@ declare(strict_types=1);
 namespace Modules\Xot\Filament\Pages;
 
 use Filament\Panel;
+use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
 use Nwidart\Modules\Laravel\Module;
+use Symfony\Component\HttpKernel\Exception\MethodNotAllowedHttpException;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Webmozart\Assert\Assert;
 
 /**
@@ -15,9 +19,6 @@ use Webmozart\Assert\Assert;
  */
 class MainDashboard extends XotBaseDashboard
 {
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-home';
-
-    protected string $view = 'xot::filament.pages.dashboard';
 
     // protected static string $routePath = 'main';
 
@@ -45,7 +46,9 @@ class MainDashboard extends XotBaseDashboard
 
         if (count($modules) === 0) {
             $url = '/'.app()->getLocale();
-            redirect($url);
+            if ($this->isRoutable($url)) {
+                redirect($url);
+            }
 
             return;
         }
@@ -61,6 +64,30 @@ class MainDashboard extends XotBaseDashboard
         }
 
         // In tutti gli altri casi, mostra il dashboard con i link ai moduli
+    }
+
+    public function getSubheading(): ?string
+    {
+        if (Auth::user()?->getModules() !== []) {
+            return null;
+        }
+
+        return __('xot::main_dashboard.sections.no_modules.description');
+    }
+
+    /**
+     * La home pubblica `/{lingua}` esiste solo nei progetti con un front office: in PTVX chi non ha moduli finiva su una
+     * 404 subito dopo il login.
+     */
+    private function isRoutable(string $url): bool
+    {
+        try {
+            Route::getRoutes()->match(Request::create($url));
+        } catch (NotFoundHttpException|MethodNotAllowedHttpException) {
+            return false;
+        }
+
+        return true;
     }
 
     /**

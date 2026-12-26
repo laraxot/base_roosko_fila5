@@ -1,18 +1,10 @@
 ---
-<<<<<<< .merge_file_xCTDfv
-title: "product roadmap"
-=======
 title: "Product Roadmap"
->>>>>>> .merge_file_QXrA2q
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
-<<<<<<< .merge_file_xCTDfv
+updated: 2026-12-24
 qmd: "product roadmap"
-=======
-qmd: "Product Roadmap"
->>>>>>> .merge_file_QXrA2q
 issues: []
 discussions: []
 ---
@@ -24,24 +16,6 @@ discussions: []
 **Owner:** Product Team  
 **Status:** In Development
 
----
-
-<<<<<<< .merge_file_xCTDfv
-title: "product roadmap"
-=======
-title: "PRODUCT ROADMAP"
->>>>>>> .merge_file_QXrA2q
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-<<<<<<< .merge_file_xCTDfv
-qmd: "product roadmap"
-=======
-qmd: "PRODUCT ROADMAP"
->>>>>>> .merge_file_QXrA2q
-issues: []
-discussions: []
 ## Vision Statement
 
 To provide a **flexible content management system** that empowers non-technical users to create, manage, and publish content across the platform without developer intervention.
@@ -134,4 +108,3 @@ To provide a **flexible content management system** that empowers non-technical 
 | **Content Reuse** | 10% | 25% | 40% | 60% |
 
 ---
-

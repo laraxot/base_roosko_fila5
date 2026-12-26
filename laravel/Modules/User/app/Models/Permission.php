@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\User\Models;
 
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Carbon;
 use Modules\Xot\Contracts\ProfileContract;
@@ -23,11 +23,11 @@ use Webmozart\Assert\Assert;
  * @property Carbon|null $updated_at
  * @property string|null $updated_by
  * @property string|null $created_by
- * @property Collection<int, Permission> $permissions
+ * @property EloquentCollection<int, Permission> $permissions
  * @property int|null $permissions_count
- * @property Collection<int, Role> $roles
+ * @property EloquentCollection<int, Role> $roles
  * @property int|null $roles_count
- * @property Collection<int, User> $users
+ * @property EloquentCollection<int, User> $users
  * @property int|null $users_count
  *
  * @method static Builder<static>|Permission newModelQuery()
@@ -53,7 +53,7 @@ use Webmozart\Assert\Assert;
  *
  * @method static \Modules\User\Database\Factories\PermissionFactory factory($count = null, $state = [])
  *
- * @property Collection<int, Team> $teams
+ * @property EloquentCollection<int, Team> $teams
  * @property int|null $teams_count
  *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Permission team($teams, bool $without = false)

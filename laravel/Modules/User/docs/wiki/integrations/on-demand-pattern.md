@@ -2,7 +2,7 @@
 title: "On-Demand Pattern — Module User"
 type: documentation
 created: 2026-05-11
-updated: 2026-05-11
+updated: 2026-12-24
 tags: [on-demand, pattern, wiki, qmd]
 related:
   - ../../docs/wiki/rules/on-demand-pattern.md
@@ -11,7 +11,7 @@ related:
 
 # On-Demand Pattern — Module **User**
 
-**Fonte canonica**: [../../docs/wiki/rules/on-demand-pattern.md](../../docs/wiki/rules/on-demand-pattern.md)
+**Fonte canonica**: [../../docs/wiki/rules/on-demand-pattern.md](on-demand-pattern.md)
 
 ## Principio
 
@@ -73,18 +73,14 @@ qmd search "<topic>"
 
 ## Regole Critiche per Module
 
-<<<<<<< .merge_file_Liaz25
 1. **Nessun bootstrap pesante** — Non elencare rules in agents.md o CLAUDE.md
-=======
-1. **Nessun bootstrap pesante** — Non elencare rules in AGENTS.md o CLAUDE.md
->>>>>>> .merge_file_HgIRlB
 2. **Carica only what you need** — Ogni task carica max 3-5 file
 3. **Mantieni la wiki aggiornata** — Dopo ogni task, aggiorna ./laravel/Modules/User/docs/wiki/log.md
 4. **Rispetta la trigger map** — Se esiste, usala; altrimenti usa qmd search
 
 ## Riferimenti
 
-- [Global On-Demand Pattern](../../docs/wiki/rules/on-demand-pattern.md)
+- [Global On-Demand Pattern](on-demand-pattern.md)
 - [LLM Wiki Operational Discipline](../../docs/wiki/concepts/llm-wiki-operational-discipline.md)
 - [Trigger Map](../../docs/wiki/rules/00-TRIGGER_MAP.md)
 - [Module Wiki Index](./wiki/index.md)

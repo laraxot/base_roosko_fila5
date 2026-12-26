@@ -8,55 +8,48 @@ declare(strict_types=1);
 
 namespace Modules\Media\Actions\Video;
 
-use Exception;
 use Modules\Media\Datas\ConvertData;
 use Modules\Media\Models\MediaConvert;
-use ProtoneMedia\LaravelFFMpeg\Support\FFMpeg;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
  * Classe per convertire video utilizzando MediaConvert e tenere traccia del progresso.
+ *
+ * @see docs/contracts/convert-video-by-media-convert-action.md
+ * @see docs/stories/0019-video-convert-phpstan-ignore.story.md
+ *
+ * @contract docs/contracts/convert-video-by-media-convert-action.md
  */
 class ConvertVideoByMediaConvertAction
 {
     use QueueableAction;
 
+    public function __construct(
+        private readonly ConvertVideoByConvertDataAction $converter = new ConvertVideoByConvertDataAction,
+    ) {}
+
     /**
-     * Execute the action.
+     * Converte nel percorso `$record->converted_file`, registra il progresso e la fine (`percentage = 100`).
+     *
+     * @see docs/stories/0019-video-convert-phpstan-ignore.story.md
      */
     public function execute(ConvertData $data, MediaConvert $record): string
     {
-        if (! $data->exists()) {
-            throw new Exception('Il file non esiste');
-        }
-
-        $format = $data->getFFMpegFormat();
-        $file_new = $record->converted_file;
-
-        if (! $file_new) {
-            throw new Exception('Il nome del file convertito non è stato specificato');
-        }
-
-        // Instanziamo il formato prima di usarlo
-        $formatInstance = new $format;
-
-        FFMpeg::fromDisk($data->disk)
-            ->open($data->file)
-            ->export()
-            ->onProgress(function (float $percentage, float $remaining, float $rate) use ($record): void {
+        $file_new = $this->converter->convert(
+            $data,
+            static fn (): ?string => $record->converted_file,
+            static function (float $percentage, float $remaining, float $rate) use ($record): void {
                 $record->update([
                     'percentage' => $percentage,
                     'remaining' => $remaining,
                     'rate' => $rate,
                 ]);
-            })
-            ->addFilter('-preset', 'ultrafast')
-            // Utilizziamo il formato istanziato come parametro
-            // @phpstan-ignore-next-line method.notFound
-            ->save($file_new, $formatInstance);
+            },
+        );
 
+        // `onProgress` non scatta a 100 e `media_converts` non ha la colonna `status`.
         $record->update([
-            'status' => 'completed',
+            'percentage' => 100,
         ]);
 
         return $file_new;

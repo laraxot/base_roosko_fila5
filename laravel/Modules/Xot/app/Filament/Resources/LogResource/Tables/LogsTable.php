@@ -4,12 +4,9 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Filament\Resources\LogResource\Tables;
 
-use Filament\Actions\DeleteAction;
-use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Filters\SelectFilter;
 use Illuminate\Support\Number;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
 use Modules\Xot\Models\Log;
@@ -35,35 +32,30 @@ class LogsTable extends XotBaseResourceTable
         ];
     }
 
+    /**
+     * Nessun filtro: `Log` e' una tabella in memoria (Sushi) con le sole colonne `id`, `name`, `size`; il filtro per
+     * livello che stava qui puntava a `level_name`, che non esiste, e applicarlo era un errore SQL
+     * (module_quaeris_fila5#49). Il livello si filtra nella pagina Log del pannello Activity, che legge le voci.
+     */
     public function getTableFilters(): array
     {
-        return [
-            'level_name' => SelectFilter::make('level_name')
-                ->options([
-                    'emergency' => 'Emergency',
-                    'alert' => 'Alert',
-                    'critical' => 'Critical',
-                    'error' => 'Error',
-                    'warning' => 'Warning',
-                    'notice' => 'Notice',
-                    'info' => 'Info',
-                    'debug' => 'Debug',
-                ]),
-        ];
+        return [];
     }
 
+    /**
+     * Sola lettura: l'elenco rispecchia i file di `storage/logs`, e `delete()` su un modello Sushi tocca la sua cache
+     * e mai il file. Un pulsante che sembra cancellare un log e non lo cancella e' peggio di nessun pulsante
+     * (ADR Xot 0073, module_quaeris_fila5#49).
+     */
     public function getTableActions(): array
     {
         return [
             'view' => ViewAction::make(),
-            'delete' => DeleteAction::make(),
         ];
     }
 
     public function getTableBulkActions(): array
     {
-        return [
-            'delete' => DeleteBulkAction::make(),
-        ];
+        return [];
     }
 }

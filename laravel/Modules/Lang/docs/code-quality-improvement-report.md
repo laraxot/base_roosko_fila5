@@ -12,7 +12,7 @@ story: STORY-001
 issues: []
 discussions: []
 related:
-  - "../../../../docs/stories/STORY-001-code-quality-moduli-temi.md"
+  - "../../../../docs/stories/0003-code-quality-moduli-temi.md"
   - "../../../../docs/wiki/memories/module-github-remote-discipline.md"
 ---
 

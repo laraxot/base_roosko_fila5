@@ -3,7 +3,7 @@ title: "sms config structure 1"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "sms config structure 1"
 issues: []
 discussions: []
@@ -160,13 +160,10 @@ $retryDelay = $config['drivers'][$driver]['retry_delay'] ?? $config['retry']['de
 
 ## Collegamenti
 
-<<<<<<< .merge_file_TltPZy
-- [Configurazione Netfun](./NETFUN_CONFIG_REQUIREMENTS.md)
-- [Provider SMS Supportati](./notifications/SMS_PROVIDER_CONFIGURATION.md)
-=======
-- [Configurazione Netfun](./netfun_config_requirements.md)
-- [Provider SMS Supportati](./notifications/sms_provider_configuration.md)
->>>>>>> .merge_file_D3qJrk
+- [Configurazione Netfun](wiki/reference/raccolta-strumenti.md#netfun-config-requirements-49bda1cd40)
+- [Provider SMS Supportati](wiki/reference/raccolta-strumenti.md#sms-provider-configuration-d799eda7ab)
+- [Configurazione Netfun](wiki/reference/raccolta-strumenti.md#netfun-config-requirements-49bda1cd40)
+- [Provider SMS Supportati](wiki/reference/raccolta-strumenti.md#sms-provider-configuration-d799eda7ab)
 
 ---
 

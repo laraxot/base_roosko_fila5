@@ -211,7 +211,7 @@ php artisan translation:extract
 
 1. **Preparazione**: Prepara i file PHP/JSON di riferimento in `/lang/en/` e `/lang/en.json`.
 2. **Esportazione**: Invia solo i file di riferimento ai traduttori, con istruzioni chiare (tradurre solo i valori, non le chiavi).
-3. **Istruzioni**: Fornisci una guida scritta su come tradurre (vedi esempio in README.md).
+3. **Istruzioni**: Fornisci una guida scritta su come tradurre (vedi esempio in readme.md).
 4. **Reintegrazione**: Sostituisci i file tradotti nella lingua target, verifica la sintassi e testa l'app.
 5. **Modifiche Proposte**:
    - Nei Blade, sostituire tutte le stringhe hardcoded con chiavi strutturate.

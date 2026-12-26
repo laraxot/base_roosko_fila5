@@ -9,14 +9,16 @@ namespace Modules\Tenant\Models;
 use Closure;
 use Illuminate\Contracts\Database\Query\Expression;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 use Modules\Tenant\Database\Factories\TenantFactory;
-use Modules\User\Models\User;
 use Modules\Xot\Contracts\ProfileContract;
+use Modules\Xot\Contracts\UserContract;
+use Modules\Xot\Datas\XotData;
 
 /**
  * Modello Tenant per la gestione multi-tenant dell'applicazione.
@@ -30,7 +32,7 @@ use Modules\Xot\Contracts\ProfileContract;
  * @property string|null $logo
  * @property \Carbon\Carbon|null $last_activity_at
  * @property-read string $url
- * @property-read Collection<int, User> $users
+ * @property-read EloquentCollection<int, UserContract&Model> $users
  * @property-read int|null $users_count
  *
  * @method static TenantFactory factory($count = null, $state = [])
@@ -38,7 +40,7 @@ use Modules\Xot\Contracts\ProfileContract;
  * @method static Builder<static>|Tenant newQuery()
  * @method static Builder<static>|Tenant query()
  * @method static Tenant|null first()
- * @method static Collection<int, Tenant> get()
+ * @method static EloquentCollection<int, Tenant> get()
  * @method static Tenant create(array<string, mixed> $attributes = [])
  * @method static Tenant firstOrCreate(array<string, mixed> $attributes = [], array<string, mixed> $values = [])
  * @method static Builder<static>|Tenant where((string|Closure) $column, mixed $operator = null, mixed $value = null, string $boolean = 'and')
@@ -106,12 +108,13 @@ class Tenant extends BaseModel
     /**
      * Relazione con gli utenti associati al tenant.
      *
-     * @return HasMany<User, $this>
+     * @return HasMany<Model, $this>
      */
     public function users(): HasMany
     {
-        /** @var HasMany<User, $this> $relation */
-        $relation = $this->hasMany(User::class);
+        // La classe utente del progetto (XotData): Tenant non dipende dal modulo User (niente ciclo)
+        /** @var HasMany<Model, $this> $relation */
+        $relation = $this->hasMany(XotData::make()->getUserClass());
 
         return $relation;
     }

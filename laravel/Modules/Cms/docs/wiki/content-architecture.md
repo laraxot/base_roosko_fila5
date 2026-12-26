@@ -1,6 +1,6 @@
 ---
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-12-24
 issues: []
 discussions: []
 title: "CMS Module - Content Architecture"
@@ -134,5 +134,5 @@ POST /api/cms/pages
 
 ## Collegamenti
 
-- [Project Roadmap](../../../Activity/docs/wiki/PROJECT-ROADMAP.md)
+- [Project Roadmap](../../../Activity/docs/wiki/reference/raccolta-storie-e-requisiti-parte-c.md#project-roadmap-505821519e)
 - [Fixcity Module Status](../../../Fixcity/docs/wiki/MODULE-STATUS.md)

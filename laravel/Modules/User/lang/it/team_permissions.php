@@ -21,17 +21,14 @@ return [
         ],
     ],
     'fields' => [
-        'id' => [
-            'label' => 'ID',
+        'name' => [
+            'label' => 'Nome',
         ],
-        'uuid' => [
-            'label' => 'UUID',
+        'permission' => [
+            'label' => 'Permesso',
         ],
         'team_id' => [
             'label' => 'Team',
-        ],
-        'permission_id' => [
-            'label' => 'Permesso',
         ],
         'created_at' => [
             'label' => 'Creato il',
@@ -42,6 +39,15 @@ return [
         'deleted_at' => [
             'label' => 'Eliminato il',
         ],
+        'id' => [
+            'label' => 'ID',
+        ],
+        'uuid' => [
+            'label' => 'UUID',
+        ],
+        'permission_id' => [
+            'label' => 'Permesso',
+        ],
         'updated_by' => [
             'label' => 'Modificato da',
         ],
@@ -50,12 +56,6 @@ return [
         ],
         'deleted_by' => [
             'label' => 'Eliminato da',
-        ],
-        'name' => [
-            'label' => 'Nome',
-        ],
-        'permission' => [
-            'label' => 'Permesso',
         ],
     ],
 ];

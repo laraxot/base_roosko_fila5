@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Gdpr\Models\Traits;
 
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Facades\Cache;
@@ -19,10 +19,10 @@ use Stringable;
  *
  * Provides GDPR-related functionality for Eloquent models.
  *
- * @property Collection<int, Consent> $consents
- * @property Collection<int, Consent> $activeConsents
+ * @property EloquentCollection<int, Consent> $consents
+ * @property EloquentCollection<int, Consent> $activeConsents
  *
- * Test: tests/Unit/Traits/HasGdprTraitTest.php
+ * @see HasGdprTraitTest
  */
 trait HasGdpr
 {

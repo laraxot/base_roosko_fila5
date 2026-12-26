@@ -58,10 +58,14 @@ return [
         'delete' => [
             'label' => 'Elimina',
             'tooltip' => 'Elimina lo snapshot',
+            'icon' => 'delete',
         ],
         'view' => [
             'label' => 'Visualizza',
             'tooltip' => 'Visualizza i dettagli dello snapshot',
+        ],
+        'layout' => [
+            'label' => 'layout',
         ],
     ],
     'messages' => [

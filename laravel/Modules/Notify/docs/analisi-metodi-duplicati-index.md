@@ -3,7 +3,7 @@ title: "analisi metodi duplicati index"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "analisi metodi duplicati index"
 issues: []
 discussions: []
@@ -18,7 +18,7 @@ status: draft
 ## 🎯 Documenti Principali (START HERE!)
 
 ### 1. 🏆 MASTER EDITION - Il Documento Definitivo
-📄 **File:** [analisi-metodi-duplicati-MASTER.md](./analisi-metodi-duplicati-master.md)
+📄 **File:** [analisi-metodi-duplicati-master-2.md](./analisi-metodi-duplicati-master.md)
 
 **Contenuto:**
 - ✅ Dati REALI dal codebase (non stime!)
@@ -34,7 +34,7 @@ status: draft
 ---
 
 ### 2. 📖 Documento Originale Completo
-📄 **File:** [analisi-metodi-duplicati.md](./analisi-metodi-duplicati.md)
+📄 **File:** [analisi-metodi-duplicati.md](wiki/reference/raccolta-funzionalita.md#analisi-metodi-duplicati-bba67f4a6b)
 
 **Contenuto:**
 - Panoramica generale
@@ -53,38 +53,38 @@ status: draft
 ### Moduli Core
 
 #### Xot (Modulo Base)
-📄 **File:** [../Modules/Xot/docs/analisi-metodi-duplicati.md](analisi-metodi-duplicati.md)  
+📄 **File:** [../Modules/Xot/docs/analisi-metodi-duplicati.md](wiki/reference/raccolta-funzionalita.md#analisi-metodi-duplicati-bba67f4a6b)  
 📊 **Dati:** 9 proprietà duplicate, 80 LOC, 87% riduzione possibile  
 🎯 **Priorità:** ALTA - Implementare XotBaseModel qui  
-📝 **Alternative:** [metodi_duplicati_analisi.md](../Modules/Xot/docs/metodi_duplicati_analisi.md) (dettagli Filament methods)
+📝 **Alternative:** [metodi-duplicati-analisi-2.md](wiki/integrations/_da-riconciliare/metodi-duplicati-analisi-2.md) (dettagli Filament methods)
 
 ---
 
 ### Moduli Business Logic
 
 #### User (Autenticazione & Autorizzazione)
-📄 **File:** [../Modules/User/docs/analisi-metodi-duplicati.md](analisi-metodi-duplicati.md)  
-📄 **File:** [../Modules/User/docs/analisi-metodi-duplicati.md](../../User/docs/analisi-metodi-duplicati.md)  
+📄 **File:** [../Modules/User/docs/analisi-metodi-duplicati.md](wiki/reference/raccolta-funzionalita.md#analisi-metodi-duplicati-bba67f4a6b)  
+📄 **File:** [../Modules/User/docs/analisi-metodi-duplicati.md](../../User/docs/wiki/reference/raccolta-funzionalita.md#analisi-metodi-duplicati-bba67f4a6b)  
 📊 **Dati:** 9 proprietà duplicate, 74 LOC, 87% riduzione  
 🎯 **Priorità:** ALTA - Modulo critico  
 ⚠️ **Note:** Testing intensivo necessario (auth)
 
 #### Fixcity (Gestione Segnalazioni)
-📄 **File:** [../Modules/Fixcity/docs/analisi-metodi-duplicati.md](analisi-metodi-duplicati.md)  
+📄 **File:** [../Modules/Fixcity/docs/analisi-metodi-duplicati.md](wiki/reference/raccolta-funzionalita.md#analisi-metodi-duplicati-bba67f4a6b)  
 📊 **Dati:** 9 proprietà duplicate, 72 LOC, 79% riduzione  
 🎯 **Priorità:** ALTA - Business core  
 ⚠️ **Note:** Usa SoftDeletes (trait specifico da mantenere)  
-📝 **Alternative:** [metodi_duplicati_analisi.md](../Modules/Fixcity/docs/metodi_duplicati_analisi.md)
+📝 **Alternative:** [metodi-duplicati-analisi-2.md](wiki/integrations/_da-riconciliare/metodi-duplicati-analisi-2.md)
 
 #### Cms (Content Management)
-📄 **File:** [../Modules/Cms/docs/analisi-metodi-duplicati.md](analisi-metodi-duplicati.md)  
+📄 **File:** [../Modules/Cms/docs/analisi-metodi-duplicati.md](wiki/reference/raccolta-funzionalita.md#analisi-metodi-duplicati-bba67f4a6b)  
 📊 **Dati:** 8 proprietà duplicate, 70 LOC, 86% riduzione  
 🎯 **Priorità:** MEDIA - Gestisce temi  
-📝 **Alternative:** [metodi_duplicati_analisi.md](../Modules/Cms/docs/metodi_duplicati_analisi.md)
-📄 **File:** [../Modules/Cms/docs/analisi-metodi-duplicati.md](../../Cms/docs/analisi-metodi-duplicati.md)  
+📝 **Alternative:** [metodi-duplicati-analisi-2.md](../Modules/Cms/docs/metodi-duplicati-analisi-4.md)
+📄 **File:** [../Modules/Cms/docs/analisi-metodi-duplicati.md](../../Cms/docs/wiki/reference/raccolta-funzionalita.md#analisi-metodi-duplicati-bba67f4a6b)  
 📊 **Dati:** 8 proprietà duplicate, 70 LOC, 86% riduzione  
 🎯 **Priorità:** MEDIA - Gestisce temi  
-📝 **Alternative:** [metodi_duplicati_analisi.md](../../Cms/docs/metodi-duplicati-analisi.md)
+📝 **Alternative:** [metodi-duplicati-analisi-2.md](../../Cms/docs/metodi-duplicati-analisi.md)
 
 ---
 
@@ -95,30 +95,30 @@ status: draft
 📊 **Dati:** 8 proprietà duplicate, 70 LOC, 85% riduzione  
 🎯 **Priorità:** BASSA - Semplice  
 ✅ **Candidato:** Primo per migration test  
-📝 **Alternative:** [metodi_duplicati_analisi.md](../Modules/Activity/docs/metodi_duplicati_analisi.md)
-📝 **Alternative:** [metodi_duplicati_analisi.md](../../Activity/docs/metodi_duplicati_analisi.md)
+📝 **Alternative:** [metodi-duplicati-analisi-2.md](wiki/integrations/_da-riconciliare/metodi-duplicati-analisi-2.md)
+📝 **Alternative:** [metodi-duplicati-analisi-2.md](../../Activity/docs/metodi-duplicati-analisi-2.md)
 
 #### Comment (Commenti)
 📄 **File:** (da creare)  
 📊 **Dati:** 7 proprietà duplicate, 65 LOC, 80% riduzione  
 🎯 **Priorità:** BASSA - Più semplice  
 ✅ **Candidato:** PRIMO per migration (meno rischi)  
-📝 **Alternative:** [metodi_duplicati_analisi.md](../Modules/Comment/docs/metodi_duplicati_analisi.md)
-📝 **Alternative:** [metodi_duplicati_analisi.md](../../Comment/docs/metodi_duplicati_analisi.md)
+📝 **Alternative:** [metodi-duplicati-analisi-2.md](wiki/integrations/_da-riconciliare/metodi-duplicati-analisi-2.md)
+📝 **Alternative:** [metodi-duplicati-analisi-2.md](../../Comment/docs/metodi-duplicati-analisi-2.md)
 
 #### Blog (Blog Engine)
 📄 **File:** (da creare)  
 📊 **Dati:** 8 proprietà duplicate, 76 LOC, 85% riduzione  
 🎯 **Priorità:** MEDIA  
 ⚠️ **Note:** Usa InteractsWithMedia trait  
-📝 **Alternative:** [metodi_duplicati_analisi.md](../Modules/Blog/docs/metodi_duplicati_analisi.md)
+📝 **Alternative:** [metodi-duplicati-analisi-2.md](wiki/integrations/_da-riconciliare/metodi-duplicati-analisi-2.md)
 
 #### AI (Artificial Intelligence)
 📄 **File:** (da creare)  
 📊 **Dati:** TBD  
 🎯 **Priorità:** BASSA  
-📝 **Alternative:** [metodi_duplicati_analisi.md](../Modules/AI/docs/metodi_duplicati_analisi.md)
-📝 **Alternative:** [metodi_duplicati_analisi.md](../../AI/docs/metodi_duplicati_analisi.md)
+📝 **Alternative:** [metodi-duplicati-analisi-2.md](../Modules/AI/docs/metodi-duplicati-analisi-3.md)
+📝 **Alternative:** [metodi-duplicati-analisi-2.md](../../AI/docs/metodi-duplicati-analisi-3.md)
 
 ---
 
@@ -142,14 +142,14 @@ status: draft
 ## 🎨 Documenti per Tema
 
 ### Theme Sixteen (AGID Compliant)
-📄 **File:** [../Themes/Sixteen/docs/analisi-metodi-duplicati.md](analisi-metodi-duplicati.md)  
+📄 **File:** [../Themes/Sixteen/docs/analisi-metodi-duplicati.md](wiki/reference/raccolta-funzionalita.md#analisi-metodi-duplicati-bba67f4a6b)  
 📄 **File:** [../Themes/Sixteen/docs/analisi-metodi-duplicati.md](../../../Themes/Sixteen/docs/analisi-metodi-duplicati.md)  
 ⭐ **Valutazione:** ⭐⭐⭐⭐⭐ ECCELLENTE  
 🎯 **Priorità:** BASSA (già ottimizzato)  
 📝 **Focus:** Testing e documentazione, NO refactoring necessario
 
 ### Theme TwentyOne (Semplice)
-📄 **File:** [../Themes/TwentyOne/docs/analisi-metodi-duplicati.md](analisi-metodi-duplicati.md)  
+📄 **File:** [../Themes/TwentyOne/docs/analisi-metodi-duplicati.md](wiki/reference/raccolta-funzionalita.md#analisi-metodi-duplicati-bba67f4a6b)  
 📄 **File:** [../Themes/TwentyOne/docs/analisi-metodi-duplicati.md](../../../Themes/TwentyOne/docs/analisi-metodi-duplicati.md)  
 ⭐ **Valutazione:** ⭐⭐⭐ BUONO  
 🎯 **Priorità:** MEDIA (opzionale ServiceProvider)  
@@ -160,17 +160,10 @@ status: draft
 ## 🚀 Percorso di Lettura Consigliato
 
 ### Per Developer che Inizia il Refactoring
-<<<<<<< .merge_file_zWKVd2
-1. 📖 [MASTER EDITION](./analisi-metodi-duplicati-MASTER.md) - Leggere TUTTO (2-3 ore)
-2. 📖 [Xot Module](analisi-metodi-duplicati.md) - Capire modulo base
-3. 📖 [Comment Module - METODI_DUPLICATI_ANALISI](../Modules/Comment/docs/METODI_DUPLICATI_ANALISI.md) - Primo test migration
-3. 📖 [Comment Module - METODI_DUPLICATI_ANALISI](../../Comment/docs/METODI_DUPLICATI_ANALISI.md) - Primo test migration
-=======
 1. 📖 [MASTER EDITION](./analisi-metodi-duplicati-master.md) - Leggere TUTTO (2-3 ore)
-2. 📖 [Xot Module](analisi-metodi-duplicati.md) - Capire modulo base
-3. 📖 [Comment Module - METODI_DUPLICATI_ANALISI](../Modules/Comment/docs/metodi_duplicati_analisi.md) - Primo test migration
-3. 📖 [Comment Module - METODI_DUPLICATI_ANALISI](../../Comment/docs/metodi_duplicati_analisi.md) - Primo test migration
->>>>>>> .merge_file_8IitFj
+2. 📖 [Xot Module](wiki/reference/raccolta-funzionalita.md#analisi-metodi-duplicati-bba67f4a6b) - Capire modulo base
+3. 📖 [Comment Module - METODI_DUPLICATI_ANALISI](wiki/integrations/_da-riconciliare/metodi-duplicati-analisi-2.md) - Primo test migration
+3. 📖 [Comment Module - METODI_DUPLICATI_ANALISI](../../Comment/docs/metodi-duplicati-analisi-2.md) - Primo test migration
 4. 🚀 Iniziare implementazione seguendo MASTER guide
 
 ### Per Project Manager / Stakeholder
@@ -180,17 +173,14 @@ status: draft
 4. 🎯 Decisione GO/NO-GO
 
 ### Per Tech Lead / Architect
-<<<<<<< .merge_file_zWKVd2
-1. 📖 [MASTER EDITION - Implementazioni Concrete](./analisi-metodi-duplicati-MASTER.md#implementazione-concreta-pronta-all-uso) (1 ora)
-2. 📖 [MASTER EDITION - Script Utili](./analisi-metodi-duplicati-MASTER.md#script-utili) (30 min)
-3. 📖 [Xot Module - Dettagli](analisi-metodi-duplicati.md) (30 min)
-4. 📖 [METODI_DUPLICATI_ANALISI - Filament Details](../Modules/Xot/docs/METODI_DUPLICATI_ANALISI.md) (1 ora)
-=======
+1. 📖 [MASTER EDITION - Implementazioni Concrete](wiki/reference/raccolta-funzionalita.md#analisi-metodi-duplicati-master-0eb1bffa15) (1 ora)
+2. 📖 [MASTER EDITION - Script Utili](wiki/reference/raccolta-funzionalita.md#analisi-metodi-duplicati-master-0eb1bffa15) (30 min)
+3. 📖 [Xot Module - Dettagli](wiki/reference/raccolta-funzionalita.md#analisi-metodi-duplicati-bba67f4a6b) (30 min)
+4. 📖 [METODI_DUPLICATI_ANALISI - Filament Details](../Modules/Xot/docs/metodi_duplicati_analisi.md) (1 ora)
 1. 📖 [MASTER EDITION - Implementazioni Concrete](./analisi-metodi-duplicati-master.md#implementazione-concreta-pronta-all-uso) (1 ora)
 2. 📖 [MASTER EDITION - Script Utili](./analisi-metodi-duplicati-master.md#script-utili) (30 min)
-3. 📖 [Xot Module - Dettagli](analisi-metodi-duplicati.md) (30 min)
-4. 📖 [METODI_DUPLICATI_ANALISI - Filament Details](../Modules/Xot/docs/metodi_duplicati_analisi.md) (1 ora)
->>>>>>> .merge_file_8IitFj
+3. 📖 [Xot Module - Dettagli](wiki/reference/raccolta-funzionalita.md#analisi-metodi-duplicati-bba67f4a6b) (30 min)
+4. 📖 [METODI_DUPLICATI_ANALISI - Filament Details](wiki/integrations/_da-riconciliare/metodi-duplicati-analisi-2.md) (1 ora)
 5. 🎯 Architecture review e planning
 
 ### Per QA / Tester
@@ -228,12 +218,12 @@ status: draft
 **Target:** Tutti  
 **Dettaglio:** 📊📊📊 Medio
 
-### 2. `analisi-metodi-duplicati-MASTER.md`
+### 2. `analisi-metodi-duplicati-master-2.md`
 **Scopo:** Documento completo e definitivo  
 **Target:** Tutti (START HERE!)  
 **Dettaglio:** 📊📊📊📊📊 Altissimo
 
-### 3. `metodi_duplicati_analisi.md`
+### 3. `metodi-duplicati-analisi-2.md`
 **Scopo:** Focus su Filament methods (getTableColumns, getTableActions, ecc.)  
 **Target:** Filament developers  
 **Dettaglio:** 📊📊📊📊 Alto (specifico Filament)
@@ -247,7 +237,7 @@ status: draft
 
 ### "Voglio ridurre codice duplicato in Filament Resources"
 ➡️ [MASTER - Parte 2: Filament Methods](./analisi-metodi-duplicati-master.md#parte-2-filament-methods---analisi-profonda)  
-➡️ [Xot METODI_DUPLICATI_ANALISI](../Modules/Xot/docs/metodi_duplicati_analisi.md)
+➡️ [Xot METODI_DUPLICATI_ANALISI](wiki/integrations/_da-riconciliare/metodi-duplicati-analisi-2.md)
 
 ### "Voglio codice pronto da usare"
 ➡️ [MASTER - Parte 3: Implementazioni Concrete](./analisi-metodi-duplicati-master.md#parte-3-implementazione-concreta-pronta-all-uso)

@@ -4,10 +4,14 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Actions\ModelClass;
 
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Copia i record dell'anno precedente nell'anno indicato, cambiando il campo anno. Non fa nulla se l'anno
+ * indicato ha già record.
+ */
 class CopyFromLastYearAction
 {
     use QueueableAction;
@@ -21,10 +25,10 @@ class CopyFromLastYearAction
         $currentYear = (int) $year;
         $lastYear = $currentYear - 1;
 
-        /** @var Collection<int, Model> $rows_year */
+        /** @var EloquentCollection<int, Model> $rows_year */
         $rows_year = $modelClass::where($fieldName, $currentYear)->get();
 
-        /** @var Collection<int, Model> $rows_last_year */
+        /** @var EloquentCollection<int, Model> $rows_last_year */
         $rows_last_year = $modelClass::where($fieldName, $lastYear)->get();
 
         if ($rows_year->count() > 0) {

@@ -27,7 +27,7 @@ class ModuleFactory extends Factory
     {
         return [
             // 'id' => $this->faker->randomNumber(5, false),
-            'name' => fake()->name,
+            'name' => fake()->randomElement(['Modulo Test Uno', 'Modulo Test Due']),
         ];
     }
 }

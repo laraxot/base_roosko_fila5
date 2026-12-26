@@ -13,6 +13,7 @@ use Illuminate\Support\LazyCollection;
 use Modules\Xot\Actions\Export\ExportXlsByLazyCollection;
 use Modules\Xot\Actions\Export\ExportXlsByQuery;
 use Modules\Xot\Actions\Export\ExportXlsStreamByLazyCollection;
+use Modules\Xot\Actions\Export\GetEffectiveTableFiltersAction;
 use Modules\Xot\Actions\GetTransKeyAction;
 use Modules\Xot\Filament\Actions\XotBaseAction;
 use Webmozart\Assert\Assert;
@@ -23,8 +24,9 @@ class ExportXlsLazyAction extends XotBaseAction
     {
         parent::setUp();
 
-        $this->label('')
-            ->iconButton()
+        // Come ExportXlsAction/ExportPdfAction: bottone con etichetta per i lettori di schermo, non un glifo senza area cliccabile
+        $this->label((string) __('xot::export_xls.tooltip'))
+            ->hiddenLabel()
             ->color('success')
             ->tooltip((string) __('xot::export_xls.tooltip'))
             ->icon('xot-files.xls')
@@ -87,7 +89,9 @@ class ExportXlsLazyAction extends XotBaseAction
             return [];
         }
 
-        $rawFields = $resource::getXlsFields($livewire->tableFilters);
+        $rawFields = $resource::getXlsFields(
+            app(GetEffectiveTableFiltersAction::class)->execute($livewire, $livewire->getFilteredSortedTableQuery()),
+        );
         Assert::isArray($rawFields);
 
         $pathFields = [];

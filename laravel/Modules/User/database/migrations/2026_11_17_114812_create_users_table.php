@@ -11,7 +11,7 @@ use Modules\Xot\Database\Migrations\XotBaseMigration;
  * 2026-11-17: absorbed add_lang_column, repair_users_type_state_columns and
  * add_digital_identity_columns_to_users_table (removed: one model = one migration).
  */
-return new class() extends XotBaseMigration
+return new class extends XotBaseMigration
 {
     /**
      * Run the migrations.
@@ -31,6 +31,8 @@ return new class() extends XotBaseMigration
             $table->text('two_factor_secret')->nullable();
             $table->text('two_factor_recovery_codes')->nullable();
             $table->timestamp('two_factor_confirmed_at')->nullable();
+            $table->text('app_authentication_secret')->nullable();
+            $table->text('app_authentication_recovery_codes')->nullable();
             $table->rememberToken();
             $table->foreignId('current_team_id')->nullable();
             $table->string('profile_photo_path', 2048)->nullable();
@@ -132,6 +134,29 @@ return new class() extends XotBaseMigration
             }
             if (! $this->hasColumn('two_factor_confirmed_at')) {
                 $table->timestamp('two_factor_confirmed_at')->nullable()->after('two_factor_recovery_codes');
+            }
+
+            // MFA nativa di Filament 5 (REQ-02). Le colonne stanno QUI e non in una migrazione
+            // `add_*` a parte, per la regola «un modello = una migrazione» dichiarata in testa a
+            // questo file, e perche' quella forma non si applica: una classe anonima senza
+            // `$model_class` fa derivare il modello dal nome del file, e XotBaseMigration lo
+            // ricava solo per `create_*_table`, quindi muore su
+            // «Expected an existing class name. Got: \Modules\User\Models\20261201000001AddFil...».
+            //
+            // `2026_12_01_000001_add_filament_app_authentication_to_users_table.php` e' stato
+            // rimosso due volte per questo motivo (#297 e #305): se qualcuno lo ricrea, lo
+            // conferma `php artisan xot:build-test-sqlite`, che segnala «User: parziale (1
+            // migration non applicate)». Le colonne qui sotto sono idempotenti, quindi quel file
+            // non aggiunge niente nemmeno quando funziona.
+            //
+            // Non sono le `two_factor_*` qui sopra: quelle sono di Fortify e nessun codice le
+            // legge. Queste le leggono i trait `InteractsWithAppAuthentication` e
+            // `InteractsWithAppAuthenticationRecovery` su `BaseUser`.
+            if (! $this->hasColumn('app_authentication_secret')) {
+                $table->text('app_authentication_secret')->nullable();
+            }
+            if (! $this->hasColumn('app_authentication_recovery_codes')) {
+                $table->text('app_authentication_recovery_codes')->nullable()->after('app_authentication_secret');
             }
 
             if (! $this->hasColumn('fiscal_code')) {

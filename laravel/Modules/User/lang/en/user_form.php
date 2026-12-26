@@ -4,13 +4,6 @@ declare(strict_types=1);
 
 return [
     'fields' => [
-        'name' => [
-            'label' => 'Display name',
-            'helper_text' => 'The name shown on the site and in the panels.',
-        ],
-        'created_at' => [
-            'label' => 'Created on',
-        ],
         'email' => [
             'label' => 'Email address',
             'placeholder' => 'name@example.com',
@@ -46,6 +39,13 @@ return [
             'placeholder' => 'Repeat your password',
             'helper_text' => 'Must match the password entered above.',
             'description' => 'Confirm password',
+        ],
+        'name' => [
+            'label' => 'Display name',
+            'helper_text' => 'The name shown on the site and in the panels.',
+        ],
+        'created_at' => [
+            'label' => 'Created on',
         ],
     ],
     'actions' => [

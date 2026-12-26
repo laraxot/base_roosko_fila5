@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Xot\Models\Traits;
 
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 
 /**
@@ -27,9 +28,11 @@ use Illuminate\Support\Carbon;
  * MyModel::published()->get();
  * ```
  *
- * @see docs/METODI_DUPLICATI_ANALISI.md - Proposta 4: Model Traits
+ * @see Modules/Notify/docs/wiki/reference/raccolta-funzionalita.md#analisi-metodi-duplicati-master-c93ed05d6f - Proposta 4: Model Traits
  *
- * Trait di piattaforma riusabile: consumer nei modelli dominio / probe di test.
+ * Trait di piattaforma riusabile: consumer nei modelli dominio.
+ *
+ * @template TModel of Model
  */
 trait HasCommonScopes
 {
@@ -38,8 +41,10 @@ trait HasCommonScopes
      *
      * Trovato identico in piu' moduli che condividono questo scope.
      *
-     * @param  Builder<static>  $query
-     * @return Builder<static>
+     * @param  Builder<TModel>  $query
+     * @return Builder<TModel>
+     *
+     * @see Modules/Notify/docs/wiki/reference/raccolta-funzionalita.md#analisi-metodi-duplicati-master-c93ed05d6f
      */
     public function scopeActive(Builder $query): Builder
     {
@@ -49,8 +54,10 @@ trait HasCommonScopes
     /**
      * Scope query to only inactive records.
      *
-     * @param  Builder<static>  $query
-     * @return Builder<static>
+     * @param  Builder<TModel>  $query
+     * @return Builder<TModel>
+     *
+     * @see Modules/Notify/docs/wiki/reference/raccolta-funzionalita.md#analisi-metodi-duplicati-master-c93ed05d6f
      */
     public function scopeInactive(Builder $query): Builder
     {
@@ -62,8 +69,10 @@ trait HasCommonScopes
      *
      * Records with published_at <= now().
      *
-     * @param  Builder<static>  $query
-     * @return Builder<static>
+     * @param  Builder<TModel>  $query
+     * @return Builder<TModel>
+     *
+     * @see Modules/Notify/docs/wiki/reference/raccolta-funzionalita.md#analisi-metodi-duplicati-master-c93ed05d6f
      */
     public function scopePublished(Builder $query): Builder
     {
@@ -76,8 +85,10 @@ trait HasCommonScopes
      *
      * Records with published_at = null or > now().
      *
-     * @param  Builder<static>  $query
-     * @return Builder<static>
+     * @param  Builder<TModel>  $query
+     * @return Builder<TModel>
+     *
+     * @see Modules/Notify/docs/wiki/reference/raccolta-funzionalita.md#analisi-metodi-duplicati-master-c93ed05d6f
      */
     public function scopeDraft(Builder $query): Builder
     {
@@ -90,8 +101,10 @@ trait HasCommonScopes
     /**
      * Scope query to records created after a date.
      *
-     * @param  Builder<static>  $query
-     * @return Builder<static>
+     * @param  Builder<TModel>  $query
+     * @return Builder<TModel>
+     *
+     * @see Modules/Notify/docs/wiki/reference/raccolta-funzionalita.md#analisi-metodi-duplicati-master-c93ed05d6f
      */
     public function scopeCreatedAfter(Builder $query, \DateTimeInterface|string|int $date): Builder
     {
@@ -101,8 +114,10 @@ trait HasCommonScopes
     /**
      * Scope query to records created before a date.
      *
-     * @param  Builder<static>  $query
-     * @return Builder<static>
+     * @param  Builder<TModel>  $query
+     * @return Builder<TModel>
+     *
+     * @see Modules/Notify/docs/wiki/reference/raccolta-funzionalita.md#analisi-metodi-duplicati-master-c93ed05d6f
      */
     public function scopeCreatedBefore(Builder $query, \DateTimeInterface|string|int $date): Builder
     {
@@ -112,8 +127,10 @@ trait HasCommonScopes
     /**
      * Scope query to records updated after a date.
      *
-     * @param  Builder<static>  $query
-     * @return Builder<static>
+     * @param  Builder<TModel>  $query
+     * @return Builder<TModel>
+     *
+     * @see Modules/Notify/docs/wiki/reference/raccolta-funzionalita.md#analisi-metodi-duplicati-master-c93ed05d6f
      */
     public function scopeUpdatedAfter(Builder $query, \DateTimeInterface|string|int $date): Builder
     {
@@ -123,8 +140,10 @@ trait HasCommonScopes
     /**
      * Scope query to records created by a specific user.
      *
-     * @param  Builder<static>  $query
-     * @return Builder<static>
+     * @param  Builder<TModel>  $query
+     * @return Builder<TModel>
+     *
+     * @see Modules/Notify/docs/wiki/reference/raccolta-funzionalita.md#analisi-metodi-duplicati-master-c93ed05d6f
      */
     public function scopeCreatedBy(Builder $query, string|int $userId): Builder
     {

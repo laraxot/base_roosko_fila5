@@ -9,8 +9,8 @@ updated: 2026-07-20
 confidence: high
 tags: [folio, actions, page-resolution, cms, schema-org]
 related:
-  - ../queueable-actions.md
-  - ../actions/view/get-cms-view-action.md
+  - ../wiki/reference/raccolta-architettura-parte-a.md#queueable-actions-c2ff2aa791
+  - ../wiki/reference/raccolta-interfaccia.md#get-cms-view-action-a0460c3da6
 ---
 
 # Page Resolution Pipeline — Cms Module
@@ -20,9 +20,9 @@ Questo modulo non usa `web.php` né `Http\Controllers` per servire pagine pubbli
 i pezzi non ovvi della pipeline che trasforma quei due parametri di rotta in contenuto
 renderizzato.
 
-## `ResolvePageAction`
+## `GetPageAction`
 
-`app/Actions/ResolvePageAction.php`
+`app/Actions/GetPageAction.php`
 
 Data la coppia `(container0, slug0)` di una rotta Folio, decide **cosa** renderizzare,
 in ordine di priorità:
@@ -57,9 +57,9 @@ Per `ProfilePage` arricchisce lo schema con un `mainEntity` di tipo `Person`,
 cercando prima uno `User` reale (per id/slug o utente autenticato) e degradando
 a un placeholder `Person` con solo `identifier`/`url` se non trovato.
 
-## `ResolveBlockQueryAction`
+## `GetBlockQueryAction`
 
-`app/Actions/ResolveBlockQueryAction.php`
+`app/Actions/GetBlockQueryAction.php`
 
 Permette a un blocco CMS (definito in JSON/DB) di dichiarare una query dinamica invece
 di dati statici. Configurazione attesa nel blocco: `model`, `scope`/`scopes`, `orderBy`,
@@ -69,9 +69,9 @@ scope Eloquent passano da `__call` e non sono individuabili staticamente. Se il 
 espone `toBlockArray()`, viene usato al posto di `toArray()` per la trasformazione
 (permette ai modelli di controllare la forma dei dati esposta ai blocchi).
 
-## `ResolveLocalizedBlockDataAction`
+## `GetLocalizedBlockDataAction`
 
-`app/Actions/ResolveLocalizedBlockDataAction.php`
+`app/Actions/GetLocalizedBlockDataAction.php`
 
 Attraversa ricorsivamente l'array di dati di un blocco e localizza ogni valore stringa
 le cui chiavi sono in una whitelist fissa (`url`, `link`, `href`, `action_url`,
@@ -84,6 +84,6 @@ multilingua.
 ## Note architetturali
 
 - Tutte le Action seguono il pattern `Spatie\QueueableAction`: unico entrypoint
-  `execute()`, nessun repository — vedi [queueable-actions.md](../queueable-actions.md).
+  `execute()`, nessun repository — vedi [queueable-actions.md](../wiki/reference/raccolta-architettura-parte-a.md#queueable-actions-c2ff2aa791).
 - Nessuna di queste Action tocca `web.php`: sono chiamate dalle Folio page del tema
   attivo (`Themes/*/resources/views/pages/...`) o da componenti Blade.

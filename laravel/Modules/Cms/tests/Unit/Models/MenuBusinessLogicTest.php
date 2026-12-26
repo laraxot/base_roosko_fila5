@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Cms\Tests\Unit\Models;
 
+use Modules\Cms\Models\BaseModel;
 use Modules\Cms\Models\Menu;
 use Modules\Cms\Tests\TestCase;
 use Modules\Tenant\Models\Traits\SushiToJsons;
@@ -15,12 +16,22 @@ use Staudenmeir\LaravelAdjacencyList\Eloquent\HasRecursiveRelationships;
 use function Safe\class_implements;
 use function Safe\class_uses;
 
+// Senza questo binding le closure di `test()`/`it()` restano legate a
+// PHPUnit\Framework\TestCase, cioe' a un caso di test SENZA applicazione
+// Laravel: `app()`, `config()` e le facade non si risolvono. Era la causa di
+// 94 fallimenti «Target class [config] does not exist» nel modulo
+// (base_quaeris_fila5#228).
+uses(TestCase::class);
+
 /**
  * Verifica il contratto pubblico del model Menu (navigazione gerarchica Sushi).
  */
 final class MenuBusinessLogicTest extends TestCase
 {
-    public function test_extends_cms_base_model(): void {}
+    public function test_extends_cms_base_model(): void
+    {
+        Assert::assertSame(BaseModel::class, get_parent_class(Menu::class));
+    }
 
     public function test_implements_recursive_relationships_contract(): void
     {

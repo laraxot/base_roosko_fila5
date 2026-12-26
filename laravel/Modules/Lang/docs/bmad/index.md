@@ -1,4 +1,7 @@
 ---
+created: 2026-12-01
+status: active
+updated: 2026-12-16
 title: Lang — indice BMAD
 type: index
 tags: [docs, bmad, lang]
@@ -9,12 +12,12 @@ qmd: "Lang indice BMAD documentazione"
 
 ## Canonico
 
-- [Entry point audit 2026-11-16](./00-index.md): [purpose](./purpose.md), [architecture](./architecture.md), [decision-log](./decision-log.md), [epics](./epics.md), [brainstorming](./brainstorming.md), [audit](./audit.md), [piano](./piano-miglioramento.md), [story](./stories/module-bmad-audit.story.md)
+- [Entry point audit 2026-11-16](./00-index.md): [purpose](./purpose.md), [architecture](./architecture.md), [decision-log](./decision-log.md), [epics](./epics.md), [brainstorming](./brainstorming.md), [audit](./audit.md), [piano](./piano-miglioramento.md), [story](../stories/0087-module-bmad-audit.story.md)
 - [README BMAD](./README.md)
 - [Architettura](./architecture/)
 - [Brainstorming](./brainstorming/)
 - [Epiche](./epics/)
-- [Stories](./stories/)
+- [Stories](../stories/)
 - [Wiki del modulo](../wiki/)
 
 ## Legacy da consultare, non da estendere

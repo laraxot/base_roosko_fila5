@@ -165,7 +165,6 @@ vendor/
 /.windsurf
 /.windsurf/
 .windsurf~*
-tests/coverage-xot.xml
 
 # Laraxot -- forbidden module root folders (root hygiene directive 2026-09-29)
 /bashscripts/
@@ -200,10 +199,49 @@ test-results/
 xot.code-workspace
 .merge_*
 
-# Tooling locale e config agenti (module-theme-root-hygiene)
+# screenshot di comparazione visiva (artefatti locali)
+docs/project/visual-comparison/
+docs/visual-comparison/
+# Regole portate dal remoto laraxot/dev (sync del 24/11), unite alla base senza perdere nulla
 .agents/
 .codex/
 .opencode/
 .qwen/
 .php-cs-fixer.php
 .php-cs-fixer.dist.php
+# screenshot di comparazione visiva (artefatti locali)
+
+# fila5-guard: mai nel repo di un modulo/tema
+tests/coverage-*.*
+docs/screenshots/
+/node_modules/
+/laravel/
+/tests/coverage/
+/tests/coverage.xml/
+/tests/*coverage*.xml
+docs/archivio/
+docs/**/archivio/
+
+# Niente cartelle di backup/archivio in docs: lo storico e' git (ADR Xot 0041)
+docs/**/_archive/
+docs/**/*backup*/
+docs/**/wiki-archive/
+docs/**/historical/
+
+# No docs archive folders — restore via Git only (Xot ADR 0041)
+docs/_archive/
+docs/archived/
+docs/historical/
+docs/backup/
+docs/**/backup/
+docs/backups/
+docs/**/backups/
+.docs-archive/
+ruvector.db
+
+# Lock delle dipendenze e degli agenti: li tiene la app root, mai il pacchetto (ADR Xot 0057)
+pnpm-lock.yaml
+bun.lockb
+
+# Grafo di graphify: output generato e rigenerabile (graphify update .), mai versionato (ADR Xot 0058)
+docs/graphify/

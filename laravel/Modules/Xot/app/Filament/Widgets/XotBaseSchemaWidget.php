@@ -74,6 +74,9 @@ abstract class XotBaseSchemaWidget extends XotBaseWidget implements HasSchemas
         return [];
     }
 
+    /**
+     * @see Modules/Xot/docs/xotbase-extension-rules.md
+     */
     public function form(Schema $schema): Schema
     {
         $formClass = static::formClass();
@@ -85,8 +88,10 @@ abstract class XotBaseSchemaWidget extends XotBaseWidget implements HasSchemas
                 throw new \LogicException(sprintf('formClass()=%s must expose method %s() (widget %s).', $formClass, $method, static::class));
             }
 
+            /** @var callable(): array<int|string, Component> $resolver */
+            $resolver = [$formClass, $method];
             /** @var array<int|string, Component> $components */
-            $components = $formClass::$method();
+            $components = $resolver();
 
             return $schema->components($components)->statePath('data');
         }
@@ -156,7 +161,9 @@ abstract class XotBaseSchemaWidget extends XotBaseWidget implements HasSchemas
         $this->form->fill([]);
     }
 
-    public function save(): void {}
+    public function save(): void
+    {
+    }
 
     protected function getFormModel(): Model|string|null
     {

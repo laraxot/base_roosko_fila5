@@ -73,11 +73,11 @@ related:
 
 ## Documentazione Collegata
 
-- [Localizzazione](packages/localization.md)
+- [Localizzazione](wiki/reference/raccolta-funzionalita-parte-c.md#localization-93a84db23a)
 - [Traduzioni](packages/translations.md)
-- [SEO](packages/seo.md)
+- [SEO](wiki/reference/raccolta-funzionalita-parte-c.md#seo-8761a3ae58)
 - [Performance](packages/performance.md)
-- [Composer merge plugin](composer-merge-plugin.md)
+- [Composer merge plugin](wiki/reference/raccolta-funzionalita.md#composer-merge-plugin-47f88d56b1)
 ### Versione HEAD
 
 ## Collegamenti tra versioni di packages.md

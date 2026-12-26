@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\Gdpr\Models;
 
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Notifications\DatabaseNotificationCollection;
 use Illuminate\Support\Carbon;
@@ -45,17 +45,17 @@ use Spatie\SchemalessAttributes\SchemalessAttributes;
  * @property SchemalessAttributes $extra
  * @property string $avatar
  * @property ProfileContract|null $creator
- * @property Collection<int, DeviceUser> $deviceUsers
+ * @property EloquentCollection<int, DeviceUser> $deviceUsers
  * @property int|null $device_users_count
  * @property DeviceProfile|null $pivot
- * @property Collection<int, Device> $devices
+ * @property EloquentCollection<int, Device> $devices
  * @property int|null $devices_count
  * @property string|null $full_name
  * @property MediaCollection<int, Media> $media
  * @property int|null $media_count
- * @property Collection<int, DeviceUser> $mobileDeviceUsers
+ * @property EloquentCollection<int, DeviceUser> $mobileDeviceUsers
  * @property int|null $mobile_device_users_count
- * @property Collection<int, Device> $mobileDevices
+ * @property EloquentCollection<int, Device> $mobileDevices
  * @property int|null $mobile_devices_count
  * @property DatabaseNotificationCollection<int, DatabaseNotification> $notifications
  * @property string $id
@@ -79,31 +79,31 @@ use Spatie\SchemalessAttributes\SchemalessAttributes;
  * @property SchemalessAttributes $extra
  * @property string $avatar
  * @property ProfileContract|null $creator
- * @property Collection<int, DeviceUser> $deviceUsers
+ * @property EloquentCollection<int, DeviceUser> $deviceUsers
  * @property int|null $device_users_count
  * @property DeviceProfile|null $pivot
- * @property Collection<int, Device> $devices
+ * @property EloquentCollection<int, Device> $devices
  * @property int|null $devices_count
  * @property string|null $full_name
  * @property MediaCollection<int, Media> $media
  * @property int|null $media_count
- * @property Collection<int, DeviceUser> $mobileDeviceUsers
+ * @property EloquentCollection<int, DeviceUser> $mobileDeviceUsers
  * @property int|null $mobile_device_users_count
- * @property Collection<int, Device> $mobileDevices
+ * @property EloquentCollection<int, Device> $mobileDevices
  * @property int|null $mobile_devices_count
  * @property DatabaseNotificationCollection<int, DatabaseNotification> $notifications
  * @property int|null $notifications_count
- * @property Collection<int, Permission> $permissions
+ * @property EloquentCollection<int, Permission> $permissions
  * @property int|null $permissions_count
- * @property Collection<int, Role> $roles
+ * @property EloquentCollection<int, Role> $roles
  * @property int|null $roles_count
  * @property ProfileContract|null $updater
  * @property User|null $user
  * @property string|null $user_name
  * @property int|null $notifications_count
- * @property Collection<int, Permission> $permissions
+ * @property EloquentCollection<int, Permission> $permissions
  * @property int|null $permissions_count
- * @property Collection<int, Role> $roles
+ * @property EloquentCollection<int, Role> $roles
  * @property int|null $roles_count
  * @property ProfileContract|null $updater
  * @property User|null $user

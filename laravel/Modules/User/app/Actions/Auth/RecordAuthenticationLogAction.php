@@ -10,7 +10,6 @@ use Modules\User\Actions\Database\IsUserDatabaseConfiguredAction;
 use Modules\User\Contracts\HasAuthentications;
 use Modules\User\Contracts\UserContract;
 use Modules\User\Models\AuthenticationLog;
-use Modules\User\Models\BaseUser;
 
 /**
  * Persist an authentication_logs row on the User connection (`user` / fixcity_user).
@@ -21,6 +20,10 @@ use Modules\User\Models\BaseUser;
  * Identity = {@see UserContract}; capability = {@see HasAuthentications}.
  * Never type-hint the concrete BaseUser: that is an internal
  * abstract implementation, not the consumer boundary.
+ *
+ * @see docs/contracts/registro-accessi.md
+ *
+ * @contract docs/contracts/registro-accessi.md
  */
 final class RecordAuthenticationLogAction
 {

@@ -7,7 +7,7 @@ namespace Modules\User\Tests\Unit\Models;
 use Modules\User\Models\Device;
 use Modules\User\Tests\TestCase;
 
-uses(\Modules\User\Tests\TestCase::class);
+uses(TestCase::class);
 
 class DeviceTest extends TestCase
 {
@@ -141,11 +141,14 @@ class DeviceTest extends TestCase
 
     public function test_can_find_desktop_devices(): void
     {
-        Device::factory()->create(['is_desktop' => true]);
-        Device::factory()->create(['is_desktop' => false]);
-        Device::factory()->create(['is_desktop' => true]);
+        // solo i dispositivi creati qui: il DB di test è condiviso e può contenere righe di altre suite
+        $ids = [
+            Device::factory()->create(['is_desktop' => true])->getKey(),
+            Device::factory()->create(['is_desktop' => false])->getKey(),
+            Device::factory()->create(['is_desktop' => true])->getKey(),
+        ];
 
-        $desktopDevices = Device::where('is_desktop', true)->get();
+        $desktopDevices = Device::whereKey($ids)->where('is_desktop', true)->get();
 
         static::assertCount(2, $desktopDevices);
         static::assertTrue($desktopDevices->every(fn (Device $device): bool => (bool) $device->is_desktop));

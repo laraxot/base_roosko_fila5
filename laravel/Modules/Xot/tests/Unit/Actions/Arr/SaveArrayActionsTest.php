@@ -54,3 +54,13 @@ it('saves array via SaveArrayAction dispatcher', function (): void {
     File::delete($filenamePhp);
     File::delete($filenameJson);
 });
+
+it('refuses to write under config/ while testing', function (): void {
+    $path = base_path('config/localhost/password.php');
+
+    expect(fn () => app(SaveArrayAction::class)->execute([], $path, 'php'))
+        ->toThrow(RuntimeException::class);
+
+    expect(fn () => app(SavePhpArrayAction::class)->execute([], $path))
+        ->toThrow(RuntimeException::class);
+});

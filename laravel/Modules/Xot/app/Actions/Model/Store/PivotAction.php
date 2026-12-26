@@ -8,6 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 use Modules\Xot\Datas\RelationData as RelationDTO;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Stub per la creazione di dati pivot: non implementato, lancia `LogicException`.
+ */
 class PivotAction
 {
     use QueueableAction;

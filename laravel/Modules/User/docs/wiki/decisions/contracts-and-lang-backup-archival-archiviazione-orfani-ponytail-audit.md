@@ -6,11 +6,7 @@ created: 2026-06-30
 updated: 2026-06-30
 qmd: "User module Contracts ModelContract PassportHasApiTokensContract lang backup archive ponytail audit"
 related:
-<<<<<<< .merge_file_OXcg4a
-  - ../../00-INDEX.md
-=======
   - ../../00-index.md
->>>>>>> .merge_file_I1s1zj
 ---
 
 # Archiviazione Contracts orfani e backup lang (ponytail audit)
@@ -67,7 +63,7 @@ niente cartelle `archive.bak/`/`Legacy`/`Old` sotto `lang/` (anti-pattern, vedi
 come `lang/{locale}/nome.php.bak` (stesso path del file attivo, solo suffisso `.bak`).
 Questa è la struttura finale attualmente sul disco; vedi dettagli e comando di verifica
 in
-[`wiki/concepts/lang-backup-in-place.md`](../concepts/lang-backup-in-place.md).
+[`wiki/concepts/lang-backup-in-place.md`](../reference/raccolta-conoscenza.md#lang-backup-in-place-cf17d0580e).
 Nessuna perdita di dati: tutti e 281 i file sono presenti come `*.php.bak` per locale.
 
 Verificato con `rg` che nessun file PHP del repo referenzia path `*.backup_*` o

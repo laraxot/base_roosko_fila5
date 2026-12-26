@@ -2222,9 +2222,9 @@ related:
 ---
 
 - [User Module Widget Structure](../Modules/User/docs/widgets-structure-user.md)
-- [EditUserWidget Documentation](../Modules/User/docs/widgets/edit-user-widget.md)
+- [EditUserWidget Documentation](../../widgets/edit-user-widget.md)
 - [Widget Translation Guidelines](../Modules/User/docs/widgets/translation-guidelines.md)
-- [Filament Widget Conventions](../Modules/Xot/docs/filament-widgets.md)
+- [Filament Widget Conventions](../reference/raccolta-interfaccia.md#filament-widgets-a550806325)
 
 ## Memory Integration
 
@@ -2425,13 +2425,13 @@ protected static string $view = 'user::widgets.edit-user';
 - Validate form submission and error handling
 ## Related Documentation
 - [User Module Widget Structure](../modules/user/project_docs/widgets-structure-2.md)
-- [EditUserWidget Documentation](../modules/user/project_docs/widgets/edit-user-widget.md)
+- [EditUserWidget Documentation](../../widgets/edit-user-widget.md)
 - [Widget Translation Guidelines](../modules/user/project_docs/widgets/translation-guidelines.md)
-- [Filament Widget Conventions](../modules/xot/project_docs/filament-widgets.md)
+- [Filament Widget Conventions](../reference/raccolta-interfaccia.md#filament-widgets-a550806325)
 - [User Module Widget Structure](../modules/user/docs/widgets-structure-2.md)
-- [EditUserWidget Documentation](../modules/user/docs/widgets/edit-user-widget.md)
+- [EditUserWidget Documentation](../../widgets/edit-user-widget.md)
 - [Widget Translation Guidelines](../modules/user/docs/widgets/translation-guidelines.md)
-- [Filament Widget Conventions](../modules/xot/docs/filament-widgets.md)
+- [Filament Widget Conventions](../reference/raccolta-interfaccia.md#filament-widgets-a550806325)
 ## Memory Integration
 This document serves as a reference for:
 - Widget development standards
@@ -2627,9 +2627,9 @@ protected static string $view = 'user::widgets.edit-user';
 ## Related Documentation
 
 - [User Module Widget Structure](../modules/user/docs/widgets-structure-2.md)
-- [EditUserWidget Documentation](../modules/user/docs/widgets/edit-user-widget.md)
+- [EditUserWidget Documentation](../../widgets/edit-user-widget.md)
 - [Widget Translation Guidelines](../modules/user/docs/widgets/translation-guidelines.md)
-- [Filament Widget Conventions](../modules/xot/docs/filament-widgets.md)
+- [Filament Widget Conventions](../reference/raccolta-interfaccia.md#filament-widgets-a550806325)
 
 ## Memory Integration
 
@@ -3246,9 +3246,9 @@ protected static string $view = 'user::widgets.edit-user';
 ## Related Documentation
 
 - [User Module Widget Structure](../Modules/User/docs/widgets_structure.md)
-- [EditUserWidget Documentation](../Modules/User/docs/widgets/edit-user-widget.md)
+- [EditUserWidget Documentation](../../widgets/edit-user-widget.md)
 - [Widget Translation Guidelines](../Modules/User/docs/widgets/translation-guidelines.md)
-- [Filament Widget Conventions](../Modules/Xot/docs/filament-widgets.md)
+- [Filament Widget Conventions](../reference/raccolta-interfaccia.md#filament-widgets-a550806325)
 
 ## Memory Integration
 
@@ -3299,7 +3299,7 @@ Documentazione per widgets_structure nel modulo User.
 
 ## Collegamenti
 
-- [Modulo Principale](../README.md)
+- [Modulo Principale](../readme.md)
 
 
 ---

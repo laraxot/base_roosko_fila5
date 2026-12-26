@@ -86,13 +86,13 @@ describe('Job ScheduleForm full schema coverage', function (): void {
 
         // Invoke nested closures via ModuleRemainingCoverage-style property walk
         $set = Mockery::mock(Set::class);
-        expectMethod($set, '__invoke')->andReturnNull();
+        TestCase::singleExpectation($set, '__invoke')->andReturnNull();
         $set->shouldIgnoreMissing();
 
         $get = Mockery::mock(Get::class);
-        expectMethod($get, '__invoke')->with('name')->andReturn('arg1');
-        expectMethod($get, '__invoke')->with('required')->andReturn(true);
-        expectMethod($get, '__invoke')->andReturn('arg1', true, null);
+        TestCase::singleExpectation($get, '__invoke')->with('name')->andReturn('arg1');
+        TestCase::singleExpectation($get, '__invoke')->with('required')->andReturn(true);
+        TestCase::singleExpectation($get, '__invoke')->andReturn('arg1', true, null);
         $get->shouldIgnoreMissing();
 
         $ref = new \ReflectionObject($schema['main_section']);

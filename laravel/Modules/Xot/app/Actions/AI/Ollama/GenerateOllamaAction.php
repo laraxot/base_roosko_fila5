@@ -13,6 +13,9 @@ use Spatie\QueueableAction\QueueableAction;
 
 use function Safe\json_decode;
 
+/**
+ * Genera testo da un prompt tramite `/api/generate` di Ollama.
+ */
 class GenerateOllamaAction
 {
     use QueueableAction;

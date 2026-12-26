@@ -11,48 +11,54 @@ namespace Modules\Activity\Tests\Security;
  * and audit trail functionality.
  */
 
-use Modules\Activity\Database\Factories\ActivityFactory;
-use Modules\Activity\Models\Activity;
 use Modules\Activity\Models\Policies\ActivityPolicy;
 use Modules\Activity\Tests\TestCase;
-use Modules\User\Database\Factories\UserFactory;
+use Modules\User\Models\Permission;
+use Modules\User\Models\Role;
 use PHPUnit\Framework\Assert;
 
 uses(TestCase::class);
 
+beforeEach(function (): void {
+    Permission::findOrCreate('activity.viewAny', 'web');
+    Permission::findOrCreate('activity.view', 'web');
+});
+
 it('denies activity viewAny to users without permission', function (): void {
-    $user = TestCase::activityCreateUser();
+    $user = activityCreateUser();
     $policy = new ActivityPolicy;
 
     Assert::assertFalse($policy->viewAny($user));
 });
 
 it('allows activity viewAny to users with the correct permission', function (): void {
-    $user = UserFactory::new()->createOne();
-    $user->givePermissionTo('activity.viewAny');
+    $user = activityCreateUser();
+    $user->givePermissionTo(Permission::findOrCreate('activity.viewAny', 'web'));
     $policy = new ActivityPolicy;
 
     Assert::assertTrue($policy->viewAny($user));
 });
 
 it('denies activity view to users without permission', function (): void {
-    $user = TestCase::activityCreateUser();
+    $user = activityCreateUser();
     $policy = new ActivityPolicy;
 
     Assert::assertFalse($policy->view($user));
 });
 
 it('super-admin bypasses activity policy checks via before()', function (): void {
-    $superAdmin = UserFactory::new()->createOne();
-    $superAdmin->assignRole('super-admin');
+    $superAdmin = activityCreateUser();
+    $superAdmin->assignRole(Role::findOrCreate('super-admin', 'web'));
     $policy = new ActivityPolicy;
 
-    Assert::assertTrue($policy->viewAny($superAdmin));
-    Assert::assertTrue($policy->view($superAdmin));
+    // before() e' il bypass: chiamare viewAny() direttamente lo salterebbe (lo fa il Gate)
+    Assert::assertTrue($policy->before($superAdmin, 'viewAny'));
+    Assert::assertTrue($policy->before($superAdmin, 'view'));
+    Assert::assertFalse($policy->before($superAdmin, 'delete'));
 });
 
 it('validates activity log data integrity', function (): void {
-    $activity = ActivityFactory::new()->createOne([
+    $activity = activityCreateActivity([
         'description' => 'Valid description',
     ]);
 

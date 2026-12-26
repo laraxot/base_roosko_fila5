@@ -4,7 +4,7 @@ type: index
 tags: [notify, docs, ai-agents, split, agents]
 module: Notify
 created: 2026-07-20
-updated: 2026-07-20
+updated: 2026-11-23
 qmd: "notify documentazione ai agents split agents index bmad agents index index readme frontmatter qmd search"
 issues:
   - "https://github.com/laraxot/module_notify_fila5/issues/56"
@@ -13,24 +13,14 @@ discussions:
 related:
   - ../../../README.md
   - ../../../wiki/index.md
-<<<<<<< .merge_file_YWeSdk
-  - ../../../notifications/readme.md
-  - ../../../integrations/readme.md
-  - ../../../templates/readme.md
-=======
   - ../../../notifications/README.md
   - ../../../integrations/README.md
   - ../../../templates/README.md
->>>>>>> .merge_file_P91lfh
 ---
 # BMad Agents Index
 
-**Source**: [`../../../../AGENTS.md`](../../../../../../../../../../AGENTS.md) (lines 40-904)  
-<<<<<<< .merge_file_YWeSdk
+**Source**: [`../../../../AGENTS.md`](../../../../../../../../../../agents.md) (lines 40-904)  
 **Source**: [`../../../../agents.md`](../../../../../../../../../../agents.md) (lines 40-904)  
-=======
-**Source**: [`../../../../AGENTS.md`](../../../../../../../../../../AGENTS.md) (lines 40-904)  
->>>>>>> .merge_file_P91lfh
 **Total Agents**: 10  
 **Last Updated**: 2026-04-11  
 
@@ -40,16 +30,16 @@ related:
 
 | # | Agent | ID | File | Lines | When To Use |
 |---|-------|----|----|----|----|
-| 1 | UX Expert | ux-expert | [ux-expert.md](ux-expert.md) | 66 | UI/UX design, wireframes, prototypes |
-| 2 | Scrum Master | sm | [scrum-master.md](scrum-master.md) | 62 | Story creation, epic management, agile |
-| 3 | Test Architect & QA Advisor | qa | [test-architect.md](test-architect.md) | 84 | Test architecture, quality gates |
-| 4 | Product Owner | po | [product-owner.md](product-owner.md) | 76 | Backlog, acceptance criteria, sprint planning |
-| 5 | Product Manager | pm | [product-manager.md](product-manager.md) | 81 | PRDs, product strategy, roadmap |
-| 6 | Full Stack Developer | dev | [full-stack-developer.md](full-stack-developer.md) | 78 | Code implementation, debugging |
-| 7 | BMad Master Orchestrator | bmad-orchestrator | [bmad-orchestrator.md](bmad-orchestrator.md) | 144 | Workflow coordination, multi-agent tasks |
-| 8 | BMad Master Task Executor | bmad-master | [bmad-master.md](bmad-master.md) | 107 | Universal executor, all domains |
-| 9 | Architect | architect | [architect.md](architect.md) | 82 | System design, architecture docs |
-| 10 | Business Analyst | analyst | [business-analyst.md](business-analyst.md) | 85 | Market research, competitive analysis |
+| 1 | UX Expert | ux-expert | [ux-expert.md](../../../wiki/reference/raccolta-interfaccia.md#ux-expert-4d0473ea35) | 66 | UI/UX design, wireframes, prototypes |
+| 2 | Scrum Master | sm | [scrum-master.md](../../../wiki/reference/raccolta-strumenti.md#scrum-master-42094271a7) | 62 | Story creation, epic management, agile |
+| 3 | Test Architect & QA Advisor | qa | [test-architect.md](../../../wiki/reference/raccolta-interfaccia.md#test-architect-ab490aafdd) | 84 | Test architecture, quality gates |
+| 4 | Product Owner | po | [product-owner.md](../../../wiki/reference/raccolta-strumenti.md#product-owner-d933eb0433) | 76 | Backlog, acceptance criteria, sprint planning |
+| 5 | Product Manager | pm | [product-manager.md](../../../wiki/reference/raccolta-strumenti.md#product-manager-9790862cc1) | 81 | PRDs, product strategy, roadmap |
+| 6 | Full Stack Developer | dev | [full-stack-developer.md](../../../wiki/reference/raccolta-strumenti.md#full-stack-developer-c8a4863147) | 78 | Code implementation, debugging |
+| 7 | BMad Master Orchestrator | bmad-orchestrator | [bmad-orchestrator.md](../../../wiki/reference/raccolta-storie-e-requisiti.md#bmad-orchestrator-60d57080c2) | 144 | Workflow coordination, multi-agent tasks |
+| 8 | BMad Master Task Executor | bmad-master | [bmad-master.md](../../../wiki/reference/raccolta-storie-e-requisiti.md#bmad-master-d775ec11eb) | 107 | Universal executor, all domains |
+| 9 | Architect | architect | [architect.md](../../../wiki/reference/raccolta-architettura.md#architect-a1958c9961) | 82 | System design, architecture docs |
+| 10 | Business Analyst | analyst | [business-analyst.md](../../../wiki/reference/raccolta-strumenti.md#business-analyst-3267091ae0) | 85 | Market research, competitive analysis |
 
 **Total Lines**: ~865 (split from ../../../../AGENTS.md lines 40-904)
 **Total Lines**: ~865 (split from ../../../../AGENTS.md lines 40-904)
@@ -66,7 +56,7 @@ related:
 
 ### Bidirectional Links
 - ← Back to [Main AI Docs Index](../index.md)
-- ← Back to [../../../../AGENTS.md](../../../../../../../../../../AGENTS.md) (original source)
+- ← Back to [../../../../AGENTS.md](../../../../../../../../../../agents.md) (original source)
 - ← Back to [Project Docs](../../../docs/README.md)
 
 ---
@@ -78,14 +68,16 @@ To activate an agent, mention their ID or name in your request:
 - "Use Product Manager to create a PRD..."
 - "As dev, implement the story..."
 
-For full agent definitions, see the original [`../../../../AGENTS.md`](../../../../../../../../../../AGENTS.md).
-<<<<<<< .merge_file_YWeSdk
+For full agent definitions, see the original [`../../../../AGENTS.md`](../../../../../../../../../../agents.md).
 For full agent definitions, see the original [`../../../../agents.md`](../../../../../../../../../../agents.md).
-=======
-For full agent definitions, see the original [`../../../../AGENTS.md`](../../../../../../../../../../AGENTS.md).
->>>>>>> .merge_file_P91lfh
 
 ---
 
 **Maintained By**: AI Agents + Development Team  
 **Last Sync**: 2026-04-11
+
+## Contenuto fuso da `index.md`
+
+  - ../../../notifications/README.md
+  - ../../../integrations/README.md
+  - ../../../templates/README.md

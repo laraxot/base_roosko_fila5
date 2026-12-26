@@ -42,4 +42,4 @@ Finding completi: [audit approfondito](../bmad/audits/notify-audit.md).
 
 ## Riferimenti
 
-- [00-index](./00-index.md) · [BMAD audit](../bmad/audit.md) · [story](../bmad/stories/module-bmad-audit.story.md)
+- [00-index](./00-index.md) · [BMAD audit](../bmad/audit.md) · [story](../stories/0123-module-bmad-audit.story.md)

@@ -8,11 +8,17 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Modules\UI\Datas\UserData;
 use Modules\User\Models\Profile;
-use Modules\Xot\Actions\Cast\SafeIntCastAction;
 use Modules\Xot\Contracts\UserContract;
 use Spatie\Permission\Contracts\Permission;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Dati dell'utente autenticato (identità, ruolo, permessi, impostazioni del profilo).
+ *
+ * @see docs/contracts/get-user-data-action.md
+ *
+ * @contract docs/contracts/get-user-data-action.md
+ */
 class GetUserDataAction
 {
     use QueueableAction;
@@ -65,8 +71,11 @@ class GetUserDataAction
         $userName = $user->getAttribute('name');
         $userEmail = $user->getAttribute('email');
 
+        // la chiave cosi' com'e': un uuid convertito in intero diventava un altro id ('5814cab3-…' → 5814)
+        $key = $user->getKey();
+
         return new UserData(
-            id: SafeIntCastAction::cast($user->id),
+            id: is_int($key) || is_string($key) ? $key : '',
             name: is_string($userName) ? $userName : '',
             email: is_string($userEmail) ? $userEmail : '',
             avatar: is_string($avatar) ? $avatar : null,

@@ -97,7 +97,7 @@ Route::middleware([
 ## Collegamenti
 
 - [Torna a packages.md](../packages.md)
-- [Localizzazione](localization.md)
+- [Localizzazione](../wiki/reference/raccolta-funzionalita-parte-c.md#localization-93a84db23a)
 - [Traduzioni](translations.md)
 ### Versione HEAD
 
@@ -107,21 +107,19 @@ Route::middleware([
 * [performance.md](../../../xot/docs/packages/performance.md)
 * [performance.md](../../../xot/docs/roadmap/architecture/performance.md)
 * [performance.md](../../../ui/docs/standards/performance.md)
-<<<<<<< .merge_file_Y1O22O
 * [performance.md](../../../lang/docs/packages/performance.md)
 * [performance.md](../../../job/docs/packages/performance.md)
 * [performance.md](../../../cms/docs/frontoffice/performance.md)
-=======
+
 * [performance.md](performance.md)
-* [performance.md](../../../Job/docs/packages/performance.md)
+* [performance.md](../../../Job/docs/wiki/reference/raccolta-interfaccia.md#performance-4bbada0061)
 * [performance.md](../../../Cms/docs/frontoffice/performance.md)
->>>>>>> .merge_file_B7UAdF
 * [performance.md](../../../Xot/docs/features/performance.md)
 * [performance.md](../../../Xot/docs/packages/performance.md)
 * [performance.md](../../../Xot/docs/roadmap/architecture/performance.md)
-* [performance.md](../../../UI/docs/standards/performance.md)
+* [performance.md](../../../UI/docs/wiki/reference/raccolta-interfaccia-parte-e.md#performance-bd547b8812)
 * [performance.md](../../../Lang/docs/packages/performance.md)
-* [performance.md](../../../Job/docs/packages/performance.md)
+* [performance.md](../../../Job/docs/wiki/reference/raccolta-interfaccia.md#performance-4bbada0061)
 * [performance.md](../../../Cms/docs/frontoffice/performance.md)
 
 ### Versione Incoming

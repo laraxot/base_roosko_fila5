@@ -10,6 +10,7 @@ use Illuminate\Contracts\Mail\Mailable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 use Modules\Notify\Database\Factories\MailTemplateFactory;
 use Spatie\MailTemplates\Interfaces\MailTemplateInterface;
@@ -19,6 +20,10 @@ use Spatie\Sluggable\SlugOptions;
 use Spatie\Translatable\HasTranslations;
 
 /**
+ * Database-backed template consumed by Spatie's mail-template mailable.
+ *
+ * @see Modules/Notify/docs/contracts/get-mail-layout-action.md
+ *
  * @property-read list<string> $translatable_columns_from
  * @property-read array<string, mixed> $variables
  * @property-read array<string, array<string, mixed>> $translations
@@ -27,6 +32,9 @@ use Spatie\Translatable\HasTranslations;
  * @method static Builder<static>|MailTemplate newModelQuery()
  * @method static Builder<static>|MailTemplate newQuery()
  * @method static Builder<static>|MailTemplate query()
+ * @method static Builder<static>|MailTemplate where(string $column, mixed $operator = null, mixed $value = null, string $boolean = 'and')
+ * @method static MailTemplate firstOrCreate(array<string, mixed> $attributes = [], array<string, mixed> $values = [])
+ * @method static MailTemplate updateOrCreate(array<string, mixed> $attributes = [], array<string, mixed> $values = [])
  * @method static Builder<static>|MailTemplate whereJsonContainsLocale(string $column, string $locale, ?mixed $value, string $operand = '=')
  * @method static Builder<static>|MailTemplate whereJsonContainsLocales(string $column, array<int, string> $locales, ?mixed $value, string $operand = '=')
  * @method static Builder<static>|MailTemplate whereLocale(string $column, string $locale)
@@ -80,8 +88,10 @@ class MailTemplate extends SpatieMailTemplate implements MailTemplateInterface
     use HasFactory;
 
     use HasSlug;
-
     use HasTranslations;
+
+    // La tabella ha deleted_at/deleted_by: un template cancellato non sparisce con le sue versioni e i log
+    use SoftDeletes;
 
     /** @var list<string> */
     public array $translatable = ['subject', 'html_template', 'text_template', 'sms_template'];
@@ -113,7 +123,7 @@ class MailTemplate extends SpatieMailTemplate implements MailTemplateInterface
      * impostato a mano (es. `survey-pdf-44-invito` dalla scheda "Inviti" o dallo
      * script di migrazione) veniva silenziosamente sovrascritto col
      * subject-slug, e il lookup successivo `findForMailable()` non lo trovava più
-     * (story <nome progetto>-send-invite-migrate-to-record-notification.md, Difetto 10).
+     * (story quaeris-send-invite-migrate-to-record-notification.md, Difetto 10).
      * Con `preventOverwrite()` lo slug si genera solo se il campo è vuoto.
      */
     public function getSlugOptions(): SlugOptions
@@ -149,5 +159,23 @@ class MailTemplate extends SpatieMailTemplate implements MailTemplateInterface
             'created_at' => 'datetime',
             'updated_at' => 'datetime',
             'deleted_at' => 'datetime'];
+    }
+
+    /**
+     * Come firstOrCreate(), ma un template cancellato (soft delete) con le stesse chiavi viene ripristinato:
+     * lo slug e' unico anche fra i cancellati, e ricrearlo darebbe "Duplicate entry" (per esempio
+     * all'invio dell'email di recupero password dopo che un amministratore ha cancellato il template).
+     *
+     * @param  array<string, mixed>  $attributes
+     * @param  array<string, mixed>  $values
+     */
+    public static function restoreOrCreate(array $attributes, array $values = []): self
+    {
+        $template = static::withTrashed()->firstOrCreate($attributes, $values);
+        if ($template->trashed()) {
+            $template->restore();
+        }
+
+        return $template;
     }
 }

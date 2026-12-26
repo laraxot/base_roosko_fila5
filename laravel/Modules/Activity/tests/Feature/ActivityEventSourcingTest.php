@@ -17,7 +17,7 @@ use Modules\User\Models\User;
 use PHPUnit\Framework\Assert;
 use Spatie\SchemalessAttributes\SchemalessAttributes;
 
-uses(\Modules\Activity\Tests\TestCase::class);
+uses(TestCase::class);
 
 test('activity event sourcing lifecycle works correctly', function () {
     $user = UserFactory::new()->createOne();
@@ -98,7 +98,7 @@ test('activity can be queried with complex scopes', function () {
     Assert::assertCount(2, $securityActivities);
     Assert::assertCount(2, $user1Activities);
 
-    // causer_id può essere uuid/string o int a seconda dello schema (vedi migration fix_causer_id_to_uuid)
+    // causer_id può essere uuid/string o int a seconda dello schema (vedi migration 2026_12_16_140200_create_activities_table)
     // quindi validiamo solo quando comparabile.
     foreach ($user1Activities as $activity) {
         \assert($activity instanceof Activity);

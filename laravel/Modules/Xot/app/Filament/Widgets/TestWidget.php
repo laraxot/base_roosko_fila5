@@ -9,8 +9,6 @@ namespace Modules\Xot\Filament\Widgets;
  */
 class TestWidget extends XotBaseWidget
 {
-    protected string $view = 'xot::filament.widgets.base';
-
     protected int|string|array $columnSpan = 'full';
 
     /**

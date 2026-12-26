@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Modules\Activity\Actions\Schema\IsActivityLogSchemaWritableAction;
 use Modules\User\Actions\Auth\ConsumeAuthSubmissionSlotAction;
+use Modules\User\Actions\Auth\IsPublicRegistrationEnabledAction;
 use Modules\User\Enums\AuthThrottleScope;
 use Modules\User\Filament\Resources\UserResource\Schemas\UserForm;
 use Modules\Xot\Contracts\UserContract;
@@ -41,19 +42,9 @@ class RegisterWidget extends XotBaseSchemaWidget
 
     protected static ?string $maxHeight = '600px';
 
-    protected static function formClass(): string
-    {
-        return UserForm::class;
-    }
-
-    protected static function schemaMethod(): string
-    {
-        return 'getRegisterFormSchema';
-    }
-
     public static function canView(): bool
     {
-        return ! Auth::check();
+        return ! Auth::check() && app(IsPublicRegistrationEnabledAction::class)->execute();
     }
 
     /**
@@ -66,6 +57,8 @@ class RegisterWidget extends XotBaseSchemaWidget
 
     public function submit(): void
     {
+        abort_unless(self::canView(), 404);
+
         // Freno per IP e per email PRIMA di validare (SEC-012): senza, la registrazione crea utenti all'infinito e la regola
         // `unique` sull'email diventa una query per ogni invio.
         $typed = is_array($this->data) && is_string($this->data['email'] ?? null) ? $this->data['email'] : '';
@@ -82,10 +75,10 @@ class RegisterWidget extends XotBaseSchemaWidget
         $userClass = XotData::make()->getUserClass();
 
         $user = DB::transaction(function () use ($data, $userClass): UserContract {
-            $firstName = is_string($data['first_name'] ?? null) ? trim($data['first_name']) : '';
-            $lastName = is_string($data['last_name'] ?? null) ? trim($data['last_name']) : '';
-            $name = trim($firstName.' '.$lastName);
-            $email = is_string($data['email'] ?? null) ? trim($data['email']) : '';
+            $firstName = is_string($data['first_name'] ?? null) ? mb_trim($data['first_name']) : '';
+            $lastName = is_string($data['last_name'] ?? null) ? mb_trim($data['last_name']) : '';
+            $name = mb_trim($firstName.' '.$lastName);
+            $email = is_string($data['email'] ?? null) ? mb_trim($data['email']) : '';
 
             $user = $userClass::create(array_merge($data, [
                 'name' => $name !== '' ? $name : $email,
@@ -109,6 +102,19 @@ class RegisterWidget extends XotBaseSchemaWidget
         });
 
         $this->handleSuccessfulRegistration($user);
+    }
+
+    /**
+     * @return class-string<UserForm>
+     */
+    protected static function formClass(): string
+    {
+        return UserForm::class;
+    }
+
+    protected static function schemaMethod(): string
+    {
+        return 'getRegisterFormSchema';
     }
 
     protected function handleSuccessfulRegistration(UserContract $user): void

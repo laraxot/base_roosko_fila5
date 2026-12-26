@@ -7,7 +7,7 @@ return [
     'alert_title_info' => 'Cookie',
     'alert_text_info' => 'Questo sito usa solo cookie tecnici, necessari al suo funzionamento: non richiedono il tuo consenso. Non usiamo cookie di profilazione né di analisi.',
     'alert_title_consent' => 'Questo sito usa i cookie',
-    'alert_text_consent' => 'Usiamo cookie tecnici, necessari al funzionamento, e, solo se lo consenti, cookie analitici e di marketing. Se chiudi il banner senza scegliere restano attivi solo i cookie tecnici. Puoi cambiare scelta dal link «Gestisci cookie» in fondo alla pagina.',
+    'alert_text_consent' => 'Usiamo cookie tecnici, necessari al funzionamento, e, solo se lo consenti, cookie analitici e di marketing. Se chiudi il banner senza scegliere restano attivi solo i cookie tecnici.',
     'alert_accept' => 'Accetta tutti',
     'alert_reject' => 'Rifiuta tutti',
     'alert_settings' => 'Personalizza',
@@ -50,4 +50,16 @@ return [
     'policy_external_title' => 'Mappe e servizi esterni',
     'policy_external_text' => 'Le mappe e la ricerca degli indirizzi usano i dati di OpenStreetMap, ma passano dal server di questo sito: il tuo browser non contatta OpenStreetMap e nessun servizio esterno riceve il tuo indirizzo IP. Solo se scegli la vista satellitare, topografica o umanitaria della mappa il browser chiede le immagini direttamente a Esri o a OpenStreetMap France.',
     'policy_privacy_link' => 'Leggi anche l\'informativa privacy',
+
+    // Chiavi della vista del pacchetto (resources/views/vendor/cookie-consent): il pacchetto non ha l'italiano
+    'alert_title' => 'Questo sito usa i cookie',
+    'alert_text' => 'Scegliendo "Accetta tutti" acconsenti all\'uso dei cookie che ci aiutano a offrirti un\'esperienza migliore e ad analizzare l\'uso del sito. Con "Personalizza" puoi scegliere quali cookie consentire. Solo i cookie tecnici sono necessari al funzionamento del sito e non si possono rifiutare.',
+    'alert_essentials_only' => 'Accetta solo i cookie necessari',
+    'alert_essential_only' => 'Accetta solo i cookie necessari',
+    'setting_functional' => 'Cookie funzionali',
+    'setting_functional_text' => 'servono per funzioni specifiche del sito. Senza, alcune funzioni potrebbero non essere disponibili.',
+    'settings_cancel' => 'Annulla',
+    'filament' => [
+        'settings_text' => 'Il nostro sito salva quattro tipi di cookie. Puoi scegliere in qualsiasi momento quali accettare e quali rifiutare. Leggi di più su cosa sono i cookie e quali salviamo nella nostra <x-filament::link href=":policyUrl" target="_blank" rel="noopener noreferrer">cookie policy</x-filament::link>.',
+    ],
 ];

@@ -251,4 +251,17 @@ return [
         'start_stop' => 'Start/Stop',
         'time' => 'Time',
     ],
+    'board' => [
+        'intro' => 'Queued jobs by status. Each column shows at most :limit jobs.',
+        'failed' => '{1} :count job failed: open the list.|[2,*] :count jobs failed: open the list.',
+        'queue' => 'Queue',
+        'attempts' => 'Attempts',
+        'available_at' => 'Runs from',
+        'empty' => 'No jobs.',
+        'columns' => [
+            'waiting' => 'Waiting',
+            'delayed' => 'Scheduled',
+            'running' => 'Running',
+        ],
+    ],
 ];

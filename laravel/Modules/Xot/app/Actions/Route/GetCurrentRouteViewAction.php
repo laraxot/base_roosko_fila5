@@ -8,6 +8,10 @@ use Illuminate\Routing\Route;
 use Illuminate\Support\Str;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Costruisce un nome di vista in notazione puntata dal controller della route corrente, sostituendo i segmenti
+ * con i parametri della route.
+ */
 class GetCurrentRouteViewAction
 {
     use QueueableAction;

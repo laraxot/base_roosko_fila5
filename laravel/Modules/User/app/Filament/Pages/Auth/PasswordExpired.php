@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\Schema as DatabaseSchema;
 use Modules\User\Datas\PasswordData;
 use Modules\User\Events\NewPasswordSet;
 use Modules\User\Http\Response\PasswordResetResponse;
+use Modules\User\Rules\CheckOtpExpiredRule;
 use Modules\Xot\Contracts\UserContract;
 use Modules\Xot\Filament\Pages\XotBasePage;
 use Modules\Xot\Filament\Traits\NavigationPageLabelTrait;
@@ -36,6 +37,16 @@ class PasswordExpired extends XotBasePage
     protected string $view = 'user::filament.auth.pages.password-expired';
 
     protected static bool $shouldRegisterNavigation = false;
+
+    /**
+     * Label di navigazione dal file lang (module_quaeris_fila5#15): senza,
+     * Filament la derivava dal nome classe («Password Expired») in ogni
+     * lingua, anche con `navigation.label` tradotta.
+     */
+    public static function getNavigationLabel(): string
+    {
+        return static::trans('navigation.label');
+    }
 
     /**
      * @return array<int, TextInput>
@@ -118,6 +129,7 @@ class PasswordExpired extends XotBasePage
         $user->update([
             'password_expires_at' => $passwordExpiryDateTime,
             'is_otp' => false,
+            'otp_expires_at' => null,
             'password' => Hash::make($password),
         ]);
 
@@ -141,13 +153,21 @@ class PasswordExpired extends XotBasePage
      */
     protected function getCurrentPasswordFormComponent(): array
     {
-        return [
-            TextInput::make('current_password')
-                ->password()
-                ->revealable()
-                ->required()
-                ->validationAttribute(static::trans('fields.current_password.validation_attribute')),
-        ];
+        $currentPassword = TextInput::make('current_password')
+            ->password()
+            ->revealable()
+            ->required()
+            ->validationAttribute(static::trans('fields.current_password.validation_attribute'));
+
+        // Con un OTP la password attuale e' il codice ricevuto per email, che vale
+        // `otp_expiration_minutes`: scaduto, non serve piu' a impostarne una nuova
+        // (module_quaeris_fila5#119). Si chiede un nuovo codice o il reset della password.
+        $user = Auth::user();
+        if ($user instanceof UserContract && (bool) $user->getAttribute('is_otp')) {
+            $currentPassword->rule(new CheckOtpExpiredRule($user));
+        }
+
+        return [$currentPassword];
     }
 
     /**

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\User\Tests\Feature;
 
+use Illuminate\Support\Facades\Log;
 use Modules\User\Database\Factories\PermissionFactory;
 use Modules\User\Database\Factories\UserFactory;
 use Modules\User\Models\Permission;
@@ -35,7 +36,8 @@ describe('HasSpatiePermission::hasPermissionToOrCreate', function (): void {
         Assert::assertFalse($other->hasPermissionToOrCreate('existing.permission'));
     });
 
-    test('permesso mancante non esplode più, viene creato e nega accesso', function (): void {
+    test('con auto_create_missing acceso il permesso mancante viene creato e nega accesso', function (): void {
+        config(['permission.auto_create_missing' => true]);
         $user = UserFactory::new()->createOne();
 
         Assert::assertNull(
@@ -51,6 +53,38 @@ describe('HasSpatiePermission::hasPermissionToOrCreate', function (): void {
         );
     });
 
+    test('di default il permesso mancante non viene creato: nega e non esplode', function (): void {
+        Log::spy();
+        $user = UserFactory::new()->createOne();
+
+        Assert::assertFalse((bool) config('permission.auto_create_missing'));
+
+        $result = $user->hasPermissionToOrCreate('permesso.non.dichiarato');
+
+        Assert::assertFalse($result);
+        Assert::assertNull(
+            Permission::query()->where('name', 'permesso.non.dichiarato')->first(),
+            'il catalogo e\' un contratto: un controllo non deve aggiungere righe',
+        );
+    });
+
+    test('di default il permesso mancante finisce nel log una volta sola', function (): void {
+        $log = Log::spy();
+        $user = UserFactory::new()->createOne();
+
+        $user->hasPermissionToOrCreate('permesso.refuso.nel.log');
+        $user->hasPermissionToOrCreate('permesso.refuso.nel.log');
+
+        $log->shouldHaveReceived('warning')->once();
+    });
+
+    test('di default il permesso dichiarato e assegnato concede ancora accesso', function (): void {
+        $user = UserFactory::new()->createOne();
+        $permission = PermissionFactory::new()->createOne(['name' => 'permesso.dichiarato']);
+        $user->givePermissionTo($permission);
+
+        Assert::assertTrue($user->hasPermissionToOrCreate('permesso.dichiarato'));
+    });
     test('hasPermissionTo standard continua a esplodere se il permesso manca', function (): void {
         $user = UserFactory::new()->createOne();
 
@@ -70,6 +104,7 @@ describe('HasSpatiePermission::hasPermissionToOrCreate', function (): void {
     });
 
     test('permesso auto-creato è poi assegnabile e funziona normalmente', function (): void {
+        config(['permission.auto_create_missing' => true]);
         $user = UserFactory::new()->createOne();
 
         $user->hasPermissionToOrCreate('newly.created.permission');
@@ -80,7 +115,7 @@ describe('HasSpatiePermission::hasPermissionToOrCreate', function (): void {
         Assert::assertTrue($user->hasPermissionTo('newly.created.permission'));
     });
 
-    test('OauthAccessTokenPolicy::viewAny non esplode più su permesso mancante', function (): void {
+    test('OauthAccessTokenPolicy::viewAny non esplode su permesso mancante', function (): void {
         $user = UserFactory::new()->createOne();
 
         $policy = new OauthAccessTokenPolicy;

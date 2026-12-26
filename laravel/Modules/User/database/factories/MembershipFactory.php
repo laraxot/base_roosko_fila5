@@ -39,7 +39,6 @@ class MembershipFactory extends Factory
             'team_id' => Team::factory(),
             'user_id' => User::factory(),
             'role' => fake()->randomElement(['admin', 'editor', 'member', 'viewer']),
-            'customer_id' => fake()->optional(0.3)->uuid(),
         ];
     }
 

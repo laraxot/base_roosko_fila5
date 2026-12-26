@@ -30,8 +30,6 @@ class ViewSchedule extends XotBaseResourcePage implements HasTable
 
     protected static string $resource = ScheduleResource::class;
 
-    protected string $view = 'filament-panels::resources.pages.list-records';
-
     public function getTitle(): string
     {
         return __('job::schedule.resource.history');

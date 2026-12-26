@@ -30,11 +30,6 @@ class Password extends XotBasePage
     public ?array $formData = [];
 
     /**
-     * Vista per la pagina.
-     */
-    protected string $view = 'user::filament.pages.password';
-
-    /**
      * Inizializza la pagina.
      */
     public function mount(): void

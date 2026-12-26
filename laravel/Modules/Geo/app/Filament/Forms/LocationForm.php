@@ -14,7 +14,7 @@ use Modules\Geo\Models\ComuneJson;
  *
  * Questo form fornisce una selezione a cascata per regione, provincia, città e CAP.
  *
- * @see \Modules\Geo\docs\json-database.md
+ * @see Modules/Geo/docs/wiki/reference/raccolta-architettura-parte-a.md#json-database-62fe610d4f
  * @see Modules\Geo\Filament\Forms\LocationForm
  */
 class LocationForm

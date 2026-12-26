@@ -11,7 +11,26 @@ use Modules\User\Models\User;
 use Modules\User\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 
+use function Safe\openssl_pkey_export;
+use function Safe\openssl_pkey_get_details;
+use function Safe\openssl_pkey_new;
+
 uses(TestCase::class);
+
+/*
+ * Chiavi RSA usa e getta in memoria: il test non dipende da `passport:keys` né scrive in storage/
+ * (in un'installazione senza chiavi il token endpoint rispondeva 500 "Invalid key supplied").
+ */
+beforeEach(function (): void {
+    // Safe\openssl_*: un errore di openssl lancia un'eccezione invece di restituire false
+    $key = openssl_pkey_new(['private_key_bits' => 2048, 'private_key_type' => OPENSSL_KEYTYPE_RSA]);
+    openssl_pkey_export($key, $private);
+    $details = openssl_pkey_get_details($key);
+    config([
+        'passport.private_key' => $private,
+        'passport.public_key' => $details['key'],
+    ]);
+});
 
 /**
  * @return array{client: Client, secret: string}

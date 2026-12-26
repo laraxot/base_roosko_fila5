@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Xot\Filament\Tables\Columns;
 
 use Filament\Tables\Columns\IconColumn as FilamentIconColumn;
+use Modules\Xot\Filament\Traits\GetViewByClass;
 
 /**
  * Base class for icon columns.
@@ -14,4 +15,7 @@ use Filament\Tables\Columns\IconColumn as FilamentIconColumn;
  *
  * @method static static make(string $name) Create a new instance of the column
  */
-abstract class XotBaseIconColumn extends FilamentIconColumn {}
+abstract class XotBaseIconColumn extends FilamentIconColumn
+{
+    use GetViewByClass;
+}

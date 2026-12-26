@@ -7,8 +7,41 @@ namespace Modules\Activity\Models\Policies;
 use Modules\User\Models\Policies\UserBasePolicy;
 use Modules\Xot\Contracts\UserContract;
 
+/**
+ * Registro delle attivita' in sola aggiunta (REQ-27,
+ * laraxot/module_quaeris_fila5#76): come il registro degli accessi, le
+ * abilita' che lo modificano sono negate a tutti, super-admin e
+ * `activity::admin` compresi. Prima `before()` li faceva superare e
+ * `activity.update/delete/create` concedeva agli altri: dal pannello si
+ * riscriveva la tracciabilita'. Le scritture di sistema (activity()) non
+ * passano dalla policy; la potatura resta lo scheduler con la retention
+ * dichiarata (`activitylog:clean`, #165), non un'azione da pannello.
+ */
 class ActivityPolicy extends UserBasePolicy
 {
+    /** @var list<string> abilita' che modificano il registro: negate a tutti */
+    private const array MUTATING_ABILITIES = [
+        'create',
+        'update',
+        'delete',
+        'deleteAny',
+        'restore',
+        'restoreAny',
+        'forceDelete',
+        'forceDeleteAny',
+        'replicate',
+        'reorder',
+    ];
+
+    public function before(UserContract $user, string $ability): ?bool
+    {
+        if (\in_array($ability, self::MUTATING_ABILITIES, true)) {
+            return false;
+        }
+
+        return parent::before($user, $ability);
+    }
+
     /**
      * Determine whether the user can view any models.
      */
@@ -22,46 +55,36 @@ class ActivityPolicy extends UserBasePolicy
      */
     public function view(UserContract $user): bool
     {
-        return $user->hasPermissionTo('activity.view');
+        return $user->hasPermissionToOrCreate('activity.view');
     }
 
-    /**
-     * Determine whether the user can create models.
+    /*
+     * I metodi mutanti restano dichiarati e negano: Filament, se il metodo
+     * manca, considera l'abilita' consentita (stessa ragione di
+     * AuthenticationLogPolicy).
      */
-    public function create(UserContract $user): bool
+    public function create(UserContract $_user): bool
     {
-        return $user->hasPermissionTo('activity.create');
+        return false;
     }
 
-    /**
-     * Determine whether the user can update the model.
-     */
-    public function update(UserContract $user): bool
+    public function update(UserContract $_user): bool
     {
-        return $user->hasPermissionTo('activity.update');
+        return false;
     }
 
-    /**
-     * Determine whether the user can delete the model.
-     */
-    public function delete(UserContract $user): bool
+    public function delete(UserContract $_user): bool
     {
-        return $user->hasPermissionTo('activity.delete');
+        return false;
     }
 
-    /**
-     * Determine whether the user can restore the model.
-     */
-    public function restore(UserContract $user): bool
+    public function restore(UserContract $_user): bool
     {
-        return $user->hasPermissionTo('activity.restore');
+        return false;
     }
 
-    /**
-     * Determine whether the user can permanently delete the model.
-     */
-    public function forceDelete(UserContract $user): bool
+    public function forceDelete(UserContract $_user): bool
     {
-        return $user->hasPermissionTo('activity.forceDelete');
+        return false;
     }
 }

@@ -14,12 +14,12 @@ test('action has correct default name', function (): void {
     Assert::assertSame('list_log_activities', ListLogActivitiesAction::getDefaultName());
 });
 
-test('action tooltip is not hardcoded (auto-translated via Lang)', function () {
-    $action = ListLogActivitiesAction::make();
+test('action tooltip is translated or absent, never the raw action name', function (): void {
+    // AutoLabelAction non usa piu' il nome dell'azione come tooltip di comodo: o c'e' la traduzione o niente.
+    $tooltip = ListLogActivitiesAction::make()->getTooltip();
 
-    // Regola no-filament-labels: niente ->tooltip() hardcoded, la traduzione
-    // arriva da LangServiceProvider a runtime. getTooltip() resta null.
-    Assert::assertNull($action->getTooltip());
+    Assert::assertNotSame('list_log_activities', $tooltip);
+    Assert::assertTrue($tooltip === null || $tooltip !== '');
 });
 
 test('action is configured correctly', function (): void {

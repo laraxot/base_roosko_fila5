@@ -11,5 +11,5 @@ namespace Modules\Xot\Models;
  */
 abstract class BaseComment extends BaseModel
 {
-    // Common properties and methods for comments can be added here.
+    // ...
 }

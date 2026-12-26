@@ -1,4 +1,5 @@
 ---
+created: 2026-12-01
 title: "Indice BMAD — Activity"
 type: index
 status: active
@@ -19,8 +20,8 @@ Entry point del pack. Indice storico/legacy: [index.md](./index.md).
 | [epics.md](./epics.md) | epic E1–E5 dai finding |
 | [brainstorming.md](./brainstorming.md) | opzioni aperte |
 | [audit.md](./audit.md) | sintesi + gate |
-| [audits/activity-audit.md](./audits/activity-audit.md) | **audit profondo** (SSoT dei finding) |
+| [audits/0008-activity-audit.md](../stories/0008-activity-audit.md) | **audit profondo** (SSoT dei finding) |
 | [piano-miglioramento.md](./piano-miglioramento.md) | piano P1/P2 |
-| [stories/module-bmad-audit.story.md](./stories/module-bmad-audit.story.md) | story dell'audit |
+| [../stories/0031-module-bmad-audit.story.md](../stories/0031-module-bmad-audit.story.md) | story dell'audit |
 | [ECC](../ecc/00-index.md) | checklist e stato controlli |
 | [purpose.md (root docs)](../purpose.md) | scopo del modulo nella documentazione generale |

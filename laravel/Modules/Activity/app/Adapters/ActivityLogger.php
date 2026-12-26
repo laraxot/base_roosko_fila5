@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Activity\Adapters;
 
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Log;
 use InvalidArgumentException;
@@ -95,26 +95,26 @@ class ActivityLogger
         return $this->log($type, null, $subject, $properties, $description);
     }
 
-    /** @return Collection<int, Activity> */
-    public function getUserActivities(UserContract $user, int $limit = 50): Collection
+    /** @return EloquentCollection<int, Activity> */
+    public function getUserActivities(UserContract $user, int $limit = 50): EloquentCollection
     {
         return app(GetUserActivitiesAction::class)->execute($user, $limit);
     }
 
-    /** @return Collection<int, Activity> */
-    public function getModelActivities(Model $model, int $limit = 50): Collection
+    /** @return EloquentCollection<int, Activity> */
+    public function getModelActivities(Model $model, int $limit = 50): EloquentCollection
     {
         return app(GetModelActivitiesAction::class)->execute($model, $limit);
     }
 
-    /** @return Collection<int, Activity> */
-    public function getByType(string $type, int $limit = 50): Collection
+    /** @return EloquentCollection<int, Activity> */
+    public function getByType(string $type, int $limit = 50): EloquentCollection
     {
         return app(GetActivitiesByTypeAction::class)->execute($type, $limit);
     }
 
-    /** @return Collection<int, Activity> */
-    public function getRecent(int $limit = 50): Collection
+    /** @return EloquentCollection<int, Activity> */
+    public function getRecent(int $limit = 50): EloquentCollection
     {
         return app(GetRecentActivitiesAction::class)->execute($limit);
     }

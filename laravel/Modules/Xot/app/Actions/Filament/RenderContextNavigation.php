@@ -8,6 +8,9 @@ use Filament\Support\Facades\FilamentView;
 use Illuminate\Support\Facades\Blade;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Registra due render hook nella sidebar Filament con il nome del modulo e un link alla dashboard.
+ */
 class RenderContextNavigation
 {
     use QueueableAction;

@@ -16,4 +16,53 @@ return [
     ],
     'label' => 'My Profile',
     'plural_label' => 'My Profile (Plurale)',
+    'fields' => [
+        'name' => [
+            'label' => 'name',
+        ],
+        'email' => [
+            'label' => 'email',
+        ],
+        'current_password' => [
+            'label' => 'current_password',
+        ],
+        'password_confirmation' => [
+            'label' => 'password_confirmation',
+        ],
+        'password' => [
+            'label' => 'password',
+        ],
+        'code' => [
+            'label' => 'code',
+        ],
+        'recoveryCode' => [
+            'label' => 'recoveryCode',
+        ],
+    ],
+    'actions' => [
+        'updateProfileAction' => [
+            'label' => 'updateProfileAction',
+        ],
+        'updatePasswordAction' => [
+            'label' => 'updatePasswordAction',
+        ],
+        'showPassword' => [
+            'label' => 'showPassword',
+        ],
+        'hidePassword' => [
+            'label' => 'hidePassword',
+        ],
+        'setUpAppAuthentication' => [
+            'label' => 'setUpAppAuthentication',
+        ],
+        'regenerateAppAuthenticationRecoveryCodes' => [
+            'label' => 'regenerateAppAuthenticationRecoveryCodes',
+        ],
+        'showNewRecoveryCodes' => [
+            'label' => 'showNewRecoveryCodes',
+        ],
+        'disableAppAuthentication' => [
+            'label' => 'disableAppAuthentication',
+        ],
+    ],
 ];

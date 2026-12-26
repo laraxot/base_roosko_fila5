@@ -5,26 +5,26 @@ module: Media
 status: approved
 track: livewire-to-filament-widget
 related:
-  - ./LIVEWIRE-WIDGET-CONVERSION.md
-  - ./livewire-widget-architecture.md
+  - ./livewire-widget-conversion.md
+  - ../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-architecture-e6c9bc4da1
   - ./livewire-widget-brainstorming.md
   - ./livewire-widget-decision-log.md
   - ./livewire-widget-epics.md
   - ./livewire-widget-prd.md
-  - ./livewire-widget-product-brief.md
+  - ../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-product-brief-c720f95d37
   - ./livewire-widget-project-context.md
-  - ./livewire-widget-tech-spec.md
-  - ./livewire-widget-ux.md
-  - ../stories/12.1.media-clip-not-widget.story.md
+  - ../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-tech-spec-ad798516f2
+  - ../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-ux-66994ff207
+  - ../stories/0028-media-clip-not-widget.story.md
 ---
 
 # Inventario: Livewire HTTP → Filament widget, modulo Media
 
 **Solo documentazione. Nessun PHP convertito, nessun widget creato.**
 
-Questo file è la fonte canonica per il modulo Media sulla campagna di conversione Livewire → Filament widget. Sostituisce nei contenuti tecnici `LIVEWIRE-WIDGET-CONVERSION.md` (2026-08-25), la cui proposta di conversione era basata su un'ipotesi non verificata; quel file resta in linea come puntatore superseded, non va cancellato.
+Questo file è la fonte canonica per il modulo Media sulla campagna di conversione Livewire → Filament widget. Sostituisce nei contenuti tecnici `livewire-widget-conversion.md` (2026-08-25), la cui proposta di conversione era basata su un'ipotesi non verificata; quel file resta in linea come puntatore superseded, non va cancellato. Esisteva in due varianti di caso (`LIVEWIRE-WIDGET-CONVERSION.md` e `livewire-widget-conversion.md`), fuse nella sola minuscola il 2026-12-03.
 
-Una sessione concorrente ha scritto in parallelo, lo stesso giorno (21/09/2026), un pacchetto di stub BMAD (`livewire-widget-*.md`) e la story `12.1.media-clip-not-widget.story.md`, arrivando allo stesso verdetto di merito (Clip non è candidato a widget). Questo documento ne verifica ogni affermazione contro il codice reale, aggiunge le citazioni file:riga mancanti e corregge un'imprecisione (si veda "Correzione rispetto ai documenti paralleli" più sotto), invece di duplicare l'inventario.
+Una sessione concorrente ha scritto in parallelo, lo stesso giorno (21/09/2026), un pacchetto di stub BMAD (`livewire-widget-*.md`) e la story `0028-media-clip-not-widget.story.md`, arrivando allo stesso verdetto di merito (Clip non è candidato a widget). Questo documento ne verifica ogni affermazione contro il codice reale, aggiunge le citazioni file:riga mancanti e corregge un'imprecisione (si veda "Correzione rispetto ai documenti paralleli" più sotto), invece di duplicare l'inventario.
 
 ## Metodo (comandi eseguiti, non a memoria)
 
@@ -91,17 +91,17 @@ Non esiste una directory `Modules/Media/app/Filament/Widgets` autonoma: gli unic
 
 ## Perché non si crea un widget nuovo
 
-Costruire un `ClipWidget` (o `MediaVideoWidget`, come proponeva `LIVEWIRE-WIDGET-CONVERSION.md`) per un componente che non risulta montato da nessuna parte del codice sarebbe scrivere codice nuovo per rimpiazzare codice morto, cioè introdurre superficie senza rimuoverne — l'opposto dell'obiettivo della campagna (ridurre gli alias Livewire nel chrome Filament). Se in futuro emergesse un uso reale di `Clip` in front-office (es. via un tema non ancora ispezionato o un piano di rilascio non ancora mergiato), la story corretta sarebbe comunque valutare quell'uso concreto, non anticipare un widget dashboard che oggi non ha nessun consumatore.
+Costruire un `ClipWidget` (o `MediaVideoWidget`, come proponeva `livewire-widget-conversion.md`) per un componente che non risulta montato da nessuna parte del codice sarebbe scrivere codice nuovo per rimpiazzare codice morto, cioè introdurre superficie senza rimuoverne — l'opposto dell'obiettivo della campagna (ridurre gli alias Livewire nel chrome Filament). Se in futuro emergesse un uso reale di `Clip` in front-office (es. via un tema non ancora ispezionato o un piano di rilascio non ancora mergiato), la story corretta sarebbe comunque valutare quell'uso concreto, non anticipare un widget dashboard che oggi non ha nessun consumatore.
 
 ## Story collegate
 
-- `../stories/12.1.media-clip-not-widget.story.md` — story di verdetto/lock di scope aperta dalla sessione concorrente il 21/09/2026, arricchita in questa sessione con Acceptance Criteria citate, Dev Notes e Testing (vedi il file per il dettaglio). Nessuna nuova story di conversione è necessaria: zero candidati reali Cluster A/B nel modulo.
+- `../stories/0028-media-clip-not-widget.story.md` — story di verdetto/lock di scope aperta dalla sessione concorrente il 21/09/2026, arricchita in questa sessione con Acceptance Criteria citate, Dev Notes e Testing (vedi il file per il dettaglio). Nessuna nuova story di conversione è necessaria: zero candidati reali Cluster A/B nel modulo.
 
 ## File paralleli (non SSoT)
 
 Scritti dalla sessione concorrente in parallelo a questa verifica. Non contengono errori di merito (il verdetto coincide), ma sono stub telegrafici senza citazioni: restano come satelliti, questo file è la fonte canonica per chi deve verificare un'affermazione.
 
-- [LIVEWIRE-WIDGET-CONVERSION.md](./LIVEWIRE-WIDGET-CONVERSION.md) — versione precedente (2026-08-25), marcata superseded in questa sessione perché proponeva la conversione senza aver verificato il montaggio.
+- [livewire-widget-conversion.md](./livewire-widget-conversion.md) — versione precedente (2026-08-25), marcata superseded in questa sessione perché proponeva la conversione senza aver verificato il montaggio.
 - livewire-widget-architecture.md, livewire-widget-brainstorming.md, livewire-widget-decision-log.md, livewire-widget-epics.md, livewire-widget-prd.md, livewire-widget-product-brief.md, livewire-widget-project-context.md, livewire-widget-tech-spec.md, livewire-widget-ux.md — satelliti allineati nella revisione del 21/09/2026 alla diagnosi corretta ("orfano puro", non "FO in uso"), con puntatore a questo file per le citazioni file:riga.
 
 ## Riverifica del 21/09/2026 — `Clip` rimosso
@@ -133,7 +133,7 @@ Esito identico a quello già documentato in "Verifica di montaggio" sopra: nessu
 
 Alla prima `rm` di `Clip.php` in questa sessione, il file è ricomparso identico (stesso contenuto) pochi secondi dopo (`stat` con `Birth` alle 16:15:02, pochi secondi dopo la cancellazione). `ps aux` nello stesso istante mostrava sulla stessa macchina: due sessioni `claude --dangerously-skip-permissions` (pts/5 e pts/2), due processi Codex/omniroute, un `opencode`, e un server Devin attivo dalle 15:55 (VS Code server + language server + estensione Windsurf/Devin). Nessun lock era presente su `Clip.php.lock` al momento (`bashscripts/lock/check.sh` → `FREE`). Operazione ripetuta sotto `bashscripts/lock/lock.sh laravel/Modules/Media/app/Http/Livewire/Card/Video/Clip.php`, poi riverificata stabile dopo 5s e 8s di attesa.
 
-Verifica successiva su `git log`/`git show` (dal path corretto, relativo alla root reale del repo `/var/www/_bases/base_quaeris_fila5`, non a `laravel/`) ha chiarito il meccanismo: **una sessione concorrente separata (Claude Sonnet 5, stesso pattern di co-autoria) aveva già completato e committato la stessa identica cancellazione** — commit `29e8e978400a4a56c51cfd4bde9ea76bc8529491` "fix(media): retire dead Card/Video/Clip Livewire component" (2026-09-21 16:21:10), che nello stesso commit ha ritirato anche `Geo/Http/Livewire/Test.php` e ripulito viste admin `manage_lang_module.blade.php`/`test.blade.php` in Lang. Il messaggio di quel commit cita esplicitamente questa story (`Modules/Media/docs/stories/12.1.media-clip-not-widget.story.md`) come riferimento, pur non avendola aggiornata/committata contestualmente. La ricomparsa del file osservata alle 16:15 è quasi certamente un artefatto del flusso di lavoro di quella sessione concorrente (checkout/stash/re-add) nei minuti immediatamente precedenti al suo commit delle 16:21, non una vera race distruttiva: il contenuto finale su disco e in HEAD coincide con quanto già verificato qui come dead code.
+Verifica successiva su `git log`/`git show` (dal path corretto, relativo alla root reale del repo `/var/www/_bases/base_quaeris_fila5`, non a `laravel/`) ha chiarito il meccanismo: **una sessione concorrente separata (Claude Sonnet 5, stesso pattern di co-autoria) aveva già completato e committato la stessa identica cancellazione** — commit `29e8e978400a4a56c51cfd4bde9ea76bc8529491` "fix(media): retire dead Card/Video/Clip Livewire component" (2026-09-21 16:21:10), che nello stesso commit ha ritirato anche `Geo/Http/Livewire/Test.php` e ripulito viste admin `manage_lang_module.blade.php`/`test.blade.php` in Lang. Il messaggio di quel commit cita esplicitamente questa story (`Modules/Media/docs/stories/0028-media-clip-not-widget.story.md`) come riferimento, pur non avendola aggiornata/committata contestualmente. La ricomparsa del file osservata alle 16:15 è quasi certamente un artefatto del flusso di lavoro di quella sessione concorrente (checkout/stash/re-add) nei minuti immediatamente precedenti al suo commit delle 16:21, non una vera race distruttiva: il contenuto finale su disco e in HEAD coincide con quanto già verificato qui come dead code.
 
 Verifica: `git status --short -- laravel/Modules/Media/app/Http/Livewire/` (dalla root del repo) risulta pulito — il working tree locale già coincide con HEAD per questi file, quindi **non è stato necessario né corretto creare qui un secondo commit di codice**: si aggiornano solo story e log per chiudere la documentazione lasciata indietro da quel commit.
 
@@ -156,4 +156,4 @@ Confermato "orfano puro" come sopra: non Cluster A (chrome Filament, zero hook),
 
 ### Story collegata
 
-`../stories/12.1.media-clip-not-widget.story.md` aggiornata con AC 4-6 e Dev Agent Record per questo follow-up; status portato a `done`.
+`../stories/0028-media-clip-not-widget.story.md` aggiornata con AC 4-6 e Dev Agent Record per questo follow-up; status portato a `done`.

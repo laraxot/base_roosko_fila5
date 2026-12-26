@@ -16,7 +16,9 @@ final class StubGetCommandsAction
     /**
      * @param  DataCollection<int, CommandData>  $commands
      */
-    public function __construct(private readonly DataCollection $commands) {}
+    public function __construct(private readonly DataCollection $commands)
+    {
+    }
 
     /**
      * @return DataCollection<int, CommandData>

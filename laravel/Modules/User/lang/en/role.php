@@ -112,7 +112,8 @@ return [
         'settings' => 'Settings',
         'reports' => 'Report',
     ],
-    // Display names of the role codes (spatie role `name`). The code stays the stored value.
+    'label' => 'Role',
+    'plural_label' => 'Roles',
     'labels' => [
         'super-admin' => 'Super admin',
         'restaurant__admin' => 'Owner',
@@ -129,6 +130,4 @@ return [
         'waiter' => 'Waiter',
         'respHACCP' => 'HACCP manager',
     ],
-    'label' => 'Role',
-    'plural_label' => 'Roles',
 ];

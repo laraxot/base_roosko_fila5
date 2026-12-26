@@ -31,26 +31,28 @@ return [
         'coordinates_updated' => 'Coordinate aggiornate con successo',
         'invalid_coordinates' => 'Coordinate non valide',
     ],
-    'label' => 'Lat Lng',
-    'plural_label' => 'Lat Lng (Plurale)',
+    'title' => 'Posizione del dispositivo',
+    'label' => 'Posizione del dispositivo',
+    'plural_label' => 'Posizioni del dispositivo',
     'widget' => [
         'locating' => [
             'label' => 'Recupero posizione...',
         ],
         'heading' => [
-            'title' => 'Lat-lng',
+            'title' => 'La tua posizione',
         ],
         'latitude' => [
-            'label' => 'lat',
+            'label' => 'Latitudine',
         ],
         'longitude' => [
-            'label' => 'lng',
+            'label' => 'Longitudine',
         ],
-        'error_code' => [
-            'label' => 'err_code',
-        ],
-        'error_message' => [
-            'label' => 'err_message',
+        'errors' => [
+            'insecure' => 'La posizione del dispositivo si può leggere solo da una connessione sicura (HTTPS). Apri il pannello con un indirizzo https:// per usare questa pagina.',
+            'unsupported' => 'Questo browser non permette di leggere la posizione del dispositivo.',
+            'denied' => 'Permesso negato: consenti l\'accesso alla posizione nelle impostazioni del browser e ricarica la pagina.',
+            'unavailable' => 'Posizione non disponibile: controlla che la localizzazione del dispositivo sia attiva.',
+            'timeout' => 'Il dispositivo non ha risposto in tempo. Ricarica la pagina per riprovare.',
         ],
     ],
 ];

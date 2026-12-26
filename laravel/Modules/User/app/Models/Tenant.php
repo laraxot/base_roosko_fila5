@@ -77,4 +77,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Collections\MediaCollection;
  *
  * @method static Builder<static>|Tenant whereTrialEndsAt($value)
  */
-class Tenant extends BaseTenant {}
+class Tenant extends BaseTenant
+{
+    // ...
+}

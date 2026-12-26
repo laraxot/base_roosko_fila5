@@ -20,7 +20,7 @@ use Spatie\QueueableAction\QueueableAction;
  * Google le tratta come contenuto da verificare. `description` e `sameAs` entrano solo se il tenant li ha (descrizione del
  * sito, profili ufficiali in `metatag`): sono i segnali con cui un motore lega il nome del sito a un'entità.
  *
- * @see Modules/Seo/docs/adr/search-engine-presence.md
+ * @see Modules/Seo/docs/adr/0002-search-engine-presence.md
  */
 final class BuildHeadSchemaAction
 {
@@ -31,8 +31,13 @@ final class BuildHeadSchemaAction
      * @param  string|null  $rootUrl  URL della radice del sito, senza lingua: è l'identità dell'entità (`#organization`, `#website`); se manca si usa `$homeUrl`
      * @param  string  $homeLabel  nome della prima briciola («Home»); se vuoto si usa il brand
      * @param  list<string>|null  $languages  lingue in cui il sito è scritto; se manca si usa `$locale`
+     * @param  array<string, mixed>  $business  dati dell'attività dal tenant (`metatag.business`): `type` (per esempio
+     *                                          `ProfessionalService`, sottotipo di LocalBusiness) e proprietà schema.org
+     *                                          (`telephone`, `email`, `address`, `areaServed`, `sameAs`, ...). Vuoto =
+     *                                          Organization con solo nome, URL e logo.
      * @param  string|null  $description  descrizione dell'organizzazione (home); vuota = proprietà assente
      * @param  list<string>  $sameAs  profili ufficiali (URL https), già filtrati; [] = proprietà assente
+     * @param  list<array{name: string, url: string}>  $trail  briciole intermedie fra la home e la pagina
      * @return list<SchemaObject|array<string, mixed>>
      */
     public function execute(
@@ -47,51 +52,110 @@ final class BuildHeadSchemaAction
         ?string $rootUrl = null,
         string $homeLabel = '',
         ?array $languages = null,
+        array $business = [],
         ?string $description = null,
         array $sameAs = [],
+        array $trail = [],
     ): array {
         $root = rtrim($rootUrl ?? $homeUrl, '/').'/';
 
         if ($isHome) {
             return [
-                $this->organization($brand, $root, $logoUrl, $description, $sameAs),
-                $this->webSite($brand, $root, [] !== ($languages ?? []) ? (array) $languages : [$locale]),
+                $this->organization($brand, $root, $logoUrl, $business, $description, $sameAs),
+                $this->webSite($brand, $root, [] !== ($languages ?? []) ? (array) $languages : [$locale], $description ?? ''),
             ];
         }
 
         return [
             $page === [] ? $page : $page + ['isPartOf' => ['@id' => $root.'#website']],
-            $this->breadcrumbs($homeLabel !== '' ? $homeLabel : $brand, $homeUrl, $pageTitle, $pageUrl),
+            $this->breadcrumbs($homeLabel !== '' ? $homeLabel : $brand, $homeUrl, $trail, $pageTitle, $pageUrl),
         ];
     }
 
     /**
+     * Con i dati dell'attività l'organizzazione diventa un'attività locale (indirizzo, telefono, zona servita): è
+     * il segnale che Google usa per le ricerche «servizio + città». Nome, URL, `@id` e logo restano quelli del sito.
+     * `description` e `sameAs` del sito entrano se l'attività non li dichiara già.
+     *
+     * @param  array<string, mixed>  $business
      * @param  list<string>  $sameAs
      */
-    private function organization(string $brand, string $root, ?string $logoUrl, ?string $description, array $sameAs): Organization
+    private function organization(string $brand, string $root, ?string $logoUrl, array $business = [], ?string $description = null, array $sameAs = []): Organization
     {
-        $organization = (new Organization)->name($brand)->url($root)->set('@id', $root.'#organization');
+        $business = $this->withoutEmptyValues($business);
+        $sameAs = array_filter($sameAs, static fn (string $url): bool => trim($url) !== '');
+        $type = $business['type'] ?? null;
+        $organization = (new Organization(is_string($type) && $type !== '' ? $type : null))
+            ->name($brand)->url($root)->set('@id', $root.'#organization');
+
         if ($logoUrl !== null) {
-            $organization = $organization->logo($logoUrl);
-        }
-        if ($description !== null && trim($description) !== '') {
-            $organization = $organization->set('description', trim($description));
+            $organization->set('logo', ['@type' => 'ImageObject', '@id' => $root.'#logo', 'url' => $logoUrl, 'contentUrl' => $logoUrl]);
+            $organization->set('image', $logoUrl);
         }
 
-        return $sameAs !== [] ? $organization->set('sameAs', array_values($sameAs)) : $organization;
+        foreach ($business as $property => $value) {
+            if (\in_array($property, ['type', 'name', 'url', '@id', '@type', 'logo'], true)) {
+                continue;
+            }
+            $organization = $organization->set($property, $value);
+        }
+
+        if ($description !== null && trim($description) !== '' && ! isset($business['description'])) {
+            $organization = $organization->set('description', trim($description));
+        }
+        if ($sameAs !== [] && ! isset($business['sameAs'])) {
+            $organization = $organization->set('sameAs', array_values($sameAs));
+        }
+
+        return $organization;
+    }
+
+    /**
+     * @template TKey of array-key
+     *
+     * @param  array<TKey, mixed>  $values
+     * @return array<TKey, mixed>
+     */
+    private function withoutEmptyValues(array $values): array
+    {
+        $result = [];
+        foreach ($values as $key => $value) {
+            if (is_array($value)) {
+                $filtered = $this->withoutEmptyValues($value);
+                $value = array_is_list($value) ? array_values($filtered) : $filtered;
+            }
+            if ($value !== null && $value !== [] && (! is_string($value) || trim($value) !== '')) {
+                $result[$key] = $value;
+            }
+        }
+
+        return $result;
     }
 
     /**
      * @param  list<string>  $languages
      */
-    private function webSite(string $brand, string $root, array $languages): SchemaObject
+    private function webSite(string $brand, string $root, array $languages, string $description): SchemaObject
     {
-        return (new WebSite)->name($brand)->url($root)->set('@id', $root.'#website')
-            ->set('inLanguage', count($languages) === 1 ? $languages[0] : $languages);
+        $webSite = (new WebSite)->name($brand)->url($root)->set('@id', $root.'#website')
+            ->set('inLanguage', count($languages) === 1 ? $languages[0] : $languages)
+            ->set('publisher', ['@id' => $root.'#organization']);
+
+        return trim($description) !== '' ? $webSite->set('description', trim($description)) : $webSite;
     }
 
-    private function breadcrumbs(string $homeLabel, string $homeUrl, string $pageTitle, string $pageUrl): Breadcrumbs
+    /**
+     * @param  list<array{name: string, url: string}>  $trail
+     */
+    private function breadcrumbs(string $homeLabel, string $homeUrl, array $trail, string $pageTitle, string $pageUrl): Breadcrumbs
     {
-        return (new Breadcrumbs)->item($homeLabel, $homeUrl)->item($pageTitle, $pageUrl);
+        $breadcrumbs = (new Breadcrumbs)->item($homeLabel, $homeUrl);
+        foreach ($trail as $step) {
+            if ($step['url'] !== $pageUrl && $step['url'] !== $homeUrl) {
+                $breadcrumbs->item($step['name'], $step['url']);
+            }
+        }
+
+        return $breadcrumbs->item($pageTitle, $pageUrl);
     }
 }

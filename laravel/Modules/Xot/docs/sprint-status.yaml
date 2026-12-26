@@ -2,13 +2,13 @@ stories:
   "Xot/gitattributes-gitignore-composer-no-lfs-20261116":
     status: review
     epic: "Git meta — no LFS, no collision markers"
-    story: "bmad/stories/gitattributes-gitignore-composer-no-lfs.story.md"
+    story: "stories/gitattributes-gitignore-composer-no-lfs.story.md"
     notes: "Prototipo deduplicato + sync 22 target; wiki no-git-lfs aggiornata; check-no-git-lfs.sh verde; gitignore/composer senza marker."
   "Xot/docs-100-fleet-merge-20261005":
     status: wip
     epic: "Docs-100 fleet merge: limite ricorsivo, merge+sintesi, niente solo-spostamenti"
-    story: "Epic docs/bmad/stories/docs-100-fleet-merge.story.md. 7 agenti
-      x 2 aree, lock/story-per-modulo/no-commit/docs-only. Swarm da lanciare."
+    story: "bmad/stories/docs-100-fleet-merge.story.md"
+    notes: "7 agenti x 2 aree, lock/story-per-modulo/no-commit/docs-only. Swarm da lanciare."
   "quality/phpstan-modules-level10-20261006":
     status: wip
     epic: "Quality — PHPStan Level 10 su tutti i moduli"
@@ -49,8 +49,38 @@ stories:
     epic: "Salute delle Blade"
     story: "../../User/docs/stories/blade-templates-that-do-not-compile.story.md"
     notes: "Corrette hero (User) e contact-column (Notify); le due partials di Cms sono copie troncate non richiamate, lasciate. Controllo: bashscripts/tools/blade-compile-check.php."
-\n  "Sixteen/blade-i18n-no-hardcoded-text-pass-2-20261030":
+  "Sixteen/blade-i18n-no-hardcoded-text-pass-2-20261030":
     status: review
     epic: "Salute delle Blade"
-    story: "../../../Themes/Sixteen/docs/stories/blade-i18n-no-hardcoded-text.story.md"
+    story: "stories/blade-i18n-no-hardcoded-text.story.md"
     notes: "Passata 2 testi fissi: scanner 2840 -> 2228 occorrenze (555 -> 506 file), chiavi mancanti 332 -> 274, Blade rotte 18 -> 2. Sezione 'Passata 2026-10-30' nelle story di Sixteen, TwentyOne, Two, Meetup, Zero (nuova), Geo, UI, User, Cms, Notify (nuova), Xot, Gdpr, Lang (nuova), Tenant (nuova) e altri moduli piccoli. Residui: pages_old* di Sixteen (545, codice morto), chiavi fixcity:: inesistenti, Notify/Employee it da rileggere."
+  "Xot/contract-suffix-guard-20261210":
+    status: review
+    epic: "Naming dei contratti: suffisso Contract, guardia statica su tutti i moduli e temi"
+    story: "stories/0222-contract-suffix-fuori-da-notify-e-guardia-statica.story.md"
+    notes: "Sixteen MenuFilterContract, Seo senza app/Interfaces, guardia NoInterfaceSuffixTest (statica, verificata in negativo), ADR 0046 MADR aggiornato (PSR: nessun suffisso imposto fuori da Psr), docs Notify corrette (54 file). Notify app/tests/adr e' della 0114, $view/$navigationIcon della 0193."
+  "Xot/phpstan-toolchain-docblock-20261210":
+    status: review
+    epic: "PHPStan Modules a zero a cache pulita: toolchain, vista dei widget, docblock di classe in un solo blocco"
+    story: "stories/0224-composer-update-w-e-toolchain-phpstan.story.md"
+    notes: "composer update -W (framework v13.46.0, 9 estensioni PHPStan): 14536 errori fantasma -> 11 veri -> 54 (secondo docblock su Activity/Snapshot) -> 0 a freddo. GetViewByClassAction prova anche il nome col suffisso Widget (10 widget con vista ignorata, 3 test), ADR 0054 + ClassDocblockIsSingleTest, Notify ADR 0005 in MADR inglese. Aperti, non di questa story: AdrsAreMadrFormatTest rosso su 4 ADR in HEAD, DocsCeilingTest su 9 aree (Xot 119: 49 ADR e 25 story attive protetti, serve decisione), 717 riferimenti docs rotti, 58 story non MADR."
+  "Xot/action-names-resolve-restore-20261211":
+    status: review
+    epic: "Naming delle Action: ADR 0016, le Resolve* tornate su dev e la guardia estesa a trait e concern"
+    story: "stories/0226-resolve-action-tornate-copia-non-spostamento.story.md"
+    notes: "Issue base_quaeris_fila5#320: 18 file spostati, 8 gemelli Resolve*/Get* tolti, 4 trait Resolves* rinominati, 201 file riscritti con una mappa; ADR Geo 0008 corretto, ADR Xot 0016 con ripristino. PHPStan 10 e php -l verdi su 107 file; Pest non eseguito (guardia replicata con find). Aperti: Resolve* dei worktree delle corsie, guardia in CI."
+  "Xot/laravel-13-47-0-conflict-mcamara-20261215":
+    status: review
+    epic: "Laravel 13.47.0 escluso con conflict: mcamara/laravel-localization 2.4.2 manda in errore fatale ogni artisan"
+    story: "stories/0269-laravel-13-47-0-in-conflict-per-mcamara-localization.story.md"
+    notes: "laravel/framework#62857 (13.47.0, 15/12) allarga il tipo di buildRouteCacheFile(); mcamara lo ridefinisce col tipo vecchio. conflict 13.47.0 in Modules/Xot/composer.json, dry-run v13.47.0 => v13.46.0, lock invariato; guardia InstalledVendorSatisfiesXotConstraintsTest estesa a conflict (logica verificata sul solo autoload), Pint ok. Dopo composer go: vendor 13.46.0, package:discover ok, Pest guardia 65 passed, PHPStan 0. composer go poi si ferma su filament:upgrade per Artisan::all() in QuaerisServiceProvider (altra story). Togliere il conflict quando esce laravel/framework#62967."
+  "Xot/mode-change-mai-versionati-20261215":
+    status: review
+    epic: "Mode change mai versionati: core.fileMode=false in locale in ogni repo, job mode-change in CI, niente hook"
+    story: "stories/0360-mode-change-mai-versionati.story.md"
+    notes: "ADR Xot 0057. Il config locale batte il globale: 3 repo su 281 sotto _bases erano a filemode=true (base_passaparola_fila5, jarvis, tataele/plugins/kling-chatgpt-plugin), ora 281 su 281 false. base_passaparola_fila5 aveva 3 commit con 14417+3693+870 mode change, Modules/Job 2 commit. Job mode-change in guard.yml provato su repo sintetico, NON eseguito su GitHub (CI ferma per fatturazione). Pubblicato su dev senza PR (issue base_quaeris_fila5#333); story rinumerata 0240->0360 perche' 0240 era gia' del peer. Conseguenza: i file nuovi entrano 100644, deploy.sh +x ora rifiutato dal job. Aperto: GIT_CONFIG_COUNT nell'ambiente se filemode=true ricompare (tocca i dotfile)."
+  "Xot/ai-semantic-code-quality-20261222":
+    status: review
+    epic: "Semantica AI e qualita' del codice: densita' semantica nel Second Brain e enforcement meccanico"
+    story: "stories/6033-semantica-ai-e-qualita-del-codice.story.md"
+    notes: "Ricerca 2026 (arXiv 2604.07502, Semantic Coding Theory, agent-ready, guidance/enforcement/assurance) sintetizzata in bashscripts/ai/wiki/concepts/ai-semantic-code-quality.md. Guardia AiSemanticGuardsTest: strict_types=1 su 4562 file di produzione (INV-1) e nessun nuovo nome generico in app/Actions con debito dichiarato di 2 (INV-2). PHPStan Modules level max 0 errori a cache fredda, Pint e Pest guardia verdi."

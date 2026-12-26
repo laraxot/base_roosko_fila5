@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Contracts;
 
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 use Spatie\ModelStatus\Status;
@@ -24,7 +24,7 @@ use Spatie\ModelStatus\Status;
  * @property string $tennant_name
  * @property UserContract|null $user
  * @property string $status
- * @property Collection<int, Status> $statuses
+ * @property EloquentCollection<int, Status> $statuses
  * @property int|null $statuses_count
  * @property int|null $pos
  *

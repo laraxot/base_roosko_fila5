@@ -13,6 +13,9 @@ use Illuminate\Support\Collection;
 use Modules\Xot\Datas\TrendData;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Costruisce una serie temporale aggregata da una query con `Flowframe\Trend`.
+ */
 class BuildTrendCollectionAction
 {
     use QueueableAction;

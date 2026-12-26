@@ -31,5 +31,7 @@ final class LogViewerStateData extends Data
         public readonly ?LogTailData $tail,
         public readonly ?int $modifiedAt,
         public readonly ?string $error,
-    ) {}
+        public readonly bool $piiMasked = true,
+    ) {
+    }
 }

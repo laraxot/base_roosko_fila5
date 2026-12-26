@@ -9,6 +9,11 @@ namespace Modules\User\Actions\Socialite;
 
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * @see docs/contracts/socialite-provider.md
+ *
+ * @contract docs/contracts/socialite-provider.md
+ */
 class GetProviderButtonsAction
 {
     use QueueableAction;

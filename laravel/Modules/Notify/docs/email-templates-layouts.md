@@ -3,6 +3,7 @@ title: "email templates layouts"
 type: note
 tags: [documentation]
 created: 2026-09-26
+updated: 2026-11-23
 updated: 2026-09-26
 qmd: "email templates layouts"
 issues: []
@@ -112,7 +113,7 @@ MailTemplate::create([
 ## Collegamenti Bidirezionali
 
 ### Documentazione Correlata
-- **Tema One**: `/Themes/One/docs/email_templates.md`
+- **Tema One**: `/Themes/One/docs/email-templates-2.md`
 - **Modulo Notify**: Questo documento
 - **SpatieEmail**: `docs/spatie-email/`
 - **Mail Templates**: `docs/mail-templates/`

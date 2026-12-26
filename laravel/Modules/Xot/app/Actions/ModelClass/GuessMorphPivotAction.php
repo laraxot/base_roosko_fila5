@@ -10,6 +10,9 @@ use Illuminate\Database\Eloquent\Relations\Pivot;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
+/**
+ * Individua e istanzia la classe pivot morph per una relazione, con nome `{Related}Morph`.
+ */
 class GuessMorphPivotAction
 {
     use QueueableAction;

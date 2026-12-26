@@ -40,7 +40,15 @@ test('without credentials the entry point never reaches Google and returns to th
 
 test('in debug the error says what is missing, where to create the keys and where to set them, in every language', function (): void {
     $messages = [];
-    foreach (['it', 'en', 'de', 'es'] as $lang) {
+    // Solo le lingue offerte dal progetto (PTVX: it/en/es): una lingua assente ricade su un'altra e duplica il messaggio.
+    $supported = config('laravellocalization.supportedLocales');
+    $languages = array_values(array_filter(
+        ['it', 'en', 'de', 'es'],
+        static fn (string $lang): bool => is_array($supported) && array_key_exists($lang, $supported)
+    ));
+    expect(count($languages))->toBeGreaterThanOrEqual(2);
+
+    foreach ($languages as $lang) {
         get('/'.$lang.'/auth/login/google');
         $messages[$lang] = NotConfiguredErrorProbe::message();
 
@@ -55,7 +63,7 @@ test('in debug the error says what is missing, where to create the keys and wher
             ->toContain('config:clear');
     }
 
-    expect(array_unique($messages))->toHaveCount(4);
+    expect(array_unique($messages))->toHaveCount(count($languages));
 });
 
 test('without debug the error is friendly and leaks no infrastructure detail', function (string $lang): void {

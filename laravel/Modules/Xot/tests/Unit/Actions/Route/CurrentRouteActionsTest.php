@@ -8,6 +8,7 @@ use Modules\Xot\Actions\Route\GetCurrentRouteControllerNameAction;
 use Modules\Xot\Actions\Route\GetCurrentRouteHandlerAction;
 use Modules\Xot\Actions\Route\GetCurrentRouteModuleNameAction;
 use Modules\Xot\Actions\Route\GetCurrentRouteViewAction;
+use Modules\Xot\Tests\Support\CurrentRouteFixture;
 use Modules\Xot\Tests\TestCase;
 
 uses(TestCase::class);
@@ -31,7 +32,7 @@ function xotRouteWithHandler(string $uri, string $handler): void
 it('derives module, controller, action and view from the current controller route', function (): void {
     xotRouteWithHandler('/xot-route-actions/profile', 'Modules\Foo\Http\Controllers\ProfileController@editProfile');
 
-    $this->get('/xot-route-actions/profile')->assertOk();
+    CurrentRouteFixture::bind('/xot-route-actions/profile');
 
     expect(app(GetCurrentRouteHandlerAction::class)->execute())
         ->toBe('Modules\Foo\Http\Controllers\ProfileController@editProfile')
@@ -39,12 +40,12 @@ it('derives module, controller, action and view from the current controller rout
         ->and(app(GetCurrentRouteControllerNameAction::class)->execute())->toBe('Profile')
         ->and(app(GetCurrentRouteActionNameAction::class)->execute())->toBe('edit_profile')
         ->and(app(GetCurrentRouteViewAction::class)->execute())->toBe('profile');
-});
+})->group('ROUTE-CUR-ACT-INV-1', 'ROUTE-CUR-CTRL-INV-1', 'ROUTE-CUR-HDL-INV-1', 'ROUTE-CUR-MOD-INV-1');
 
 it('drops the Module and Item namespaces from the view name', function (): void {
     xotRouteWithHandler('/xot-route-actions/posts', 'Modules\Foo\Http\Controllers\Module\Item\PostsController@index');
 
-    $this->get('/xot-route-actions/posts')->assertOk();
+    CurrentRouteFixture::bind('/xot-route-actions/posts');
 
     expect(app(GetCurrentRouteControllerNameAction::class)->execute())->toBe('Module\Item\Posts')
         ->and(app(GetCurrentRouteViewAction::class)->execute())->toBe('posts');
@@ -56,7 +57,7 @@ it('replaces the containers part of the view with the container route parameters
         'Modules\Foo\Http\Controllers\ContainersController@index',
     );
 
-    $this->get('/xot-route-actions/c/posts/12/comments')->assertOk();
+    CurrentRouteFixture::bind('/xot-route-actions/c/posts/12/comments');
 
     expect(app(GetCurrentRouteViewAction::class)->execute())->toBe('posts.comments');
 });
@@ -64,7 +65,7 @@ it('replaces the containers part of the view with the container route parameters
 it('refuses a closure route because it has no controller action to read', function (): void {
     Route::get('/xot-route-actions/closure', static fn (): string => 'ok');
 
-    $this->get('/xot-route-actions/closure')->assertOk();
+    CurrentRouteFixture::bind('/xot-route-actions/closure');
 
     foreach ([
         GetCurrentRouteHandlerAction::class,

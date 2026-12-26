@@ -7,16 +7,19 @@ namespace Modules\Xot\Providers;
 use Composer\Autoload\ClassLoader;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\Exports\Jobs\CreateXlsxFile;
+use Filament\Actions\Imports\Importer;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Field;
 use Filament\Forms\Components\TimePicker;
 use Filament\Infolists\Components\Entry;
+use Filament\Schemas\Schema;
 use Filament\Support\Components\Component;
 use Filament\Support\Facades\FilamentColor;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\BaseFilter;
+use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Events\MigrationsEnded;
 use Illuminate\Support\Carbon;
@@ -26,22 +29,28 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
+use Maatwebsite\Excel\Writer;
 use Modules\Xot\Actions\Composer\RegisterRuntimePsr4NamespacesAction;
 use Modules\Xot\Actions\Factory\GetFactoryAction;
+use Modules\Xot\Actions\Health\GetHealthChecksAction;
 use Modules\Xot\Actions\PaDesignColorsAction;
 use Modules\Xot\Console\Commands\BuildTestSqliteCommand;
 use Modules\Xot\Console\Commands\CheckAccessorTwinsCommand;
+use Modules\Xot\Console\Commands\DatabaseBackUpCommand;
+use Modules\Xot\Console\Commands\DatabaseRestoreCommand;
+use Modules\Xot\Console\Commands\FixFilesystemPermissions;
 use Modules\Xot\Console\Commands\GenerateFilamentResources;
 use Modules\Xot\Console\Commands\ModuleLinkCommand;
 use Modules\Xot\Console\Commands\SymlinkPublishCommand;
 use Modules\Xot\Console\Commands\ThemeLinkCommand;
 use Modules\Xot\Datas\XotData;
+use Modules\Xot\Exports\FormulaSafeValueBinder;
+use Modules\Xot\Exports\FormulaSafeWriter;
 use Modules\Xot\Exports\Jobs\XotCreateXlsxFile;
 use Modules\Xot\Filament\Traits\HasXotTable;
 use Modules\Xot\View\Composers\XotComposer;
+use Spatie\Health\Facades\Health;
 use Webmozart\Assert\Assert;
-
-use function Safe\realpath;
 
 /**
  * Class XotServiceProvider.
@@ -67,8 +76,34 @@ class XotServiceProvider extends XotBaseServiceProvider
         $this->registerFilamentMacros();
         $this->registerPaFilamentColors();
         $this->registerBulkDeleteAuthorization();
+        $this->registerSpreadsheetSafety();
         $this->registerXotLivewireComponents();
         $this->registerProviders();
+        $this->registerHealthChecks();
+    }
+
+    /**
+     * Gli export portano testo scritto da chi risponde o importa: nessuna cella deve diventare una formula.
+     * Un punto solo per Laravel Excel (XLSX e CSV) e per il CSV delle righe scartate dagli import di Filament.
+     */
+    private function registerSpreadsheetSafety(): void
+    {
+        config(['excel.value_binder.default' => FormulaSafeValueBinder::class]);
+        $this->app->bind(Writer::class, FormulaSafeWriter::class);
+        Importer::preventFormulaInjection();
+    }
+
+    /**
+     * I controlli di salute registrati all'avvio, non solo dalla pagina: cosi' `health:check`
+     * schedulato li trova (REQ-29, module_quaeris_fila5#167).
+     */
+    private function registerHealthChecks(): void
+    {
+        if (! class_exists(Health::class)) {
+            return;
+        }
+
+        Health::checks(app(GetHealthChecksAction::class)->execute());
     }
 
     #[\Override]
@@ -107,7 +142,7 @@ class XotServiceProvider extends XotBaseServiceProvider
     {
         Factory::guessFactoryNamesUsing(static function (string $modelName): string {
             if (str_starts_with($modelName, 'Modules\\')) {
-                $factoryClass = (new GetFactoryAction())->getFactoryClass($modelName);
+                $factoryClass = (new GetFactoryAction)->getFactoryClass($modelName);
             } else {
                 $modelsNamespace = app()->getNamespace().'Models\\';
                 $relativeName = Str::startsWith($modelName, $modelsNamespace)
@@ -141,7 +176,7 @@ class XotServiceProvider extends XotBaseServiceProvider
             return;
         }
 
-        (new RegisterRuntimePsr4NamespacesAction())->execute($loader);
+        (new RegisterRuntimePsr4NamespacesAction)->execute($loader);
     }
 
     /**
@@ -172,10 +207,16 @@ class XotServiceProvider extends XotBaseServiceProvider
 
         DateTimePicker::configureUsing(fn (DateTimePicker $component) => $component->timezone($timezone));
         DatePicker::configureUsing(
-            fn (DatePicker $component) => $component->timezone($timezone)->displayFormat($date_format),
+            // native(false): il campo nativo del browser ignora displayFormat e mostra il formato della lingua del
+            // browser (mm/dd/yyyy con un browser inglese), anche in una pagina italiana (#114).
+            fn (DatePicker $component) => $component->timezone($timezone)->displayFormat($date_format)->native(false),
         );
         TimePicker::configureUsing(fn (TimePicker $component) => $component->timezone($timezone));
         TextColumn::configureUsing(fn (TextColumn $column) => $column->timezone($timezone));
+        // Colonne e voci con ->date()/->dateTime() senza formato: stesso formato dei campi data, non
+        // quello di Filament (`M j, Y`), che in italiano dava «dic 19, 2026» (#114).
+        Table::configureUsing(fn (Table $table) => $table->defaultDateDisplayFormat($date_format)->defaultDateTimeDisplayFormat($date_format.' H:i'));
+        Schema::configureUsing(fn (Schema $schema) => $schema->defaultDateDisplayFormat($date_format)->defaultDateTimeDisplayFormat($date_format.' H:i'));
     }
 
     /**
@@ -242,8 +283,8 @@ class XotServiceProvider extends XotBaseServiceProvider
     #[\Override]
     public function registerConfig(): void
     {
-        // $config_file = realpath(__DIR__.'/../config/metatag.php');
-        // $this->mergeConfigFrom($config_file, 'metatag');
+        // Prima era vuoto: config('xot') restava null, e con lui config('xot.name') e config('xot.testing.sqlite_file').
+        $this->mergeConfigFrom(__DIR__.'/../../config/config.php', 'xot');
     }
 
     public function loadHelpersFrom(string $path): void
@@ -273,9 +314,13 @@ class XotServiceProvider extends XotBaseServiceProvider
                 GenerateFilamentResources::class,
                 CheckAccessorTwinsCommand::class,
                 BuildTestSqliteCommand::class,
+                DatabaseBackUpCommand::class,
+                DatabaseRestoreCommand::class,
                 ThemeLinkCommand::class,
                 ModuleLinkCommand::class,
                 SymlinkPublishCommand::class,
+                // Erano in laravel/app/Console (fuori dai moduli): stessi comandi, ora nel modulo
+                FixFilesystemPermissions::class,
                 // \Modules\Xot\Console\Commands\OptimizeFilamentMemoryCommand::class,
             ]);
         }

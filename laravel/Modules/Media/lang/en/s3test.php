@@ -107,6 +107,8 @@ return [
         'group' => 'Missing Group',
         'icon' => 'heroicon-o-puzzle-piece',
         'sort' => 100,
+        'name' => 'S3 test',
+        'plural' => 'S3 test',
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',

@@ -5,7 +5,6 @@
 # - docs/wiki/rules/root-cleanup-policy.md
 # - docs/wiki/rules/module-theme-root-cleanup.md
 
-
 # -----------------------------------------------------------------------------
 # Forbidden root directories / AI tooling
 /bashscripts/
@@ -27,7 +26,9 @@
 tests/.claude-audit/
 tests/AuditCoverage/
 
-
+/.ai*
+tests/.claude-audit/
+tests/AuditCoverage/
 # Documentation cleanup
 docs/archive/
 docs/archived/
@@ -46,12 +47,13 @@ docs/**/bashscripts/
 docs/cache/
 docs/phpstan/
 
+docs/cache/
+docs/phpstan/
 # Numbered markdown duplicates
 docs/**/*-[0-9].md
 docs/**/*-[0-9][0-9].md
 docs/**/*_[0-9].md
 docs/**/*_[0-9][0-9].md
-
 
 # Dependencies
 /vendor/
@@ -62,13 +64,14 @@ composer.lock
 package-lock.json
 yarn.lock
 
-
+composer.lock
+package-lock.json
+yarn.lock
 # Python / virtual environments
 .venv/
 venv/
 __pycache__/
 *.py[cod]
-
 
 # Build / compiled artifacts
 /build/
@@ -80,14 +83,19 @@ public/css/compiled/
 public/js/compiled/
 public/mix-manifest.json
 
-
+# Build / compiled artifacts
+/build/
+/dist/
+cache/
+public/css/compiled/
+public/js/compiled/
+public/mix-manifest.json
 # Laravel runtime
 /storage/*.key
 /public/storage
 /public/hot
 /public_html/storage
 /public_html/hot
-
 
 # Environment / local configuration
 .env
@@ -100,7 +108,10 @@ config/development.php
 Homestead.yaml
 Homestead.json
 
-
+config/local.php
+config/development.php
+Homestead.yaml
+Homestead.json
 # IDE / editor
 /.idea/
 /.vscode/
@@ -111,11 +122,15 @@ Homestead.json
 .phpintel
 .phpstorm.meta.php
 
-
 # Cache / temporary files
 .php-cs-fixer.cache
 .phpunit.result.cache
 
+.phpintel
+.phpstorm.meta.php
+# Cache / temporary files
+.php-cs-fixer.cache
+.phpunit.result.cache
 *.cache
 *.lock
 *.tmp
@@ -127,7 +142,6 @@ Homestead.json
 
 v8-compile-cache-*
 
-
 # Logs
 *.log
 error_log
@@ -135,7 +149,6 @@ error_log
 npm-debug.log*
 yarn-error.log*
 lerna-debug.log*
-
 
 # Git / merge / rebase leftovers
 .git-rewrite/
@@ -146,12 +159,24 @@ lerna-debug.log*
 *.orig
 *.rej
 
+v8-compile-cache-*
+# Logs
+*.log
+error_log
+npm-debug.log*
+yarn-error.log*
+lerna-debug.log*
+# Git / merge / rebase leftovers
+.git-rewrite/
+.git-blame-ignore-revs
+.merge_file_*
+*.orig
+*.rej
 *~HEAD
 *~BASE
 *~LOCAL
 *~REMOTE
 *~head
-
 
 # Backup / old files
 *.old
@@ -166,7 +191,8 @@ lerna-debug.log*
 *.bak
 *.new
 
-
+*.bak
+*.new
 # Legacy directories
 resources/views/Components_old/
 resources/lang/
@@ -176,7 +202,6 @@ database_old/
 database/Migrations_old/
 database/Seeders_old/
 database/Factories_old/
-
 
 # UI module specific
 *.fila2
@@ -190,7 +215,14 @@ design_notes.txt
 /laravel/
 /public_html/
 
-
+# UI module specific
+*.fila2
+*.psd
+*.fig
+*.sketch
+design_notes.txt
+/laravel/
+/public_html/
 # System files
 .DS_Store
 .DS_Store?
@@ -205,7 +237,10 @@ ehthumbs.db
 
 agentdb.rvf
 
-
+Thumbs.db
+ehthumbs.db
+*:Zone.Identifier
+agentdb.rvf
 # Root quality tools
 phpstan*
 phpmd*
@@ -218,6 +253,7 @@ docs/_archive
 
 phpinsights.php
 
+phpinsights.php
 # Laraxot — forbidden at module/theme root (rector.php, phpinsights.php, .cursor, .windsurf, .vscode)
 /rector.php
 /phpinsights.php
@@ -250,12 +286,18 @@ resources/lang
 # docs/chat — coordination notes replaced by BMAD stories in docs/bmad/
 docs/chat
 
+# docs/chat — coordination notes replaced by BMAD stories in docs/bmad/
+docs/chat
 # Laraxot — app/Application forbidden (belongs to laravel/app/, not module app/)
 app/Application
 /.docs-archive/
 # Artefatti audit vietati (rule: tests-auditcoverage-forbidden)
 audit-coverage/
 
+# screenshot di comparazione visiva (artefatti locali)
+docs/project/visual-comparison/
+docs/visual-comparison/
+# Regole portate dal remoto laraxot/dev (sync del 24/11), unite alla base senza perdere nulla
 # Tooling locale e config agenti (module-theme-root-hygiene)
 .agents/
 .codex/
@@ -264,3 +306,59 @@ audit-coverage/
 .qwen/
 .php-cs-fixer.php
 .php-cs-fixer.dist.php
+tests/coverage-*.*
+docs/screenshots/
+
+# screenshot di comparazione visiva (artefatti locali)
+docs/project/visual-comparison/
+docs/visual-comparison/
+
+# fila5-guard: mai nel repo di un modulo/tema
+/tests/coverage/
+/tests/coverage.xml/
+/tests/*coverage*.xml
+docs/archivio/
+docs/**/archivio/
+
+# Niente cartelle di backup/archivio in docs: lo storico e' git (ADR Xot 0041)
+docs/**/_archive/
+docs/**/*backup*/
+docs/**/wiki-archive/
+docs/**/historical/
+
+# No docs archive folders — restore via Git only (Xot ADR 0041)
+docs/archivio/
+docs/**/archivio/
+docs/archive/
+docs/**/archive/
+docs/_archive/
+docs/**/_archive/
+docs/archived/
+docs/**/archived/
+docs/historical/
+docs/**/historical/
+# No docs archive folders — restore via Git only (Xot ADR 0041)
+docs/_archive/
+docs/historical/
+docs/backup/
+docs/**/backup/
+docs/backups/
+docs/**/backups/
+.docs-archive/
+# Indice vettoriale locale (non versionare)
+ruvector.db
+# Dipendenze: mai nel repo di un modulo/tema, a qualsiasi profondita' (ADR Xot 0044)
+node_modules/
+vendor/
+
+# Lock delle dipendenze e degli agenti: li tiene la app root, mai il pacchetto (ADR Xot 0057)
+pnpm-lock.yaml
+bun.lockb
+
+# Grafo di graphify: output generato e rigenerabile (graphify update .), mai versionato (ADR Xot 0058)
+docs/graphify/
+
+# screenshots demo: canon in resources/img/screenshots (slim .git <=10MiB)
+/public/img/screenshots/
+
+docs/graphify/graphify-out/

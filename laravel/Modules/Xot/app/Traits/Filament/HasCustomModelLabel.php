@@ -7,9 +7,9 @@ namespace Modules\Xot\Traits\Filament;
 use Illuminate\Support\Str;
 
 /**
- * @phpstan-ignore trait.unused
+ * @phpstan-ignore trait.unused (API del modulo Xot: label personalizzate per risorse Filament. Nessun consumer in questo repo, riusato in altri progetti Laraxot. Si rimuove solo se il trait viene ritirato.)
  */
-trait HasCustomModelLabel // @phpstan-ignore trait.unused
+trait HasCustomModelLabel
 {
     /**
      * Get the plural label of the resource.

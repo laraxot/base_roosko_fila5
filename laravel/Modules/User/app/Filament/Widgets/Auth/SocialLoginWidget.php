@@ -18,8 +18,6 @@ class SocialLoginWidget extends XotBaseSchemaWidget
 {
     protected static bool $isDiscovered = false;
 
-    protected string $view = 'user::filament.widgets.auth.social-login';
-
     public string $redirectRoute = 'oauth.redirect';
 
     /**

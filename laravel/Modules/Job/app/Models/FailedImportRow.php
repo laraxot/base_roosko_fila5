@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace Modules\Job\Models;
 
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 use Modules\Job\Database\Factories\FailedImportRowFactory;
 use Modules\Xot\Contracts\ProfileContract;
@@ -17,6 +18,7 @@ use Override;
  * @property string $id
  * @property array<array-key, mixed> $data
  * @property int $import_id
+ * @property-read Import|null $import
  * @property string|null $validation_error
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
@@ -50,6 +52,12 @@ class FailedImportRow extends BaseModel
         'import_id',
         'validation_error',
     ];
+
+    /** @return BelongsTo<Import, $this> */
+    public function import(): BelongsTo
+    {
+        return $this->belongsTo(Import::class);
+    }
 
     #[Override]
     protected function casts(): array

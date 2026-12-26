@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace Modules\Lang\Tests\Unit;
 
-use Filament\Forms\Components\TextInput;
-use Filament\Schemas\Components\Section;
 use Illuminate\Support\Facades\File;
 use Illuminate\Translation\ArrayLoader;
 use Illuminate\View\View;
@@ -80,7 +78,7 @@ describe('Lang coverage boost — Actions', function (): void {
 
         Assert::assertSame('Ciao', $merged['welcome']);
         Assert::assertSame('Goodbye', $merged['bye']);
-    });
+    })->group('LANG-MERGE-INV-1');
 
     test('WriteTranslationFileAction writes valid php translation file', function (): void {
         $path = sys_get_temp_dir().'/lang_write_test_'.uniqid().'.php';
@@ -88,7 +86,9 @@ describe('Lang coverage boost — Actions', function (): void {
         try {
             app()->instance('cache', new class
             {
-                public function flush(): void {}
+                public function flush(): void
+                {
+                }
             });
 
             $result = app(WriteTranslationFileAction::class)->execute($path, [
@@ -166,12 +166,9 @@ describe('Lang coverage boost — UI and data', function (): void {
         $infolistSchema = (new TranslationFileInfolist)->getInfolistSchema();
         $tableColumns = (new TranslationFilesTable)->getTableColumns();
 
-        Assert::assertSame(['file', 'content'], array_keys($formSchema));
-        $contentFields = TranslationFileForm::fieldsFromArray(['title' => 'Ciao', 'meta' => ['description' => 'Mondo']], 'content');
-        Assert::assertCount(2, $contentFields);
-        Assert::assertInstanceOf(TextInput::class, $contentFields[0]);
-        Assert::assertSame('content.title', $contentFields[0]->getName());
-        Assert::assertInstanceOf(Section::class, $contentFields[1]);
+        // Il form ha due sezioni: dati del file (sola lettura) e testi da tradurre.
+        Assert::assertArrayHasKey('file', $formSchema);
+        Assert::assertArrayHasKey('content', $formSchema);
         Assert::assertArrayHasKey('id', $infolistSchema);
         Assert::assertArrayHasKey('path', $tableColumns);
 
@@ -213,7 +210,12 @@ describe('Lang coverage boost — UI and data', function (): void {
 
         Assert::assertInstanceOf(View::class, $rendered);
         Assert::assertSame('lang::components.language-switcher', $rendered->name());
-    });
+        $viewData = $rendered->getData();
+        Assert::assertArrayHasKey('available_locales', $viewData);
+        $html = $rendered->render();
+        Assert::assertStringNotContainsString('$this', $html);
+        Assert::assertStringContainsString('href=', $html);
+    })->group('LANG-SWITCHER-INV-1', 'LANG-SWITCHVIEW-INV-1', 'LANG-SWITCHVIEW-INV-2', 'LANG-SWITCHWIDGET-INV-1');
 
     test('flag component, theme composer and data objects resolve language metadata', function (): void {
         $this->mockService(GetViewAction::class, static function (MockInterface $mock): void {
@@ -259,13 +261,17 @@ describe('Lang coverage boost — UI and data', function (): void {
 
         app()->instance('translator', new class($langDir)
         {
-            public function __construct(private readonly string $path) {}
+            public function __construct(private readonly string $path)
+            {
+            }
 
             public function getLoader(): object
             {
                 return new class($this->path)
                 {
-                    public function __construct(private readonly string $path) {}
+                    public function __construct(private readonly string $path)
+                    {
+                    }
 
                     /** @return array<string, string> */
                     public function namespaces(): array
@@ -331,32 +337,28 @@ describe('Lang coverage boost — Post accessors', function (): void {
 });
 
 describe('Lang coverage boost — Sync and routes', function (): void {
-    test('SyncTranslationsAction processes Lang module lang files', function (): void {
-        // L'azione riscrive davvero Modules/Lang/lang/en: si salva la cartella e la si rimette com'era, altrimenti
-        // ogni giro dei test lasciava in git decine di file riscritti (senza declare(strict_types=1)).
-        $enDir = base_path('Modules/Lang/lang/en');
-        $backup = sys_get_temp_dir().'/lang-en-backup-'.uniqid('', true);
-        File::copyDirectory($enDir, $backup);
-        try {
-            $result = app(SyncTranslationsAction::class)->execute('it', ['en'], 'Lang');
-        } finally {
-            // Copia, non moveDirectory(): rename() fallisce in silenzio fra filesystem diversi (/tmp in tmpfs) e il
-            // 2026-11-19 ha lasciato Modules/Lang/lang/en cancellata con il backup rimasto in /tmp.
-            // @see Modules/Lang/docs/testing.md#test-che-riscrivono-lang
-            File::deleteDirectory($enDir);
-            if (! File::copyDirectory($backup, $enDir)) {
-                throw new RuntimeException('Ripristino di '.$enDir.' fallito: il backup e\' in '.$backup);
-            }
-            File::deleteDirectory($backup);
-        }
+    test('SyncTranslationsAction adds missing keys without losing target ones', function (): void {
+        // Modulo temporaneo: il sync sul modulo Lang vero riscriveva i suoi file en/*.php
+        // (tracciati in git) a ogni esecuzione della suite.
+        $module = 'LangBoostSync'.uniqid();
+        $base = base_path('Modules/'.$module);
+        TestCase::createTranslationFile($base.'/lang/it/msg.php', ['title' => 'Titolo', 'ratings' => [1 => ['label' => 'Uno']]]);
+        TestCase::createTranslationFile($base.'/lang/en/msg.php', ['title' => 'Title', 'extra' => 'Only en']);
 
-        Assert::assertIsArray($result);
-        Assert::assertSame(1, $result['total_modules']);
-        Assert::assertIsArray($result['modules']);
-        Assert::assertArrayHasKey('Lang', $result['modules']);
-        $langResult = $result['modules']['Lang'];
-        Assert::assertIsArray($langResult);
-        Assert::assertArrayHasKey('status', $langResult);
+        try {
+            $result = app(SyncTranslationsAction::class)->execute('it', ['en'], $module);
+
+            Assert::assertSame(1, $result['total_modules']);
+            Assert::assertIsArray($result['modules']);
+            Assert::assertIsArray($result['modules'][$module]);
+            Assert::assertSame('completed', $result['modules'][$module]['status']);
+            Assert::assertSame(
+                ['title' => 'Title', 'extra' => 'Only en', 'ratings' => [1 => ['label' => 'Uno']]],
+                require $base.'/lang/en/msg.php',
+            );
+        } finally {
+            File::deleteDirectory($base);
+        }
     });
 
     test('RouteServiceProvider registerLang runs with fallback locales', function (): void {

@@ -17,6 +17,7 @@ return [
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
+            'label' => 'File',
         ],
         'file_hint' => [
             'label' => 'Upload an attachment',

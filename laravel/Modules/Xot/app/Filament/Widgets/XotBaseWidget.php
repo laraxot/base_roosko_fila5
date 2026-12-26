@@ -54,11 +54,17 @@ abstract class XotBaseWidget extends FilamentWidget implements HasActions, HasFo
 
     /**
      * Vista predefinita per widget che estendono XotBaseWidget.
-     * Deve essere sovrascritta nelle classi figlie.
+     * Le classi figlie non la dichiarano: la base la risolve per convenzione.
      *
      * Non tipizzare come `view-string`: i namespace modulo (`job::`, `ui::`, …)
      * non sono verificabili staticamente da Larastan; `resolveView()` valida
      * a runtime con `view()->exists()`.
+     *
+     * La BASE la dichiara: `Filament\Widgets\Widget::$view` e' tipizzata e non inizializzata, senza un valore qui ogni
+     * widget senza vista propria va in errore («must not be accessed before initialization») e il pannello da' 500.
+     * Le sottoclassi invece NON la dichiarano: `resolveView()` la ricava dalla classe (ADR Xot 0050).
+     *
+     * @see \Filament\Widgets\Widget::$view
      */
     protected string $view = 'xot::filament.widgets.base';
 
@@ -239,7 +245,8 @@ abstract class XotBaseWidget extends FilamentWidget implements HasActions, HasFo
         }
 
         try {
-            $view = app(GetViewByClassAction::class)->execute(static::class);
+            // Nome ricavato dalla classe, poi dai genitori `Modules\*` che non sono XotBase*: `RowWidget` serve i suoi widget.
+            $view = app(GetViewByClassAction::class)->executeInHierarchy(static::class);
             if (view()->exists($view)) {
                 $this->view = $view;
             }

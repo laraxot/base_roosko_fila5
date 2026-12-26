@@ -7,7 +7,7 @@ namespace Modules\Geo\Actions\Map;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
- * Statistiche mappa interattiva (stub).
+ * Statistiche dei marker visibili sulla mappa.
  *
  * Sostituisce MapService::getMapStats().
  */
@@ -17,10 +17,19 @@ final class GetMapStatsAction
 
     /**
      * @param  array<string, mixed>  $filters
-     * @return array<string, mixed>
+     * @return array{total: int, categories: int}
      */
     public function execute(array $filters = []): array
     {
-        return [];
+        $markers = app(GetMapMarkersAction::class)->execute($filters);
+        $categories = [];
+        foreach ($markers as $marker) {
+            $category = $marker['category'] ?? null;
+            if (is_string($category) && $category !== '') {
+                $categories[$category] = true;
+            }
+        }
+
+        return ['total' => count($markers), 'categories' => count($categories)];
     }
 }

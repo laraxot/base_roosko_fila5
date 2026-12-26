@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\User\Models;
 
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Notifications\DatabaseNotificationCollection;
 use Illuminate\Support\Carbon;
 use Modules\Media\Models\Media;
@@ -35,30 +35,30 @@ use Spatie\MediaLibrary\MediaCollections\Models\Collections\MediaCollection;
  * @property string|null $updated_by
  * @property string|null $created_by
  * @property string|null $deleted_by
- * @property Collection<int, AuthenticationLog> $authentications
+ * @property EloquentCollection<int, AuthenticationLog> $authentications
  * @property int|null $authentications_count
- * @property Collection<int, OauthClient> $clients
+ * @property EloquentCollection<int, OauthClient> $clients
  * @property int|null $clients_count
  * @property TenantUser $pivot
- * @property Collection<int, Device> $devices
+ * @property EloquentCollection<int, Device> $devices
  * @property int|null $devices_count
  * @property string|null $full_name
  * @property AuthenticationLog|null $latestAuthentication
  * @property DatabaseNotificationCollection<int, Notification> $notifications
  * @property int|null $notifications_count
- * @property Collection<int, Team> $ownedTeams
+ * @property EloquentCollection<int, Team> $ownedTeams
  * @property int|null $owned_teams_count
- * @property Collection<int, Permission> $permissions
+ * @property EloquentCollection<int, Permission> $permissions
  * @property int|null $permissions_count
  * @property ProfileContract|null $profile
- * @property Collection<int, Role> $roles
+ * @property EloquentCollection<int, Role> $roles
  * @property int|null $roles_count
  * @property Membership $membership
- * @property Collection<int, Team> $teams
+ * @property EloquentCollection<int, Team> $teams
  * @property int|null $teams_count
- * @property Collection<int, Tenant> $tenants
+ * @property EloquentCollection<int, Tenant> $tenants
  * @property int|null $tenants_count
- * @property Collection<int, OauthToken> $tokens
+ * @property EloquentCollection<int, OauthToken> $tokens
  * @property int|null $tokens_count
  *
  * @method static Builder|User newModelQuery()
@@ -92,11 +92,11 @@ use Spatie\MediaLibrary\MediaCollections\Models\Collections\MediaCollection;
  * @property Team|null $currentTeam
  * @property MediaCollection<int, Media> $media
  * @property int|null $media_count
- * @property Collection<int, SocialiteUser> $socialiteUsers
+ * @property EloquentCollection<int, SocialiteUser> $socialiteUsers
  * @property int|null $socialite_users_count
- * @property Collection<int, Membership> $teamUsers
+ * @property EloquentCollection<int, Membership> $teamUsers
  * @property int|null $team_users_count
- * @property Collection<int, User> $all_team_users
+ * @property EloquentCollection<int, User> $all_team_users
  * @property string|null $phone
  * @property string|null $address
  * @property string|null $city
@@ -134,7 +134,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Collections\MediaCollection;
  * @property string|null $two_factor_secret
  * @property string|null $two_factor_recovery_codes
  * @property string|null $two_factor_confirmed_at
- * @property Collection<int, OauthClient> $oauthApps
+ * @property EloquentCollection<int, OauthClient> $oauthApps
  * @property int|null $oauth_apps_count
  *
  * @method static Builder<static>|User childrenWith(array<int|string, mixed> $relations)
@@ -145,7 +145,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Collections\MediaCollection;
  * @method static Builder<static>|User whereTwoFactorSecret($value)
  * @method static Builder<static>|User whereUuid($value)
  *
- * @property Collection<int, Team> $membershipTeams
+ * @property EloquentCollection<int, Team> $membershipTeams
  * @property int|null $membership_teams_count
  *
  * @method static Builder<static>|User team($teams, bool $without = false)

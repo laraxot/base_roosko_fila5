@@ -164,4 +164,18 @@ return [
     'title' => 'Umgebung',
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'sections' => [
+        'General' => [
+            'label' => 'Allgemein',
+            'heading' => 'Allgemein',
+        ],
+        'SMS' => [
+            'label' => 'SMS',
+            'heading' => 'SMS',
+        ],
+        'Mail' => [
+            'label' => 'E-Mail',
+            'heading' => 'E-Mail',
+        ],
+    ],
 ];

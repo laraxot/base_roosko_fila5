@@ -5,7 +5,7 @@ declare(strict_types=1);
 return [
     'actions' => [
         'activate' => [
-            'label' => 'Active',
+            'label' => 'Activate',
         ],
         'preview' => [
             'label' => 'Preview',
@@ -14,6 +14,11 @@ return [
     'empty' => [
         'no_themes' => [
             'message' => 'Sorry No themes found please create new',
+        ],
+    ],
+    'notifications' => [
+        'saved' => [
+            'title' => 'Theme activated',
         ],
     ],
 ];

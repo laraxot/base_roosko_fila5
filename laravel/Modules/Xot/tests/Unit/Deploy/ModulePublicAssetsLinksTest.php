@@ -46,9 +46,6 @@ it('creates the module asset links in deploy.sh instead of copying', function ()
 });
 
 it('builds the Geo assets inside the module', function (): void {
-    if (! is_file(base_path('Modules/Geo/vite.config.js'))) {
-        $this->markTestSkipped('Modulo Geo non presente in questo progetto');
-    }
     $vite = file_get_contents(base_path('Modules/Geo/vite.config.js'));
 
     // L'output resta in Modules/Geo/public: vale sia la forma letterale sia resolve(__dirname, 'public').

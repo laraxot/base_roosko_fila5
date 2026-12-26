@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\UI\Tests\Unit;
 
 use Illuminate\Translation\PotentiallyTranslatedString;
+use Mockery;
 use Mockery\MockInterface;
 use Modules\UI\Enums\FieldTypeEnum;
 use Modules\UI\Enums\TableLayout;
@@ -21,7 +22,7 @@ use PHPUnit\Framework\Assert;
 uses(TestCase::class);
 
 afterEach(function (): void {
-    \Mockery::close();
+    Mockery::close();
 });
 
 describe('UI Filament widgets and components coverage', function (): void {
@@ -32,8 +33,8 @@ describe('UI Filament widgets and components coverage', function (): void {
             if (! str_contains($class, 'Filament\\Widgets\\')) {
                 continue;
             }
-            Assert::assertInstanceOf($class, new $class());
-            ++$seen;
+            Assert::assertInstanceOf($class, new $class);
+            $seen++;
         }
         Assert::assertGreaterThan(0, $seen);
     });
@@ -49,7 +50,7 @@ describe('UI Filament widgets and components coverage', function (): void {
             $class = 'Modules\\UI\\'.str_replace(['/', '.php'], ['\\', ''], substr($file->getPathname(), strlen($appRoot) + 1));
             if (class_exists($class)) {
                 Assert::assertTrue(class_exists($class));
-                ++$count;
+                $count++;
             }
         }
         Assert::assertGreaterThan(0, $count);
@@ -69,7 +70,7 @@ describe('UI coverage boost — Enums', function (): void {
 
 describe('UI coverage boost — Rules and policies', function (): void {
     test('OpeningHoursRule accepts empty array value', function (): void {
-        $rule = new OpeningHoursRule();
+        $rule = new OpeningHoursRule;
         $failed = false;
         $rule->validate(
             'hours',
@@ -83,28 +84,39 @@ describe('UI coverage boost — Rules and policies', function (): void {
         Assert::assertFalse($failed);
     });
 
-    test('UiBasePolicy before grants super-admin', function (): void {
+    /**
+     * `before()` concede a super-admin e al ruolo del pannello `ui::admin`, e lascia decidere alla policy a tutti gli altri.
+     */
+    test('UiBasePolicy before grants super-admin and the ui::admin panel role', function (): void {
         /** @var MockInterface&UserContract $superAdmin */
-        $superAdmin = \Mockery::mock(UserContract::class);
+        $superAdmin = Mockery::mock(UserContract::class);
         TestCase::expectMethod($superAdmin, 'hasRole')->with('super-admin')->andReturn(true);
+        /** @var MockInterface&UserContract $panelAdmin */
+        $panelAdmin = Mockery::mock(UserContract::class);
+        TestCase::expectMethod($panelAdmin, 'hasRole')->with('super-admin')->andReturn(false);
+        TestCase::expectMethod($panelAdmin, 'hasRole')->with('ui::admin')->andReturn(true);
         /** @var MockInterface&UserContract $regular */
-        $regular = \Mockery::mock(UserContract::class);
+        $regular = Mockery::mock(UserContract::class);
         TestCase::expectMethod($regular, 'hasRole')->with('super-admin')->andReturn(false);
+        TestCase::expectMethod($regular, 'hasRole')->with('ui::admin')->andReturn(false);
 
-        $policy = new class extends UiBasePolicy {
+        $policy = new class extends UiBasePolicy
+        {
+            // ...
         };
         Assert::assertTrue($policy->before($superAdmin, 'viewAny'));
+        Assert::assertTrue($policy->before($panelAdmin, 'viewAny'));
         Assert::assertNull($policy->before($regular, 'viewAny'));
     });
 });
 
 describe('UI coverage boost — Models and providers', function (): void {
     test('Category fillable matches domain fields', function (): void {
-        Assert::assertContains('name', (new Category())->getFillable());
+        Assert::assertContains('name', (new Category)->getFillable());
     });
 
     test('StatsOverviewWidget declares heading', function (): void {
-        $widget = new StatsOverviewWidget();
+        $widget = new StatsOverviewWidget;
         $ref = new \ReflectionClass($widget);
         $prop = $ref->getProperty('heading');
         $prop->setAccessible(true);

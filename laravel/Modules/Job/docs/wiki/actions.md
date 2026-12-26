@@ -4,6 +4,7 @@ type: guide
 tags: [actions, architecture, queueable]
 created: 2026-07-21
 updated: 2026-07-21
+qmd: "actions queueableactions architecture consolidated"
 ---
 
 # Job Module — QueueableActions Architecture
@@ -81,7 +82,6 @@ app(ClearScheduleCacheAction::class)->execute();
 
 **Usage context:**
 - Called by `ScheduleObserver` when a schedule is created/updated/deleted/saved
-- Called by `ScheduleClearCacheCommand` console command
 - Ensures cache consistency after mutations
 
 **Signature:**
@@ -91,7 +91,8 @@ public function execute(): void
 
 ## Configuration
 
-Actions use config from `config/job.php`:
+**Oggi queste chiavi non esistono**: `config/config.php` e' vuoto, `job::model` e `job::cache.*` valgono `null` e le due Action falliscono.
+Nessuno le chiama (`ScheduleObserver` non e' registrato). Valori che servirebbero:
 
 ```php
 'model' => \App\Models\Schedule::class,  // For GetActiveSchedulesAction
@@ -118,13 +119,10 @@ protected function clearCache(): void
 }
 ```
 
-### ScheduleClearCacheCommand
+### `schedule:clear-cache` e' di Laravel
 
-Console command to manually clear schedule cache:
-
-```bash
-php artisan schedule:clear-cache
-```
+Il modulo aveva un comando con lo stesso nome che copriva quello di Laravel (sblocca i task fermi in `withoutOverlapping()`) e andava
+sempre in errore. E' stato tolto. Gate: `tests/Unit/Console/ScheduleClearCacheIsLaravelTest.php`.
 
 ## Design Principles
 
@@ -160,7 +158,7 @@ php artisan schedule:clear-cache
 
 ## Related Documentation
 
-- **Pattern docs:** `docs/wiki/patterns/services-support-to-actions-migration-pattern.md`
+- **Pattern docs:** `bashscripts/ai/wiki/patterns/patterns.md#services-support-to-actions-migration-pattern`
 - **Coordination hub:** `docs/chat/services-support-to-actions-refactoring-coordination.md`
 - **Spatie library:** https://github.com/spatie/laravel-queueable-action
 

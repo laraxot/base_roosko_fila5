@@ -80,7 +80,7 @@ describe('User Model', function (): void {
         $role1 = RoleFactory::new()->createOne(['name' => 'admin', 'guard_name' => 'web']);
         $role2 = RoleFactory::new()->createOne(['name' => 'editor', 'guard_name' => 'web']);
 
-        $user->assignRole([$role1, $role2]);
+        $user->assignRole($role1, $role2);
 
         Assert::assertSame(2, $user->roles()->count());
     });

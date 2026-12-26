@@ -21,17 +21,17 @@ return [
         ],
     ],
     'fields' => [
-        'id' => [
-            'label' => 'ID',
-        ],
         'access_token_id' => [
-            'label' => 'access_token_id',
+            'label' => 'Token Accesso',
         ],
         'revoked' => [
             'label' => 'Revocato',
         ],
         'expires_at' => [
             'label' => 'Scade il',
+        ],
+        'id' => [
+            'label' => 'ID',
         ],
         'created_at' => [
             'label' => 'Creato il',

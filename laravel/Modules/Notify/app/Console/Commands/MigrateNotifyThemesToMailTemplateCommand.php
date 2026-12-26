@@ -14,7 +14,7 @@ use function Safe\mb_convert_encoding;
 use function Safe\preg_replace;
 
 /**
- * Story <nome progetto>-send-invite-migrate-to-record-notification.md, Task 4.
+ * Story quaeris-send-invite-migrate-to-record-notification.md, Task 4.
  *
  * Migra il contenuto già scritto in `notify_themes` (email e sms, per ogni
  * `post_id`) verso `MailTemplate`, con lo slug nella stessa convenzione già usata
@@ -58,29 +58,13 @@ class MigrateNotifyThemesToMailTemplateCommand extends Command
         $skipped = 0;
 
         foreach ($postIds as $postId) {
-            $emailTheme = NotifyTheme::query()
-                ->where('post_type', $postType)
-                ->where('post_id', $postId)
-                ->where('type', 'email')
-                ->first();
+            // Una traduzione per lingua (module_quaeris_fila5#40). Prima si prendeva il primo
+            // tema email senza guardare `lang` e lo si scriveva come unica traduzione nel locale
+            // del processo: le altre lingue andavano perse. `type` e' 'email' o 'mail': nel
+            // database ci sono entrambe le forme, e con la sola 'email' 21 righe restavano fuori.
+            $themesByLang = $this->themesByLang($postType, $postId);
 
-            $smsTheme = NotifyTheme::query()
-                ->where('post_type', $postType)
-                ->where('post_id', $postId)
-                ->where('type', 'sms')
-                ->first();
-
-            // Story <nome progetto>-send-invite-migrate-to-record-notification.md, Difetto 1:
-            // le righe auto-generate mai configurate a mano hanno il subject rotto
-            // (chiave di traduzione letterale) — non c'è nulla di reale da migrare.
-            if ($emailTheme !== null
-                && $emailTheme->theme === 'ark'
-                && $emailTheme->subject === '<nome progetto>::email.survey_pdf.subject'
-            ) {
-                $emailTheme = null;
-            }
-
-            if ($emailTheme === null && $smsTheme === null) {
+            if ($themesByLang === []) {
                 $skipped++;
 
                 continue;
@@ -88,51 +72,56 @@ class MigrateNotifyThemesToMailTemplateCommand extends Command
 
             $slug = 'survey-pdf-'.$postId.'-invito';
 
-            /** @var array<string, string> $data */
-            $data = [
-                'name' => 'Invito survey '.$postId,
-                'html_layout_path' => 'base.html',
-            ];
+            /** @var array<string, array<string, string>> $translations campo => [lingua => testo] */
+            $translations = [];
+            $smsFrom = null;
 
-            if ($emailTheme !== null) {
-                $data['subject'] = $this->convertPlaceholders($this->decodeRichText((string) $emailTheme->subject));
-                $data['html_template'] = $this->convertPlaceholders($this->decodeRichText((string) $emailTheme->body_html));
-            }
+            foreach ($themesByLang as $lang => $themes) {
+                $emailTheme = $themes['email'];
+                $smsTheme = $themes['sms'];
 
-            if ($smsTheme !== null) {
-                $data['sms_template'] = $this->convertPlaceholders($this->decodeRichText((string) $smsTheme->body));
+                if ($emailTheme !== null) {
+                    $translations['subject'][$lang] = $this->convertPlaceholders($this->decodeRichText((string) $emailTheme->subject));
+                    $translations['html_template'][$lang] = $this->convertPlaceholders($this->decodeRichText((string) $emailTheme->body_html));
+                }
 
-                // Difetto 9 punto 5 (<nome progetto>-send-invite-migrate-to-record-notification.md):
-                // rinviato inizialmente per decisione dell'utente ("i mittenti li
-                // imposta l'utente a mano via il form Inviti") — ripreso il
-                // 2026-09-17 in vista del go-live: 76 righe su 81 di notify_themes
-                // hanno un mittente reale configurato (es. "Gaia SpA"), senza
-                // copiarlo ogni SMS partirebbe con il mittente di default
-                // dell'account del gateway invece del nome dell'azienda/persona
-                // già usato nel vecchio sistema.
-                if (! empty($smsTheme->from)) {
-                    $data['sms_from'] = $smsTheme->from;
+                if ($smsTheme !== null) {
+                    $translations['sms_template'][$lang] = $this->convertPlaceholders($this->decodeRichText((string) $smsTheme->body));
+
+                    // Difetto 9 punto 5 (<nome progetto>-send-invite-migrate-to-record-notification.md):
+                    // 76 righe su 81 di notify_themes hanno un mittente reale configurato (es.
+                    // "Gaia SpA"); senza copiarlo ogni SMS partirebbe con il mittente di default
+                    // del gateway. Il mittente non e' tradotto: vale il primo trovato.
+                    if ($smsFrom === null && ! empty($smsTheme->from)) {
+                        $smsFrom = (string) $smsTheme->from;
+                    }
                 }
             }
 
             $this->line(
                 ($dryRun ? '[DRY-RUN] ' : '').
-                "slug={$slug} email=".($emailTheme !== null ? 'si' : 'no').
-                ' sms='.($smsTheme !== null ? 'si' : 'no')
+                "slug={$slug} lingue=".implode(',', array_keys($themesByLang)).
+                ' email='.(isset($translations['subject']) ? 'si' : 'no').
+                ' sms='.(isset($translations['sms_template']) ? 'si' : 'no')
             );
 
             if (! $dryRun) {
-                // Spatie\Sluggable\HasSlug rigenera lo slug dal subject ad ogni
-                // salvataggio (create E update: MailTemplate::getSlugOptions() non
-                // ha preventOverwrite(), quindi shouldSkipGeneration() ritorna
-                // sempre false) — senza sopprimere gli eventi qui, lo slug che
-                // scegliamo sopra verrebbe silenziosamente sovrascritto (o, per i
-                // template senza subject, ridotto a un contatore tipo "-1", "-2").
-                MailTemplate::withoutEvents(static function () use ($slug, $data): void {
-                    MailTemplate::query()->updateOrCreate(
-                        ['mailable' => SpatieEmail::class, 'slug' => $slug],
-                        $data,
-                    );
+                // Spatie\Sluggable\HasSlug rigenera lo slug dal subject ad ogni salvataggio
+                // (MailTemplate::getSlugOptions() non ha preventOverwrite()): senza sopprimere
+                // gli eventi lo slug scelto sopra verrebbe sovrascritto.
+                MailTemplate::withoutEvents(static function () use ($slug, $postId, $translations, $smsFrom): void {
+                    $template = MailTemplate::query()->firstOrNew(['mailable' => SpatieEmail::class, 'slug' => $slug]);
+                    $template->setAttribute('name', 'Invito survey '.$postId);
+                    $template->setAttribute('html_layout_path', 'base.html');
+                    foreach ($translations as $field => $byLang) {
+                        foreach ($byLang as $lang => $text) {
+                            $template->setTranslation($field, $lang, $text);
+                        }
+                    }
+                    if ($smsFrom !== null) {
+                        $template->setAttribute('sms_from', $smsFrom);
+                    }
+                    $template->save();
                 });
             }
 
@@ -142,6 +131,44 @@ class MigrateNotifyThemesToMailTemplateCommand extends Command
         $this->info("Survey migrati: {$migrated}, saltati (nessun tema reale): {$skipped}.");
 
         return Command::SUCCESS;
+    }
+
+    /**
+     * Temi reali di un survey raggruppati per lingua, senza le righe auto-generate mai
+     * configurate (subject = chiave di traduzione letterale, Difetto 1). Una riga senza `lang`
+     * vale per la lingua di fallback dell'applicazione.
+     *
+     * @return array<string, array{email: NotifyTheme|null, sms: NotifyTheme|null}>
+     */
+    private function themesByLang(string $postType, int|string $postId): array
+    {
+        $fallback = config('app.fallback_locale');
+        $fallback = is_string($fallback) && $fallback !== '' ? $fallback : 'it';
+
+        $themes = NotifyTheme::query()
+            ->where('post_type', $postType)
+            ->where('post_id', $postId)
+            ->whereIn('type', ['email', 'mail', 'sms'])
+            ->orderBy('id')
+            ->get();
+
+        $byLang = [];
+        foreach ($themes as $theme) {
+            $lang = is_string($theme->lang) && $theme->lang !== '' ? mb_strtolower(mb_substr($theme->lang, 0, 2)) : $fallback;
+            $kind = $theme->type === 'sms' ? 'sms' : 'email';
+
+            if ($kind === 'email'
+                && $theme->theme === 'ark'
+                && $theme->subject === '<nome progetto>::email.survey_pdf.subject'
+            ) {
+                continue;
+            }
+
+            $byLang[$lang] ??= ['email' => null, 'sms' => null];
+            $byLang[$lang][$kind] ??= $theme;
+        }
+
+        return $byLang;
     }
 
     private function convertPlaceholders(string $content): string

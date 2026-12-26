@@ -10,6 +10,9 @@ use Spatie\QueueableAction\QueueableAction;
 use Symfony\Component\Console\Command\Command;
 use Webmozart\Assert\Assert;
 
+/**
+ * Restituisce tutti i comandi Artisan con un ordine stabile.
+ */
 class GetTaskCommandsAction
 {
     use QueueableAction;
@@ -22,8 +25,7 @@ class GetTaskCommandsAction
         /** @var Collection<string, Command> $allCommands */
         $allCommands = collect(Artisan::all());
 
-        $sorted = $allCommands->sortBy(static function (mixed $command): string {
-            Assert::isInstanceOf($command, Command::class, __FILE__.':'.__LINE__.' - '.class_basename(self::class));
+        $sorted = $allCommands->sortBy(static function (Command $command): string {
             $name = $command->getName();
             Assert::string($name, __FILE__.':'.__LINE__.' - '.class_basename(self::class));
             if (mb_strpos($name, ':') === false) {
@@ -33,9 +35,6 @@ class GetTaskCommandsAction
             return $name;
         });
 
-        /** @var Collection<int, Command> $values */
-        $values = $sorted->values();
-
-        return $values;
+        return $sorted->values();
     }
 }

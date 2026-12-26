@@ -20,6 +20,10 @@ Index for Xot module concepts.
 qmd search "Xot concepts" --limit 5
 ```
 
+## Asset pubblici (2026-11-12)
+
+- [public-html-symlink-assets.md](./public-html-symlink-assets.md): `public_html/assets/<modulo>` e `public_html/themes/<Tema>` sono symlink relativi; `.gitignore` con `<nome>/` tiene il link e ignora le copie
+
 ## Moduli & skeleton (2026-07-27)
 
 - [module-theme-root-hygiene.md](./module-theme-root-hygiene.md) — root lowercase, workspace, IDE folders vietate
@@ -58,12 +62,4 @@ qmd search "Xot concepts" --limit 5
 - Audit: `bash bashscripts/tools/audit-module-config-php.sh`
 
 ---
-title: "index"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "index"
-issues: []
-discussions: []
 *Updated: 2026-07-27*

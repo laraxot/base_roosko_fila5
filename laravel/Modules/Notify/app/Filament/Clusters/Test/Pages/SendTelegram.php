@@ -1,143 +1,101 @@
 <?php
 
 declare(strict_types=1);
-/**
- * @see https://medium.com/modulr/send-telegram-notifications-with-laravel-9-342cc87b406
- * @see https://laravel-notification-channels.com/telegram/#usage
- */
 
 namespace Modules\Notify\Filament\Clusters\Test\Pages;
 
-use Exception;
-use Filament\Actions\Action;
-use Filament\Facades\Filament;
-use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
-use Filament\Schemas\Components\Section;
+use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
-use Illuminate\Contracts\Auth\Authenticatable;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Notification;
+use Modules\Notify\Actions\Telegram\SendTelegramNowAction;
+use Modules\Notify\Enums\TelegramDriverEnum;
 use Modules\Notify\Filament\Clusters\Test;
-use Modules\Notify\Notifications\TelegramNotification;
+use Modules\Notify\Filament\Clusters\Test\Concerns\ReportsSendOutcome;
 use Modules\Xot\Filament\Pages\XotBasePage;
-use Modules\Xot\Filament\Traits\NavigationLabelTrait;
 use Modules\Xot\Filament\Traits\SuperAdminOnlyTrait;
-use NotificationChannels\Telegram\TelegramMessage;
-use Telegram\Bot\Laravel\Facades\Telegram;
+use Throwable;
 use Webmozart\Assert\Assert;
 
 /**
- * @property Schema $emailForm
+ * Pagina unica di prova Telegram: driver da TelegramDriverEnum, invio sincrono, risposta del
+ * provider o errore mostrati. SendTelegramPage reindirizza qui.
+ *
+ * @property Schema $telegramForm
+ *
+ * @see ../../../../../docs/adr/0006-test-cluster-sends-synchronously-from-enums.md
  */
 class SendTelegram extends XotBasePage
 {
+    use ReportsSendOutcome;
     use SuperAdminOnlyTrait;
 
-    // use NavigationLabelTrait;
-
     /** @var array<string, mixed>|null */
-    public ?array $emailData = [];
-
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-paper-airplane';
-
-    protected string $view = 'notify::filament.pages.send-email';
+    public ?array $telegramData = [];
 
     protected static ?string $cluster = Test::class;
 
     public function mount(): void
     {
-        $this->fillForms();
+        $requested = request()->query('driver');
+        $driver = (is_string($requested) ? TelegramDriverEnum::tryFrom($requested) : null) ?? TelegramDriverEnum::getDefault();
+
+        $this->telegramForm->fill(['driver' => $driver->value]);
     }
 
-    public function emailForm(Schema $schema): Schema
+    /** @return array<int|string, string|Schema> */
+    protected function getForms(): array
     {
-        /*
-         * dddx($response = Telegram::getMe());
-         * $response = $telegram->sendMessage([
-         * 'chat_id' => 'CHAT_ID',
-         * 'text' => 'Hello World',
-         * ]);
-         */
-        return $schema
-            ->components([
-                Section::make()
-                    // ->description('Update your account\'s profile information and email address.')
-                    ->schema([
-                        TextInput::make('recipient')->required(),
-                        RichEditor::make('body')->required()])])
-            ->model($this->getUser())
-            ->statePath('emailData');
+        return ['telegramForm'];
     }
 
-    public function sendEmail(): void
+    public function telegramForm(Schema $schema): Schema
+    {
+        return $schema->components($this->getTelegramFormSchema())->statePath('telegramData');
+    }
+
+    /**
+     * @return array<string, TextInput|Textarea|Select|Toggle>
+     */
+    public function getTelegramFormSchema(): array
+    {
+        return [
+            'chat_id' => TextInput::make('chat_id')->required(),
+            'driver' => Select::make('driver')->options(TelegramDriverEnum::class)->required(),
+            'text' => Textarea::make('text')->required()->rows(4)->maxLength(4096),
+            'parse_mode' => Select::make('parse_mode')->options(['HTML' => 'HTML', 'Markdown' => 'Markdown', 'MarkdownV2' => 'MarkdownV2']),
+            'disable_web_page_preview' => Toggle::make('disable_web_page_preview'),
+            'disable_notification' => Toggle::make('disable_notification'),
+        ];
+    }
+
+    public function sendTelegram(): void
     {
         abort_unless(static::canAccess(), 403);
 
-        $data = $this->emailForm->getState();
-        Assert::string($token = config('services.telegram-bot-api.token'));
-        $url = 'https://api.telegram.org/bot'.$token.'/getMe';
-        Http::get($url);
-        // dddx($response->json());
-        /*
-         * "ok" => true
-         * "result" => array:8 [▼
-         * "id" =>
-         * "is_bot" => true
-         * "first_name" => " "
-         * "username" => " "
-         * "can_join_groups" => true
-         * "can_read_all_group_messages" => false
-         * "supports_inline_queries" => false
-         * "can_connect_to_business" => false
-         * ]
-         * ]
-         */
-        /*
-         * $res = TelegramMessage::create()
-         * // Optional recipient user id.
-         * ->to($data['recipient'])
-         * // Markdown supported.
-         * ->content($data['body']);
-         */
-        // Notification::sendNow($developers, new TelegramNotification());
-        $message = is_string($data['body']) ? $data['body'] : '';
-        Notification::route('telegram', $data['recipient'])->notify(new TelegramNotification($message));
-    }
+        $data = $this->telegramForm->getState();
+        Assert::string($chatId = $data['chat_id'] ?? null);
+        Assert::string($text = $data['text'] ?? null);
+        // `options(Enum::class)` fa restituire a getState() l'istanza dell'enum, non la stringa.
+        $driver = $data['driver'] ?? null;
+        $driver = $driver instanceof TelegramDriverEnum ? $driver : (is_string($driver) ? TelegramDriverEnum::tryFrom($driver) : null);
 
-    protected function getForms(): array
-    {
-        return [
-            'emailForm'];
-    }
-
-    /** @return array<string, Action> */
-    protected function getEmailFormActions(): array
-    {
-        return [
-            'submit' => Action::make('emailFormActions')
-
-                ->submit('emailFormActions')];
-    }
-
-    protected function getUser(): Authenticatable&Model
-    {
-        $user = Filament::auth()->user();
-        if (! ($user instanceof Model)) {
-            throw new Exception(
-                'The authenticated user object must be an Eloquent model to allow the profile page to update it.',
+        try {
+            $result = app(SendTelegramNowAction::class)->execute(
+                $chatId,
+                $text,
+                $driver,
+                is_string($data['parse_mode'] ?? null) ? $data['parse_mode'] : null,
+                (bool) ($data['disable_web_page_preview'] ?? false),
+                (bool) ($data['disable_notification'] ?? false),
             );
+        } catch (Throwable $e) {
+            $this->notifySendFailed($e);
+
+            return;
         }
 
-        return $user;
-    }
-
-    protected function fillForms(): void
-    {
-        // $data = $this->getUser()->attributesToArray();
-
-        // $this->editProfileForm->fill($data);
-        $this->emailForm->fill();
+        $this->notifySent($result['driver'].' → '.$result['chat_id'].' · '.$this->describeProviderResponse($result['response']));
     }
 }

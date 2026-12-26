@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 use Illuminate\Support\Facades\Route;
-
-// use Modules\User\Http\Controllers\Api\UserController;
+use Modules\User\Actions\Auth\GetLoggedUserViaApiAction;
+use Modules\User\Actions\Auth\LoginViaApiAction;
+use Modules\User\Actions\Auth\LogoutViaApiAction;
 
 /*
  * |--------------------------------------------------------------------------
@@ -22,7 +23,6 @@ use Illuminate\Support\Facades\Route;
  */
 
 Route::prefix('/user')
-    ->namespace('Api')
     ->group(static function (): void {
         // authenticate user
         /*
@@ -30,7 +30,7 @@ Route::prefix('/user')
          * ->name('api.login');
          */
         // D-08 (DCP-282): freno 5 richieste/60 s per email e IP, limiter `user-login` (UserServiceProvider)
-        Route::post('/login', 'LoginController')->middleware('throttle:user-login')->name('api.login');
+        Route::post('/login', [LoginViaApiAction::class, 'execute'])->middleware('throttle:user-login')->name('api.login');
 
         /*
          * Route::get('/login', [UserController::class, 'loginTest'])
@@ -49,14 +49,15 @@ Route::prefix('/user')
     });
 
 /*
- * Route::middleware('auth:api' , 'scope:view-user' )
- * ->get('/v2/user', function (Request $request) {
- * return $request->user();
- * });
+ * Template rimosso (module_quaeris_fila5#157): il vecchio esempio con il
+ * middleware di verifica scope di Passport non va riattivato, e' il secondo
+ * meccanismo che l'ADR Quaeris
+ * docs/adr/0264-api-un-solo-meccanismo-di-autenticazione.md vieta. Utente:
+ * auth:api. Macchina-a-macchina: alias client con scope dedicato.
  */
-Route::middleware('auth:api')->namespace('Api')->get('/v2/user', 'Api\GetLoggedUserController');
+Route::middleware('auth:api')->get('/v2/user', [GetLoggedUserViaApiAction::class, 'execute']);
 
-Route::middleware('auth:api')->namespace('Api')->get('/v2/logout', 'Api\LogoutController');
+Route::middleware('auth:api')->get('/v2/logout', [LogoutViaApiAction::class, 'execute']);
 
 /*
  * Route::middleware('auth:api')

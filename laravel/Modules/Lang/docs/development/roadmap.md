@@ -36,8 +36,8 @@ related:
 - [x] Basic templates
 - [x] API endpoints
 - [x] Cache system
-- [x] Compliance con la filosofia Xot: **nessuna registrazione manuale dei comandi console** nei provider (vedi [lang-service-provider.md](./lang-service-provider.md), [PHILOSOPHY.md](./PHILOSOPHY.md))
-- [x] Compliance con la filosofia Xot: **nessuna registrazione manuale dei comandi console** nei provider (vedi [lang-service-provider.md](./lang-service-provider.md), [PHILOSOPHY.md](./philosophy.md))
+- [x] Compliance con la filosofia Xot: **nessuna registrazione manuale dei comandi console** nei provider (vedi [lang-service-provider.md](../wiki/reference/raccolta-funzionalita-parte-a.md#lang-service-provider-f93d9299c5), [PHILOSOPHY.md](./PHILOSOPHY.md))
+- [x] Compliance con la filosofia Xot: **nessuna registrazione manuale dei comandi console** nei provider (vedi [lang-service-provider.md](../wiki/reference/raccolta-funzionalita-parte-a.md#lang-service-provider-f93d9299c5), [PHILOSOPHY.md](./philosophy.md))
 
 ### In Progress (50%)
 - [ ] Performance optimization
@@ -353,7 +353,6 @@ Secondo le "Regole Windsurf per base_<nome progetto>_fila5_mono", gli obiettivi 
 ## Collegamenti tra versioni di roadmap.md
 * [roadmap.md](bashscripts/docs/roadmap.md)
 * [roadmap.md](docs/roadmap.md)
-<<<<<<< .merge_file_NsjQux
 * [roadmap.md](../../../gdpr/docs/roadmap.md)
 * [roadmap.md](../../../notify/docs/roadmap.md)
 * [roadmap.md](../../../xot/docs/roadmap.md)
@@ -367,30 +366,29 @@ Secondo le "Regole Windsurf per base_<nome progetto>_fila5_mono", gli obiettivi 
 * [roadmap.md](../../../activity/docs/roadmap.md)
 * [roadmap.md](../../../patient/docs/roadmap.md)
 * [roadmap.md](../../../cms/docs/roadmap.md)
-=======
-* [roadmap.md](../../../Gdpr/docs/roadmap.md)
+
+* [roadmap.md](../../../Gdpr/docs/wiki/reference/raccolta-storie-e-requisiti.md#roadmap-51abe96bc4)
 * [roadmap.md](../../../Notify/docs/roadmap.md)
 * [roadmap.md](../../../xot/docs/roadmap.md)
 * [roadmap.md](../../../dental/docs/roadmap.md)
 * [roadmap.md](../../../User/docs/roadmap.md)
 * [roadmap.md](../../../UI/docs/roadmap.md)
 * [roadmap.md](../roadmap.md)
-* [roadmap.md](../../../Job/docs/roadmap.md)
+* [roadmap.md](../../../Job/docs/wiki/reference/raccolta-storie-e-requisiti-parte-a.md#roadmap-51abe96bc4)
 * [roadmap.md](../../../Media/docs/roadmap.md)
 * [roadmap.md](../../../Tenant/docs/roadmap.md)
 * [roadmap.md](../../../Activity/docs/roadmap.md)
 * [roadmap.md](../../../patient/docs/roadmap.md)
 * [roadmap.md](../../../Cms/docs/roadmap.md)
->>>>>>> .merge_file_6gApnU
 * [roadmap.md](../../../../themes/one/docs/roadmap.md)
-* [roadmap.md](../../../Gdpr/docs/roadmap.md)
+* [roadmap.md](../../../Gdpr/docs/wiki/reference/raccolta-storie-e-requisiti.md#roadmap-51abe96bc4)
 * [roadmap.md](../../../Notify/docs/roadmap.md)
-* [roadmap.md](../../../Xot/docs/roadmap.md)
+* [roadmap.md](../../../Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md#roadmap-51abe96bc4)
 * [roadmap.md](../../../Dental/docs/roadmap.md)
 * [roadmap.md](../../../User/docs/roadmap.md)
 * [roadmap.md](../../../UI/docs/roadmap.md)
 * [roadmap.md](../../../Lang/docs/roadmap.md)
-* [roadmap.md](../../../Job/docs/roadmap.md)
+* [roadmap.md](../../../Job/docs/wiki/reference/raccolta-storie-e-requisiti-parte-a.md#roadmap-51abe96bc4)
 * [roadmap.md](../../../Media/docs/roadmap.md)
 * [roadmap.md](../../../Tenant/docs/roadmap.md)
 * [roadmap.md](../../../Activity/docs/roadmap.md)

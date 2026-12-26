@@ -4,28 +4,12 @@ declare(strict_types=1);
 
 namespace Modules\Job\Filament\Resources\JobsWaitingResource\Schemas;
 
-use Filament\Infolists\Components\TextEntry;
-use Filament\Schemas\Components\Component;
-use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceInfolist;
+use Modules\Job\Filament\Resources\JobResource\Schemas\JobInfolist;
 
-class JobsWaitingInfolist extends XotBaseResourceInfolist
+/**
+ * Stessa scheda di un job in coda (`JobsWaiting` estende `Job`, stessa tabella `jobs`).
+ */
+class JobsWaitingInfolist extends JobInfolist
 {
-    /**
-     * @return array<string, Component>
-     */
-    public function getInfolistSchema(): array
-    {
-        return [
-            'id' => TextEntry::make('id'),
-            'queue' => TextEntry::make('queue'),
-            'payload' => TextEntry::make('payload'),
-            'attempts' => TextEntry::make('attempts'),
-            'reserved_at' => TextEntry::make('reserved_at')
-                ->dateTime(),
-            'available_at' => TextEntry::make('available_at')
-                ->dateTime(),
-            'created_at' => TextEntry::make('created_at')
-                ->dateTime(),
-        ];
-    }
+    // ...
 }

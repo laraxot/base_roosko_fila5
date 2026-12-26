@@ -5,10 +5,10 @@ declare(strict_types=1);
  * routes from laravel preset Tall.
  */
 use Illuminate\Support\Facades\Route;
+use Modules\User\Actions\Auth\VerifyEmailFromSignedLinkAction;
 use Modules\User\Filament\Widgets\Auth\ForgotPasswordWidget;
 use Modules\User\Filament\Widgets\Auth\RegisterWidget;
 use Modules\User\Filament\Widgets\Auth\ResetPasswordWidget;
-use Modules\User\Http\Controllers\Auth\EmailVerificationController;
 use Modules\User\Http\Volt\LogoutAction;
 use Webmozart\Assert\Assert;
 
@@ -48,7 +48,7 @@ Route::prefix('{lang}')->group(function (): void {
     Route::middleware('auth')
         // ->namespace('\Modules\User\Http\Livewire\Auth')
         ->group(static function (): void {
-            $route = Route::get('email/verify/{id}/{hash}', EmailVerificationController::class);
+            $route = Route::get('email/verify/{id}/{hash}', [VerifyEmailFromSignedLinkAction::class, 'execute']);
             Assert::isInstanceOf($route, Illuminate\Routing\Route::class);
             $route->middleware('signed');
             $route->name('verification.verify');
@@ -56,16 +56,3 @@ Route::prefix('{lang}')->group(function (): void {
             Route::match(['get', 'post'], 'logout', LogoutAction::class)->name('logout');
         });
 })->whereIn('lang', ['it', 'en']);
-
-Route::namespace('Socialite')
-    ->name('socialite.')
-    ->group(static function (): void {
-        Route::get(
-            '/login/{provider}',
-            'RedirectToProviderController',
-            // 'LoginController@redirectToProvider',
-        );
-        // ->name('oauth.redirect')
-
-        // OAuth callback is the Sixteen Folio page; this legacy route file must not reintroduce a controller callback.
-    });

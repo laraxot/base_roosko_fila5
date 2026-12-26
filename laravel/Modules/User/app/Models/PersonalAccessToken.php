@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\User\Models;
 
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
@@ -12,9 +13,9 @@ use Modules\Xot\Models\Traits\HasXotFactory;
 /**
  * Modules\User\Models\PersonalAccessToken.
  *
- * @property int $id
+ * @property string $id
  * @property string $tokenable_type
- * @property int $tokenable_id
+ * @property string $tokenable_id
  * @property string $name
  * @property string $token
  * @property string|null $abilities
@@ -40,6 +41,7 @@ use Modules\Xot\Models\Traits\HasXotFactory;
  */
 class PersonalAccessToken extends Model
 {
+    use HasUuids;
     use HasXotFactory;
 
     protected $connection = 'user';

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Notify\Tests\Unit\Models;
 
+use Illuminate\Support\Carbon;
 use Modules\Notify\Models\NotifyThemeable;
 use Modules\Notify\Tests\TestCase;
 use Modules\Xot\Tests\XotBasePest;
@@ -56,16 +57,15 @@ describe('Notify Themeable', function (): void {
             'model_id' => 123,
             'notify_theme_id' => 456]);
 
+        // updated_by lo scrive il trait Updater con l'utente collegato (nessuno qui): non si imposta a mano
         $themeable->update([
-            'notify_theme_id' => 789,
-            'updated_by' => 'user_456']);
+            'notify_theme_id' => 789]);
         XotBasePest::assertTableHas('notify', 'notify_themeables', [
             'id' => $themeable->id,
-            'notify_theme_id' => 789,
-            'updated_by' => 'user_456']);
+            'notify_theme_id' => 789]);
 
         Assert::assertEquals(789, XotBasePest::assertFreshModel($themeable, NotifyThemeable::class)->notify_theme_id);
-        Assert::assertEquals('user_456', XotBasePest::assertFreshModel($themeable, NotifyThemeable::class)->updated_by);
+        Assert::assertNull(XotBasePest::assertFreshModel($themeable, NotifyThemeable::class)->updated_by);
     });
 
     test('_can_find_by_model_type_and_id', function (): void {
@@ -289,26 +289,17 @@ describe('Notify Themeable', function (): void {
         $today = now();
         $tomorrow = now()->addDay();
 
-        NotifyThemeable::create([
-            'model_type' => 'App\Models\User',
-            'model_id' => 1,
-            'notify_theme_id' => 101,
-            'created_at' => $yesterday]);
+        // created_at lo scrive Eloquent: per datarlo si sposta l'orologio (passarlo a create() non basta)
+        $created = [];
+        foreach ([[$yesterday, 'App\Models\User', 1, 101], [$today, 'App\Models\User', 2, 102], [$tomorrow, 'App\Models\Company', 1, 201]] as [$at, $type, $id, $theme]) {
+            Carbon::setTestNow($at);
+            $created[] = NotifyThemeable::create(['model_type' => $type, 'model_id' => $id, 'notify_theme_id' => $theme])->id;
+        }
+        Carbon::setTestNow();
 
-        NotifyThemeable::create([
-            'model_type' => 'App\Models\User',
-            'model_id' => 2,
-            'notify_theme_id' => 102,
-            'created_at' => $today]);
-
-        NotifyThemeable::create([
-            'model_type' => 'App\Models\Company',
-            'model_id' => 1,
-            'notify_theme_id' => 201,
-            'created_at' => $tomorrow]);
-
-        $todayThemeables = NotifyThemeable::whereDate('created_at', $today->toDateString())->get();
-        $recentThemeables = NotifyThemeable::where('created_at', '>=', $yesterday)->get();
+        $mine = NotifyThemeable::query()->whereKey($created);
+        $todayThemeables = (clone $mine)->whereDate('created_at', $today->toDateString())->get();
+        $recentThemeables = (clone $mine)->whereBetween('created_at', [$yesterday, $today])->get();
 
         Assert::assertCount(1, $todayThemeables);
         Assert::assertCount(2, $recentThemeables); // yesterday and today

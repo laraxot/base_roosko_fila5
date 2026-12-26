@@ -21,7 +21,8 @@ class UserContextData extends Data
         public readonly string $email = '',
         public readonly bool $isAdministrator = false,
         public readonly array $roles = [],
-    ) {}
+    ) {
+    }
 
     public static function fromUserModel(object $userModel): self
     {

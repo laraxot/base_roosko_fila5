@@ -1,4 +1,5 @@
 ---
+status: active
 title: "Media - brainstorming"
 type: brainstorming
 module: "Media"
@@ -33,7 +34,7 @@ related:
 | Connessione DB `media` separata, fissata in `BaseModel` | approvata | `app/Models/BaseModel.php` |
 | `Media` estende `SpatieMedia` | approvata | `app/Models/Media.php` |
 | `TemporaryUpload` implementa `HasMedia` | approvata | `app/Models/TemporaryUpload.php` |
-| Conversioni FFmpeg orchestrate da `ResolveMediaExporterAction` | approvata | `app/Actions/Ffmpeg/ResolveMediaExporterAction.php` |
+| Conversioni FFmpeg orchestrate da `GetMediaExporterAction` | approvata | `app/Actions/Ffmpeg/GetMediaExporterAction.php` |
 | Diagnostica AWS in `app/Actions/Diagnostic/` | approvata | `app/Actions/Diagnostic/` |
 
 ## Domande aperte
@@ -51,10 +52,10 @@ related:
 |---|---|
 | Duplicazione tra Form/Table | `app/Filament/Resources/MediaResource/Tables/MediaTable.php` vs `MediasTable.php` |
 | Contratti impliciti Eloquent | `app/Models/Media.php` relazioni via `@property` |
-| Drift docs / codice / stories | `docs/bmad/stories/` multipli |
-| WIP concorrente e marker merge | `stories/git-status-fleet-merge-markers-media.story.md` |
+| Drift docs / codice / stories | `docs/stories/` multipli |
+| WIP concorrente e marker merge | `stories/0061-git-status-fleet-merge-markers-media.story.md` |
 | Directory duplicate (`app/conversions` vs `app/Conversions`) | `app/conversions/`, `app/Conversions/` |
-| Directory duplicate (`tests/unit` vs `tests/Unit`) | `tests/unit/`, `tests/Unit/` (story [16-4](../stories/16-4-media-case-variant-consolidation.md)) |
+| Directory duplicate (`tests/unit` vs `tests/Unit`) | `tests/unit/`, `tests/Unit/` (story [16-4](../stories/0030-4-media-case-variant-consolidation.md)) |
 
 ## Elementi non approvati (scartati o fuori scope)
 

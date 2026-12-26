@@ -13,9 +13,9 @@ use Illuminate\Support\Collection;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
 
 /**
- * @phpstan-ignore trait.unused
+ * @phpstan-ignore trait.unused (API del modulo Xot: funzioni helper per tabelle Filament. Nessun consumer in questo repo, riusato in altri progetti Laraxot. Si rimuove solo se il trait viene ritirato.)
  */
-trait HasTableFunctionsTrait // @phpstan-ignore trait.unused
+trait HasTableFunctionsTrait
 {
     /**
      * Get the table columns for the list view.

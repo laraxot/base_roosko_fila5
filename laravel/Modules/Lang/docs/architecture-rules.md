@@ -34,8 +34,8 @@ For strict coding standards, Filament extension rules, and PHPStan guidelines, p
 4.  **Translations**: Use `LangServiceProvider` for automatic label resolution.
 
 ## Collegamenti correlati
-- [Composer merge plugin](composer-merge-plugin.md)
-- [Composer merge plugin](composer-merge-plugin.md)
-- [Composer merge plugin](composer-merge-plugin.md)
-- [Composer merge plugin](composer-merge-plugin.md)
-- [Composer merge plugin](composer-merge-plugin.md)
+- [Composer merge plugin](wiki/reference/raccolta-funzionalita.md#composer-merge-plugin-47f88d56b1)
+- [Composer merge plugin](wiki/reference/raccolta-funzionalita.md#composer-merge-plugin-47f88d56b1)
+- [Composer merge plugin](wiki/reference/raccolta-funzionalita.md#composer-merge-plugin-47f88d56b1)
+- [Composer merge plugin](wiki/reference/raccolta-funzionalita.md#composer-merge-plugin-47f88d56b1)
+- [Composer merge plugin](wiki/reference/raccolta-funzionalita.md#composer-merge-plugin-47f88d56b1)

@@ -3,7 +3,7 @@ title: "notification channels implementation 1"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "notification channels implementation 1"
 issues: []
 discussions: []
@@ -158,16 +158,8 @@ L'architettura implementata facilita la manutenibilità:
 L'implementazione dei canali di notifica  segue un'architettura coerente e ben strutturata, basata sul pattern Factory. Questo approccio garantisce separazione delle responsabilità, riutilizzabilità, testabilità e manutenibilità, facilitando l'estensione del sistema con nuovi provider e tipi di comunicazione.
 
 ## Collegamenti a Documentazione Correlata
-<<<<<<< .merge_file_KOjBbv
-- [Modulo di Notifica](./INDEX.md)
-- [Panoramica dell'Architettura](./ARCHITECTURE.md)
-- [Modelli di Email](./EMAIL_TEMPLATES.md)
-- [Implementazione SMS](./SMS_IMPLEMENTATION.md)
-- [Risoluzione dei Problemi](./TROUBLESHOOTING.md)
-=======
 - [Modulo di Notifica](./index.md)
 - [Panoramica dell'Architettura](./architecture.md)
-- [Modelli di Email](./email_templates.md)
-- [Implementazione SMS](./sms_implementation.md)
-- [Risoluzione dei Problemi](./troubleshooting.md)
->>>>>>> .merge_file_rWdTuO
+- [Modelli di Email](./email-templates-2.md)
+- [Implementazione SMS](./sms-implementation-2.md)
+- [Risoluzione dei Problemi](wiki/reference/raccolta-interfaccia.md#troubleshooting-4fdfa57f3f)

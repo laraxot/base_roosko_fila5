@@ -7,10 +7,9 @@ module: "Lang"
 type: concept
 tags: [PRD, lang]
 created: 2026-08-04
-updated: 2026-08-04
-status: superseded
-superseded_by: prd.md
+updated: 2026-12-24
 ---
+
 # Product Requirements Document (PRD) - Lang Module
 
 **Module**: Lang
@@ -256,19 +255,10 @@ The Lang module provides a structured framework for managing lang operations wit
 | Module | Self-contained Laravel module following Laraxot conventions |
 
 ### Related Documents
-<<<<<<< .merge_file_MOipcH
-- [Architecture](ARCHITECTURE.md)
----
-- [Architecture](ARCHITECTURE.md)
----
-- [Architecture](ARCHITECTURE.md)
-- [Technical Specification](TECH_SPEC.md)
-=======
 - [Architecture](architecture.md)
 ---
 - [Architecture](architecture.md)
 ---
 - [Architecture](architecture.md)
-- [Technical Specification](tech_spec.md)
->>>>>>> .merge_file_8tEgkt
-- [User Stories](epics/lang-epics-and-stories.md)
+- [Technical Specification](wiki/reference/raccolta-funzionalita-parte-d.md#tech-spec-f13ef1e743)
+- [User Stories](wiki/reference/raccolta-storie-e-requisiti.md#lang-epics-and-stories-9a55499378)

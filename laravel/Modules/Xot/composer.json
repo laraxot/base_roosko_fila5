@@ -35,7 +35,7 @@
         "livewire/flux": "^2.1.1",
         "livewire/livewire": "*",
         "livewire/volt": "^1.0",
-        "maatwebsite/excel": "^3.1",
+        "maatwebsite/excel": "^3.1 || ^4.0",
         "nwidart/laravel-modules": "^13.0",
         "predis/predis": "*",
         "spatie/cpu-load-health-check": "^1.0",
@@ -50,7 +50,7 @@
         "spatie/laravel-schemaless-attributes": "*",
         "spatie/laravel-sluggable": "*",
         "spatie/laravel-tags": "*",
-        "spipu/html2pdf": "^5.2",
+        "spipu/html2pdf": "*",
         "staudenmeir/eloquent-has-many-deep": "*",
         "staudenmeir/laravel-adjacency-list": "*",
         "symfony/dom-crawler": "*",
@@ -58,7 +58,7 @@
         "tightenco/parental": "*"
     },
     "require_comment": {
-       
+
     },
     "require-dev": {
         "barryvdh/laravel-ide-helper": "^3.2",
@@ -88,6 +88,9 @@
         "phpstan/phpstan": "*",
         "phpstan/phpstan-deprecation-rules": "*",
         "thecodingmachine/phpstan-safe-rule": "*"
+    },
+    "conflict": {
+        "laravel/framework": "13.47.0"
     },
     "repositories_comment": "Local path packages (coolsam/panel-modules) moved to root composer.json for proper priority. DO NOT add Packagist here - it must remain non-canonical in root.",
     "repositories": [

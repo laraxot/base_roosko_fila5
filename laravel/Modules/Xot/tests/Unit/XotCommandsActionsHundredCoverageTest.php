@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Tests\Unit;
 
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
 use Modules\Xot\Actions\Filament\GenerateFormByFileAction;
 use Modules\Xot\Actions\Filament\GenerateTableColumnsByFileAction;
@@ -20,7 +21,13 @@ test('memory optimization command exposes safe analysis flags', function (): voi
     expect($command->getName())->toBe('filament:optimize-memory')
         ->and($definition->hasOption('analyze'))->toBeTrue()
         ->and($definition->hasOption('clear-cache'))->toBeTrue()
-        ->and($definition->hasOption('verbose'))->toBeTrue();
+        // `--verbose` e' l'opzione globale di Artisan, non del comando: dichiararla di nuovo
+        // fa fallire `artisan list`. Arriva dall'applicazione a cui il comando e' registrato.
+        ->and($definition->hasOption('verbose'))->toBeFalse();
+
+    $registered = Artisan::all()['filament:optimize-memory'] ?? null;
+    expect($registered)->toBeInstanceOf(OptimizeFilamentMemoryCommand::class)
+        ->and($registered?->getApplication()?->getDefinition()->hasOption('verbose'))->toBeTrue();
 });
 
 test('Filament generators leave unsupported files unchanged', function (): void {

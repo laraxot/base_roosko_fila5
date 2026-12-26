@@ -3,6 +3,7 @@ title: "project context"
 type: note
 tags: [documentation]
 created: 2026-09-26
+updated: 2026-11-23
 updated: 2026-09-26
 qmd: "project context"
 issues: []
@@ -39,10 +40,10 @@ status: draft
 
 ## 🔗 Link
 
-**Precedente:** [INDEX](index.md) | **Successivo:** [Module Architecture](module-architecture.md)
+**Precedente:** [INDEX](index.md) | **Successivo:** [Module Architecture](../wiki/reference/raccolta-architettura.md#module-architecture-f200d77b37)
 
 **Di ritorno:**
-- [CLAUDE.md](../../CLAUDE.md)
+- [CLAUDE.md](../../../Geo/docs/root-md-files/claude.md)
 - [AGENTS.md](../../AGENTS.md)
 - [CLAUDE.md](../claude.md)
 - [AGENTS.md](../agents.md)

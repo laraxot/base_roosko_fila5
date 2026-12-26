@@ -33,7 +33,7 @@ uses(TestCase::class);
 function superAdminWidgetProfileConnectionName(): string
 {
     $profileClass = XotData::make()->getProfileClass();
-    $connection = (new $profileClass())->getConnectionName();
+    $connection = (new $profileClass)->getConnectionName();
 
     if (is_string($connection) && $connection !== '') {
         return $connection;
@@ -87,7 +87,7 @@ beforeEach(function (): void {
     // Il connettore di cache di default in questo ambiente di test risolve su 'database'
     // (CACHE_STORE non impostato in .env.testing/phpunit.xml, solo il legacy CACHE_DRIVER,
     // ignorato da Laravel 11+), puntando alla tabella `cache` sulla connessione `mysql`
-    // (quaeris_data_test), dove quella tabella non esiste. Spatie Permission invalida
+    // (<nome progetto>_data_test), dove quella tabella non esiste. Spatie Permission invalida
     // questa cache ad ogni assignRole()/removeRole() (config('permission.cache.store') = 'default').
     // Scope locale a questo processo di test, nessun file condiviso toccato: stesso sintomo
     // riprodotto anche su Modules/User/tests/Feature/UserBusinessLogicTest.php (pre-esistente,
@@ -206,7 +206,7 @@ describe('SuperAdminWidget toggle', function (): void {
         $user = grantSuperAdminWidgetRole($user, 'super-admin');
         actingAs($user);
 
-        $widget = new SuperAdminWidget();
+        $widget = new SuperAdminWidget;
         $widget->mount();
         // Dal controllo di DCP-181 il profilo deve vedere il ruolo: l'utente del profilo e' `Modules\Fixcity\Models\User`, quello della factory
         // `Modules\User\Models\User`, e i ruoli Spatie sono legati alla classe del modello. Si collega il profilo all'utente che ha il ruolo.

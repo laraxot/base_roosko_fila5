@@ -5,81 +5,12 @@ declare(strict_types=1);
 namespace Modules\User\Tests\Unit;
 
 use Carbon\Carbon;
+use Modules\User\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 use stdClass;
-use Modules\User\Tests\TestCase;
 
 uses(TestCase::class);
 
-<<<<<<< .merge_file_4uvY4R
-describe('Authentication Business Logic', function () {
-    beforeEach(function () {
-        // In-memory test data following CLAUDE.md guidelines - no database
-        $this->userData = [
-            'id' => 1001,
-            'name' => 'Mario Rossi',
-            'email' => 'mario.rossi@example.com',
-            'email_verified_at' => Carbon::now()->subDays(5),
-            // Hash bcrypt reale (60 caratteri) della stringa 'password'.
-            'password' => '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi',
-            'remember_token' => 'remember_token_123',
-            'current_team_id' => 2001,
-            'profile_photo_path' => 'avatars/mario-rossi.jpg',
-            'is_active' => true,
-            'password_expires_at' => Carbon::now()->addDays(90),
-            'last_login_at' => Carbon::now()->subHours(2),
-            'failed_login_attempts' => 0,
-            'locked_until' => null,
-        ];
-
-        $this->teamData = [
-            'id' => 2001,
-            'name' => 'Studio Medico Milano',
-            'user_id' => 1001, // owner
-            'personal_team' => false,
-            'is_active' => true,
-            'settings' => [
-                'timezone' => 'Europe/Rome',
-                'language' => 'it',
-                'notification_preferences' => ['email', 'sms'],
-            ],
-        ];
-
-        $this->roleData = [
-            'id' => 3001,
-            'name' => 'doctor',
-            'guard_name' => 'web',
-            'description' => 'Healthcare professional with patient access',
-            'permissions' => [
-                'view_patients',
-                'create_appointments',
-                'update_patient_records',
-                'view_medical_history',
-            ],
-        ];
-
-        $this->oauthData = [
-            'provider' => 'google',
-            'provider_id' => 'google_user_123456',
-            'user_id' => 1001,
-            'access_token' => 'oauth_access_token_abc',
-            'refresh_token' => 'oauth_refresh_token_xyz',
-            'expires_at' => Carbon::now()->addHour(),
-            'scopes' => ['email', 'profile'],
-        ];
-
-        $this->deviceData = [
-            'id' => 4001,
-            'user_id' => 1001,
-            'device_name' => 'iPhone 14',
-            'device_type' => 'mobile',
-            'device_id' => 'device_uuid_456',
-            'push_token' => 'push_notification_token',
-            'last_active' => Carbon::now()->subMinutes(30),
-            'is_trusted' => true,
-        ];
-    });
-=======
 /*
  * Le cinque fixture di questo file erano proprieta' dinamiche impostate in `beforeEach()`
  * (`userTestAuthUserData()`, `userTestAuthTeamData()`, ...). Dentro una closure di Pest `$this` e'
@@ -192,7 +123,6 @@ function userTestAuthDeviceData(): array
         'is_trusted' => true,
     ];
 }
->>>>>>> .merge_file_a0t3E7
 
 describe('Authentication Business Logic', function () {
     describe('User Authentication Logic', function () {
@@ -447,7 +377,6 @@ describe('Authentication Business Logic', function () {
             foreach ($requiredScopes as $scope) {
                 Assert::assertContains($scope, $oauth->scopes);
             }
-
         });
 
         it('handles OAuth provider fallbacks', function () {

@@ -11,6 +11,9 @@ use Spatie\QueueableAction\QueueableAction;
 
 use function Safe\scandir;
 
+/**
+ * Restituisce la cartella di un modulo, con fallback su `base_path('Modules')` se nwidart non lo trova.
+ */
 class GetModulePathAction
 {
     use QueueableAction;

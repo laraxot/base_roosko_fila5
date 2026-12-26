@@ -7,6 +7,9 @@ namespace Modules\Job\Actions;
 use BadMethodCallException;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Dovrebbe eseguire un task schedulato per id: non implementata, lancia sempre `BadMethodCallException`.
+ */
 class ExecuteTaskAction
 {
     use QueueableAction;

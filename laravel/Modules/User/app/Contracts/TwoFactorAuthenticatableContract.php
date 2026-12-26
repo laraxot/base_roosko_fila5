@@ -9,6 +9,10 @@ use Illuminate\Database\Eloquent\Model;
 /**
  * Modules\User\Contracts\TwoFactorAuthenticatableContract.
  *
+ * @deprecated Impianto 2FA superato: l'unico impianto MFA e' quello nativo
+ *             Filament (AppAuthentication), vedi CanonicalMfaSystemTest e
+ *             quaeris-tv/base_quaeris_fila5#329. Non implementare.
+ *
  * @phpstan-require-extends Model
  *
  * @mixin \Eloquent

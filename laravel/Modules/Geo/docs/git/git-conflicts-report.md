@@ -3,7 +3,7 @@ title: "git conflicts report"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "git conflicts report"
 issues: []
 discussions: []
@@ -17,7 +17,7 @@ Generated on: Wed Apr 22 14:04:36 CEST 2026
 
 * ./Modules/Geo/docs/wiki/README.md
 * ./Modules/Geo/docs/wiki/AGENTS.md
-* ./Modules/Geo/docs/merge-conflicts-list.md
+* ./Modules/Geo/docs/merge-conflicts/merge-conflicts-list.md
 * ./Modules/docs/docs/wiki/log.md
 * ./Modules/docs/docs/wiki/README.md
 * ./Modules/docs/docs/wiki/index.md
@@ -92,11 +92,7 @@ Generated on: Wed Apr 22 14:04:36 CEST 2026
 * ./Themes/Sixteen/docs/design-comuni/screenshots/reference/homepage-desktop.png
 * ./Themes/Sixteen/docs/design-comuni/screenshots/local-homepage-full.png
 * ./Themes/Sixteen/docs/MERGE_CONFLICT_RESOLUTION_LOG.md
-<<<<<<< .merge_file_pM2k5Z
-* ./Themes/Sixteen/docs/00-INDEX.md
-=======
 * ./Themes/Sixteen/docs/00-index.md
->>>>>>> .merge_file_ffaU78
 * ./Themes/Sixteen/docs/merge-conflicts-list.md
 * ./Themes/Sixteen/docs/screenshots/homepage/reference-full-2026-04-07.png
 * ./Themes/Sixteen/docs/screenshots/homepage/reference-viewport-2026-04-07.png

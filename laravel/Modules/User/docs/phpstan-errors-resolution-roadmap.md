@@ -163,7 +163,7 @@ public function clients();
 
 - [Filament Class Extension Rules](../../xot/docs/filament-class-extension-rules.md)
 - [PHPStan Code Quality Guide](../../xot/docs/phpstan-code-quality-guide.md)
-- [Passport Integration](passport-integration.md)
+- [Passport Integration](wiki/reference/raccolta-funzionalita.md#passport-integration-6554360c03)
 - [Vendor Contract Patterns](../../xot/docs/development/vendor-contract-patterns.md)
 
 ---
@@ -216,3 +216,5 @@ Tutti gli errori sono stati corretti:
     - Aggiornato modello per estendere `Laravel\Passport\DeviceCode` invece di `BaseModel` per conformità rigorosa ai tipi.
 3. **PHPMD**:
     - Aggiunto `@SuppressWarnings` per `StaticAccess` e `CouplingBetweenObjects` in `PassportServiceProvider`.
+
+*Ultimo aggiornamento: 2025-01-27*

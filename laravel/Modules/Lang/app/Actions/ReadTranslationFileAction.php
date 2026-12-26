@@ -8,6 +8,11 @@ use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
+/**
+ * @see docs/contracts/read-translation-file-action.md
+ *
+ * @contract docs/contracts/read-translation-file-action.md
+ */
 class ReadTranslationFileAction
 {
     use QueueableAction;
@@ -50,49 +55,47 @@ class ReadTranslationFileAction
     }
 
     /**
-     * Converte un array di traduzioni in formato PHP.
+     * Converte un array di traduzioni in un file PHP pronto da scrivere.
      *
-     * @param  array<string, mixed>  $translations  Traduzioni da convertire
+     * Unico generatore dei file di lingua per il modulo (lo usano WriteTranslationFileAction
+     * e SyncTranslationsAction): prima c'erano due copie e entrambe perdevano dati.
+     * - `declare(strict_types=1)` e' la convenzione del repo: senza, ogni salvataggio dal
+     *   pannello o ogni sync lasciava in `git status` file "modificati" a meta'.
+     * - Le chiavi intere (`ratings.1.pivot...`) sono legittime: scartarle cancellava rami interi.
+     * - I valori passano da var_export(): addslashes() dentro apici singoli lasciava
+     *   un backslash davanti a ogni `"` e la traduzione salvata non era piu' quella digitata.
+     *
+     * @param  array<array-key, mixed>  $translations  Traduzioni da convertire
      * @return string Codice PHP del file di traduzione
      */
     public function toPhp(array $translations): string
     {
-        $content = "<?php\n\nreturn [\n";
-        $content .= $this->arrayToPhp($translations, 1);
-        $content .= "];\n";
-
-        return $content;
+        return "<?php\n\ndeclare(strict_types=1);\n\nreturn [\n".$this->arrayToPhp($translations, 1)."];\n";
     }
 
     /**
-     * Converte un array in formato PHP con indentazione.
+     * Una chiave per riga, rientro di quattro spazi per livello.
      *
      * @param  array<array-key, mixed>  $array  Array da convertire
      * @param  int  $indent  Livello di indentazione
      * @return string Codice PHP dell'array
      */
-    private function arrayToPhp(array $array, int $indent = 0): string
+    private function arrayToPhp(array $array, int $indent): string
     {
         $content = '';
         $indentStr = str_repeat('    ', $indent);
 
         foreach ($array as $key => $value) {
-            $content .= $indentStr."'".addslashes((string) $key)."' => ";
+            $content .= $indentStr.var_export($key, true).' => ';
 
             if (is_array($value)) {
-                foreach (array_keys($value) as $nestedKey) {
-                    Assert::string($nestedKey);
-                }
+                $content .= "[\n".$this->arrayToPhp($value, $indent + 1).$indentStr."],\n";
 
-                /** @var array<string, mixed> $nestedValue */
-                $nestedValue = $value;
-
-                $content .= "[\n";
-                $content .= $this->arrayToPhp($nestedValue, $indent + 1);
-                $content .= $indentStr."],\n";
-            } else {
-                $content .= "'".addslashes(SafeStringCastAction::cast($value))."',\n";
+                continue;
             }
+
+            // I file di lingua contengono testi: numeri e booleani diventano stringhe come prima.
+            $content .= var_export(SafeStringCastAction::cast($value), true).",\n";
         }
 
         return $content;

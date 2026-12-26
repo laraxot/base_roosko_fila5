@@ -78,3 +78,43 @@ test('sms and whatsapp recipients are normalized', function () {
     Assert::assertSame('+393331234567', ChannelEnum::Sms->getRecipient($record));
     Assert::assertSame('+39388997766', ChannelEnum::WhatsApp->getRecipient($record));
 });
+
+/*
+ * Errori silenziosi trovati sui clienti veri (story Notify 0057): 11 clienti attivi con due indirizzi nel campo email
+ * («a@x.it b@y.it») non ricevevano nulla, e con fisso e cellulare l'SMS andava al fisso (266 clienti).
+ */
+test('mail recipient is the first valid address when the field holds more than one', function (string $field, ?string $expected) {
+    $record = new class extends Model
+    {
+        protected $guarded = [];
+    };
+    $record->setAttribute('email', $field);
+
+    Assert::assertSame($expected, ChannelEnum::Mail->getRecipient($record));
+})->with([
+    'space separated' => ['studio@example.test altro@example.test', 'studio@example.test'],
+    'semicolon separated' => ['studio@example.test; altro@example.test', 'studio@example.test'],
+    'first one broken' => ['studio@example,test altro@example.test', 'altro@example.test'],
+    'only a domain' => ['studio.example.test', null],
+    'empty' => ['', null],
+]);
+
+test('sms goes to the mobile before the landline', function () {
+    app()->instance(NormalizePhoneNumberAction::class, new class
+    {
+        public function execute(string $phone): string
+        {
+            return str_starts_with($phone, '+') ? $phone : '+39'.preg_replace('/\D+/', '', $phone);
+        }
+    });
+
+    $record = new class extends Model
+    {
+        protected $guarded = [];
+    };
+    $record->setAttribute('phone', '049 123456');
+    $record->setAttribute('mobile', '333 1234567');
+
+    Assert::assertSame('+393331234567', ChannelEnum::Sms->getRecipient($record));
+    Assert::assertSame('+393331234567', ChannelEnum::WhatsApp->getRecipient($record));
+});

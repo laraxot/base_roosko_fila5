@@ -24,6 +24,10 @@ use Spatie\QueueableAction\QueueableAction;
  * Registrato in `UserServiceProvider` al posto del driver `eloquent`: vale per ogni tenant senza toccare i file `config/<tenant>/auth.php`.
  * Il filtro si applica solo ai modelli utente del progetto (`UserContract`, implementato da `BaseUser` che ha `deleted_at`):
  * un altro modello autenticabile potrebbe non avere la colonna. Il confine e' il contratto, non la classe base.
+ *
+ * @see docs/contracts/build-active-user-provider-action.md
+ *
+ * @contract docs/contracts/build-active-user-provider-action.md
  */
 final class BuildActiveUserProviderAction
 {
@@ -35,9 +39,20 @@ final class BuildActiveUserProviderAction
 
         $provider->withQuery(static function (Builder $query): void {
             $user = $query->getModel();
-            if ($user instanceof UserContract
-                && app(ModelHasColumnAction::class)->execute($user, 'deleted_at')) {
+            if (! $user instanceof UserContract) {
+                return;
+            }
+
+            if (app(ModelHasColumnAction::class)->execute($user, 'deleted_at')) {
                 $query->whereNull($user->qualifyColumn('deleted_at'));
+            }
+
+            // Account disattivato dal gestore (module_quaeris_fila5#110): non entra, la sessione aperta cade alla richiesta
+            // successiva e il token Passport smette di valere. Come in `BaseUser::canAccessPanel()` solo `false` esclude:
+            // un `NULL` (riga precedente alla colonna) resta attivo.
+            if (app(ModelHasColumnAction::class)->execute($user, 'is_active')) {
+                $isActive = $user->qualifyColumn('is_active');
+                $query->where(static fn (Builder $active): Builder => $active->whereNull($isActive)->orWhere($isActive, true));
             }
         });
 

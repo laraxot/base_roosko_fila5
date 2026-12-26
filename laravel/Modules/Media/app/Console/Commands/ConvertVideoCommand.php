@@ -8,10 +8,12 @@ use FFMpeg\Format\Video\WebM;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use Modules\Media\Actions\Ffmpeg\ResolveMediaExporterAction;
+use Modules\Media\Actions\Ffmpeg\GetMediaExporterAction;
 use Modules\Media\Actions\Storage\GetFilesystemAdapterAction;
 use ProtoneMedia\LaravelFFMpeg\Support\FFMpeg;
 use Webmozart\Assert\Assert;
+
+use function Safe\json_encode;
 
 class ConvertVideoCommand extends Command
 {
@@ -23,8 +25,8 @@ class ConvertVideoCommand extends Command
     {
         Assert::string($disk = $this->argument('disk'));
         Assert::string($file = $this->argument('file'));
-        $this->info('disk: '.print_r($disk, true));
-        $this->info('file: '.print_r($file, true));
+        $this->info('disk: '.json_encode($disk));
+        $this->info('file: '.json_encode($file));
 
         if (! Storage::disk($disk)->exists($file)) {
             $this->error('['.$disk.'] file ['.$file.'] Not Exists');
@@ -45,7 +47,7 @@ class ConvertVideoCommand extends Command
         });
 
         // Una sola transcodifica: toDisk() e inFormat() configurano lo stesso exporter, save() scrive $file_new.
-        app(ResolveMediaExporterAction::class)->execute($export->toDisk($disk))->inFormat($format)->save($file_new);
+        app(GetMediaExporterAction::class)->execute($export->toDisk($disk))->inFormat($format)->save($file_new);
 
         return app(GetFilesystemAdapterAction::class)->execute($disk)->url($file_new);
     }

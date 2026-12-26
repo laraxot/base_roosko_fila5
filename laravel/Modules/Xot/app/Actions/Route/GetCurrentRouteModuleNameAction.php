@@ -7,6 +7,9 @@ namespace Modules\Xot\Actions\Route;
 use Illuminate\Support\Str;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Restituisce il nome del modulo a cui appartiene il controller della route corrente.
+ */
 class GetCurrentRouteModuleNameAction
 {
     use QueueableAction;

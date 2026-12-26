@@ -15,41 +15,20 @@ class NotificationInfolist extends XotBaseResourceInfolist
      */
     public function getInfolistSchema(): array
     {
+        // Solo le colonne della tabella `notifications`: messaggio, canali e stato sono dentro `data`
         return [
             'id' => TextEntry::make('id'),
-            'message' => TextEntry::make('message')
-                ->limit(120),
             'type' => TextEntry::make('type'),
-            'read_at' => TextEntry::make('read_at')
-                ->dateTime(),
-            'tenant_id' => TextEntry::make('tenant_id'),
-            'user_id' => TextEntry::make('user_id'),
-            'subject_type' => TextEntry::make('subject_type'),
-            'subject_id' => TextEntry::make('subject_id'),
-            'channels' => TextEntry::make('channels')
-                ->limit(120),
-            'status' => TextEntry::make('status'),
-            'sent_at' => TextEntry::make('sent_at')
-                ->dateTime(),
-            'data' => TextEntry::make('data')
-                ->limit(120),
             'notifiable_type' => TextEntry::make('notifiable_type'),
             'notifiable_id' => TextEntry::make('notifiable_id'),
-            'title' => TextEntry::make('title'),
-            'content' => TextEntry::make('content')
+            'data' => TextEntry::make('data')
                 ->limit(120),
-            'error' => TextEntry::make('error')
-                ->limit(120),
+            'read_at' => TextEntry::make('read_at')
+                ->dateTime(),
             'created_at' => TextEntry::make('created_at')
                 ->dateTime(),
             'updated_at' => TextEntry::make('updated_at')
                 ->dateTime(),
-            'channel' => TextEntry::make('channel'),
-            'recipient' => TextEntry::make('recipient'),
-            'subject' => TextEntry::make('subject'),
-            'error_message' => TextEntry::make('error_message')
-                ->limit(120),
-            'metadata' => TextEntry::make('metadata')
-                ->limit(120)];
+        ];
     }
 }

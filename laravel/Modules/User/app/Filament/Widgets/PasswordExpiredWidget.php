@@ -39,11 +39,6 @@ class PasswordExpiredWidget extends XotBaseSchemaWidget
     /** @var array<string, mixed>|null */
     public ?array $data = [];
 
-    /**
-     * The view for this widget.
-     */
-    protected string $view = 'user::filament.widgets.password-expired';
-
     protected static bool $shouldRegisterNavigation = false;
 
     /**
@@ -105,10 +100,8 @@ class PasswordExpiredWidget extends XotBaseSchemaWidget
         }
 
         $userPassword = SafeStringCastAction::cast($user->getAttribute('password'));
-        // Cast esplicito di mixed a string per PHPStan
-        $userPasswordString = $userPassword;
 
-        if (! Hash::check($currentPassword, $userPasswordString)) {
+        if (! Hash::check($currentPassword, $userPassword)) {
             $this->addError('current_password', __('user::auth.password.error.text_current_incorrect'));
 
             return null;

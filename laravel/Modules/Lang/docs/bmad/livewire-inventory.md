@@ -16,11 +16,11 @@ related:
   - ./livewire-widget-prd.md
   - ./livewire-widget-tech-spec.md
   - ./livewire-widget-epics.md
-  - ./livewire-widget-decision-log.md
+  - ../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-decision-log-ffde0d1b90
   - ../../Xot/docs/bmad/livewire-widget-project-context.md
   - ../../Cms/docs/bmad/livewire-inventory.md
   - ../../UI/docs/bmad/livewire-widget-project-context.md
-  - ../stories/12.1.retire-lang-http-switchers.story.md
+  - ../stories/0046-retire-lang-http-switchers.story.md
 ---
 
 # Inventario: Livewire HTTP → Filament (Lang)
@@ -29,7 +29,7 @@ related:
 
 SSoT del modulo Lang per la campagna Livewire → Filament widget; formato e metodo come [Modules/Cms/docs/bmad/livewire-inventory.md](../../Cms/docs/bmad/livewire-inventory.md).
 
-> **Stato 2026-09-21 (post 12.1):** HTTP `Switcher`/`Change` ritirati. Header FO monta `LanguageSwitcherWidget` via FQCN. `View\Components\LanguageSwitcher` resta inerte. Story [12.1](../stories/12.1.retire-lang-http-switchers.story.md) `done`.
+> **Stato 2026-09-21 (post 12.1):** HTTP `Switcher`/`Change` ritirati. Header FO monta `LanguageSwitcherWidget` via FQCN. `View\Components\LanguageSwitcher` resta inerte. Story [12.1](../stories/0046-retire-lang-http-switchers.story.md) `done`.
 
 ## Metodo (comandi eseguiti, non assunti)
 
@@ -109,13 +109,13 @@ Campagna Lang **chiusa** (story 12.1 `done`): un solo switcher, il widget Filame
 - [livewire-widget-conversion.md](./livewire-widget-conversion.md) — puntatore al canone
 - [livewire-widget-architecture.md](./livewire-widget-architecture.md)
 - [livewire-widget-brainstorming.md](./livewire-widget-brainstorming.md)
-- [livewire-widget-decision-log.md](./livewire-widget-decision-log.md)
+- [livewire-widget-decision-log.md](../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-decision-log-ffde0d1b90)
 - [livewire-widget-epics.md](./livewire-widget-epics.md)
 - [livewire-widget-prd.md](./livewire-widget-prd.md)
-- [livewire-widget-product-brief.md](./livewire-widget-product-brief.md)
-- [livewire-widget-project-context.md](./livewire-widget-project-context.md)
+- [livewire-widget-product-brief.md](../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-product-brief-c720f95d37)
+- [livewire-widget-project-context.md](../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-project-context-17f32edc3e)
 - [livewire-widget-tech-spec.md](./livewire-widget-tech-spec.md)
-- [livewire-widget-ux.md](./livewire-widget-ux.md)
+- [livewire-widget-ux.md](../wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-ux-66994ff207)
 
 ## Successo
 

@@ -1,9 +1,6 @@
 <?php
 
 declare(strict_types=1);
-/**
- * -WIP.
- */
 
 namespace Modules\Xot\Actions\Filament;
 
@@ -18,20 +15,15 @@ class GenerateFormByFileAction
     use QueueableAction;
 
     /**
-     * Genera un form Filament basato su un file di risorsa.
-     *
-     * WIP: la generazione dello schema non e' implementata, oggi si conta soltanto. Per riscrivere il corpo di
-     * form() usare GetMethodBodyAction come fa GenerateTableColumnsByFileAction per table().
-     *
-     * @param  File  $file  Il file della risorsa Filament
-     * @return int Numero di input aggiunti
+     * Conta i campi fillable che corrispondono a metodi della risorsa.
+     * La generazione dello schema è incompleta e il file resta invariato.
      */
     public function execute(File $file): int
     {
         if (! $file->isFile()) {
             return 0;
         }
-        if (! \in_array($file->getExtension(), ['php'], false)) {
+        if (! \in_array($file->getExtension(), ['php'], true)) {
             return 0;
         }
 
@@ -79,42 +71,13 @@ class GenerateFormByFileAction
         // Otteniamo i metodi della classe risorsa
         $resourceMethods = get_class_methods($resourceInstance);
 
-        // Contiamo gli input aggiunti
         $inputCount = 0;
         foreach ($fillable as $field) {
-            if (in_array($field, $resourceMethods)) {
+            if (in_array($field, $resourceMethods, true)) {
                 $inputCount++;
             }
         }
 
         return $inputCount;
-    }
-
-    /**
-     * Mostra informazioni di debug su un file.
-     *
-     * @param  File  $file  Il file da analizzare
-     */
-    public function ddFile(File $file): void
-    {
-        // Debug information - commented out for production
-        /*
-        dd([
-            'getRelativePath' => $file->getRelativePath(), // =  ""
-            'getRelativePathname' => $file->getRelativePathname(), //  AssenzeResource.php
-            'getFilenameWithoutExtension' => $file->getFilenameWithoutExtension(), // AssenzeResource
-            // 'getContents' => $file->getContents(),
-            'getPath' => $file->getPath(),
-            'getFilename' => $file->getFilename(), // = AssenzeResource.php
-            'getExtension' => $file->getExtension(), // php
-            'getBasename' => $file->getBasename(), // AssenzeResource.php
-            'getPathname' => $file->getPathname(),
-            'isFile' => $file->isFile(), // true
-            'getRealPath' => $file->getRealPath(),
-            // 'getFileInfo' => $file->getFileInfo(),
-            // 'getPathInfo' => $file->getPathInfo(),
-            'methods' => get_class_methods($file),
-        ]);
-        */
     }
 }

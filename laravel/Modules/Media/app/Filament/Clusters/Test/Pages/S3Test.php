@@ -42,6 +42,21 @@ use function Safe\unlink;
  */
 class S3Test extends XotBasePage
 {
+    /**
+     * Pagina di prova/sviluppo: solo in ambiente locale. In produzione non compare nel menu e l'indirizzo
+     * risponde 403 (audit di rilascio 17/11/2026: la pagina andava in errore 500 o, per EnvPage, permetteva
+     * di toccare il file .env dal pannello).
+     */
+    public static function canAccess(): bool
+    {
+        return app()->isLocal() && parent::canAccess();
+    }
+
+    public static function shouldRegisterNavigation(): bool
+    {
+        return app()->isLocal() && parent::shouldRegisterNavigation();
+    }
+
     protected static ?string $cluster = Test::class;
 
     /** @var array<string, mixed> */
@@ -62,6 +77,11 @@ class S3Test extends XotBasePage
     public function mount(): void
     {
         $this->fillForms();
+    }
+
+    public function form(Schema $schema): Schema
+    {
+        return $this->schema($schema);
     }
 
     /**
@@ -85,12 +105,12 @@ class S3Test extends XotBasePage
     protected function getFormActions(): array
     {
         return [
-            Action::make('testCredentials')->color('secondary')->action('testCredentials'),
-            Action::make('testS3Connection')->color('info')->action('testS3Connection'),
-            Action::make('testPermissions')->color('warning')->action('testPermissions'),
-            Action::make('testBucketPolicy')->color('danger')->action('testBucketPolicy'),
-            Action::make('testCloudFront')->color('success')->action('testCloudFront'),
-            Action::make('testFileOperations')->color('primary')->action('testFileOperations'),
+            Action::make('testCredentials')->color('secondary')->action('test_credentials'),
+            Action::make('testS3Connection')->color('info')->action('test_s3_connection'),
+            Action::make('testPermissions')->color('warning')->action('test_permissions'),
+            Action::make('testBucketPolicy')->color('danger')->action('test_bucket_policy'),
+            Action::make('testCloudFront')->color('success')->action('test_cloud_front'),
+            Action::make('testFileOperations')->color('primary')->action('test_file_operations'),
             Action::make('debugConfig')->color('gray')->action('debugConfig'),
             Action::make('clearResults')->color('warning')->action('clearResults'),
             Action::make('test01')->submit('test01'),

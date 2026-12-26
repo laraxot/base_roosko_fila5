@@ -3,24 +3,11 @@ title: "OpenViking + BMAD + GSD + Ralph Loop - Setup Complete Report"
 type: concept
 tags: [openviking, bmad, gsd, ralph]
 created: 2026-07-14
-updated: 2026-07-14
+updated: 2026-11-23
 qmd: "openviking-bmad-gsd-ralph-complete openviking + bmad + gsd + ralph loop - setup complete report"
 issues: ["https://github.com/provtv/<nome repository>/issues/124"]
 discussions: ["https://github.com/provtv/<nome repository>/discussions/1"]
 related:
-  - "./00-index.md"
-  - "./00-index-2.md"
-  - "./00-index.md"
-  - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
-  - "../../../00-index-documentation.md"
-  - "./00-index-2.md"
-  - "./00-index.md"
-  - "./absolute-completion-notify-completamento-assoluto.md"
-  - "../../../acronym-naming-conventions.md"
-  - "./acronym-naming-conventions.md"
-  - "./acronym-naming-conventions.md"
-  - "./action-plan-immediate.md"
 status: draft
 ---
 
@@ -373,8 +360,8 @@ cat .ralph/iteration-log.md
 ls -la _bmad/
 ls -la .planning/
 
-# Review AGENTS.md
-cat AGENTS.md
+# Review agents-2.md
+cat agents-2.md
 ```
 
 ## Resources
@@ -382,12 +369,12 @@ cat AGENTS.md
 ### Documentation
 - [OpenViking Integration](./openviking-integration.md)
 - [BMAD-GSD-Ralph Integration](./bmad-gsd-ralph-integration.md)
-- [Unified Workflow](../../../unified-ai-workflow.md)
+- [Unified Workflow](../../reference/raccolta-funzionalita.md#unified-ai-workflow-c48169f252)
 - [BMAD Workflow](laravel/Modules/Xot/docs/bmad-workflow-guide.md)
-- [AGENTS.md](../AGENTS.md)
-- [Unified Workflow](../../../unified-ai-workflow.md)
+- [agents-2.md](../agents-2.md)
+- [Unified Workflow](../../reference/raccolta-funzionalita.md#unified-ai-workflow-c48169f252)
 - [BMAD Workflow](laravel/Modules/Xot/docs/bmad-workflow-guide.md)
-- [AGENTS.md](../../AGENTS.md)
+- [agents-2.md](../../agents-2.md)
 
 ### Scripts
 - OpenViking Init: `bashscripts/ai/openviking-init.sh`

@@ -17,4 +17,4 @@ related:
   - "./actions-path-convention.md"
 ---
 
-> Questo file è stato rinominato in [phpstan-fixes-.deprecated.md](phpstan-fixes-.deprecated.md). Non aggiungere date nel filename; usare `created/updated` nel front matter.
+> Questo file è stato rinominato in [phpstan-fixes-.deprecated.md](wiki/reference/raccolta-verifiche.md#phpstan-fixes-deprecated-7907fd463b). Non aggiungere date nel filename; usare `created/updated` nel front matter.

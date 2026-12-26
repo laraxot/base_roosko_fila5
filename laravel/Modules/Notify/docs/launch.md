@@ -3,7 +3,7 @@ title: "launch"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "launch"
 issues: []
 discussions: []
@@ -49,6 +49,6 @@ Ogni rilascio di modulo o feature core deve seguire questa checklist non negozia
 - **External**: Aggiornamento delle "Product Notes" nel pannello admin.
 
 ## 4. References
-- [prd.md](prd.md)
+- [prd.md](wiki/reference/raccolta-funzionalita.md#prd-6e41214146)
 - [roadmap.md](roadmap.md)
-- [CONTRIBUTING.md](contributing.md)
+- [contributing-2.md](wiki/reference/raccolta-funzionalita.md#contributing-0b82d9a8fc)

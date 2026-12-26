@@ -60,7 +60,7 @@ class MailTemplateSeeder extends Seeder
                 'html_template' => $template['html_template'],
                 'text_template' => $template['text_template']];
 
-            MailTemplate::firstOrCreate($uniqueAttributes, $data);
+            MailTemplate::restoreOrCreate($uniqueAttributes, $data);
         }
     }
 }

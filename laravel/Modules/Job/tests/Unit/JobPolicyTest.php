@@ -6,6 +6,9 @@ namespace Modules\Job\Tests\Unit;
 
 use Mockery;
 use Mockery\MockInterface;
+use Modules\Job\Models\FailedJob;
+use Modules\Job\Models\Job;
+use Modules\Job\Models\JobBatch;
 use Modules\Job\Models\Policies\FailedImportRowPolicy;
 use Modules\Job\Models\Policies\FailedJobPolicy;
 use Modules\Job\Models\Policies\ImportPolicy;
@@ -34,17 +37,17 @@ function jobFakeUser(array $permissions = [], bool $ownsTeam = false, bool $belo
 {
     /** @var MockInterface&UserContract $user */
     $user = Mockery::mock(UserContract::class);
-    expectMethod($user, 'hasPermissionTo')
+    TestCase::singleExpectation($user, 'hasPermissionTo')
         ->andReturnUsing(static fn (string $permission): bool => in_array($permission, $permissions, true));
-    expectMethod($user, 'hasRole')
+    TestCase::singleExpectation($user, 'hasRole')
         ->andReturnUsing(static function (array|string $richiesti) use ($roles): bool {
             /** @var list<string> $normalizzati */
             $normalizzati = is_array($richiesti) ? $richiesti : [$richiesti];
 
             return array_intersect($normalizzati, $roles) !== [];
         });
-    expectMethod($user, 'ownsTeam')->andReturn($ownsTeam);
-    expectMethod($user, 'belongsToTeam')->andReturn($belongsToTeam);
+    TestCase::singleExpectation($user, 'ownsTeam')->andReturn($ownsTeam);
+    TestCase::singleExpectation($user, 'belongsToTeam')->andReturn($belongsToTeam);
 
     return $user;
 }
@@ -86,7 +89,7 @@ test('TaskCommentPolicy espone CRUD', function (): void {
 
 test('JobPolicy deny-default su jobs', function (): void {
     $policy = new JobPolicy;
-    $job = new \Modules\Job\Models\Job;
+    $job = new Job;
 
     Assert::assertFalse($policy->viewAny(jobFakeUser()));
     Assert::assertFalse($policy->create(jobFakeUser()));
@@ -96,8 +99,8 @@ test('JobPolicy deny-default su jobs', function (): void {
 });
 
 test('FailedJobPolicy e JobBatchPolicy deny-default', function (): void {
-    $failed = new \Modules\Job\Models\FailedJob;
-    $batch = new \Modules\Job\Models\JobBatch;
+    $failed = new FailedJob;
+    $batch = new JobBatch;
     foreach ([
         [new FailedJobPolicy, $failed],
         [new JobBatchPolicy, $batch],

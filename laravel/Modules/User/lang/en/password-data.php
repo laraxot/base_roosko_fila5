@@ -41,4 +41,13 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'requirements' => [
+        'min' => 'At least :min characters',
+        'with' => ', with :list',
+        'mixed_case' => 'an uppercase and a lowercase letter',
+        'letters' => 'a letter',
+        'numbers' => 'a number',
+        'symbols' => 'a special character',
+        'uncompromised' => 'It must not appear in known data breaches.',
+    ],
 ];
