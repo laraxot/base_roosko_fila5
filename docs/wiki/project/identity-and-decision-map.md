@@ -2,7 +2,7 @@
 title: "Roosko — identità del progetto e mappa delle decisioni"
 type: project
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-27
 qmd: "roosko identita progetto invarianti decisioni prese aperte rifiuti impianto rentri fir lineage"
 ---
 
@@ -58,12 +58,14 @@ Monolite modulare Laraxot: Laravel 13, Filament 5, `nwidart/laravel-modules`, PH
 | `restore` e `forceDelete` negati nelle 28 policy di dominio | Filament consentiva le abilità non dichiarate | xot #160 |
 | Segreti da ruotare prima della produzione; la storia git non si riscrive | forward-only | base #13 |
 | TCPDF < 7: si aspetta html2pdf; nei PDF nessuna risorsa remota scelta dall'utente | non c'è un aggiornamento applicabile | base #19 |
+| **Più impianti in una sola installazione:** dati separati per impianto, ogni utente vede solo i suoi impianti | decisione di Marco del 27/12/2026 | base #18, story Roosko 07 |
+| **Area clienti:** il cliente propone le modifiche a numero RENTRI e stato del cantiere, l'impianto le approva | decisione di Marco del 27/12/2026 | base #16, story Roosko 08 |
+| Si tengono i 7 pannelli per modulo con l'hub `/admin` (niente pannello unico) | decisione di Marco del 27/12/2026 | base #35 |
+| Adapter gateway di altri progetti (Fabrino) fuori dai moduli condivisi: un trait agnostico, ruoli e regole nella configurazione del progetto | decisione di Marco del 27/12/2026 | warehouse #8 |
 
 ## Decisioni aperte (chiedere a Marco, non decidere da soli)
 
-- #16: il cliente vede in sola lettura il numero RENTRI e lo stato del cantiere?
 - #17: spostare `restaurant::admin` fuori dal modulo User?
-- #18: decisione di prodotto in attesa.
 - #22: verificare i 15 trait inutilizzati su tutti i progetti prima di toglierli.
 - Il worklog di bashscripts scrive in cartelle con la data nel percorso (bashscripts #50).
 - Larastan riconosce come config solo `laravel/config`. Per questo Rentri legge l'ambiente con `getenv()`; in alternativa si può aggiungere `configDirectories` in `phpstan.neon`.
