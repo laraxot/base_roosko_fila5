@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Cerca <<<<<<< e >>>>>>> nei file di codice
         run: |
@@ -63,7 +63,7 @@ jobs:
       run:
         working-directory: laravel
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -141,7 +141,7 @@ jobs:
       run:
         working-directory: laravel
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -188,7 +188,7 @@ jobs:
     env:
       DOMAIN_APPS: Modules/Roosko/app Modules/Waste/app Modules/Rentri/app Modules/Warehouse/app Modules/Processing/app Modules/Weighing/app Modules/Labeling/app
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -255,10 +255,10 @@ jobs:
       matrix:
         dir: [laravel/Modules/Geo, laravel/Modules/Roosko]
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Setup Node
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
 
@@ -282,7 +282,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -307,7 +307,7 @@ jobs:
           composer install --no-interaction --no-progress --prefer-dist --no-scripts
 
       - name: Setup Node
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
 
@@ -345,7 +345,7 @@ jobs:
       run:
         working-directory: laravel
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
