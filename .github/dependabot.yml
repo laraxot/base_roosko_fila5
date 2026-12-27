@@ -1,13 +1,15 @@
+# Niente pull request in questo repo: Dependabot apre solo gli aggiornamenti di sicurezza.
+# I bump di versione si applicano a mano su `dev` (docs/wiki/rules/git-workflow.md).
 version: 2
 updates:
   - package-ecosystem: "composer"
-    directory: "/"
+    directory: "/laravel"
     schedule:
-      interval: "daily"
+      interval: "weekly"
+    open-pull-requests-limit: 0
 
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
-    labels:
-      - "dependencies"
+    open-pull-requests-limit: 0
