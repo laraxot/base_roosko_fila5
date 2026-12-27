@@ -451,3 +451,6 @@ laravel/.phpstan-swarm*
 # laravel/tools: PHPMD e PHPInsights standalone (wrapper e manifest versionati, binari e vendor esclusi
 # da laravel/tools/.gitignore). La regola generica "tools" sopra la escluderebbe (#34).
 !laravel/tools/
+
+# contatori dei badge di navigazione (Xot InformationSchemaTable, SushiToJson): dato di runtime, non configurazione
+laravel/config/local/*/database/content/information_schema_tables.json
