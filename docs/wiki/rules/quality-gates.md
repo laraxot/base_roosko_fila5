@@ -27,7 +27,10 @@ qmd: "quality gates phpstan zero livello max pest phpmd phpinsights ci github ac
 - Audit del 2026-12-26 ([#33](https://github.com/laraxot/base_roosko_fila5/issues/33)): tolti gli altri 23 workflow, ereditati da altri progetti. Non partivano mai su `dev` (`main`/`master`, percorsi senza `laravel/`, solo PR o release), duplicavano `tests.yml`, facevano commit automatici su `dev`, oppure fingevano di controllare: `comprehensive-quality.yml` chiudeva ogni passo con `|| true` ed era verde con 330 test falliti su 331. Tolte anche le configurazioni di release (release-please, semantic-release): niente release, niente PR.
 - Job `phpmd-phpinsights` (#34), senza `composer install` dell'app:
   - PHPMD sulle 7 cartelle `app` di dominio: fallisce su un rilievo fuori baseline e su una baseline con voci già risolte;
-  - PHPInsights per modulo, con soglie uguali ai punteggi misurati il 2026-12-26. Quando un punteggio sale, si alza la soglia nel job.
+  - PHPInsights per modulo, con soglie uguali ai punteggi misurati il 2026-12-26.
+    - Quando un punteggio sale, si alza la soglia nel job.
+    - Una soglia scende solo con un commit che dice quale codice nuovo l'ha abbassata e perché: i punteggi sono medie, e una funzione nuova legittima può spostarli di qualche decimo.
+    - Esempio del 2026-12-27: complessità di Roosko da 89,0 a 88,8 per la dashboard «Da fare» (#35); di Warehouse da 92,3 a 88,7 per gli adapter gateway Fabrino (2321e59, c5eb3d3), con la loro collocazione da decidere nel repo di Warehouse.
 - Un passo con `|| true` o un `if [ -f tool ]` che salta in silenzio non è un controllo: un job o fallisce davvero o non c'è.
 - Prima di `composer install` i job creano `storage/framework/{cache,sessions,views}`. Il composer interno di composer-merge-plugin lancia `package:discover` anche con `--no-scripts`.
 

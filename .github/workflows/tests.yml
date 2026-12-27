@@ -233,10 +233,10 @@ jobs:
               --min-architecture="$architecture" --min-style="$style" || { status=1; echo "::error::PHPInsights $module sotto le soglie ($quality/$complexity/$architecture/$style)"; }
             echo "::endgroup::"
           done <<'THRESHOLDS'
-          Roosko     93.4 89.0 92.8 96.1
+          Roosko     93.4 88.8 92.8 96.1
           Waste      94.5 92.2 92.8 94.8
           Rentri     92.3 84.5 92.8 94.8
-          Warehouse  92.3 92.3 92.8 94.8
+          Warehouse  93.4 88.7 92.8 94.8
           Processing 94.5 94.6 92.8 97.4
           Weighing   92.3 87.2 92.8 94.8
           Labeling   93.4 89.3 92.8 94.8

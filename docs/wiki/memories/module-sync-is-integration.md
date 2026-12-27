@@ -2,7 +2,7 @@
 title: "Riallineare i moduli è un'integrazione: porta anche il lavoro degli altri"
 type: memory
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-27
 qmd: "riallineamento moduli integrazione lavoro altri agenti phpstan rosso media firma geo nominatim ci ferma"
 ---
 
@@ -31,3 +31,12 @@ La CI (PHPStan su tutto `Modules`) li ha fermati. Le correzioni sono state fatte
 ## Collegato
 
 Anche il `.gitignore` del base può nascondere ciò che arriva: [base-gitignore-hid-module-files](base-gitignore-hid-module-files.md). Il 26/12 nascondeva perfino `docs/wiki/rules/` (corretto in `3c25a702`), e l'ha rivelato il controllo dei link in CI.
+
+## Altre trappole del riallineamento (27/12/2026)
+
+- **PHPMD e la cache di pdepend.**
+  - `cp -a` conserva la data di modifica dei file del repo del modulo, e pdepend tiene una cache in `~/.cache/pdepend`. Dopo un riallineamento PHPMD può riportare rilievi della versione vecchia di un file già corretto (es. complessità 18 su un metodo che ormai ne ha 6).
+  - Prima di aggiornare la baseline: `rm -rf ~/.cache/pdepend`. In CI la cache è vuota a ogni esecuzione.
+- **Lavoro in corso di altri agenti.** Più agenti copiano file non ancora committati nella copia del base. Il riallineamento completo si fa solo quando hanno finito; prima si copiano solo i percorsi della propria modifica.
+- **Documentazione consolidata a monte.** A dicembre 2026 i moduli condivisi hanno consolidato le loro docs in `docs/wiki/` (al massimo 100 `.md` per cartella, `consolidation-manifest.json`). Alcuni file superano le 100.000 righe, es. `Notify/docs/wiki/domain-10.md`. Il base li adotta così come sono; la leggibilità di quei file va discussa nel repo del modulo.
+
