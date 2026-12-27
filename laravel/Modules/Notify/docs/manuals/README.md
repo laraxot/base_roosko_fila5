@@ -139,3 +139,9 @@ Documentazione esistente da cui partire: indice `docs/00-index.md`,
 canali `docs/notification-channels-implementation.md` e `docs/email/`,
 decisioni `docs/adr/`, contratti `docs/contracts/`, second brain
 `docs/wiki/` e `docs/bmad/` (dalla README preparata verificata).
+
+## Ospite non loggato e cap docs
+
+- [Ospite non loggato (guest)](guest.md)
+
+Regola: `docs/` max 100 file `.md` ricorsivi e 10 sottocartelle ricorsive; guard `scripts/check-docs-cap.mjs` da eseguire prima di ogni push che tocca `docs/`.

@@ -56,3 +56,9 @@ modulo. Nessuno screenshot Media reale in repo. Da catturare:
 | `assets/media-detail-conversions.webp` | Admin della base | Dettaglio media | 1 file con conversioni | Stato conversioni immagine/video |
 | `assets/media-temporary-uploads-list.webp` | Admin della base | Elenco `TemporaryUploadResource` | Upload sintetici | File non ancora collegati |
 | `assets/media-setting.webp` | Admin della base | `SettingPage` | Nessuna credenziale visibile | Solo opzioni esposte in UI |
+
+## Ospite non loggato e cap docs
+
+- [Ospite non loggato (guest)](guest.md)
+
+Regola: `docs/` max 100 file `.md` ricorsivi e 10 sottocartelle ricorsive; guard `scripts/check-docs-cap.mjs` da eseguire prima di ogni push che tocca `docs/`.

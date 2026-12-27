@@ -13,9 +13,13 @@
     Il markup della barra segue il contratto di Bootstrap Italia (regione con aria-label, due controlli), senza Bootstrap.
     Posizione: fissa in basso, salvo che copra un controllo del primo schermo (o il viewport sia basso): allora data-layout="flow" la mette in
     flusso in cima alla pagina. Un tema con header fisso aggancia quell'attributo per spostarla sotto l'header (vedi Themes/Two/resources/css/app.css).
+    Colori: --gdpr-primary (sfondo e bordo dei pulsanti), --gdpr-on-primary (testo sui pulsanti), --gdpr-primary-text (link e contorno).
+    Li fissa GetCookieBannerColorsAction quando il progetto dichiara il suo marchio (filament_primary); altrimenti --bs-primary del tema
+    o il blu istituzionale. Una pagina puo' anche definirli da se'.
     Se un layout usa CSP con nonce, aggiungere il nonce a <style> e <script>.
 --}}
 @php
+    use Modules\Gdpr\Actions\Cookie\GetCookieBannerColorsAction;
     use Modules\Gdpr\Actions\Cookie\GetCookieInventoryAction;
     use Modules\Gdpr\Datas\GdprConfigData;
     use Modules\Gdpr\Enums\CookieCategory;
@@ -23,6 +27,7 @@
     $inventory = app(GetCookieInventoryAction::class)->execute();
     $withConsent = $inventory->requiresConsent();
     $settings = GdprConfigData::make();
+    $colors = app(GetCookieBannerColorsAction::class)->execute();
     $policyUrl = \Mcamara\LaravelLocalization\Facades\LaravelLocalization::localizeURL($settings->policy_path);
     $t = static fn (string $key): string => (string) trans('cookie-consent::texts.'.$key);
     $categories = [
@@ -32,8 +37,12 @@
 @endphp
 @if ($withConsent || $settings->info_banner)
 <style>
+    @if ($colors !== null)
+    /* Marchio del progetto (filament_primary di metatag, come i pulsanti dei pannelli): vale sopra --bs-primary del tema. */
+    .gdpr-cookiebar, .gdpr-cookiedialog { --gdpr-primary: {{ $colors['primary'] }}; --gdpr-on-primary: {{ $colors['on_primary'] }}; --gdpr-primary-text: {{ $colors['text'] }}; }
+    @endif
     .gdpr-cookiebar, .gdpr-cookiedialog { font-family: inherit; font-size: 1rem; line-height: 1.5; color: #1a1a1a; }
-    .gdpr-cookiebar { --gdpr-pad-y: 1rem; --gdpr-pad-x: 1rem; position: fixed; z-index: 2147483000; left: 0; right: 0; bottom: 0; background: #fff; border-top: 3px solid var(--bs-primary, #0057ad); box-shadow: 0 -2px 12px rgba(0, 0, 0, .15); /* area sicura (notch, barra dei gesti) solo con viewport-fit=cover: altrimenti env() vale 0 */ padding: var(--gdpr-pad-y) max(var(--gdpr-pad-x), env(safe-area-inset-right, 0px)) calc(var(--gdpr-pad-y) + env(safe-area-inset-bottom, 0px)) max(var(--gdpr-pad-x), env(safe-area-inset-left, 0px)); }
+    .gdpr-cookiebar { --gdpr-pad-y: 1rem; --gdpr-pad-x: 1rem; position: fixed; z-index: 2147483000; left: 0; right: 0; bottom: 0; background: #fff; border-top: 3px solid var(--gdpr-primary, var(--bs-primary, #0057ad)); box-shadow: 0 -2px 12px rgba(0, 0, 0, .15); /* area sicura (notch, barra dei gesti) solo con viewport-fit=cover: altrimenti env() vale 0 */ padding: var(--gdpr-pad-y) max(var(--gdpr-pad-x), env(safe-area-inset-right, 0px)) calc(var(--gdpr-pad-y) + env(safe-area-inset-bottom, 0px)) max(var(--gdpr-pad-x), env(safe-area-inset-left, 0px)); }
     .gdpr-cookiebar[hidden] { display: none; }
     /* Il testo della pagina non deve restare sotto la barra fissa (bug FO blog dettaglio). In flusso la barra occupa il suo spazio: niente riserva. */
     body:has(.gdpr-cookiebar:not([hidden], [data-layout="flow"])) { padding-bottom: 11rem; }
@@ -43,15 +52,17 @@
     /* In flusso (data-layout="flow", deciso da place() nello script): la barra sta in cima alla pagina e scorre via, senza coprire nulla.
        Succede quando la barra fissa coprirebbe un controllo del primo schermo e sui viewport bassi (400% di zoom, 320x256: alta 255 px
        riempiva lo schermo). Un tema con header fisso la sposta sotto l'header con `margin-top`. */
-    .gdpr-cookiebar[data-layout="flow"] { position: static; border-top-width: 0; border-bottom: 3px solid var(--bs-primary, #0057ad); box-shadow: none; padding-bottom: var(--gdpr-pad-y); }
+    .gdpr-cookiebar[data-layout="flow"] { position: static; border-top-width: 0; border-bottom: 3px solid var(--gdpr-primary, var(--bs-primary, #0057ad)); box-shadow: none; padding-bottom: var(--gdpr-pad-y); }
     .gdpr-cookiebar__inner { position: relative; max-width: 72rem; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; padding-right: 2rem; }
     .gdpr-cookiebar__text { flex: 1 1 24rem; min-width: 0; }
     .gdpr-cookiebar__title { margin: 0 0 .25rem; font-weight: 700; }
     .gdpr-cookiebar__body { margin: 0; }
-    .gdpr-cookiebar a, .gdpr-cookiedialog a { color: var(--bs-primary, #0057ad); text-decoration: underline; }
+    /* Testo per gli screen reader anche nelle pagine senza la classe del tema (sr-only di Tailwind, visually-hidden di Bootstrap). */
+    .gdpr-cookiebar .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .gdpr-cookiebar a, .gdpr-cookiedialog a { color: var(--gdpr-primary-text, var(--bs-primary, #0057ad)); text-decoration: underline; }
     .gdpr-cookiebar__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
-    .gdpr-cookiebar .gdpr-btn.gdpr-btn, .gdpr-cookiedialog .gdpr-btn.gdpr-btn { appearance: none; cursor: pointer; font: inherit; font-weight: 600; min-height: 2.75rem; padding: .5rem 1.25rem; border-radius: .25rem; border: 2px solid var(--bs-primary, #0057ad); background: var(--bs-primary, #0057ad); color: #fff; text-decoration: none; }
-    .gdpr-cookiebar .gdpr-btn.gdpr-btn--outline, .gdpr-cookiedialog .gdpr-btn.gdpr-btn--outline { background: #fff; color: var(--bs-primary, #0057ad); }
+    .gdpr-cookiebar .gdpr-btn.gdpr-btn, .gdpr-cookiedialog .gdpr-btn.gdpr-btn { appearance: none; cursor: pointer; font: inherit; font-weight: 600; min-height: 2.75rem; padding: .5rem 1.25rem; border-radius: .25rem; border: 2px solid var(--gdpr-primary, var(--bs-primary, #0057ad)); background: var(--gdpr-primary, var(--bs-primary, #0057ad)); color: var(--gdpr-on-primary, #fff); text-decoration: none; }
+    .gdpr-cookiebar .gdpr-btn.gdpr-btn--outline, .gdpr-cookiedialog .gdpr-btn.gdpr-btn--outline { background: #fff; color: var(--gdpr-primary-text, var(--bs-primary, #0057ad)); }
     .gdpr-cookiebar .gdpr-btn.gdpr-btn:focus-visible, .gdpr-cookiedialog .gdpr-btn.gdpr-btn:focus-visible, .gdpr-cookiebar .gdpr-close.gdpr-close:focus-visible, .gdpr-cookiedialog .gdpr-close.gdpr-close:focus-visible { outline: 3px solid #1a1a1a; outline-offset: 2px; }
     .gdpr-cookiebar .gdpr-close.gdpr-close, .gdpr-cookiedialog .gdpr-close.gdpr-close { appearance: none; position: absolute; top: -.25rem; right: -.25rem; width: 2.75rem; height: 2.75rem; border: 0; background: transparent; color: #1a1a1a; font: inherit; font-size: 1.75rem; line-height: 1; cursor: pointer; }
     .gdpr-cookiedialog { width: min(40rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 1.5rem; border: 0; border-radius: .5rem; background: #fff; box-shadow: 0 8px 32px rgba(0, 0, 0, .35); }
@@ -61,7 +72,7 @@
     .gdpr-cookiedialog label { display: flex; align-items: center; gap: .75rem; font-weight: 700; cursor: pointer; }
     /* Casella disegnata qui: il CSS del tema azzera `appearance` e il bordo, e una casella nativa risulterebbe invisibile. */
     .gdpr-cookiedialog input.gdpr-check.gdpr-check { appearance: none; -webkit-appearance: none; box-sizing: border-box; flex: none; width: 1.5rem; height: 1.5rem; margin: 0; padding: 0; border: 2px solid #1a1a1a; border-radius: .25rem; background: #fff center / 80% no-repeat; cursor: pointer; }
-    .gdpr-cookiedialog input.gdpr-check.gdpr-check:checked { border-color: var(--bs-primary, #0057ad); background-color: var(--bs-primary, #0057ad); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E"); }
+    .gdpr-cookiedialog input.gdpr-check.gdpr-check:checked { border-color: var(--gdpr-primary, var(--bs-primary, #0057ad)); background-color: var(--gdpr-primary, var(--bs-primary, #0057ad)); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E"); }
     .gdpr-cookiedialog input.gdpr-check.gdpr-check:disabled { cursor: not-allowed; opacity: .55; }
     .gdpr-cookiedialog input.gdpr-check.gdpr-check:focus-visible { outline: 3px solid #1a1a1a; outline-offset: 2px; }
     .gdpr-cookiedialog h2:focus { outline: none; }

@@ -6,7 +6,6 @@ namespace Modules\Cms\Filament\Clusters\Appearance\Pages;
 
 use Filament\Actions\Action;
 use Filament\Forms\Components\ColorPicker;
-use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Notifications\Notification;
 use Filament\Schemas\Schema;
@@ -16,6 +15,7 @@ use Modules\Cms\Actions\SaveFooterConfigAction;
 use Modules\Cms\Datas\FooterData;
 use Modules\Cms\Filament\Clusters\Appearance;
 use Modules\Tenant\Actions\Config\GetTenantConfigValueAction;
+use Modules\UI\Filament\Components\SafeImageUpload;
 use Modules\Xot\Actions\Filament\Block\GetViewBlocksOptionsByTypeAction;
 use Modules\Xot\Filament\Pages\XotBasePage;
 use Webmozart\Assert\Assert;
@@ -51,6 +51,8 @@ class Footer extends XotBasePage
 
     /**
      * Define the form schema.
+     *
+     * @see Modules/UI/docs/media-upload.md
      */
     public function schema(Schema $schema): Schema
     {
@@ -59,7 +61,7 @@ class Footer extends XotBasePage
         return $schema
             ->components([
                 ColorPicker::make('background_color'),
-                FileUpload::make('background'),
+                SafeImageUpload::make('background'),
                 ColorPicker::make('overlay_color'),
                 Select::make('view')->options($options),
                 /*

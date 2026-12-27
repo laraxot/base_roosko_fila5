@@ -11,14 +11,14 @@ qmd: "manuale super admin oauth passport socialite provider reset password templ
 Guida alla **configurazione a livello sistema** del modulo User: client
 OAuth/Passport, provider sociali, template delle mail, allow-list domini e
 impostazioni di sicurezza. Per il lavoro quotidiano sul pannello vedi
-[manuale-admin.md](./manuale-admin.md); per la descrizione completa delle
-schermate [manuale-utente.md](./manuale-utente.md).
+[manuale-admin.md](manuale-admin.md); per la descrizione completa delle
+schermate [manuale-utente.md](../wiki/manuals-extended-01.md).
 
 > Super admin qui significa chi ha accesso alle sezioni avanzate del
 > pannello `/user/admin` (gruppi OAuth, Sicurezza, Impostazioni provider
 > socialite, Authentication). Il modulo espone la configurazione di
 > Filament Shield tramite `GetSuperAdminConfigurationAction`
-> ([contratto](../contracts/shield-configurazione.md)):
+> ([contratto](../wiki/contracts-02.md)):
 > `enabled`, `name`, `defined_via_gate`, `gate_interception_status`
 > (default: `false`, `'Super Admin'`, `false`, `'block'`). La schermata di
 > gestione degli utenti super admin non è in questo manuale perché nessuna
@@ -65,7 +65,7 @@ modifica si applica al prossimo avvio dell'applicazione.
   e gli utenti social collegati.
 - Rotte frontoffice: `/{lang}/auth/login/{provider}` con provider
   `google|microsoft|github` (vedi
-  [manuale-utente-frontoffice.md](./manuale-utente-frontoffice.md)).
+  [manuale-utente-frontoffice.md](manuale-utente-frontoffice.md)).
 
 Provider sociali supportati dalle dipendenze (`composer.json`):
 `socialiteproviders/auth0` e `socialiteproviders/microsoft`, oltre ai
@@ -79,19 +79,19 @@ scartati). Il confronto in `IsUserAllowedAction` è sensibile alle
 maiuscole/minuscole e non normalizza spazi: la lista va scritta esattamente
 come i domini email. Lista vuota = nessun vincolo (la logica di default
 sta in `IsUserAllowedAction`; vedi
-[contratto domain-allow-list](../contracts/get-domain-allow-list-action.md)).
+[contratto domain-allow-list](../wiki/contracts-01.md)).
 
 ## 4. Template mail di reset password
 
 `EnsureResetPasswordMailTemplateAction`
-([contratto](../contracts/ensure-reset-password-mail-template-action.md))
+([contratto](../wiki/contracts-01.md))
 garantisce il template `reset-password` (mailable `SpatieEmail`, slug
 `reset-password`, layout `base.html`) in tutte le lingue `it`, `en`, `de`,
 `es`. Un testo personalizzato **non viene mai sovrascritto**; il sistema
 scrive solo se il campo è vuoto o contiene ancora il default legacy.
 
 Il link inserito nella mail è costruito da `BuildPasswordResetUrlAction`
-([contratto](../contracts/build-password-reset-url-action.md)):
+([contratto](../wiki/contracts-01.md)):
 radice da `config('app.url')` (mai dall'header `Host`, SEC-007), prefisso
 di lingua della richiesta, `?email=` opzionale.
 
@@ -101,7 +101,7 @@ di lingua della richiesta, `?email=` opzionale.
 ## 5. Altre sezioni di configurazione
 
 Dalla dashboard/sidebar (gruppi e voci verificate in
-[manuale-utente.md](./manuale-utente.md)):
+[manuale-utente.md](../wiki/manuals-extended-01.md)):
 
 - **Impostazioni** (`SettingPage`): team personale automatico, password
   grant Passport.
@@ -109,7 +109,7 @@ Dalla dashboard/sidebar (gruppi e voci verificate in
 - **Aspetto**, **Feature** (`FeatureResource`) e **Client**
   (`ClientResource`): feature flag e client applicativi.
 - **Dispositivi** e **Authentication Logs**: vedi sezione audit in
-  [manuale-admin.md](./manuale-admin.md).
+  [manuale-admin.md](manuale-admin.md).
 
 ## 6. Sicurezza — note operative
 

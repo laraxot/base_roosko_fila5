@@ -158,7 +158,7 @@ MJ_APIKEY_PUBLIC=...
 MJ_APIKEY_PRIVATE=...
 ```
 
-Webhook, sandbox e schema `api|smtp` sono spiegati in [docs/email/mailjet.md](../wiki/reference/raccolta-funzionalita.md#mailjet-5fa4c65a6d).
+Webhook, sandbox e schema `api|smtp` sono spiegati in [docs/email/mailjet.md](../wiki/domain-10.md#mailjet-5fa4c65a6d).
 
 ## SMTP e prove al volo
 

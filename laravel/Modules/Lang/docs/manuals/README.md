@@ -52,3 +52,9 @@ Nessuno screenshot Lang reale in repo. Da catturare, esattamente:
 | `assets/lang-translation-files-list.webp` | Admin della base | Elenco `TranslationFileResource` | File reali della base | Modulo e lingua per riga |
 | `assets/lang-translation-editor-missing-key.webp` | Admin della base | Editor traduzioni | 1 chiave mancante di esempio | Chiave evidenziata e campo valore |
 | `assets/lang-setting.webp` | Admin della base | `SettingPage` | — | Opzioni esposte in UI |
+
+## Ospite non loggato e cap docs
+
+- [Ospite non loggato (guest)](guest.md)
+
+Regola: `docs/` max 100 file `.md` ricorsivi e 10 sottocartelle ricorsive; guard `scripts/check-docs-cap.mjs` da eseguire prima di ogni push che tocca `docs/`.

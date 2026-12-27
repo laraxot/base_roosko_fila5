@@ -56,3 +56,9 @@ Da catturare, esattamente:
 | `assets/gdpr-cookie-banner-guest.webp` | Ospite, senza login | Home pubblica della base con banner cookie | Nessun dato personale | Categorie proposte e scelta accetta/rifiuta |
 | `assets/gdpr-consent-detail.webp` | Admin della base | Dettaglio singolo consenso in `gdpr/admin` | Utente sintetico, una finalità | Utente, finalità, data e prova collegata |
 | `assets/gdpr-consent-revoke.webp` | Utente normale | Profilo privacy con consenso attivo | Consenso sintetico attivo | Azione di revoca e suo esito |
+
+## Ospite non loggato e cap docs
+
+- [Ospite non loggato (guest)](guest.md)
+
+Regola: `docs/` max 100 file `.md` ricorsivi e 10 sottocartelle ricorsive; guard `scripts/check-docs-cap.mjs` da eseguire prima di ogni push che tocca `docs/`.

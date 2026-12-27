@@ -8,6 +8,7 @@ use Filament\Actions\Action;
 use Filament\Forms\Components\Field;
 use Filament\Infolists\Components\Entry;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Schemas\Components\Wizard\Step;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Filters\BaseFilter;
@@ -18,7 +19,7 @@ final class AutoLabelNullCallerStub extends AutoLabelAction
     /**
      * @return array<string, mixed>
      */
-    protected function findCallerFrame(Field|Entry|BaseFilter|Column|Step|Action|Section $component): array
+    protected function findCallerFrame(Field|Entry|BaseFilter|Column|Step|Action|Section|Tab $component): array
     {
         return ['function' => 'foo'];
     }

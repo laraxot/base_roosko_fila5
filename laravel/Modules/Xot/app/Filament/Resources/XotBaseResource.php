@@ -42,6 +42,21 @@ abstract class XotBaseResource extends FilamentResource
 
     protected static ?string $model = null;
 
+    /**
+     * Nome del modello dal file lingua della Resource (`<modulo>::<risorsa>.model.label`, es. «segnalazione»).
+     * Senza la chiave resta il comportamento di Filament (nome della classe, «Ticket»), che finiva nei titoli
+     * («Visualizza Ticket») anche dove il pannello dice «Segnalazioni» (audit laraxot/base_fixcity_fila5#783).
+     *
+     * @see Modules/Xot/docs/wiki/domain-04.md (Etichette e titoli di Filament dai file lingua)
+     */
+    public static function getModelLabel(): string
+    {
+        $key = static::getKeyTrans('model.label');
+        $label = trans($key);
+
+        return is_string($label) && $label !== $key && $label !== '' ? $label : parent::getModelLabel();
+    }
+
     protected static ?SubNavigationPosition $subNavigationPosition = SubNavigationPosition::Top;
 
     /**
@@ -75,6 +90,20 @@ abstract class XotBaseResource extends FilamentResource
         }
 
         return 'fix:'.$tmp;
+    }
+
+    /**
+     * Etichetta di «Nuovo …» della risorsa (`<modulo>::<risorsa>.actions.create.label`), o `null` per usare quella
+     * di Filament. Una sola regola per il pulsante dell'intestazione dell'elenco e per lo stato vuoto della tabella.
+     *
+     * Chiave mancante: trans() restituisce la chiave stessa (contiene "::"), un segnaposto "fix:" o il nome della
+     * chiave scritto da AutoLabelAction ('create'): in tutti i casi vale l'etichetta di Filament ("Nuovo ...").
+     */
+    public static function createActionLabel(): ?string
+    {
+        $label = static::trans('actions.create.label');
+
+        return $label === '' || str_contains($label, '::') || str_starts_with($label, 'fix:') || strcasecmp($label, 'create') === 0 ? null : $label;
     }
 
     public static function getModuleName(): string

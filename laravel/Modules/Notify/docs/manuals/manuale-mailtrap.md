@@ -29,7 +29,7 @@ con le credenziali di produzione in sviluppo si scrive a indirizzi veri e si gen
 | Invio via API (SDK) | `railsware/mailtrap-php ^3.18`, comandi `notify:test-mail` e `notify:test-mailtrap` | usa `MailtrapClient::initSendingEmails(isBulk: false)`, cioe' lo stream transazionale |
 | Credenziali dei comandi | `config('services.mailtrap.api_key')` e `.test_recipient` | da `MAILTRAP_API_KEY` e `MAILTRAP_TEST_RECIPIENT`; la voce in `config/services.php` e' stata aggiunta il 2026-12-11, prima era `NULL` e i comandi uscivano sempre con «not configured» |
 | Controllo DNS | `php artisan notify:check-dns [dominio]` | sola lettura; richiede `MAIL_DNS_DOMAIN` o l'argomento; confronta i 4 CNAME di `config/notify.php` (`mail_dns`) **e** il TXT DMARC |
-| Invio raw | `SendMailtrapMailAction` | `Mail::raw` sul mailer configurato, vedi il [contratto](../contracts/send-mailtrap-mail-action.md) |
+| Invio raw | `SendMailtrapMailAction` | `Mail::raw` sul mailer configurato, vedi il [contratto](../wiki/contracts-01.md) |
 
 ## Impostazione consigliata
 

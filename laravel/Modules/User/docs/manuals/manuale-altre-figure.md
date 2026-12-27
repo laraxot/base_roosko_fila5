@@ -39,8 +39,8 @@ modificare la configurazione. Il gestore team opera su Team, Team
 Invitations e utenti del team.
 
 Per la configurazione globale consultare il
-[manuale super-admin](./manuale-super-admin.md); per il lavoro quotidiano nel
-pannello consultare il [manuale admin](./manuale-admin.md).
+[manuale super-admin](manuale-super-admin.md); per il lavoro quotidiano nel
+pannello consultare il [manuale admin](manuale-admin.md).
 
 ## Verifica prima dell'assegnazione
 

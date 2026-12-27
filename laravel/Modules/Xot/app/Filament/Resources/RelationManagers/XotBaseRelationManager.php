@@ -18,11 +18,13 @@ use Filament\Schemas\Schema;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\Layout\Component as LayoutComponent;
 use Filament\Tables\Filters\BaseFilter;
+use Filament\Tables\Table;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Arr;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
+use Modules\Xot\Actions\GetTransKeyAction;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceForm;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
 use Modules\Xot\Filament\Resources\XotBaseResource;
@@ -39,6 +41,37 @@ abstract class XotBaseRelationManager extends FilamentRelationManager
     use HasRelationshipModelClass;
     use HasXotTable {
         HasRelationshipModelClass::getModelClass insteadof HasXotTable;
+        table as protected xotTable;
+    }
+
+    /**
+     * Nome del record dal file lingua della Resource (`relations.<relazione>.model_label`): senza, Filament lo ricava
+     * dalla classe del modello («Crea un ticket comment per iniziare» sul pannello italiano; audit
+     * laraxot/base_fixcity_fila5#783). Si imposta sulla tabella perche' getModelLabel() statico e' deprecato.
+     *
+     * @see Modules/Xot/docs/wiki/domain-04.md (Etichette e titoli di Filament dai file lingua)
+     */
+    public function table(Table $table): Table
+    {
+        return $this->applyTranslatedModelLabels($this->xotTable($table));
+    }
+
+    /**
+     * Da chiamare anche nei relation manager che ridefiniscono table() per intero.
+     *
+     * @see Modules/Xot/docs/wiki/domain-04.md (Etichette e titoli di Filament dai file lingua)
+     */
+    protected function applyTranslatedModelLabels(Table $table): Table
+    {
+        $base = app(GetTransKeyAction::class)->execute(static::getResourceClass()).'.relations.'.static::$relationship;
+        foreach (['model_label' => 'modelLabel', 'plural_model_label' => 'pluralModelLabel'] as $suffix => $method) {
+            $label = trans($base.'.'.$suffix);
+            if (is_string($label) && $label !== '' && $label !== $base.'.'.$suffix) {
+                $table->{$method}($label);
+            }
+        }
+
+        return $table;
     }
 
     /**
@@ -57,6 +90,25 @@ abstract class XotBaseRelationManager extends FilamentRelationManager
     /**
      * Resolve the parent Resource class for this RelationManager.
      *
+     * @return class-string<XotBaseResource>
+     */
+    /**
+     * Titolo dal file lingua della Resource (`<modulo>::<risorsa>.relations.<relazione>.title`, cosi' le traduzioni
+     * di una Resource stanno in un file solo); senza chiave quello di Filament (nome della relazione, «Ticket Comments»
+     * in inglese anche sul pannello italiano: audit laraxot/base_fixcity_fila5#783).
+     *
+     * @see Modules/Xot/docs/wiki/domain-04.md (Etichette e titoli di Filament dai file lingua)
+     */
+    #[\Override]
+    public static function getTitle(Model $ownerRecord, string $pageClass): string
+    {
+        $key = app(GetTransKeyAction::class)->execute(static::getResourceClass()).'.relations.'.static::$relationship.'.title';
+        $title = trans($key);
+
+        return is_string($title) && $title !== $key && $title !== '' ? $title : parent::getTitle($ownerRecord, $pageClass);
+    }
+
+    /**
      * @return class-string<XotBaseResource>
      */
     public function getResource(): string

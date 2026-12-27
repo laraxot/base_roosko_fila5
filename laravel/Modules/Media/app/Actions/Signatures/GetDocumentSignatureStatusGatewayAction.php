@@ -7,6 +7,8 @@ namespace Modules\Media\Actions\Signatures;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Media\Actions\Gateways\Concerns\MapsGatewaySchema;
 use Modules\Media\Enums\SignatureStatusEnum;
+use Modules\Media\Models\DocumentSignature;
+use Modules\Media\Models\Signature;
 
 /**
  * Stato firma per documento, tenant-scoped. Modello firma mancante
@@ -19,11 +21,8 @@ final class GetDocumentSignatureStatusGatewayAction
 {
     use MapsGatewaySchema;
 
-    /** @var list<string> nomi da verificare con is_subclass_of prima dell'uso */
-    private const MODEL_CANDIDATES = [
-        'Modules\\Media\\Models\\DocumentSignature',
-        'Modules\\Media\\Models\\Signature',
-    ];
+    /** @var list<class-string<Model>> modelli firma in ordine di preferenza */
+    private const MODEL_CANDIDATES = [DocumentSignature::class, Signature::class];
 
     /**
      * @param  array<string, mixed>  $payload  team_id, document_id
@@ -36,13 +35,7 @@ final class GetDocumentSignatureStatusGatewayAction
         if ($teamId === null || $documentId === null) {
             return [];
         }
-        $modelClass = null;
-        foreach (self::MODEL_CANDIDATES as $candidate) {
-            if (class_exists($candidate) && is_subclass_of($candidate, Model::class)) {
-                $modelClass = $candidate;
-                break;
-            }
-        }
+        $modelClass = $this->firstExistingModel(self::MODEL_CANDIDATES);
         if ($modelClass === null) {
             return [];
         }

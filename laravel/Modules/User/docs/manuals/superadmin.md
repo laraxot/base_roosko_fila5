@@ -15,7 +15,7 @@ tolgono solo dopo censimento a zero titolari in produzione
 Non esiste un pannello separato: il superadmin usa `/user/admin`
 come l'admin (vedi [admin.md](admin.md)), ma senza limiti di
 permesso. Il dettaglio campo per campo è in
-[manuale-super-admin.md](./manuale-super-admin.md) (client
+[manuale-super-admin.md](manuale-super-admin.md) (client
 OAuth/Passport, provider sociali, template mail, allow-list domini,
 impostazioni di sistema).
 

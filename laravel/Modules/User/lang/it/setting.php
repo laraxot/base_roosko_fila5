@@ -30,7 +30,7 @@ return [
         'sso_require_single_tenant' => [
             'label' => 'Richiedi un solo gestore per il login SSO',
             'placeholder' => '',
-            'helper_text' => "Chi entra con SSO deve appartenere a un solo gestore: senza gestore, o con piu' di uno, il login e' rifiutato. Spento di default.",
+            'helper_text' => "Chi entra con SSO deve appartenere a un solo gestore: senza gestore, o con più di uno, il login è rifiutato. Spento di default.",
             'tooltip' => '',
             'description' => '',
         ],

@@ -8,6 +8,7 @@ use Filament\Actions\Action;
 use Filament\Forms\Components\Field;
 use Filament\Infolists\Components\Entry;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Schemas\Components\Wizard\Step;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Filters\BaseFilter;
@@ -21,13 +22,15 @@ use Modules\Xot\Actions\GetTransKeyAction;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
+use function Safe\preg_match;
+
 /**
  * Etichette, intestazioni, segnaposto e testi d'aiuto dei componenti Filament presi dai file di lingua del modulo che
  * li usa; applicata a tutti i componenti con `configureUsing()` in LangServiceProvider.
  *
- * @see docs/contracts/auto-label-action.md
+ * @see docs/wiki/contracts-01.md (AutoLabelAction)
  *
- * @contract docs/contracts/auto-label-action.md
+ * @contract docs/wiki/contracts-01.md (AutoLabelAction)
  */
 class AutoLabelAction
 {
@@ -66,7 +69,7 @@ class AutoLabelAction
      *
      * @return array<string, mixed> il frame trovato, o `[]` se nessuno corrisponde
      */
-    protected function findCallerFrame(Field|Entry|BaseFilter|Column|Step|Action|Section $component): array
+    protected function findCallerFrame(Field|Entry|BaseFilter|Column|Step|Action|Section|Tab $component): array
     {
         $backtrace = array_slice(debug_backtrace(), 1);
         $backtrace_slice = array_slice($backtrace, 2);
@@ -101,9 +104,38 @@ class AutoLabelAction
      * Applica al componente il testo di tipo `$type` preso dal file di lingua del modulo del chiamante;
      * se la traduzione manca, chiede di salvare solo l'etichetta (SaveTransAction, solo in locale).
      */
-    public function execute(Field|Entry|BaseFilter|Column|Step|Action|Section $component, string $type = 'label'): Field|Entry|BaseFilter|Column|Step|Action|Section
+    /**
+     * La traduzione della stessa chiave nel file della Resource che possiede la classe chiamante.
+     *
+     * Tabella, form e infolist di una Resource stanno in classi proprie (`TicketResource\Tables\TicketsTable`,
+     * `...\Schemas\TicketInfolist`) e `GetTransKeyAction` da' a ognuna un file suo (`fixcity::tickets`,
+     * `fixcity::ticket_infolist`), mentre le traduzioni stanno nel file della Resource (`fixcity::ticket`). Senza
+     * questo ripiego la chiave mancava, veniva salvata col nome del campo come valore (`'status' => ['label' =>
+     * 'status']`) e il pannello mostrava i nomi tecnici: 253 etichette cosi' nel solo Fixcity in italiano (audit
+     * laraxot/base_fixcity_fila5#783). Un valore uguale al nome del campo conta come mancante.
+     *
+     * @see Modules/Lang/docs/translation-file-editor.md
+     */
+    protected function labelFromOwningResource(string $objectClass, string $transKey, string $labelKey, string $fieldName): ?string
+    {
+        $resourceClass = preg_match('/^(.+\\\\Resources\\\\[A-Za-z0-9_]+Resource)\\\\/', $objectClass, $matches) === 1 ? ($matches[1] ?? null) : null;
+        if (! is_string($resourceClass) || ! class_exists($resourceClass)) {
+            return null;
+        }
+        $resourceKey = app(GetTransKeyAction::class)->execute($resourceClass);
+        if ($resourceKey === $transKey || ! str_starts_with($labelKey, $transKey.'.')) {
+            return null;
+        }
+        $resourceLabelKey = $resourceKey.substr($labelKey, strlen($transKey));
+        $resourceLabel = trans($resourceLabelKey);
+
+        return is_string($resourceLabel) && $resourceLabel !== $resourceLabelKey && $resourceLabel !== $fieldName ? $resourceLabel : null;
+    }
+
+    public function execute(Field|Entry|BaseFilter|Column|Step|Action|Section|Tab $component, string $type = 'label'): Field|Entry|BaseFilter|Column|Step|Action|Section|Tab
     {
         $class = $this->findCallerFrame($component);
+        $object_class = null;
 
         if ($class !== []) {
             // Un frame di `debug_backtrace()` non ha chiavi garantite: `object`
@@ -118,7 +150,6 @@ class AutoLabelAction
             $object = $class['object'] ?? null;
             $named = $class['class'] ?? null;
 
-            $object_class = null;
             if (is_object($object)) {
                 $object_class = $object::class;
             } elseif (is_string($named) && $named !== '') {
@@ -167,6 +198,11 @@ class AutoLabelAction
             Assert::string($val = $component->getLabel());
             $label_tkey = $trans_key.'.steps.'.$val.'';
         }
+        // Le tab dell'infolist e dei form: `<file>.tabs.<nome>.label` (prima restavano «overview», «location»).
+        if ($label_tkey === null && $component instanceof Tab) {
+            $val = app(SafeStringCastAction::class)->execute($component->getLabel());
+            $label_tkey = $trans_key.'.tabs.'.$val;
+        }
         if ($label_tkey === null && $component instanceof Section) {
             $val = $component->getHeading();
             if ($val === null) {
@@ -206,6 +242,9 @@ class AutoLabelAction
         }
 
         $label = trans($label_key);
+        if ($object_class !== null && is_string($label) && ($label === $label_key || $label === $val)) {
+            $label = $this->labelFromOwningResource($object_class, $trans_key, $label_key, $val) ?? $label;
+        }
         // Se la traduzione manca si salva (solo in locale, vedi SaveTransAction) ma solo per l'etichetta:
         // per helper_text, placeholder, description e tooltip il "valore di comodo" era il nome del campo,
         // che poi compariva sotto e dentro i campi ("route", "postal_code"). Meglio nessun testo d'aiuto.
@@ -245,26 +284,15 @@ class AutoLabelAction
 
         }
         */
-        if ($type === 'icon' && app(SvgExistsAction::class)->execute($label)) {
-            if (method_exists($component, 'iconButton')) {
-                $component->iconButton();
-            }
-            $component->{$type}($label);
-
-            // $component->label('FIX:'.$label_key);
-            return $component;
-        }
-        if ($type === 'icon' && ! app(SvgExistsAction::class)->execute($label)) {
-            // $component->{$type}($label);
-            if (method_exists($component, 'iconButton')) {
-                $component->iconButton();
+        // Icona tradotta: si applica solo se l'SVG esiste. L'aspetto dell'azione (pulsante, icona, link, voce di
+        // menu) non si tocca: lo decidono Filament e il codice che crea l'azione. Prima qui si chiamava
+        // `iconButton()`, mascherato dal `button()` forzato in LangServiceProvider: tolto quello, ogni azione con
+        // un'icona tradotta sarebbe diventata un'icona senza testo (vedi docs/wiki/contracts-01.md, AutoLabelAction INV-7).
+        if ($type === 'icon') {
+            if (app(SvgExistsAction::class)->execute($label)) {
+                $component->{$type}($label);
             }
 
-            // $component->label('FIX:'.$label_key);
-            // $component->tooltip('FIX:'.$label_key);
-            // $component->{$type}('heroicon-o-question-mark-circle');
-
-            // $component->{$type}(null);
             return $component;
         }
 

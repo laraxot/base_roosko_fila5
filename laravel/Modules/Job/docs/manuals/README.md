@@ -49,3 +49,9 @@ Da catturare, esattamente:
 |---|---|---|---|---|
 | `assets/job-admin-failed-job-detail.webp` | Admin della base | Dettaglio job fallito | 1 job sintetico fallito | Messaggio di errore leggibile |
 | `assets/job-admin-schedule-history.webp` | Admin della base | Storico di una pianificazione | 1 esecuzione riuscita, 1 fallita | Esiti e orari distinti |
+
+## Ospite non loggato e cap docs
+
+- [Ospite non loggato (guest)](guest.md)
+
+Regola: `docs/` max 100 file `.md` ricorsivi e 10 sottocartelle ricorsive; guard `scripts/check-docs-cap.mjs` da eseguire prima di ogni push che tocca `docs/`.

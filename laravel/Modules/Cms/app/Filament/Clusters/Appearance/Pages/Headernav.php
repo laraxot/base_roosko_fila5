@@ -6,7 +6,6 @@ namespace Modules\Cms\Filament\Clusters\Appearance\Pages;
 
 use Filament\Actions\Action;
 use Filament\Forms\Components\ColorPicker;
-use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
@@ -16,6 +15,7 @@ use Modules\Cms\Actions\SaveHeadernavConfigAction;
 use Modules\Cms\Datas\HeadernavData;
 use Modules\Cms\Filament\Clusters\Appearance;
 use Modules\Tenant\Actions\Config\GetTenantConfigValueAction;
+use Modules\UI\Filament\Components\SafeImageUpload;
 use Modules\Xot\Actions\Filament\Block\GetViewBlocksOptionsByTypeAction;
 use Modules\Xot\Filament\Pages\XotBasePage;
 use Webmozart\Assert\Assert;
@@ -60,6 +60,8 @@ class Headernav extends XotBasePage
 
     /**
      * Define the form schema.
+     *
+     * @see Modules/UI/docs/media-upload.md
      */
     public function schema(Schema $schema): Schema
     {
@@ -68,7 +70,7 @@ class Headernav extends XotBasePage
         return $schema
             ->components([
                 ColorPicker::make('background_color'),
-                FileUpload::make('background'),
+                SafeImageUpload::make('background'),
                 ColorPicker::make('overlay_color'),
                 TextInput::make('overlay_opacity')
                     ->numeric()

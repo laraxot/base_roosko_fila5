@@ -1,0 +1,54 @@
+/*
+ * Guscio dei pannelli (audit UI/UX Roosko, base_roosko_fila5#35): marchio e barra della tabella sul telefono,
+ * allineamento delle azioni di riga. Registrato per tutti i pannelli da Xot\Providers\Filament\AdminPanelProvider.
+ */
+
+/*
+ * Marchio del pannello visibile anche sotto 1024 px. Filament nasconde `.fi-topbar-start` (logo e nome) sotto `lg`:
+ * la barra in alto mostrava solo il menu e l'avatar, e non si capiva in quale pannello ci si trovasse. I pulsanti per
+ * ridurre la barra laterale servono solo da `lg` e restano nascosti.
+ */
+@media (max-width: 63.99rem) {
+    .fi-topbar-start {
+        display: flex;
+        align-items: center;
+        min-width: 0;
+        margin-inline-end: 0.75rem;
+    }
+
+    .fi-topbar-start .fi-topbar-collapse-sidebar-btn-ctn {
+        display: none;
+    }
+
+    .fi-topbar-start .fi-logo {
+        margin-inline-start: 0;
+        min-width: 0;
+        overflow: hidden;
+    }
+}
+
+/*
+ * Barra della tabella su una riga sotto 640 px: le azioni (selettore lista/griglia, azioni di massa) a sinistra, la
+ * ricerca che si restringe al posto rimasto, filtri e colonne in fondo. Senza, la ricerca a larghezza piena mandava a
+ * capo e il selettore restava da solo su una riga (HasXotTable::getTableToolbarActions()).
+ */
+@media (max-width: 39.99rem) {
+    .fi-ta-header-toolbar > :nth-child(2) {
+        flex: 1 1 12rem;
+        min-width: 0;
+    }
+
+    .fi-ta-header-toolbar .fi-ta-search-field {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+}
+
+/*
+ * Azioni di riga allineate come chiede la tabella (`recordActionsAlignment()`, HasXotTable: `start`). Con
+ * `stackedOnMobile()` Filament forza `justify-content: flex-end` sulla cella delle azioni da 640 px in su, con un
+ * selettore piu' specifico di `.fi-align-start`: l'icona primaria si spostava a destra nelle righe senza menu «Azioni».
+ */
+.fi-ta-table.fi-ta-table-stacked-on-mobile > tbody > tr > .fi-ta-cell > .fi-ta-actions.fi-align-start {
+    justify-content: flex-start;
+}

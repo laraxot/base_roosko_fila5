@@ -39,6 +39,8 @@ class AdminPanelProvider extends XotBasePanelProvider
         $mobileTouchCss = app(AssetAction::class)->execute('xot::css/mobile-touch-targets.css');
         // Riga di elenco raggiunta da un ritorno con ancora (#record-N): offset sotto la barra sticky + evidenziazione.
         $recordAnchorCss = app(AssetAction::class)->execute('xot::css/record-anchor-highlight.css');
+        // Logo e nome del pannello anche sul telefono, barra della tabella su una riga, azioni di riga allineate.
+        $panelShellCss = app(AssetAction::class)->execute('xot::css/panel-shell.css');
 
         FilamentAsset::register(
             [
@@ -53,6 +55,10 @@ class AdminPanelProvider extends XotBasePanelProvider
                 Css::make(
                     'xot-record-anchor-highlight',
                     asset($recordAnchorCss),
+                ),
+                Css::make(
+                    'xot-panel-shell',
+                    asset($panelShellCss),
                 ),
             ],
             'xot::admin',

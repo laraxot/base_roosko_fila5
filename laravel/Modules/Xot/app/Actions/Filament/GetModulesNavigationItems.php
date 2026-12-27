@@ -13,6 +13,7 @@ use Illuminate\Support\Str;
 use Modules\Tenant\Actions\Modules\GetTenantModulesAction;
 use Modules\Xot\Actions\Cast\SafeIntCastAction;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
+use Modules\Xot\Actions\Module\GetModuleLabelAction;
 use Modules\Xot\Actions\Module\GetModulePathByGeneratorAction;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
@@ -79,10 +80,12 @@ class GetModulesNavigationItems
             $navigation_sort = (int) $navigation_sort;
 
             // Il ruolo viene verificato lazy in visible(), per utente corrente
+            // Etichette risolte al render: al boot del provider la lingua dell'utente non e' ancora impostata.
             $nav = NavigationItem::make($module)
+                ->label(static fn (): string => app(GetModuleLabelAction::class)->execute($module))
                 ->url('/'.$module_low.'/admin')
                 ->icon($icon)
-                ->group('Modules')
+                ->group(static fn (): string => self::groupLabel())
                 ->sort($navigation_sort)
                 ->visible(static function () use ($role): bool {
                     /**
@@ -105,6 +108,16 @@ class GetModulesNavigationItems
         }
 
         return $navs;
+    }
+
+    /**
+     * Nome del gruppo di menu dei pannelli di modulo, tradotto.
+     */
+    public static function groupLabel(): string
+    {
+        $label = __('xot::main_dashboard.navigation.modules_group');
+
+        return \is_string($label) && $label !== 'xot::main_dashboard.navigation.modules_group' ? $label : 'Modules';
     }
 
     /**

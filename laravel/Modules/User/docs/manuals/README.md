@@ -31,11 +31,11 @@ Ruoli reali seminati (`RoleSeeder`, guard `web`): `super-admin`
 | [user.md](user.md) | Utente normale | Accesso, profilo, dispositivi, team, reset password, login social |
 | [admin.md](admin.md) | Admin | Utenti, ruoli, permessi, team, OAuth dal pannello `/user/admin`, con screenshot reali |
 | [superadmin.md](superadmin.md) | Super-admin | Ruolo `super-admin`, assegnazioni, OAuth/provider, cautele |
-| [manuale-utente-frontoffice.md](./manuale-utente-frontoffice.md) | Cittadino / utente finale | Registrazione, accesso, recupero password, verifica email, dispositivi e cronologia accessi lato self-service |
-| [manuale-admin.md](./manuale-admin.md) | Amministratore di tenant | Lavoro quotidiano nel pannello: utenti, ruoli, permessi, team, tenant, audit |
-| [manuale-super-admin.md](./manuale-super-admin.md) | Super admin / tecnico | Client OAuth/Passport, provider sociali, template mail, allow-list domini, impostazioni di sistema |
-| [manuale-altre-figure.md](./manuale-altre-figure.md) | Operatori, lettori, supporto | Cosa vede un utente non admin: profilo, sezioni permesse, propri dispositivi/accessi |
-| [manuale-utente.md](./manuale-utente.md) | Riferimento completo | Descrizione campo per campo di ogni schermata del pannello, con difetti noti |
+| [manuale-utente-frontoffice.md](manuale-utente-frontoffice.md) | Cittadino / utente finale | Registrazione, accesso, recupero password, verifica email, dispositivi e cronologia accessi lato self-service |
+| [manuale-admin.md](manuale-admin.md) | Amministratore di tenant | Lavoro quotidiano nel pannello: utenti, ruoli, permessi, team, tenant, audit |
+| [manuale-super-admin.md](manuale-super-admin.md) | Super admin / tecnico | Client OAuth/Passport, provider sociali, template mail, allow-list domini, impostazioni di sistema |
+| [manuale-altre-figure.md](manuale-altre-figure.md) | Operatori, lettori, supporto | Cosa vede un utente non admin: profilo, sezioni permesse, propri dispositivi/accessi |
+| [manuale-utente.md](../wiki/manuals-extended-01.md) | Riferimento completo | Descrizione campo per campo di ogni schermata del pannello, con difetti noti |
 
 Regole: nomi kebab-case senza date; solo funzionalità verificate nel
 codice (`app/`, `routes/`, `docs/contracts/`); gli screenshot
@@ -88,3 +88,9 @@ manuale.
 @see laravel/Modules/User/docs/manuals/manuale-utente-frontoffice.md
 @see laravel/Modules/User/docs/manuals/manuale-altre-figure.md
 @see laravel/Modules/User/docs/manuals/screenshots.json
+
+## Ospite non loggato e cap docs
+
+- [Ospite non loggato (guest)](guest.md)
+
+Regola: `docs/` max 100 file `.md` ricorsivi e 10 sottocartelle ricorsive; guard `scripts/check-docs-cap.py` da eseguire prima di ogni push che tocca `docs/`.

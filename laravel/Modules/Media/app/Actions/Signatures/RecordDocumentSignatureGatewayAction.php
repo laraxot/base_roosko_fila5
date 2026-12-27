@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Modules\Media\Actions\Gateways\Concerns\MapsGatewaySchema;
 use Modules\Media\Enums\SignatureStatusEnum;
+use Modules\Media\Models\DocumentSignature;
+use Modules\Media\Models\Signature;
 
 use function Safe\preg_match;
 
@@ -30,11 +32,8 @@ final class RecordDocumentSignatureGatewayAction
 {
     use MapsGatewaySchema;
 
-    /** @var list<string> candidati da censire, non esistenza dichiarata: verificati con is_subclass_of */
-    private const MODEL_CANDIDATES = [
-        'Modules\\Media\\Models\\DocumentSignature',
-        'Modules\\Media\\Models\\Signature',
-    ];
+    /** @var list<class-string<Model>> modelli firma in ordine di preferenza */
+    private const MODEL_CANDIDATES = [DocumentSignature::class, Signature::class];
 
     /**
      * @param  array<string, mixed>  $payload  team_id, document_id,
@@ -52,7 +51,7 @@ final class RecordDocumentSignatureGatewayAction
             || $key === null) {
             return false;
         }
-        $modelClass = $this->signatureModel();
+        $modelClass = $this->firstExistingModel(self::MODEL_CANDIDATES);
         if ($modelClass === null) {
             return false; // modello firma mancante: da collegare, dichiarato.
         }
@@ -69,11 +68,11 @@ final class RecordDocumentSignatureGatewayAction
             return false;
         }
 
-        return DB::transaction(function () use ($modelClass, $teamId, $documentId, $signerName, $hash, $key, $tenantColumn, $documentColumn, $nameColumn, $hashColumn, $statusColumn, $keyColumn, $signedAtColumn): bool {
+        return DB::connection((new $modelClass)->getConnectionName())->transaction(function () use ($modelClass, $teamId, $documentId, $signerName, $hash, $key, $tenantColumn, $documentColumn, $nameColumn, $hashColumn, $statusColumn, $keyColumn, $signedAtColumn): bool {
             $existing = $modelClass::query()->where($keyColumn, $key)->lockForUpdate()->first();
             if ($existing instanceof Model) {
-                return $existing->getAttribute($hashColumn) === $hash
-                    && $existing->getAttribute($documentColumn) === $documentId
+                return $this->sameScalar($existing->getAttribute($hashColumn), $hash)
+                    && $this->sameScalar($existing->getAttribute($documentColumn), $documentId)
                     && $this->tenantMatches($existing, $teamId);
             }
             $signature = new $modelClass;
@@ -89,15 +88,13 @@ final class RecordDocumentSignatureGatewayAction
         });
     }
 
-    /** @return class-string<Model>|null */
-    private function signatureModel(): ?string
-    {
-        foreach (self::MODEL_CANDIDATES as $candidate) {
-            if (class_exists($candidate) && is_subclass_of($candidate, Model::class)) {
-                return $candidate;
-            }
-        }
 
-        return null;
+    /**
+     * Confronto con un valore del database che puo' arrivare come intero o stringa (es. document_id
+     * numerico): uguale solo se e' uno scalare con la stessa rappresentazione testuale.
+     */
+    private function sameScalar(mixed $stored, string $expected): bool
+    {
+        return is_scalar($stored) && (string) $stored === $expected;
     }
 }

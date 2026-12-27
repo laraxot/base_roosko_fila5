@@ -24,7 +24,7 @@ declare(strict_types=1);
 
         {{-- Niente Route::has(): non vede i nomi delle pagine Folio, e il link spariva sempre. --}}
         <div class="flex justify-end">
-            <a href="{{ route('password.request') }}" class="inline-flex min-h-[44px] items-center text-sm font-medium underline underline-offset-4" style="color: #1E5A96;">
+            <a href="{{ route('password.request') }}" class="inline-flex min-h-[44px] items-center text-sm font-medium text-primary-700 underline underline-offset-4 hover:text-primary-800 dark:text-primary-300">
                 {{ __('user::auth.login.forgot_password.text') }}
             </a>
         </div>
@@ -74,7 +74,7 @@ declare(strict_types=1);
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         @if ($hasGoogle)
         <a href="{{ route('oauth.redirect', ['provider' => 'google', 'lang' => $oauthLocale]) }}"
-            class="flex items-center justify-center gap-3 py-2.5 px-4 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 hover:border-gray-300 hover:shadow-sm transition-all duration-200 group focus:outline-none focus:ring-2 focus:ring-[#1E5A96]/30"
+            class="flex items-center justify-center gap-3 py-2.5 px-4 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 hover:border-gray-300 hover:shadow-sm transition-all duration-200 group focus:outline-none focus:ring-2 focus:ring-primary-500/30"
         >
             <x-filament::icon icon="ui-google" class="w-5 h-5 flex-shrink-0" />
             <span class="font-medium text-gray-700 group-hover:text-gray-900 transition-colors">
@@ -108,9 +108,9 @@ declare(strict_types=1);
     <!-- Register CTA -->
     @if (app(\Modules\User\Actions\Auth\IsPublicRegistrationEnabledAction::class)->execute())
         <div class="text-center pt-4">
-            <p class="text-sm text-gray-700">
+            <p class="text-sm text-gray-700 dark:text-gray-300">
                 {{ __('user::auth.login.no_account.text') }}
-                <a href="{{ route('register') }}" class="font-semibold transition-colors duration-200 ml-1" style="color: #1E5A96;">
+                <a href="{{ route('register') }}" class="ml-1 font-semibold text-primary-700 underline-offset-4 hover:underline dark:text-primary-300">
                     {{ __('user::auth.login.create_account.text') }}
                 </a>
             </p>

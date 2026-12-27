@@ -12,10 +12,10 @@ qmd: "manuale admin pannello user gestione utenti ruoli permessi team tenant imp
 Guida al **lavoro quotidiano nel pannello** `/user/admin` per
 l'amministratore di tenant. Per la descrizione completa di ogni schermata
 (campi, colonne, difetti noti) resta il riferimento
-[manuale-utente.md](./manuale-utente.md); questo manuale riassume e
+[manuale-utente.md](../wiki/manuals-extended-01.md); questo manuale riassume e
 organizza per compito. La **configurazione avanzata** (client OAuth,
 provider sociali, template mail, allow-list domini, super admin) è nel
-[manuale-super-admin.md](./manuale-super-admin.md).
+[manuale-super-admin.md](manuale-super-admin.md).
 
 Tutte le immagini sono gli stessi screenshot reali di
 `manuale-utente.md` (dati sintetici, `screenshots.json`).
@@ -23,7 +23,7 @@ Tutte le immagini sono gli stessi screenshot reali di
 ## 1. Accesso
 
 Pagina `/user/admin/login` — vedi
-[manuale-utente.md](./manuale-utente.md) sezione «Accesso».
+[manuale-utente.md](../wiki/manuals-extended-01.md) sezione «Accesso».
 
 ![Login del pannello User](assets/user-admin-login.webp)
 
@@ -41,7 +41,7 @@ Configurazione — con contatori sulle voci.
 
 Widget: **Nuovi utenti** (grafico per giorno) e **Accessi utenti** con
 filtro **Ultime 24 ore** (la serie viene da `GetLoginHistoryAction`,
-[contratto](../contracts/get-login-history-action.md)).
+[contratto](../wiki/contracts-01.md)).
 
 ## 3. Gestione utenti
 
@@ -54,7 +54,7 @@ cambiarla al primo accesso), interruttore **Attivo**.
 ![Elenco utenti](assets/user-admin-users.webp)
 ![Nuovo utente](assets/user-admin-users-create.webp)
 
-Dettaglio completo: [manuale-utente.md](./manuale-utente.md) sezione
+Dettaglio completo: [manuale-utente.md](../wiki/manuals-extended-01.md) sezione
 «Utenti» e `app/Filament/Resources/UserResource/`.
 
 ### Autenticazione a due fattori (2FA)
@@ -105,7 +105,7 @@ sidebar: Team Invitations, Utenti Team, Utenti Tenant, Team Permissions.
   ristrette a chi guarda da `ScopeAuthenticationLogsToViewerAction` (il
   gestore vede i propri utenti e i colleghi, il super-admin tutto), e per un
   singolo autenticabile da `AuthenticationLogQueryAction`
-  ([contratto](../contracts/authentication-log-query-action.md)).
+  ([contratto](../wiki/contracts-01.md)).
 - **Dispositivi** (`DeviceResource`): browser/app registrati dagli utenti;
   `GetCurrentDeviceAction` aggiorna browser e versione a ogni richiesta.
 - **Reset Password** (`PasswordResetResource`): token di reset emessi.
@@ -126,7 +126,7 @@ sidebar: Team Invitations, Utenti Team, Utenti Tenant, Team Permissions.
 
 > Le modifiche a client OAuth, provider sociali, template mail di reset,
 > allow-list domini e configurazione super admin **non** sono compiti
-> quotidiani: vedi [manuale-super-admin.md](./manuale-super-admin.md).
+> quotidiani: vedi [manuale-super-admin.md](manuale-super-admin.md).
 
 ## 8. Impersonation
 
@@ -136,7 +136,7 @@ funzionalità inesistente.
 
 ## Note e difetti noti
 
-Vedi «Difetti noti» in [manuale-utente.md](./manuale-utente.md): alcune
+Vedi «Difetti noti» in [manuale-utente.md](../wiki/manuals-extended-01.md): alcune
 etichette restano in inglese o mostrano chiavi grezze (sezioni del profilo,
 intestazioni Team/Tenant/Permessi, menu «Socialite Provider Settings Page»
 e «Provider SSO»), e in cima alle liste compare un doppio pulsante «Nuovo»

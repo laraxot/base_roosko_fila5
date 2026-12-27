@@ -26,6 +26,7 @@ use Modules\Xot\Actions\Filament\GetSidebarStateScriptAction;
 // Remove if not used elsewhere implicitly
 use Modules\Xot\Actions\Panel\ApplyMetatagToPanelAction;
 use Modules\Xot\Actions\Panel\ApplyMultiFactorAuthenticationToPanelAction;
+use Modules\Xot\Datas\FilamentFeaturesData;
 use Modules\Xot\Datas\XotData;
 use Modules\Xot\Filament\AvatarProviders\InitialsAvatarProvider;
 use Modules\Xot\Filament\Pages\Auth\PanelLogin;
@@ -186,6 +187,8 @@ abstract class XotBasePanelProvider extends PanelProvider
             $panel->tenant(XotData::make()->getTenantClass(), slugAttribute: 'slug');
         }
 
+        $panel = $this->applyFeatures($panel, FilamentFeaturesData::make());
+
         if ($this->discoverModuleComponents) {
             $path = base_path('Modules/'.$this->module.'/app/Filament');
             $namespace = $moduleNamespace.'\\Filament';
@@ -202,6 +205,54 @@ abstract class XotBasePanelProvider extends PanelProvider
         }
 
         return $panel;
+    }
+
+    /**
+     * Funzioni di Filament scelte dal progetto (`xra.filament`, vedi FilamentFeaturesData): campanella delle notifiche,
+     * avviso di modifiche non salvate, SPA, scorciatoia della ricerca globale. Default = comportamento di prima.
+     * Un pannello cambia una scelta sovrascrivendo il metodo `has*()`/`get*()` corrispondente.
+     */
+    protected function applyFeatures(Panel $panel, FilamentFeaturesData $features): Panel
+    {
+        if ($this->hasDatabaseNotifications()) {
+            $panel->databaseNotifications()
+                ->databaseNotificationsPollingInterval($features->database_notifications_polling);
+        }
+
+        $panel->unsavedChangesAlerts($features->unsaved_changes_alerts)
+            ->spa($features->spa)
+            ->spaUrlExceptions(fn (): array => [...$features->spa_url_exceptions, ...$this->getSpaUrlExceptions()]);
+
+        if ($this->globalSearch || $features->global_search) {
+            $panel->globalSearch();
+            if ($features->global_search_key_bindings !== []) {
+                $panel->globalSearchKeyBindings($features->global_search_key_bindings)
+                    ->globalSearchFieldKeyBindingSuffix();
+            }
+        }
+
+        return $panel;
+    }
+
+    /**
+     * Campanella delle notifiche nel database: accesa quando il progetto mette `disable_database_notifications` a
+     * `false` in `xra.php`. Prima la montava solo il pannello Notify, con un render hook globale; ora ogni pannello la
+     * dichiara con l'API di Filament (tabella `notifications` della migrazione di Notify).
+     */
+    protected function hasDatabaseNotifications(): bool
+    {
+        return ! XotData::make()->disable_database_notifications;
+    }
+
+    /**
+     * Pagine del pannello da aprire sempre a pagina intera con la SPA accesa: quelle che caricano script propri in
+     * `<head>` o aspettano `load`/`alpine:init` (es. una pagina con fotocamera). Accetta `*` come `Str::is()`.
+     *
+     * @return list<string>
+     */
+    protected function getSpaUrlExceptions(): array
+    {
+        return [];
     }
 
     protected function getModuleNamespace(): string

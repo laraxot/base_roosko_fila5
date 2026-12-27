@@ -8,7 +8,7 @@ use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Modules\User\Actions\Auth\RevokeUserAccessAction;
-use Modules\User\Models\BaseUser;
+use Modules\Xot\Contracts\UserContract;
 
 /**
  * Il reset della password chiude gli accessi gia' concessi
@@ -26,13 +26,18 @@ use Modules\User\Models\BaseUser;
  * la stessa di disattivazione/cancellazione/reset MFA) e si cancellano
  * le sessioni database dell'utente tranne quella corrente, che e' di chi
  * ha appena dimostrato il controllo dell'account.
+ *
+ * Controlla il contratto `UserContract`, non `BaseUser` (guardia `tests/Unit/Contracts/UserContractBoundaryTest.php`).
+ *
+ * @see Modules/User/docs/auth-security.md
  */
 class PasswordResetListener
 {
+    /** @see Modules/User/docs/auth-security.md */
     public function handle(PasswordReset $event): void
     {
         $user = $event->user;
-        if (! $user instanceof BaseUser) {
+        if (! $user instanceof UserContract) {
             return;
         }
 
@@ -40,7 +45,7 @@ class PasswordResetListener
         $this->deleteOtherDatabaseSessions($user);
     }
 
-    private function deleteOtherDatabaseSessions(BaseUser $user): void
+    private function deleteOtherDatabaseSessions(UserContract $user): void
     {
         if (config('session.driver') !== 'database') {
             return;

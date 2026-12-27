@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Xot\Models\Traits;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 use Modules\Xot\Models\InformationSchemaTable;
 
 /**
@@ -29,7 +30,12 @@ trait InformationSchemaTableCounters
     }
 
     /**
-     * Restituisce il numero di record per un modello.
+     * Restituisce il numero di record per un modello, ricontato quando la copia memorizzata e' scaduta.
+     *
+     * Il conteggio memorizzato evita un COUNT(*) a ogni pagina sulle tabelle grandi (badge di
+     * navigazione). Prima non scadeva mai: il primo valore letto (spesso 0, a tabella vuota) restava
+     * per sempre e i badge mostravano «Conferimenti 0» con sei conferimenti in archivio. Ora vale
+     * `xra.navigation_count_ttl` secondi (300 per difetto); 0 ricalcola sempre.
      *
      * @param  class-string<Model>  $modelClass
      */
@@ -39,11 +45,21 @@ trait InformationSchemaTableCounters
 
         $record = static::firstOrCreate(self::modelLookupAttributes($model, $modelClass));
 
-        if ($record->table_rows === null) {
-            $record->update(['table_rows' => $model->count()]);
+        if ($record->table_rows === null || self::countIsStale($record->updated_at)) {
+            $record->update(['table_rows' => $model->count(), 'updated_at' => now()]);
         }
 
         return (int) $record->table_rows;
+    }
+
+    private static function countIsStale(?\DateTimeInterface $updatedAt): bool
+    {
+        $ttl = config('xra.navigation_count_ttl', 300);
+        $seconds = is_numeric($ttl) ? (int) $ttl : 300;
+
+        return $seconds <= 0
+            || $updatedAt === null
+            || Carbon::instance($updatedAt)->addSeconds($seconds)->isPast();
     }
 
     /**

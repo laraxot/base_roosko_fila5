@@ -32,7 +32,7 @@ trait MapsGatewaySchema
     {
         $table = (new $modelClass)->getTable();
         foreach ($candidates as $candidate) {
-            if (Schema::hasColumn($table, $candidate)) {
+            if (Schema::connection((new $modelClass)->getConnectionName())->hasColumn($table, $candidate)) {
                 return $candidate;
             }
         }
@@ -50,7 +50,9 @@ trait MapsGatewaySchema
      * Filtra per tenant; false se il modello non dichiara il tenant
      * (mai rispondere con dati di un'altra ditta).
      *
-     * @param  Builder<Model>  $query
+     * @template TModel of Model
+     *
+     * @param  Builder<TModel>  $query
      * @param  class-string<Model>  $modelClass
      */
     protected function scopeTenant(Builder $query, string $modelClass, int $teamId): bool
@@ -80,7 +82,7 @@ trait MapsGatewaySchema
     protected function stringAttribute(Model $model, array $candidates): ?string
     {
         foreach ($candidates as $candidate) {
-            if (! Schema::hasColumn($model->getTable(), $candidate)) {
+            if (! Schema::connection($model->getConnectionName())->hasColumn($model->getTable(), $candidate)) {
                 continue;
             }
             $value = $model->getAttribute($candidate);
@@ -99,7 +101,7 @@ trait MapsGatewaySchema
     protected function intAttribute(Model $model, array $candidates): ?int
     {
         foreach ($candidates as $candidate) {
-            if (! Schema::hasColumn($model->getTable(), $candidate)) {
+            if (! Schema::connection($model->getConnectionName())->hasColumn($model->getTable(), $candidate)) {
                 continue;
             }
             $value = $model->getAttribute($candidate);
@@ -177,5 +179,22 @@ trait MapsGatewaySchema
         }
 
         return false;
+    }
+
+    /**
+     * Il primo modello dei candidati che esiste davvero, in ordine di preferenza.
+     *
+     * @param  list<class-string<Model>>  $candidates
+     * @return class-string<Model>|null
+     */
+    protected function firstExistingModel(array $candidates): ?string
+    {
+        foreach ($candidates as $candidate) {
+            if (class_exists($candidate)) {
+                return $candidate;
+            }
+        }
+
+        return null;
     }
 }

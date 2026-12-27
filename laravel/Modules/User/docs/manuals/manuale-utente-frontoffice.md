@@ -11,8 +11,8 @@ qmd: "manuale utente frontoffice cittadino account self-service registrazione re
 
 Guida per il **cittadino / utente finale** che usa l'account self-service
 del sito (non il pannello di amministrazione; per quello vedi
-[manuale-admin.md](./manuale-admin.md) e il riferimento completo
-[manuale-utente.md](./manuale-utente.md)).
+[manuale-admin.md](manuale-admin.md) e il riferimento completo
+[manuale-utente.md](../wiki/manuals-extended-01.md)).
 
 > **Nota di contesto.** Il modulo User fornisce le **capacità** di
 > autenticazione lato server e le rotte frontoffice base, ma le pagine
@@ -41,7 +41,7 @@ Il prefisso lingua è `{lang}` e accetta solo `it` ed `en`
 Il provider OAuth accettati sono `google`, `microsoft` e `github`
 (`->where('provider', 'google|microsoft|github')` in `routes/socialite.php`);
 l'effettiva disponibilità dipende dalla configurazione dei provider
-Socialite (vedi [manuale-super-admin.md](./manuale-super-admin.md)).
+Socialite (vedi [manuale-super-admin.md](manuale-super-admin.md)).
 
 Un scaffold Volt alternativo in `routes/auth.php` è **commentato e non
 attivo**: le pagine `pages.auth.*` non esistono in questo modulo.
@@ -63,7 +63,7 @@ il modulo fornisce il widget `Widgets\Auth\LoginWidget` e
 `SocialLoginWidget` (login con i provider Socialite configurati) più le
 rotte OAuth qui sopra. Il rate limiting degli accessi API esiste
 (`build-api-login-limit-action`), mentre sul pannello admin il login è
-`/user/admin/login` (vedi [manuale-utente.md](./manuale-utente.md), sezione
+`/user/admin/login` (vedi [manuale-utente.md](../wiki/manuals-extended-01.md), sezione
 «Accesso»).
 
 ## Recupero password
@@ -72,7 +72,7 @@ Flusso in due passaggi, tutto lato modulo:
 
 1. **Richiesta** — `/{lang}/password/reset` (`ForgotPasswordWidget`).
    L'Action `BuildPasswordResetUrlAction`
-   ([contratto](../contracts/build-password-reset-url-action.md)) costruisce
+   ([contratto](../wiki/contracts-01.md)) costruisce
    il link assoluto inserito nell'email: radice da `config('app.url')` (mai
    dall'header `Host`), prefisso di lingua della richiesta e `?email=` di
    precompilazione quando presente.
@@ -81,10 +81,10 @@ Flusso in due passaggi, tutto lato modulo:
 
 Il modello della mail di reset è garantito da
 `EnsureResetPasswordMailTemplateAction`
-([contratto](../contracts/ensure-reset-password-mail-template-action.md)):
+([contratto](../wiki/contracts-01.md)):
 le variabili e il testo predefiniti sono quelli descritti nel contratto; il
 super admin può sovrascriverli (vedi
-[manuale-super-admin.md](./manuale-super-admin.md)).
+[manuale-super-admin.md](manuale-super-admin.md)).
 
 Sul pannello admin esiste anche la voce **Reset Password**
 (`PasswordResetResource`) per l'amministratore.
@@ -111,22 +111,22 @@ pannello può usare per modificare nome, email e password.
 Capacità lato dati (usate dal pannello e disponibili alle Action):
 
 - **Dispositivi** — `GetCurrentDeviceAction`
-  ([contratto](../contracts/registro-accessi.md)) trova o crea la
+  ([contratto](../wiki/contracts-01.md)) trova o crea la
   riga `Device` del browser/app che fa la richiesta (user agent, versione,
   `mobile_id` per le app mobile) e la riscrive a ogni chiamata. In
   amministrazione la gestione è in `DeviceResource`
   («Dispositivi», contatore in sidebar); l'utente vede i propri dati solo
   attraverso le sezioni Filament permesse (vedi
-  [manuale-altre-figure.md](./manuale-altre-figure.md)).
+  [manuale-altre-figure.md](manuale-altre-figure.md)).
 - **Cronologia accessi** — ogni login è registrato in
   `authentication_logs` (`RecordAuthenticationLogAction`,
   `AuthenticationLogQueryAction`,
-  [contratto authentication-log-query](../contracts/registro-accessi.md)).
+  [contratto authentication-log-query](../wiki/contracts-01.md)).
   L'utente può consultare i propri accessi dove il tema/risorsa lo espone;
   la consultazione completa è in `AuthenticationLogResource`
   («Authentication Logs», sidebar, contatore).
 - **Storico aggregato** — `GetLoginHistoryAction`
-  ([contratto](../contracts/registro-accessi.md)) produce la serie
+  ([contratto](../wiki/contracts-01.md)) produce la serie
   bucket-per-giorno/mese usata dal widget dashboard «Accessi utenti».
 
 > **Onestà documentale:** non esiste nel modulo una pagina FO
@@ -141,14 +141,14 @@ aggancia l'utente (`CreateSocialiteUserAction`,
 `RegisterSocialiteUserAction`) e applica i ruoli di default se previsti.
 L'ammissione per dominio è controllata da `GetDomainAllowListAction` +
 `IsUserAllowedAction` (vedi
-[manuale-super-admin.md](./manuale-super-admin.md)).
+[manuale-super-admin.md](manuale-super-admin.md)).
 
 ## Errori comuni
 
 | Sintomo | Causa probabile |
 |---|---|
 | `/{lang}/...` risponde 404 | lingua diversa da `it`/`en`, oppure pagina del tema non attiva in questo deploy |
-| Login social non appare | provider non configurato: vedi [manuale-super-admin.md](./manuale-super-admin.md) |
+| Login social non appare | provider non configurato: vedi [manuale-super-admin.md](manuale-super-admin.md) |
 | Link reset non apre la pagina | link costruito su `config('app.url')`: se l'URL pubblico non corrisponde, il reset va rifatto dopo la correzione |
 
 ## Fonti verificabili

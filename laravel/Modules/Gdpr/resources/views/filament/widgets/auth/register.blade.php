@@ -19,7 +19,7 @@
             minlength="2"
             maxlength="255"
             autocomplete="given-name"
-            class="w-full px-4 py-3 bg-slate-800/50 border border-slate-600 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all"
+            class="w-full px-4 py-3 bg-slate-800/50 border border-slate-600 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
             aria-describedby="first_name_error"
         >
         @error('first_name')
@@ -40,7 +40,7 @@
             minlength="2"
             maxlength="255"
             autocomplete="family-name"
-            class="w-full px-4 py-3 bg-slate-800/50 border border-slate-600 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all"
+            class="w-full px-4 py-3 bg-slate-800/50 border border-slate-600 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
             aria-describedby="last_name_error"
         >
         @error('last_name')
@@ -61,7 +61,7 @@
             required
             maxlength="255"
             autocomplete="email"
-            class="w-full px-4 py-3 bg-slate-800/50 border border-slate-600 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all"
+            class="w-full px-4 py-3 bg-slate-800/50 border border-slate-600 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
             aria-describedby="email_error"
         >
         @error('email')
@@ -82,7 +82,7 @@
                 name="password"
                 required
                 autocomplete="new-password"
-                class="w-full px-4 py-3 bg-slate-800/50 border border-slate-600 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all pr-12"
+                class="w-full px-4 py-3 bg-slate-800/50 border border-slate-600 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all pr-12"
                 aria-describedby="password_error"
             >
             <button
@@ -115,7 +115,7 @@
             name="password_confirmation"
             required
             autocomplete="new-password"
-            class="w-full px-4 py-3 bg-slate-800/50 border border-slate-600 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all"
+            class="w-full px-4 py-3 bg-slate-800/50 border border-slate-600 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
             aria-describedby="password_confirmation_error"
         >
         @error('password_confirmation')
@@ -132,7 +132,7 @@
                 id="privacy_accepted"
                 name="privacy_accepted"
                 required
-                class="mt-1 w-4 h-4 text-red-600 border-slate-600 rounded bg-slate-800 focus:ring-red-500 focus:ring-2"
+                class="mt-1 w-4 h-4 text-primary-600 border-slate-600 rounded bg-slate-800 focus:ring-primary-500 focus:ring-2"
             >
             <label for="privacy_accepted" class="text-sm text-slate-300">
                 {{ __('gdpr::register.consents.privacy_policy_label') }}
@@ -150,7 +150,7 @@
                 id="terms_accepted"
                 name="terms_accepted"
                 required
-                class="mt-1 w-4 h-4 text-red-600 border-slate-600 rounded bg-slate-800 focus:ring-red-500 focus:ring-2"
+                class="mt-1 w-4 h-4 text-primary-600 border-slate-600 rounded bg-slate-800 focus:ring-primary-500 focus:ring-2"
             >
             <label for="terms_accepted" class="text-sm text-slate-300">
                 {{ __('gdpr::register.consents.terms_label') }}
@@ -167,7 +167,7 @@
                 type="checkbox"
                 id="marketing_consent"
                 name="marketing_consent"
-                class="mt-1 w-4 h-4 text-red-600 border-slate-600 rounded bg-slate-800 focus:ring-red-500 focus:ring-2"
+                class="mt-1 w-4 h-4 text-primary-600 border-slate-600 rounded bg-slate-800 focus:ring-primary-500 focus:ring-2"
             >
             <label for="marketing_consent" class="text-sm text-slate-300">
                 {{ __('gdpr::register.consents.marketing_label') }}
@@ -180,7 +180,7 @@
         <button
             wire:loading.attr="disabled"
             type="submit"
-            class="w-full py-3 px-6 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-slate-900 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            class="w-full py-3 px-6 bg-primary-700 hover:bg-primary-800 text-white font-semibold rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-slate-900 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
         >
             {{ __('gdpr::register.form.submit') }}
         </button>

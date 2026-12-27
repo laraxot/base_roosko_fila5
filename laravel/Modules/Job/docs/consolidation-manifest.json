@@ -1,0 +1,459 @@
+{
+ "rule": "docs max 100 .md ricorsivi, max 10 sottocartelle ricorsive, manuals utente reale + guest",
+ "source_md": 123,
+ "manuals_kept": [
+  "README.md",
+  "admin.md",
+  "guest.md",
+  "superadmin.md",
+  "user.md"
+ ],
+ "exact_duplicates_dropped": [
+  {
+   "path": "stories/0032-module-bmad-audit.story.md",
+   "duplicate_of": "stories/0006-module-bmad-audit.story.md"
+  }
+ ],
+ "assignment": {
+  "contracts/README.md": "wiki/contracts-01.md",
+  "contracts/_template.md": "wiki/contracts-01.md",
+  "contracts/index.md": "wiki/contracts-01.md",
+  "adr/0000-template.md": "wiki/decisions-01.md",
+  "adr/0001-artisan-commands-from-ui-exact-match-allowlist.md": "wiki/decisions-01.md",
+  "adr/0002-jobs-table-read-only-in-admin.md": "wiki/decisions-01.md",
+  "adr/0003-queue-worker-flags-from-tenant-settings.md": "wiki/decisions-01.md",
+  "adr/README.md": "wiki/decisions-01.md",
+  "adr/index.md": "wiki/decisions-01.md",
+  "README.md": "wiki/domain-01.md",
+  "digests/overflow-history.md": "wiki/domain-01.md",
+  "ecc/00-index.md": "wiki/domain-01.md",
+  "ecc/job-ecc-audit.md": "wiki/domain-01.md",
+  "headroom/README.md": "wiki/domain-01.md",
+  "index.md": "wiki/domain-01.md",
+  "llm-wiki/index.md": "wiki/domain-01.md",
+  "llm-wiki/log.md": "wiki/domain-01.md",
+  "wiki/README.md": "wiki/domain-01.md",
+  "wiki/actions.md": "wiki/domain-01.md",
+  "wiki/agent-confidence-discipline.md": "wiki/domain-01.md",
+  "wiki/concepts/claude-audit-static.md": "wiki/domain-01.md",
+  "wiki/concepts/composer-root-minimal-nwidart.md": "wiki/domain-01.md",
+  "wiki/concepts/duplicate-method-bodies.md": "wiki/domain-01.md",
+  "wiki/concepts/index.md": "wiki/domain-01.md",
+  "wiki/concepts/method-name-homonyms.md": "wiki/domain-01.md",
+  "wiki/concepts/model-policy-laravel-contract.md": "wiki/domain-01.md",
+  "wiki/concepts/no-app-support-queueable-actions.md": "wiki/domain-01.md",
+  "wiki/concepts/no-services-no-support-queueable-actions.md": "wiki/domain-01.md",
+  "wiki/concepts/policy-restoration-incident.md": "wiki/domain-01.md",
+  "wiki/concepts/ponytail-audit.md": "wiki/domain-01.md",
+  "wiki/concepts/schedule-service-to-actions.md": "wiki/domain-01.md",
+  "wiki/concepts/second-brain-local-discipline.md": "wiki/domain-01.md",
+  "wiki/concepts/testing.md": "wiki/domain-01.md",
+  "wiki/concepts/visual-testing-playwright-puppeteer.md": "wiki/domain-01.md",
+  "wiki/concepts/xotbase-table-columns-enforcement.md": "wiki/domain-01.md",
+  "wiki/coverage.md": "wiki/domain-01.md",
+  "wiki/how-to/gitmodules-sync-session.md": "wiki/domain-01.md",
+  "wiki/index.md": "wiki/domain-01.md",
+  "wiki/log.md": "wiki/domain-01.md",
+  "wiki/memories/index.md": "wiki/domain-01.md",
+  "wiki/memories/lang-split-job-claude-audit.md": "wiki/domain-01.md",
+  "wiki/memories/session-confidence-checkpoint.md": "wiki/domain-01.md",
+  "wiki/overview.md": "wiki/domain-01.md",
+  "wiki/product/_da-riconciliare/index.md": "wiki/domain-01.md",
+  "wiki/readme-en.md": "wiki/domain-01.md",
+  "wiki/reference/raccolta-architettura.md": "wiki/domain-01.md",
+  "wiki/reference/raccolta-conoscenza.md": "wiki/domain-02.md",
+  "wiki/reference/raccolta-diagnostica.md": "wiki/domain-02.md",
+  "wiki/reference/raccolta-funzionalita-parte-a.md": "wiki/domain-03.md",
+  "wiki/reference/raccolta-funzionalita-parte-b.md": "wiki/domain-03.md",
+  "wiki/reference/raccolta-funzionalita-parte-c.md": "wiki/domain-04.md",
+  "wiki/reference/raccolta-funzionalita.md": "wiki/domain-04.md",
+  "wiki/reference/raccolta-interfaccia.md": "wiki/domain-05.md",
+  "wiki/reference/raccolta-sicurezza.md": "wiki/domain-05.md",
+  "wiki/reference/raccolta-storie-e-requisiti-parte-a.md": "wiki/domain-05.md",
+  "wiki/reference/raccolta-storie-e-requisiti-parte-b.md": "wiki/domain-05.md",
+  "wiki/reference/raccolta-storie-e-requisiti-parte-c.md": "wiki/domain-06.md",
+  "wiki/reference/raccolta-storie-e-requisiti-parte-d.md": "wiki/domain-06.md",
+  "wiki/reference/raccolta-storie-e-requisiti.md": "wiki/domain-07.md",
+  "wiki/reference/raccolta-strumenti.md": "wiki/domain-07.md",
+  "wiki/reference/raccolta-verifiche.md": "wiki/domain-08.md",
+  "wiki/resource-table-columns.md": "wiki/domain-08.md",
+  "wiki/rules/index.md": "wiki/domain-08.md",
+  "wiki/schema.md": "wiki/domain-08.md",
+  "wiki/topics/00-index.md": "wiki/domain-08.md",
+  "wiki/topics/code-quality.md": "wiki/domain-08.md",
+  "wiki/topics/dry-kiss.md": "wiki/domain-08.md",
+  "wiki/topics/duplicate-methods.md": "wiki/domain-08.md",
+  "wiki/topics/job-module.md": "wiki/domain-08.md",
+  "wiki/topics/livewire-widget.md": "wiki/domain-08.md",
+  "wiki/topics/product-launch.md": "wiki/domain-08.md",
+  "wiki/topics/product-roadmap.md": "wiki/domain-08.md",
+  "wiki/topics/product-strategy.md": "wiki/domain-08.md",
+  "wiki/topics/purpose.md": "wiki/domain-08.md",
+  "wiki/topics/schedule.md": "wiki/domain-08.md",
+  "wiki/topics/sprint-planning.md": "wiki/domain-08.md",
+  "wiki/topics/storage-server.md": "wiki/domain-08.md",
+  "wiki/topics/user-research.md": "wiki/domain-08.md",
+  "wiki/integrations/integration.md": "wiki/integrations-01.md",
+  "wiki/integrations/laravel-13-upgrade.md": "wiki/integrations-01.md",
+  "manuals/manuale-utente.md": "wiki/manuals-extended-01.md",
+  "manuals/user-manual.md": "wiki/manuals-extended-01.md",
+  "bmad/00-index.md": "wiki/product-stories-01.md",
+  "bmad/README.md": "wiki/product-stories-01.md",
+  "bmad/filament-blueprint.md": "wiki/product-stories-01.md",
+  "bmad/index.md": "wiki/product-stories-01.md",
+  "bmad/stories/12.3.root-hygiene-conflict-markers.story.md": "wiki/product-stories-01.md",
+  "bmad/stories/12.4.git-hygiene-queue-pid-graphify-out-aaa.story.md": "wiki/product-stories-01.md",
+  "bmad/stories/continuazione-domani.md": "wiki/product-stories-01.md",
+  "roadmap/README.md": "wiki/product-stories-01.md",
+  "roadmap/index.md": "wiki/product-stories-01.md",
+  "stories/0000-template.story.md": "wiki/product-stories-01.md",
+  "stories/0005-e1-job-policy-create-deny.story.md": "wiki/product-stories-01.md",
+  "stories/0006-module-bmad-audit.story.md": "wiki/product-stories-01.md",
+  "stories/0007-job-sync-marker-repair.story.md": "wiki/product-stories-01.md",
+  "stories/0008-phpstan-regression-remediation.story.md": "wiki/product-stories-01.md",
+  "stories/0017-continuation.story.md": "wiki/product-stories-01.md",
+  "stories/0018-docs-index-audit.story.md": "wiki/product-stories-01.md",
+  "stories/0019-job-module-bmad-setup.story.md": "wiki/product-stories-01.md",
+  "stories/0020-job-services-to-actions.story.md": "wiki/product-stories-01.md",
+  "stories/0021-lang-files-pipe-corruption-job.story.md": "wiki/product-stories-01.md",
+  "stories/0022-phpstan-cleanup-job.story.md": "wiki/product-stories-01.md",
+  "stories/0023-phpstan-merge-bootstrap.story.md": "wiki/product-stories-01.md",
+  "stories/0024-placeholder-translations-cleanup.story.md": "wiki/product-stories-01.md",
+  "stories/0025-services-to-actions-job.story.md": "wiki/product-stories-01.md",
+  "stories/0026-story-504-phpinsights-charset-fix.story.md": "wiki/product-stories-01.md",
+  "stories/0027-uppercase-root-dir-config-regression.story.md": "wiki/product-stories-01.md",
+  "stories/0028-xotbaseresourcetable-dead-code-followup-job.story.md": "wiki/product-stories-01.md",
+  "stories/0029-xotbaseresourcetable-model-audit-job-batch-a.story.md": "wiki/product-stories-01.md",
+  "stories/0030-failed-jobs-e-batch-leggibili.story.md": "wiki/product-stories-01.md",
+  "stories/0031-module-bmad-audit.story.md": "wiki/product-stories-01.md",
+  "stories/0033-stati-coda-enum.story.md": "wiki/product-stories-01.md",
+  "wiki/concepts/phpstan-format-seconds-trait-probe.md": "wiki/testing-quality-01.md",
+  "wiki/concepts/phpstan-schedule-schema-return-type.md": "wiki/testing-quality-01.md",
+  "wiki/topics/phpstan-compliance.md": "wiki/testing-quality-01.md",
+  "wiki/topics/phpstan-fixes.md": "wiki/testing-quality-01.md",
+  "wiki/topics/phpstan-level.md": "wiki/testing-quality-01.md",
+  "stories/0032-module-bmad-audit.story.md": "wiki/product-stories-01.md"
+ },
+ "deleted_source_paths": [
+  "README.md",
+  "adr/0000-template.md",
+  "adr/0001-artisan-commands-from-ui-exact-match-allowlist.md",
+  "adr/0002-jobs-table-read-only-in-admin.md",
+  "adr/0003-queue-worker-flags-from-tenant-settings.md",
+  "adr/README.md",
+  "adr/index.md",
+  "bmad/00-index.md",
+  "bmad/README.md",
+  "bmad/filament-blueprint.md",
+  "bmad/index.md",
+  "bmad/stories/12.3.root-hygiene-conflict-markers.story.md",
+  "bmad/stories/12.4.git-hygiene-queue-pid-graphify-out-aaa.story.md",
+  "bmad/stories/continuazione-domani.md",
+  "contracts/README.md",
+  "contracts/_template.md",
+  "contracts/index.md",
+  "digests/overflow-history.md",
+  "ecc/00-index.md",
+  "ecc/job-ecc-audit.md",
+  "headroom/README.md",
+  "index.md",
+  "llm-wiki/index.md",
+  "llm-wiki/log.md",
+  "manuals/manuale-utente.md",
+  "manuals/user-manual.md",
+  "roadmap/README.md",
+  "roadmap/index.md",
+  "stories/0000-template.story.md",
+  "stories/0005-e1-job-policy-create-deny.story.md",
+  "stories/0006-module-bmad-audit.story.md",
+  "stories/0007-job-sync-marker-repair.story.md",
+  "stories/0008-phpstan-regression-remediation.story.md",
+  "stories/0017-continuation.story.md",
+  "stories/0018-docs-index-audit.story.md",
+  "stories/0019-job-module-bmad-setup.story.md",
+  "stories/0020-job-services-to-actions.story.md",
+  "stories/0021-lang-files-pipe-corruption-job.story.md",
+  "stories/0022-phpstan-cleanup-job.story.md",
+  "stories/0023-phpstan-merge-bootstrap.story.md",
+  "stories/0024-placeholder-translations-cleanup.story.md",
+  "stories/0025-services-to-actions-job.story.md",
+  "stories/0026-story-504-phpinsights-charset-fix.story.md",
+  "stories/0027-uppercase-root-dir-config-regression.story.md",
+  "stories/0028-xotbaseresourcetable-dead-code-followup-job.story.md",
+  "stories/0029-xotbaseresourcetable-model-audit-job-batch-a.story.md",
+  "stories/0030-failed-jobs-e-batch-leggibili.story.md",
+  "stories/0031-module-bmad-audit.story.md",
+  "stories/0032-module-bmad-audit.story.md",
+  "stories/0033-stati-coda-enum.story.md",
+  "wiki/README.md",
+  "wiki/actions.md",
+  "wiki/agent-confidence-discipline.md",
+  "wiki/concepts/claude-audit-static.md",
+  "wiki/concepts/composer-root-minimal-nwidart.md",
+  "wiki/concepts/duplicate-method-bodies.md",
+  "wiki/concepts/index.md",
+  "wiki/concepts/method-name-homonyms.md",
+  "wiki/concepts/model-policy-laravel-contract.md",
+  "wiki/concepts/no-app-support-queueable-actions.md",
+  "wiki/concepts/no-services-no-support-queueable-actions.md",
+  "wiki/concepts/phpstan-format-seconds-trait-probe.md",
+  "wiki/concepts/phpstan-schedule-schema-return-type.md",
+  "wiki/concepts/policy-restoration-incident.md",
+  "wiki/concepts/ponytail-audit.md",
+  "wiki/concepts/schedule-service-to-actions.md",
+  "wiki/concepts/second-brain-local-discipline.md",
+  "wiki/concepts/testing.md",
+  "wiki/concepts/visual-testing-playwright-puppeteer.md",
+  "wiki/concepts/xotbase-table-columns-enforcement.md",
+  "wiki/coverage.md",
+  "wiki/how-to/gitmodules-sync-session.md",
+  "wiki/index.md",
+  "wiki/integrations/integration.md",
+  "wiki/integrations/laravel-13-upgrade.md",
+  "wiki/log.md",
+  "wiki/memories/index.md",
+  "wiki/memories/lang-split-job-claude-audit.md",
+  "wiki/memories/session-confidence-checkpoint.md",
+  "wiki/overview.md",
+  "wiki/product/_da-riconciliare/index.md",
+  "wiki/readme-en.md",
+  "wiki/reference/raccolta-architettura.md",
+  "wiki/reference/raccolta-conoscenza.md",
+  "wiki/reference/raccolta-diagnostica.md",
+  "wiki/reference/raccolta-funzionalita-parte-a.md",
+  "wiki/reference/raccolta-funzionalita-parte-b.md",
+  "wiki/reference/raccolta-funzionalita-parte-c.md",
+  "wiki/reference/raccolta-funzionalita.md",
+  "wiki/reference/raccolta-interfaccia.md",
+  "wiki/reference/raccolta-sicurezza.md",
+  "wiki/reference/raccolta-storie-e-requisiti-parte-a.md",
+  "wiki/reference/raccolta-storie-e-requisiti-parte-b.md",
+  "wiki/reference/raccolta-storie-e-requisiti-parte-c.md",
+  "wiki/reference/raccolta-storie-e-requisiti-parte-d.md",
+  "wiki/reference/raccolta-storie-e-requisiti.md",
+  "wiki/reference/raccolta-strumenti.md",
+  "wiki/reference/raccolta-verifiche.md",
+  "wiki/resource-table-columns.md",
+  "wiki/rules/index.md",
+  "wiki/schema.md",
+  "wiki/topics/00-index.md",
+  "wiki/topics/code-quality.md",
+  "wiki/topics/dry-kiss.md",
+  "wiki/topics/duplicate-methods.md",
+  "wiki/topics/job-module.md",
+  "wiki/topics/livewire-widget.md",
+  "wiki/topics/phpstan-compliance.md",
+  "wiki/topics/phpstan-fixes.md",
+  "wiki/topics/phpstan-level.md",
+  "wiki/topics/product-launch.md",
+  "wiki/topics/product-roadmap.md",
+  "wiki/topics/product-strategy.md",
+  "wiki/topics/purpose.md",
+  "wiki/topics/schedule.md",
+  "wiki/topics/sprint-planning.md",
+  "wiki/topics/storage-server.md",
+  "wiki/topics/user-research.md"
+ ],
+ "asset_moves": [
+  {
+   "from": ".gitignore",
+   "to": "wiki/assets/.gitignore"
+  },
+  {
+   "from": "a.git",
+   "to": "wiki/assets/a.git"
+  },
+  {
+   "from": "analysis/.gitignore",
+   "to": "wiki/assets/analysis__.gitignore"
+  },
+  {
+   "from": "build_local/404/index.html",
+   "to": "wiki/assets/build_local__404__index.html"
+  },
+  {
+   "from": "build_local/favicon.ico",
+   "to": "wiki/assets/build_local__favicon.ico"
+  },
+  {
+   "from": "build_local/index.html",
+   "to": "wiki/assets/build_local__index.html"
+  },
+  {
+   "from": "logs/.gitkeep",
+   "to": "wiki/assets/logs__.gitkeep"
+  },
+  {
+   "from": "optimizations-corrections.",
+   "to": "wiki/assets/optimizations-corrections."
+  },
+  {
+   "from": "optimizations-corrections_",
+   "to": "wiki/assets/optimizations-corrections_"
+  },
+  {
+   "from": "prd.json",
+   "to": "wiki/assets/prd.json"
+  },
+  {
+   "from": "root-code-workspace-files/.php-cs-fixer.dist.php",
+   "to": "wiki/assets/root-code-workspace-files__.php-cs-fixer.dist.php"
+  },
+  {
+   "from": "root-code-workspace-files/.php-cs-fixer.php",
+   "to": "wiki/assets/root-code-workspace-files__.php-cs-fixer.php"
+  },
+  {
+   "from": "root-code-workspace-files/.releaserc.json",
+   "to": "wiki/assets/root-code-workspace-files__.releaserc.json"
+  },
+  {
+   "from": "root-code-workspace-files/_job.code-workspace",
+   "to": "wiki/assets/root-code-workspace-files___job.code-workspace"
+  },
+  {
+   "from": "root-code-workspace-files/phpstan_constants.php",
+   "to": "wiki/assets/root-code-workspace-files__phpstan_constants.php"
+  },
+  {
+   "from": "root-code-workspace-files/phpunit.xml",
+   "to": "wiki/assets/root-code-workspace-files__phpunit.xml"
+  },
+  {
+   "from": "root-code-workspace-files/phpunit.xml.dist",
+   "to": "wiki/assets/root-code-workspace-files__phpunit.xml.dist"
+  },
+  {
+   "from": "root-code-workspace-files/postcss.config.js",
+   "to": "wiki/assets/root-code-workspace-files__postcss.config.js"
+  },
+  {
+   "from": "root-code-workspace-files/tailwind.config.js",
+   "to": "wiki/assets/root-code-workspace-files__tailwind.config.js"
+  },
+  {
+   "from": "root-code-workspace-files/vite.config.js",
+   "to": "wiki/assets/root-code-workspace-files__vite.config.js"
+  },
+  {
+   "from": "root-code-workspace-files/webpack.mix.js",
+   "to": "wiki/assets/root-code-workspace-files__webpack.mix.js"
+  },
+  {
+   "from": "schema/.gitkeep",
+   "to": "wiki/assets/schema__.gitkeep"
+  },
+  {
+   "from": "wiki/analysis/.gitignore",
+   "to": "wiki/assets/wiki__analysis__.gitignore"
+  },
+  {
+   "from": "wiki/build_local/404/index.html",
+   "to": "wiki/assets/wiki__build_local__404__index.html"
+  },
+  {
+   "from": "wiki/build_local/favicon.ico",
+   "to": "wiki/assets/wiki__build_local__favicon.ico"
+  },
+  {
+   "from": "wiki/build_local/index.html",
+   "to": "wiki/assets/wiki__build_local__index.html"
+  },
+  {
+   "from": "wiki/comparisons/.gitkeep",
+   "to": "wiki/assets/wiki__comparisons__.gitkeep"
+  },
+  {
+   "from": "wiki/decisions/.gitkeep",
+   "to": "wiki/assets/wiki__decisions__.gitkeep"
+  },
+  {
+   "from": "wiki/entities/.gitkeep",
+   "to": "wiki/assets/wiki__entities__.gitkeep"
+  },
+  {
+   "from": "wiki/glossary/.gitkeep",
+   "to": "wiki/assets/wiki__glossary__.gitkeep"
+  },
+  {
+   "from": "wiki/index/.gitkeep",
+   "to": "wiki/assets/wiki__index__.gitkeep"
+  },
+  {
+   "from": "wiki/lint/.gitkeep",
+   "to": "wiki/assets/wiki__lint__.gitkeep"
+  },
+  {
+   "from": "wiki/optimizations-corrections.",
+   "to": "wiki/assets/wiki__optimizations-corrections."
+  },
+  {
+   "from": "wiki/optimizations-corrections_",
+   "to": "wiki/assets/wiki__optimizations-corrections_"
+  },
+  {
+   "from": "wiki/overviews/.gitkeep",
+   "to": "wiki/assets/wiki__overviews__.gitkeep"
+  },
+  {
+   "from": "wiki/prd.json",
+   "to": "wiki/assets/wiki__prd.json"
+  },
+  {
+   "from": "wiki/product/prd.json",
+   "to": "wiki/assets/wiki__product__prd.json"
+  },
+  {
+   "from": "wiki/queries/.gitkeep",
+   "to": "wiki/assets/wiki__queries__.gitkeep"
+  },
+  {
+   "from": "wiki/raw/articles/.gitkeep",
+   "to": "wiki/assets/wiki__raw__articles__.gitkeep"
+  },
+  {
+   "from": "wiki/raw/comparisons/.gitkeep",
+   "to": "wiki/assets/wiki__raw__comparisons__.gitkeep"
+  },
+  {
+   "from": "wiki/raw/concepts/.gitkeep",
+   "to": "wiki/assets/wiki__raw__concepts__.gitkeep"
+  },
+  {
+   "from": "wiki/raw/entities/.gitkeep",
+   "to": "wiki/assets/wiki__raw__entities__.gitkeep"
+  },
+  {
+   "from": "wiki/raw/overviews/.gitkeep",
+   "to": "wiki/assets/wiki__raw__overviews__.gitkeep"
+  },
+  {
+   "from": "wiki/raw/papers/.gitkeep",
+   "to": "wiki/assets/wiki__raw__papers__.gitkeep"
+  },
+  {
+   "from": "wiki/raw/summaries/.gitkeep",
+   "to": "wiki/assets/wiki__raw__summaries__.gitkeep"
+  },
+  {
+   "from": "wiki/reference/.gitkeep",
+   "to": "wiki/assets/wiki__reference__.gitkeep"
+  },
+  {
+   "from": "wiki/screenshots/event-detail-page.png",
+   "to": "wiki/assets/wiki__screenshots__event-detail-page.png"
+  },
+  {
+   "from": "wiki/summaries/.gitkeep",
+   "to": "wiki/assets/wiki__summaries__.gitkeep"
+  },
+  {
+   "from": "wiki/troubleshooting/.gitignore",
+   "to": "wiki/assets/wiki__troubleshooting__.gitignore"
+  }
+ ],
+ "symlinks_seen": [],
+ "result_md": 20,
+ "chunk_bytes": 180000,
+ "note": "contenuto sorgente accodato verbatim nelle pagine wiki; sintesi editoriale successiva bucket per bucket senza perdere fonti"
+}

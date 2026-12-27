@@ -8,7 +8,9 @@ use Filament\Auth\Http\Responses\Contracts\LoginResponse;
 use Filament\Auth\Pages\Login;
 use Filament\Facades\Filament;
 use Illuminate\Contracts\Auth\Authenticatable;
+use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Str;
+use Modules\Xot\Actions\Module\GetModuleLabelAction;
 use Modules\Xot\Filament\Traits\GetViewByClass;
 use Modules\Xot\Http\Middleware\EnsureMultiFactorChallengePassedMiddleware;
 
@@ -41,6 +43,30 @@ abstract class XotBaseLogin extends Login
         }
 
         return $response;
+    }
+
+    /**
+     * Sotto «Accedi», il nome dell'area in cui si sta entrando, quando il modulo del pannello lo traduce:
+     * `<modulo>::module.panels.<tipo>` (es. «Area clienti» per `roosko::customer`), altrimenti `<modulo>::module.name`.
+     * Senza traduzioni resta il sottotitolo di Filament (nessuno, o il link di registrazione); idem durante il codice MFA.
+     */
+    public function getSubheading(): string|Htmlable|null
+    {
+        $default = parent::getSubheading();
+        if ($default !== null || filled($this->userUndertakingMultiFactorAuthentication)) {
+            return $default;
+        }
+
+        $panelId = Filament::getCurrentPanel()?->getId() ?? '';
+        if (! Str::contains($panelId, '::')) {
+            return null;
+        }
+
+        $module = Str::before($panelId, '::');
+        $labels = app(GetModuleLabelAction::class);
+
+        return $labels->translation($module, 'panels.'.Str::after($panelId, '::'))
+            ?? $labels->translation($module, GetModuleLabelAction::NAME);
     }
 
     /**

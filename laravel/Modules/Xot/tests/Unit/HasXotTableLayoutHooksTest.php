@@ -31,7 +31,12 @@ test('getTableFiltersLayout default e override', function (): void {
         }
     };
 
-    Assert::assertSame(FiltersLayout::AboveContent, invokeProtectedTableHook($default, 'getTableFiltersLayout'));
+    // Default: menu a tendina nativo (FilamentFeaturesData::$table_filters_layout); il progetto lo cambia da xra.php.
+    Assert::assertSame(FiltersLayout::Dropdown, invokeProtectedTableHook($default, 'getTableFiltersLayout'));
+    config(['xra.filament.table_filters_layout' => 'above_content_collapsible']);
+    Assert::assertSame(FiltersLayout::AboveContentCollapsible, invokeProtectedTableHook($default, 'getTableFiltersLayout'));
+    config(['xra.filament.table_filters_layout' => 'non-esiste']);
+    Assert::assertSame(FiltersLayout::Dropdown, invokeProtectedTableHook($default, 'getTableFiltersLayout'));
 
     $custom = new class
     {
@@ -47,11 +52,11 @@ test('getTableFiltersLayout default e override', function (): void {
 
         protected function getTableFiltersLayout(): FiltersLayout
         {
-            return FiltersLayout::Dropdown;
+            return FiltersLayout::AboveContent;
         }
     };
 
-    Assert::assertSame(FiltersLayout::Dropdown, invokeProtectedTableHook($custom, 'getTableFiltersLayout'));
+    Assert::assertSame(FiltersLayout::AboveContent, invokeProtectedTableHook($custom, 'getTableFiltersLayout'));
 });
 
 test('getTableRecordActionsPosition default e override', function (): void {

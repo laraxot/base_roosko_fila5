@@ -102,14 +102,8 @@ abstract class XotBaseListRecords extends FilamentListRecords
     protected static function createActionLabel(): ?string
     {
         $resource = static::getResource();
-        if (! is_subclass_of($resource, XotBaseResource::class)) {
-            return null;
-        }
-        $label = $resource::trans('actions.create.label');
 
-        // Chiave mancante: trans() restituisce la chiave stessa (contiene "::"), un segnaposto "fix:" o il nome della
-        // chiave scritto da AutoLabelAction ('create'): in tutti i casi vale l'etichetta di Filament ("Nuovo ...").
-        return $label === '' || str_contains($label, '::') || str_starts_with($label, 'fix:') || strcasecmp($label, 'create') === 0 ? null : $label;
+        return is_subclass_of($resource, XotBaseResource::class) ? $resource::createActionLabel() : null;
     }
 
     /**

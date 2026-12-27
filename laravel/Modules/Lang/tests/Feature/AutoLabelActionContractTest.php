@@ -13,7 +13,7 @@ use PHPUnit\Framework\Assert;
 uses(TestCase::class);
 
 /*
- * Contratto: Modules/Lang/docs/contracts/auto-label-action.md. La chiave di traduzione e' fissata (GetTransKeyAction
+ * Contratto: Modules/Lang/docs/wiki/contracts-01.md (AutoLabelAction). La chiave di traduzione e' fissata (GetTransKeyAction
  * finto) e SaveTransAction e' una spia: nessun file di lingua viene toccato. AutoLabelContractCaller fa da classe
  * chiamante (AutoLabelAction cerca nel backtrace la prima classe Modules\\ concreta che lo invoca).
  */
@@ -80,3 +80,23 @@ it('does not show an auxiliary text that only repeats the field name', function 
     Assert::assertFalse(autoLabelHelperTextIsSet($field));
     Assert::assertNull($field->getPlaceholder());
 })->group('LANG-AUTOLABEL-INV-3');
+
+it('sets the translated icon but never changes how the action is drawn', function (): void {
+    app('translator')->addLines(['autolabelcontract.actions.archive.icon' => 'heroicon-o-archive-box'], 'it', 'lang');
+
+    $action = (new AutoLabelContractCaller)->applyToAction(\Filament\Actions\Action::make('archive'), 'icon');
+
+    Assert::assertSame('heroicon-o-archive-box', $action->getIcon());
+    // Vista di default di Filament (`Action::setUp()`): niente `iconButton()` forzato.
+    Assert::assertTrue($action->isButton());
+    Assert::assertFalse($action->isIconButton());
+})->group('LANG-AUTOLABEL-INV-7');
+
+it('leaves the default view of every action to Filament through the provider hook', function (): void {
+    // `Action::make()` passa dai configureUsing di LangServiceProvider: un'azione di riga deve poter ricevere
+    // la vista link di default che le assegna la tabella, quindi nessuna vista esplicita.
+    $action = \Filament\Actions\Action::make('zz_view_probe');
+    $action->defaultView(\Filament\Actions\Action::LINK_VIEW);
+
+    Assert::assertTrue($action->isLink());
+})->group('LANG-AUTOLABEL-INV-7');
