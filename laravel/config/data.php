@@ -126,7 +126,15 @@ return [
         // In locale resta spenta: optimize:clear non la svuota e la forma dei Data resterebbe congelata mentre li si modifica.
         'enabled' => (bool) env('DATA_STRUCTURE_CACHING', env('APP_ENV') === 'production'),
         // i Data object vivono in Modules/<M>/app/Datas (plurale), non nell'app/Data del default Spatie
-        'directories' => glob(base_path('Modules/*/app/Datas'), GLOB_ONLYDIR) ?: [],
+        // Solo i moduli caricati dall'autoloader (merge-plugin): un modulo presente su disco ma non installato
+        // (es. AI, Blog) farebbe fallire `data:cache-structures`, e con lui `optimize` di deploy.sh.
+        'directories' => array_values(array_filter(
+            glob(base_path('Modules/*/app/Datas'), GLOB_ONLYDIR) ?: [],
+            static fn (string $directory): bool => array_any(
+                Composer\Autoload\ClassLoader::getRegisteredLoaders(),
+                static fn (Composer\Autoload\ClassLoader $loader): bool => isset($loader->getPrefixesPsr4()['Modules\\'.basename(dirname($directory, 2)).'\\']),
+            ),
+        )),
         'cache' => [
             'store' => env('CACHE_STORE', env('CACHE_DRIVER', 'file')),
             'prefix' => 'laravel-data',

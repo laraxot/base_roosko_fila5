@@ -17,8 +17,47 @@ cd "$APP"
 
 step() { printf '\n==> %s\n' "$*"; }
 
+# Cartelle scrivibili che git non porta (il .gitignore esclude ogni `cache/`): senza bootstrap/cache
+# il `package:discover` di composer si ferma alla prima installazione.
+mkdir -p bootstrap/cache storage/logs storage/framework/cache/data storage/framework/sessions \
+    storage/framework/views storage/framework/testing storage/app/private storage/app/public
+
+if [ ! -f .env ]; then
+    echo "deploy: manca laravel/.env (copiarlo da laravel/.env.production.example e compilarlo)" >&2
+    exit 1
+fi
+
+# Configurazione del tenant: il modulo Tenant cerca config/<dominio rovesciato> (roosko.esempio.it ->
+# config/it/esempio/roosko) e, se non la trova, ricade su config/localhost, che NON e' quella di Roosko
+# (fuso orario, notifiche, SPA, connessione dei reset password). In produzione il dominio vero si collega
+# con un link relativo alla configurazione versionata, TENANT_CONFIG (default local/roosko).
+TENANT_CONFIG="${TENANT_CONFIG:-local/roosko}"
+APP_HOST="$({ grep -E '^APP_URL=' .env || true; } | tail -n1 | cut -d= -f2- | sed -e 's/^"//' -e 's/"$//' -e 's#^[a-z]*://##' -e 's#[:/].*$##' -e 's/^www\.//')"
+if [ -n "$APP_HOST" ] && [ -d "config/$TENANT_CONFIG" ]; then
+    TENANT_PATH="$(echo "$APP_HOST" | tr "A-Z" "a-z" | tr '.' '\n' | tac | paste -sd/ -)"
+    if [ "$TENANT_PATH" != "$TENANT_CONFIG" ] && [ ! -e "config/$TENANT_PATH" ]; then
+        UP="$(echo "$TENANT_PATH" | awk -F/ '{ s=""; for (i = 1; i < NF; i++) s = s "../"; print s }')"
+        mkdir -p "config/$(dirname "$TENANT_PATH")"
+        ln -s "$UP$TENANT_CONFIG" "config/$TENANT_PATH"
+        echo "tenant: config/$TENANT_PATH -> $UP$TENANT_CONFIG"
+    fi
+fi
+
+# Fino alle migrazioni la cache sta in memoria: con CACHE_STORE=database su un database nuovo la tabella
+# `cache` non esiste ancora e gia' il boot (structure caching di laravel-data) si fermerebbe.
+# Una variabile d'ambiente vince sul .env; si toglie prima di ricostruire le cache.
+export CACHE_STORE=array
+
+# Alla prima installazione vendor/ non c'e' ancora: niente artisan prima di composer.
+FIRST_INSTALL=0
+[ -f vendor/autoload.php ] || FIRST_INSTALL=1
+
 step "Manutenzione"
-php artisan down --retry=60 --refresh=15 || true
+if [ "$FIRST_INSTALL" = "0" ]; then
+    php artisan down --retry=60 --refresh=15 || true
+else
+    echo "prima installazione: vendor/ assente, la manutenzione parte dopo le dipendenze"
+fi
 
 if [ "${SKIP_BACKUP:-0}" != "1" ]; then
     step "Backup del database"
@@ -33,6 +72,18 @@ else
     # Senza composer.lock la risoluzione avviene qui (vedi README): il secondo giro applica il merge-plugin.
     composer install --no-dev --prefer-dist --no-interaction --no-scripts
     composer update --no-dev --prefer-dist --optimize-autoloader --no-interaction
+fi
+
+# APP_KEY: si genera una sola volta, alla prima installazione (cifra la password del certificato RENTRI).
+# Una chiave gia' presente non si tocca mai: per ruotarla vedi il runbook (APP_PREVIOUS_KEYS).
+if ! grep -qE '^APP_KEY=.+' .env; then
+    step "Chiave dell'applicazione (prima installazione)"
+    php artisan key:generate --force --no-interaction
+fi
+
+if [ "$FIRST_INSTALL" = "1" ]; then
+    step "Manutenzione"
+    php artisan down --retry=60 --refresh=15 || true
 fi
 
 # Gli asset compilati sono nel repository, nella cartella public/ di ogni modulo e tema. La document root
@@ -55,8 +106,13 @@ fi
 step "Migrazioni"
 php artisan migrate --force --no-interaction
 
+unset CACHE_STORE
+
 step "Cache di configurazione, route, viste ed eventi"
-php artisan optimize:clear
+# Non `cache:clear`: svuoterebbe la cache applicativa, compreso il battito dello scheduler che
+# roosko:production-check legge alla fine (falso «scheduler mai eseguito» a ogni rilascio).
+php artisan optimize:clear --except=cache
+php artisan permission:cache-reset
 php artisan optimize
 php artisan filament:optimize
 
