@@ -29,6 +29,11 @@ class FolioServiceProvider extends ServiceProvider
             $locales = ['it', 'en'];
         }
 
+        // Sito senza front office (xra.disable_frontend_dynamic_route): nessuna pagina del tema, come in Cms FolioVoltServiceProvider.
+        if (XotData::make()->disable_frontend_dynamic_route) {
+            $locales = [];
+        }
+
         foreach ($locales as $locale) {
             Folio::path($themePagesPath)
                 ->uri($locale)

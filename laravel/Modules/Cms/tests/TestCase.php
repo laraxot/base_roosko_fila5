@@ -12,12 +12,15 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
 use Illuminate\View\View as BladeView;
+use Laravel\Folio\Folio;
 use Laravel\Folio\FolioManager;
+use Laravel\Folio\FolioRoutes;
 use Laravel\Folio\Router;
 use Livewire\Exceptions\ComponentNotFoundException;
 use Livewire\Livewire;
 use Livewire\Volt\FragmentAlias;
 use Modules\Cms\Models\Page;
+use Modules\Cms\Providers\FolioVoltServiceProvider;
 use Modules\Tenant\Actions\Config\GetTenantFilePathAction;
 use Modules\User\Models\User;
 use Modules\Xot\Contracts\UserContract;
@@ -55,6 +58,8 @@ abstract class TestCase extends XotBaseTestCase
 
     public static ?self $currentTest = null;
 
+    private bool $withoutFrontOffice = false;
+
     /** @return list<string> */
     protected function connectionsToTransact(): array
     {
@@ -67,11 +72,38 @@ abstract class TestCase extends XotBaseTestCase
 
         parent::setUp();
         self::$currentTest = $this;
+
+        // I test del modulo provano le pagine pubbliche: si montano anche se il progetto che ospita il modulo le tiene
+        // spente (xra.disable_frontend_dynamic_route), senza passare la scelta del test alle altre suite.
+        $this->withoutFrontOffice = XotData::make()->disable_frontend_dynamic_route;
+        if ($this->withoutFrontOffice) {
+            self::remountFolioPages(false);
+        }
+    }
+
+    /** Rimonta da zero le pagine Folio, con o senza front office. */
+    public static function remountFolioPages(bool $withoutFrontOffice): void
+    {
+        XotData::make()->disable_frontend_dynamic_route = $withoutFrontOffice;
+        foreach ([FolioManager::class, FolioRoutes::class] as $service) {
+            app()->forgetInstance($service);
+            Folio::clearResolvedInstance($service);
+        }
+
+        $provider = new class(app()) extends FolioVoltServiceProvider
+        {
+            public function mount(): void
+            {
+                $this->registerFolioPaths();
+            }
+        };
+        $provider->mount();
     }
 
     protected function tearDown(): void
     {
         self::$currentTest = null;
+        XotData::make()->disable_frontend_dynamic_route = $this->withoutFrontOffice;
         parent::tearDown();
     }
 

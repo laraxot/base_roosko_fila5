@@ -10,7 +10,8 @@ return [
     'pub_theme' => 'TwentyOne',
     'show_trans_key' => false,
     'disable_admin_dynamic_route' => true,
-    'disable_frontend_dynamic_route' => false,
+    // Roosko non ha un sito pubblico: ingresso e reindirizzamenti stanno in Modules/Roosko/routes/web.php.
+    'disable_frontend_dynamic_route' => true,
     'register_adm_theme' => false,
     'register_pub_theme' => true,
     // Campanella delle notifiche nel database in tutti i pannelli (XotBasePanelProvider): avvisi come RENTRI fallito

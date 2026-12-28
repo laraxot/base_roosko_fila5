@@ -116744,7 +116744,7 @@ metadata:
 L'utente ha trovato in produzione righe come:
 
 ```
-[2026-09-21 08:48:06] local.ERROR: Netfun SMS response {"request":{"api_token":"62tS5DQipXdvfqm8kvaygxflCh....",...},"status_code":200,"status_txt":"{\"async\":true,\"error\":0,\"credit\":315848,\"sending_contacts_count\":1,\"sending_batch_id\":\"26263325060281687\"}"}
+[2026-09-21 08:48:06] local.ERROR: Netfun SMS response {"request":{"api_token":"<CHIAVE-RIMOSSA>",...},"status_code":200,"status_txt":"{\"async\":true,\"error\":0,\"credit\":315848,\"sending_contacts_count\":1,\"sending_batch_id\":\"26263325060281687\"}"}
 ```
 
 Il payload indica chiaramente successo (`status_code` 200, `"error":0`,

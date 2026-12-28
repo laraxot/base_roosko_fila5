@@ -19,7 +19,9 @@ use Spatie\LaravelData\Data;
  * - `adm_theme`: nei tenant vale `AdminLTE`, un tema non installato, quindi non c'e' una scelta valida da offrire.
  * - `super_admin`: assegna privilegi, non si cambia da un form.
  * - `show_trans_key`, `login_verified`, `register_type`, `verification_type`, `search_action`,
- *   `disable_frontend_dynamic_route`, `disable_admin_dynamic_route`: dichiarate in `XotData` ma lette da nessuno.
+ *   `disable_admin_dynamic_route`: dichiarate in `XotData` ma lette da nessuno.
+ * - `disable_frontend_dynamic_route`: toglie tutte le pagine pubbliche (Cms `FolioVoltServiceProvider`), si decide nel
+ *   file del tenant e non da un form.
  *
  * @see SettingPage
  */

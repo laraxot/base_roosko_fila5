@@ -2,7 +2,7 @@
     "$schema": "https://getcomposer.org/schema.json",
     "name": "laravel/laravel",
     "type": "project",
-    "description": "FixCity Platform - Laravel Skeleton Application",
+    "description": "Roosko - gestionale modulare per impianti di trattamento dei rifiuti",
     "keywords": [
         "laravel",
         "framework"
@@ -53,9 +53,6 @@
             "@php artisan migrate",
             "@php artisan optimize",
             "@php artisan filament:optimize"
-        ],
-        "guard:fixcity-wizard": [
-            "bash bashscripts/quality/check-fixcity-wizard-guards.sh"
         ]
     },
     "extra": {

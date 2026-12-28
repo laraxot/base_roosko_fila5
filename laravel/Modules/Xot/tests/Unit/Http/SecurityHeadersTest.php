@@ -54,6 +54,7 @@ test('anche una risposta delle API porta gli header, senza il controllo CSRF del
 });
 
 test('su HTTPS il login del pannello porta HSTS e CSP completa, su HTTP niente HSTS', function (): void {
+    config(['security.headers.hsts' => null]);
     $secure = $this->get('https://localhost/admin/login');
 
     $secure->assertOk()
@@ -76,7 +77,24 @@ test('su HTTPS il login del pannello porta HSTS e CSP completa, su HTTP niente H
         ->and((string) $plain->headers->get('Content-Security-Policy'))->not->toContain('upgrade-insecure-requests');
 });
 
+test('permissions policy e HSTS si cambiano dalla configurazione del progetto', function (): void {
+    config(['security.headers.permissions_policy' => null, 'security.headers.hsts' => null]);
+    expect(SecurityHeadersMiddleware::permissionsPolicy())->toContain('camera=()')->toContain('fullscreen=(self)')
+        ->and(SecurityHeadersMiddleware::strictTransportSecurity())->toBe('max-age=31536000; includeSubDomains; preload');
+
+    config(['security.headers.permissions_policy' => ['camera' => '(self)']]);
+    // Si sovrascrive solo la funzione indicata: le altre restano chiuse.
+    expect(SecurityHeadersMiddleware::permissionsPolicy())->toContain('camera=(self)')->toContain('microphone=()');
+
+    config(['security.headers.hsts' => ['max_age' => 600, 'include_subdomains' => false, 'preload' => false]]);
+    expect(SecurityHeadersMiddleware::strictTransportSecurity())->toBe('max-age=600');
+
+    config(['security.headers.hsts' => ['max_age' => 0]]);
+    expect(SecurityHeadersMiddleware::strictTransportSecurity())->toBeNull();
+});
+
 test('anche il pannello admin principale porta gli header sulla pagina di login', function (): void {
+    config(['security.headers.hsts' => null]);
     $this->get('https://localhost/admin/login')
         ->assertOk()
         ->assertHeader('X-Frame-Options', 'DENY')

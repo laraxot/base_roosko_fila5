@@ -67,7 +67,16 @@ fi
 step "Dipendenze PHP"
 export COMPOSER_ALLOW_SUPERUSER=1
 if [ -f composer.lock ]; then
+    lock_before="$(sha256sum composer.lock)"
+    cp composer.lock storage/composer.lock.versioned
     composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction
+    # Con vendor/ vuota il merge-plugin, appena installato, lancia un `composer update` interno: riscrive il lock e
+    # porta versioni mai provate dalla CI. Si rimette il lock versionato e si reinstalla da quello (#37).
+    if [ "$(sha256sum composer.lock)" != "$lock_before" ]; then
+        cp storage/composer.lock.versioned composer.lock
+        composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction
+    fi
+    rm -f storage/composer.lock.versioned
 else
     # Senza composer.lock la risoluzione avviene qui (vedi README): il secondo giro applica il merge-plugin.
     composer install --no-dev --prefer-dist --no-interaction --no-scripts

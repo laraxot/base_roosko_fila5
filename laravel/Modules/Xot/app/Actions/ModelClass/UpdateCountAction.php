@@ -10,6 +10,8 @@ use Spatie\QueueableAction\QueueableAction;
 
 /**
  * Counts records for a given model class using optimized table information.
+ *
+ * @see Modules/Xot/docs/navigation-badge-counts.md
  */
 class UpdateCountAction
 {
@@ -22,6 +24,6 @@ class UpdateCountAction
      */
     public function execute(string $modelClass, int $total): void
     {
-        InformationSchemaTable::updateModelCount($modelClass, $total); // Method not implemented
+        InformationSchemaTable::updateModelCount($modelClass, $total);
     }
 }

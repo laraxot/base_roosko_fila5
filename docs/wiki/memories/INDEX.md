@@ -19,3 +19,4 @@ Ogni memoria è una lezione con evidenza: cosa è successo, perché, cosa fare. 
 | [composer-lock-and-ci](composer-lock-and-ci.md) | senza lock la CI installava un'altra Filament e il bundle del tema non coincideva |
 | [test-database-guard](test-database-guard.md) | `TestDatabaseGuard` di Xot rifiuta i database senza «test» nel nome: `DB_DATABASE_USER=test_user` |
 | [module-sync-is-integration](module-sync-is-integration.md) | riallineare porta anche il lavoro degli altri: verifica tutto il perimetro, correggi alla sorgente |
+| [panel-role-carries-permissions](panel-role-carries-permissions.md) | il ruolo che apre un pannello portava anche permessi: provare con tutti i ruoli che l'utente ha davvero |

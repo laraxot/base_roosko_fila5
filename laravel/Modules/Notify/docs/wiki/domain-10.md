@@ -31608,7 +31608,7 @@ status: draft
 
 **Project**: FixCity Platform
 **Last Updated**: 2026-04-09
-**API Key**: Configured (sm_BzH3Cugxk1hMDm5V1EHC2N_...)
+**API Key**: Configured (<CHIAVE-RIMOSSA>...)
 **Container Tag**: `ptv`
 **User**: marco.sottana@gmail.com (Xot org)
 
@@ -31631,7 +31631,7 @@ Expected output:
 User:  marco.sottana@gmail.com
 Org:   Xot (BzH3Cugxk1hMDm5V1EHC2N)
 Plan:  free
-Auth:  api-key (sm_BzH3Cugxk1hMDm5V1EHC2N_Jr9N****)
+Auth:  api-key (<CHIAVE-RIMOSSA>Jr9N****)
 ```
 
 ### Add Project Context
@@ -31756,7 +31756,7 @@ Located in `laravel/.mcp.json`:
     "command": "supermemory",
     "args": [],
     "env": {
-      "SUPERMEMORY_API_KEY": "sm_BzH3Cugxk1hMDm5V1EHC2N_..."
+      "SUPERMEMORY_API_KEY": "<CHIAVE-RIMOSSA>..."
     }
   }
 }
@@ -31766,7 +31766,7 @@ Located in `laravel/.mcp.json`:
 Located in `~/.supermemory/projects/-var-www-_bases-base_ptv_fila5/config.json`:
 ```json
 {
-  "apiKey": "sm_BzH3Cugxk1hMDm5V1EHC2N_...",
+  "apiKey": "<CHIAVE-RIMOSSA>...",
   "containerTag": "ptv"
 }
 ```
@@ -246946,7 +246946,7 @@ status: draft
 
 **Project**: FixCity Platform
 **Last Updated**: 2026-04-09
-**API Key**: Configured (sm_BzH3Cugxk1hMDm5V1EHC2N_...)
+**API Key**: Configured (<CHIAVE-RIMOSSA>...)
 **Container Tag**: `fixcity`
 **Container Tag**: `ptv`
 **User**: marco.sottana@gmail.com (Xot org)
@@ -246970,7 +246970,7 @@ Expected output:
 User:  marco.sottana@gmail.com
 Org:   Xot (BzH3Cugxk1hMDm5V1EHC2N)
 Plan:  free
-Auth:  api-key (sm_BzH3Cugxk1hMDm5V1EHC2N_Jr9N****)
+Auth:  api-key (<CHIAVE-RIMOSSA>Jr9N****)
 ```
 
 ### Add Project Context
@@ -247109,7 +247109,7 @@ Located in `laravel/.mcp.json`:
     "command": "supermemory",
     "args": [],
     "env": {
-      "SUPERMEMORY_API_KEY": "sm_BzH3Cugxk1hMDm5V1EHC2N_..."
+      "SUPERMEMORY_API_KEY": "<CHIAVE-RIMOSSA>..."
     }
   }
 }
@@ -247119,7 +247119,7 @@ Located in `laravel/.mcp.json`:
 Located in `~/.supermemory/projects/-var-www-_bases-base_fixcity_fila5/config.json`:
 ```json
 {
-  "apiKey": "sm_BzH3Cugxk1hMDm5V1EHC2N_...",
+  "apiKey": "<CHIAVE-RIMOSSA>...",
   "containerTag": "fixcity"
 }
 ```
@@ -247193,7 +247193,7 @@ status: draft
 
 **Project**: FixCity Platform
 **Last Updated**: 2026-04-09
-**API Key**: Configured (sm_BzH3Cugxk1hMDm5V1EHC2N_...)
+**API Key**: Configured (<CHIAVE-RIMOSSA>...)
 **Container Tag**: `fixcity`
 **Container Tag**: `ptv`
 **User**: marco.sottana@gmail.com (Xot org)
@@ -247217,7 +247217,7 @@ Expected output:
 User:  marco.sottana@gmail.com
 Org:   Xot (BzH3Cugxk1hMDm5V1EHC2N)
 Plan:  free
-Auth:  api-key (sm_BzH3Cugxk1hMDm5V1EHC2N_Jr9N****)
+Auth:  api-key (<CHIAVE-RIMOSSA>Jr9N****)
 ```
 
 ### Add Project Context
@@ -247356,7 +247356,7 @@ Located in `laravel/.mcp.json`:
     "command": "supermemory",
     "args": [],
     "env": {
-      "SUPERMEMORY_API_KEY": "sm_BzH3Cugxk1hMDm5V1EHC2N_..."
+      "SUPERMEMORY_API_KEY": "<CHIAVE-RIMOSSA>..."
     }
   }
 }
@@ -247366,7 +247366,7 @@ Located in `laravel/.mcp.json`:
 Located in `~/.supermemory/projects/-var-www-_bases-base_fixcity_fila5/config.json`:
 ```json
 {
-  "apiKey": "sm_BzH3Cugxk1hMDm5V1EHC2N_...",
+  "apiKey": "<CHIAVE-RIMOSSA>...",
   "containerTag": "fixcity"
 }
 ```

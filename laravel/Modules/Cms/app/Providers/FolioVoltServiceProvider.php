@@ -144,6 +144,9 @@ class FolioVoltServiceProvider extends ServiceProvider
         Assert::isArray($supportedLocalesConfig);
         /** @var array<string, mixed> $supportedLocalesConfig */
         $supportedLocales = array_map('strval', array_keys($supportedLocalesConfig));
+        // Un sito senza front office non monta le pagine di tema e moduli: quelle che usano un modulo non installato
+        // rispondevano 500 a chiunque. Restano le cartelle `pages/api` e i componenti Volt.
+        $mountedLocales = XotData::make()->disable_frontend_dynamic_route ? [] : $supportedLocales;
 
         /**
          * @var Collection<int, \Nwidart\Modules\Module> $modules
@@ -153,7 +156,7 @@ class FolioVoltServiceProvider extends ServiceProvider
 
         // Verifica che il percorso tema esista e sia una directory prima di passarlo a Folio
         if (File::exists($theme_path) && File::isDirectory($theme_path)) {
-            foreach ($supportedLocales as $locale) {
+            foreach ($mountedLocales as $locale) {
                 Folio::path($theme_path)
                     ->uri($locale)
                     ->middleware([
@@ -200,7 +203,7 @@ class FolioVoltServiceProvider extends ServiceProvider
             }
 
             $paths[] = $path;
-            foreach ($supportedLocales as $locale) {
+            foreach ($mountedLocales as $locale) {
                 Folio::path($path)
                     ->uri($locale)
                     ->middleware([

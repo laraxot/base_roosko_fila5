@@ -37,7 +37,7 @@ repository base (`base_roosko_fila5`).
 3. **Rilascio**: `./deploy.sh`.
 4. **Worker**: copiare `deploy/supervisor/roosko-workers.conf` in `/etc/supervisor/conf.d/`, adattare percorso e utente, poi `supervisorctl reread && supervisorctl update`.
 5. **Cron**: `crontab -u www-data deploy/cron/roosko.cron`, adattando il percorso.
-6. **Ruoli e permessi**: `php artisan module:seed Roosko` e lo stesso per Waste, Warehouse, Processing, Weighing, Labeling, Rentri. Poi il primo super-admin con `user:super-admin`.
+6. **Ruoli e permessi**: `php artisan module:seed Waste` e lo stesso per Warehouse, Processing, Weighing, Labeling, Rentri e, **per ultimo**, Roosko: usa i dati degli altri e toglie i permessi ai ruoli di pannello, che Weighing e Labeling rimettono se eseguiti dopo. Poi il primo super-admin con `user:super-admin`.
 7. **Dati dell'impianto** dai pannelli (vedi [manuale, Amministrazione](../manuale/amministrazione.md)):
    - impianto (unità locale con «è un impianto»);
    - autorizzazioni con codici EER e operazioni;

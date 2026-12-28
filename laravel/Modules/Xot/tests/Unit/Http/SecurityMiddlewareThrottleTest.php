@@ -57,6 +57,7 @@ test('il login web blocca con 429 oltre 10 invii al minuto per IP', function ():
 });
 
 test('la risposta che passa porta CSP e HSTS su HTTPS', function (): void {
+    config(['security.headers.hsts' => null]);
     RateLimiter::clear('security:rate_limit:auth/login:203.0.113.76');
 
     $response = securityMiddlewareLoginPost();

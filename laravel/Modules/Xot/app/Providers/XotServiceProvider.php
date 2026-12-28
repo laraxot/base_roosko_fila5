@@ -17,6 +17,7 @@ use Filament\Schemas\Schema;
 use Filament\Support\Components\Component;
 use Filament\Support\Facades\FilamentColor;
 use Filament\Tables\Columns\Column;
+use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\BaseFilter;
 use Filament\Tables\Table;
@@ -51,6 +52,8 @@ use Modules\Xot\Filament\Traits\HasXotTable;
 use Modules\Xot\View\Composers\XotComposer;
 use Spatie\Health\Facades\Health;
 use Webmozart\Assert\Assert;
+
+use function Safe\define;
 
 /**
  * Class XotServiceProvider.
@@ -118,6 +121,29 @@ class XotServiceProvider extends XotBaseServiceProvider
         $this->registerCommands();
         $this->registerExportJobs();
         $this->registerFactoryNameResolver();
+        $this->hardenTcpdfRemoteFetch();
+    }
+
+    /**
+     * TCPDF 6 (motore di spipu/html2pdf, l'unico motore PDF di Xot) scarica le risorse remote dell'HTML (immagini,
+     * CSS) con cURL e segue i redirect verso qualsiasi host: SSRF (GHSA-w76r-cf73-c2vx, corretto solo in TCPDF 7,
+     * che html2pdf non supporta). `K_CURLOPTS` e' il punto di estensione previsto da TCPDF: senza redirect un URL
+     * esterno non puo' rimbalzare su un indirizzo interno; solo HTTP/HTTPS. Va definita prima che `tcpdf.php` venga
+     * caricato (lo carica la prima `new Html2Pdf`), quindi in register().
+     *
+     * @see Modules/Xot/docs/tcpdf-security.md
+     */
+    private function hardenTcpdfRemoteFetch(): void
+    {
+        if (defined('K_CURLOPTS')) {
+            return;
+        }
+
+        define('K_CURLOPTS', [
+            CURLOPT_FOLLOWLOCATION => false,
+            CURLOPT_MAXREDIRS => 0,
+            CURLOPT_PROTOCOLS => CURLPROTO_HTTPS | CURLPROTO_HTTP,
+        ]);
     }
 
     /**
@@ -212,7 +238,10 @@ class XotServiceProvider extends XotBaseServiceProvider
             fn (DatePicker $component) => $component->timezone($timezone)->displayFormat($date_format)->native(false),
         );
         TimePicker::configureUsing(fn (TimePicker $component) => $component->timezone($timezone));
-        TextColumn::configureUsing(fn (TextColumn $column) => $column->timezone($timezone));
+        // Cella vuota: un trattino. Con la riga cliccabile ogni cella e' un link, e un link senza testo non ha nome per
+        // chi usa un lettore di schermo (WCAG 2.4.4 e 4.1.2). La singola colonna puo' dichiarare un altro placeholder().
+        TextColumn::configureUsing(fn (TextColumn $column) => $column->timezone($timezone)->placeholder('—'));
+        IconColumn::configureUsing(fn (IconColumn $column) => $column->placeholder('—'));
         // Colonne e voci con ->date()/->dateTime() senza formato: stesso formato dei campi data, non
         // quello di Filament (`M j, Y`), che in italiano dava «dic 19, 2026» (#114).
         Table::configureUsing(fn (Table $table) => $table->defaultDateDisplayFormat($date_format)->defaultDateTimeDisplayFormat($date_format.' H:i'));

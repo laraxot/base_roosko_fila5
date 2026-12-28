@@ -7753,22 +7753,22 @@
         },
         {
             "name": "nesbot/carbon",
-            "version": "3.16.1",
+            "version": "3.17.0",
             "source": {
-                "type": "git",
                 "url": "https://github.com/CarbonPHP/carbon.git",
-                "reference": "c4507bf22f272f3d632e77322a5e17a86f1de766"
+                "type": "git",
+                "reference": "05dde16e4a413e72ac500454b4890fb5e4c27057"
             },
             "dist": {
+                "url": "https://api.github.com/repos/CarbonPHP/carbon/zipball/05dde16e4a413e72ac500454b4890fb5e4c27057",
                 "type": "zip",
-                "url": "https://api.github.com/repos/CarbonPHP/carbon/zipball/c4507bf22f272f3d632e77322a5e17a86f1de766",
-                "reference": "c4507bf22f272f3d632e77322a5e17a86f1de766",
-                "shasum": ""
+                "shasum": "",
+                "reference": "05dde16e4a413e72ac500454b4890fb5e4c27057"
             },
             "require": {
-                "carbonphp/carbon-doctrine-types": "<100.0",
-                "ext-json": "*",
                 "php": "^8.1",
+                "ext-json": "*",
+                "carbonphp/carbon-doctrine-types": "<100.0",
                 "psr/clock": "^1.0",
                 "symfony/clock": "^6.3.12 || ^7.0 || ^8.0",
                 "symfony/polyfill-mbstring": "^1.0",
@@ -7832,9 +7832,9 @@
             "description": "An API extension for DateTime that supports 281 different languages.",
             "homepage": "https://carbonphp.github.io/carbon/",
             "keywords": [
+                "time",
                 "date",
-                "datetime",
-                "time"
+                "datetime"
             ],
             "support": {
                 "docs": "https://carbonphp.github.io/carbon/guide/getting-started/introduction.html",
@@ -7851,7 +7851,7 @@
                     "type": "opencollective"
                 }
             ],
-            "time": "2026-12-21T21:25:25+00:00"
+            "time": "2026-12-26T11:48:04+00:00"
         },
         {
             "name": "nette/php-generator",

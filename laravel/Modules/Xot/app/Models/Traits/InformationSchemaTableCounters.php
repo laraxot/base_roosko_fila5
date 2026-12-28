@@ -5,79 +5,75 @@ declare(strict_types=1);
 namespace Modules\Xot\Models\Traits;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Cache;
 use Modules\Xot\Models\InformationSchemaTable;
+use Webmozart\Assert\Assert;
 
 /**
- * Contatori persistiti di {@see InformationSchemaTable} (uso da Action).
+ * Conteggio dei record di un modello per i badge di navigazione (XotBaseResource::getNavigationBadge()).
+ *
+ * E' un dato di runtime: sta nella cache di Laravel con una scadenza breve. Prima si scriveva come riga Sushi in
+ * `config/<tenant>/database/content/information_schema_tables.json`, file versionato: aprire il pannello lo
+ * modificava in git (con il percorso del database della macchina) e il numero, salvato la prima volta, non si
+ * aggiornava piu'.
+ *
+ * @see Modules/Xot/docs/navigation-badge-counts.md
  *
  * @phpstan-require-extends InformationSchemaTable
  */
 trait InformationSchemaTableCounters
 {
     /**
-     * Aggiorna il numero di record memorizzato per un modello.
+     * Memorizza il numero di record di un modello (es. dopo un'operazione di massa che lo conosce gia').
      *
      * @param  class-string<Model>  $modelClass
+     *
+     * @see Modules/Xot/docs/navigation-badge-counts.md
      */
     public static function updateModelCount(string $modelClass, int $total): void
     {
-        $model = self::resolveModelInstance($modelClass);
-
-        static::updateOrCreate(self::modelLookupAttributes($model, $modelClass), [
-            'table_rows' => $total,
-        ]);
+        Cache::put(self::countCacheKey(self::resolveModelInstance($modelClass)), $total, self::countTtl());
     }
 
     /**
-     * Restituisce il numero di record per un modello, ricontato quando la copia memorizzata e' scaduta.
-     *
-     * Il conteggio memorizzato evita un COUNT(*) a ogni pagina sulle tabelle grandi (badge di
-     * navigazione). Prima non scadeva mai: il primo valore letto (spesso 0, a tabella vuota) restava
-     * per sempre e i badge mostravano «Conferimenti 0» con sei conferimenti in archivio. Ora vale
-     * `xra.navigation_count_ttl` secondi (300 per difetto); 0 ricalcola sempre.
+     * Numero di record di un modello, dalla cache o contato e messo in cache.
      *
      * @param  class-string<Model>  $modelClass
+     *
+     * @see Modules/Xot/docs/navigation-badge-counts.md
      */
     public static function getModelCount(string $modelClass): int
     {
         $model = self::resolveModelInstance($modelClass);
 
-        $record = static::firstOrCreate(self::modelLookupAttributes($model, $modelClass));
-
-        if ($record->table_rows === null || self::countIsStale($record->updated_at)) {
-            $record->update(['table_rows' => $model->count(), 'updated_at' => now()]);
+        $ttl = self::countTtl();
+        if ($ttl <= 0) {
+            return $model->newQuery()->count();
         }
 
-        return (int) $record->table_rows;
+        $count = Cache::remember(self::countCacheKey($model), $ttl, static fn (): int => $model->newQuery()->count());
+
+        Assert::integer($count);
+
+        return $count;
     }
 
-    private static function countIsStale(?\DateTimeInterface $updatedAt): bool
+    /**
+     * Secondi di validita' del conteggio (`xra.navigation_count_ttl`, 300 per difetto): un badge puo' essere indietro
+     * al massimo di tanto; 0 riconta sempre.
+     */
+    private static function countTtl(): int
     {
         $ttl = config('xra.navigation_count_ttl', 300);
-        $seconds = is_numeric($ttl) ? (int) $ttl : 300;
 
-        return $seconds <= 0
-            || $updatedAt === null
-            || Carbon::instance($updatedAt)->addSeconds($seconds)->isPast();
+        return is_numeric($ttl) ? (int) $ttl : 300;
     }
 
-    /**
-     * @param  class-string<Model>  $modelClass
-     * @return array{table_schema: string, model_class: string, table_name: string}
-     */
-    private static function modelLookupAttributes(Model $model, string $modelClass): array
+    private static function countCacheKey(Model $model): string
     {
-        return [
-            'table_schema' => $model->getConnection()->getDatabaseName(),
-            'model_class' => $modelClass,
-            'table_name' => $model->getTable(),
-        ];
+        return 'xot:model-count:'.$model->getConnectionName().':'.$model->getConnection()->getDatabaseName().':'.$model->getTable();
     }
 
-    /**
-     * @param  class-string<Model>  $modelClass
-     */
     private static function resolveModelInstance(string $modelClass): Model
     {
         if (! class_exists($modelClass)) {

@@ -104,7 +104,9 @@ abstract class XotBasePanelProvider extends PanelProvider
             // Pagina profilo: e' dove l'utente gestisce il secondo fattore (attivazione, codici
             // di recupero, cambio telefono). Senza, l'MFA obbligatoria non aveva una superficie
             // di gestione (module_quaeris_fila5#118, REQ-02). Una sola pagina per tutti i pannelli.
-            ->profile(EditProfile::class, isSimple: false)
+            // In un pannello con tenancy la rotta del profilo sta fuori dal tenant: con il layout completo il menu chiede
+            // l'URL di un tenant che non c'e' e la pagina risponde 500. Li' serve il layout semplice (default di Filament).
+            ->profile(EditProfile::class, isSimple: $this->hasTenancy)
             // avatar predefinito generato in locale: il provider di Filament carica ui-avatars.com a ogni pagina (DCP-139)
             ->defaultAvatarProvider(InitialsAvatarProvider::class)
             ->sidebarFullyCollapsibleOnDesktop();

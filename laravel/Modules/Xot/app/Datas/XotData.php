@@ -68,6 +68,7 @@ class XotData extends Data implements Wireable
 
     public bool $force_ssl = false;
 
+    /** Vero per un sito senza front office: le pagine Folio di tema e moduli non si montano (Cms `FolioVoltServiceProvider`). */
     public bool $disable_frontend_dynamic_route = false;
 
     public bool $disable_admin_dynamic_route = false;

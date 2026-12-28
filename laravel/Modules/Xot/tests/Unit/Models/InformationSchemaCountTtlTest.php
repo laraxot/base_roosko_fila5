@@ -26,15 +26,10 @@ function countTtlModel(): Model
     return $model;
 }
 
-/** Scrive un conteggio memorizzato adesso (SushiToJson imposta da se' `updated_at` al salvataggio). */
+/** Memorizza un conteggio adesso (in cache, vedi docs/navigation-badge-counts.md). */
 function storeCount(Model $model, int $rows): void
 {
-    $record = InformationSchemaTable::query()->firstOrCreate([
-        'table_schema' => $model->getConnection()->getDatabaseName(),
-        'model_class' => $model::class,
-        'table_name' => $model->getTable(),
-    ]);
-    $record->update(['table_rows' => $rows]);
+    InformationSchemaTable::updateModelCount($model::class, $rows);
 }
 
 test('il conteggio memorizzato resta entro la scadenza e si ricalcola dopo', function (): void {

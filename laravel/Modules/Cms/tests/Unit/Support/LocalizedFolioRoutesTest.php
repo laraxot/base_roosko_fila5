@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Modules\Cms\Tests\Unit\Support;
 
+use Laravel\Folio\FolioManager;
+use Laravel\Folio\MountPath;
 use Modules\Cms\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 
@@ -24,6 +26,25 @@ function localizedFolioLocales(): array
 
     return array_values(array_map(strval(...), array_keys($supported)));
 }
+
+/** @return list<string> */
+function mountedFolioUris(): array
+{
+    return array_values(array_unique(array_map(
+        static fn (MountPath $path): string => $path->baseUri,
+        app(FolioManager::class)->mountPaths(),
+    )));
+}
+
+test('un sito senza front office non monta nessuna pagina di lingua', function (): void {
+    Assert::assertContains('/it', mountedFolioUris());
+
+    TestCase::remountFolioPages(true);
+
+    foreach (localizedFolioLocales() as $locale) {
+        Assert::assertNotContains('/'.$locale, mountedFolioUris());
+    }
+});
 
 describe('Localized Folio named routes', function (): void {
     test('container0.view usa il prefisso della lingua corrente', function (): void {
