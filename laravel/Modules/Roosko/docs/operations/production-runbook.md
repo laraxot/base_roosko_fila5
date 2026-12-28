@@ -37,7 +37,32 @@ repository base (`base_roosko_fila5`).
 3. **Rilascio**: `./deploy.sh`.
 4. **Worker**: copiare `deploy/supervisor/roosko-workers.conf` in `/etc/supervisor/conf.d/`, adattare percorso e utente, poi `supervisorctl reread && supervisorctl update`.
 5. **Cron**: `crontab -u www-data deploy/cron/roosko.cron`, adattando il percorso.
-6. **Ruoli e permessi**: `php artisan module:seed Waste` e lo stesso per Warehouse, Processing, Weighing, Labeling, Rentri e, **per ultimo**, Roosko: usa i dati degli altri e toglie i permessi ai ruoli di pannello, che Weighing e Labeling rimettono se eseguiti dopo. Poi il primo super-admin con `user:super-admin`.
+6. **Ruoli, permessi e dati di riferimento**. Solo i seeder qui sotto, con `--class` e `--force`:
+
+   ```bash
+   cd laravel
+   php artisan module:seed Waste --class=WastePermissionSeeder --force
+   php artisan module:seed Waste --class=EwcCodeSeeder --force
+   php artisan module:seed Warehouse --class=WarehousePermissionSeeder --force
+   php artisan module:seed Processing --class=ProcessingPermissionSeeder --force
+   php artisan module:seed Weighing --class=WeighingPermissionSeeder --force
+   php artisan module:seed Labeling --class=LabelingPermissionSeeder --force
+   php artisan module:seed Labeling --class=LabelTemplateSeeder --force
+   php artisan module:seed Rentri --class=RentriPermissionSeeder --force
+   php artisan module:seed Rentri --class=RentriCodeSeeder --force
+   php artisan module:seed Roosko --class=RooskoPermissionSeeder --force
+   php artisan module:seed Roosko --class=CustomerRoleSeeder --force
+   ```
+
+   > **Mai `php artisan module:seed <Modulo>` senza `--class`.** Il seeder principale di Waste, Warehouse,
+   > Processing, Weighing, Labeling e Roosko carica i **dati demo**: soggetti, impianto, autorizzazione,
+   > movimenti del registro, magazzino, unità, macchine, bilance, stampanti. In produzione finirebbero nel
+   > registro di carico e scarico. In produzione `module:seed` senza `--force` si ferma da solo.
+
+   L'ordine conta: `RooskoPermissionSeeder` va dopo gli altri, perché toglie i permessi ai ruoli di pannello che
+   Weighing e Labeling assegnano. Se si rieseguono quelli, rieseguire anche questo.
+
+   Poi il primo super-admin con `user:super-admin`.
 7. **Dati dell'impianto** dai pannelli (vedi [manuale, Amministrazione](../manuale/amministrazione.md)):
    - impianto (unità locale con «è un impianto»);
    - autorizzazioni con codici EER e operazioni;
