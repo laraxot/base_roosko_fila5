@@ -9,9 +9,10 @@
     ],
     "license": "MIT",
     "require": {
-        "php": "^8.4",
         "laravel/framework": "^13.0",
         "nwidart/laravel-modules": "^13.0",
+        "php": "^8.4",
+        "sentry/sentry-laravel": "^4.32",
         "wikimedia/composer-merge-plugin": "^2.1"
     },
     "autoload": {

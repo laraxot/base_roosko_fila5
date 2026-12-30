@@ -109,6 +109,10 @@
         "mcp-google-search-console@1.2.0"
       ],
       "env": {}
+    },
+    "sentry": {
+      "type": "http",
+      "url": "https://mcp.sentry.dev/mcp/quaeris/roosko-laravel"
     }
   }
 }

@@ -454,3 +454,8 @@ laravel/.phpstan-swarm*
 
 # contatori dei badge di navigazione (Xot InformationSchemaTable, SushiToJson): dato di runtime, non configurazione
 laravel/config/local/*/database/content/information_schema_tables.json
+
+!.vscode/
+!.vscode/mcp.json
+!laravel/bootstrap/cache/
+!laravel/bootstrap/cache/.gitkeep
