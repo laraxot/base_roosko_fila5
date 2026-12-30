@@ -11,3 +11,5 @@ Data: 2026-12-30. Stato: accettato.
 
 ## Procedura errore
 Sentry issue -> riprodurre -> fix causa radice -> test -> commit atomici path espliciti -> pull/rebase -> push dev -> deploy server pull --ff-only -> smoke -> resolve issue solo dopo verifica.
+
+Config cache: abilitata (deploy.sh artisan optimize) dopo fix Tenant envValue con fallback parsing .env; verificata IT 200 e production-check senza bloccanti il 2026-12-30.
